@@ -38,8 +38,7 @@ class SummaryPointsController extends Controller
                         ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
                         ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc')
-                        ->paginate(15);
+                        ->orderBy('log_points.point', 'desc');
 
         return $log_points;
     }
@@ -171,8 +170,7 @@ class SummaryPointsController extends Controller
                         ->where('m_domain.kab_kota', 'ilike', '%'.$get_kabupaten.'%')
                         ->where('m_domain.kecamatan', 'ilike', '%'.$get_kecamatan.'%')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc')
-                        ->paginate(15);
+                        ->orderBy('log_points.point', 'desc');
 
             }else{
 
@@ -192,8 +190,7 @@ class SummaryPointsController extends Controller
                         ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
                         ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc')
-                        ->paginate(15);
+                        ->orderBy('log_points.point', 'desc');
 
             }
 
@@ -206,8 +203,7 @@ class SummaryPointsController extends Controller
                         ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
                         ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc')
-                        ->paginate(15);
+                        ->orderBy('log_points.point', 'desc');
 
         }
         
