@@ -34,11 +34,24 @@ class SummaryPointsController extends Controller
     public function index()
     {
         $log_points = DB::table('log_points')
-                        ->select('m_domain.npsn AS npsn', 'm_user.nama AS name', 'log_points.point AS point', 'm_domain.negara AS negara', 'm_domain.provinsi AS provinsi', 'm_domain.kab_kota AS kab_kota', 'm_domain.kecamatan AS kecamatan', 'm_domain.desa_kel AS desa_kel', 'm_domain.jenjang AS jenjang', 'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+                        ->select(
+                            'm_domain.npsn AS npsn',
+                            'm_user.nama AS name',
+                            'log_points.point AS point',
+                            'm_domain.negara AS negara',
+                            'm_domain.provinsi AS provinsi',
+                            'm_domain.kab_kota AS kab_kota',
+                            'm_domain.kecamatan AS kecamatan',
+                            'm_domain.desa_kel AS desa_kel',
+                            'm_domain.jenjang AS jenjang',
+                            'm_domain.jenis_institusi AS status',
+                            'm_domain.domain'
+                        )
                         ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
                         ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc');
+                        ->orderBy('log_points.point', 'desc')
+                        ->get();
 
         return $log_points;
     }
@@ -170,7 +183,8 @@ class SummaryPointsController extends Controller
                         ->where('m_domain.kab_kota', 'ilike', '%'.$get_kabupaten.'%')
                         ->where('m_domain.kecamatan', 'ilike', '%'.$get_kecamatan.'%')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc');
+                        ->orderBy('log_points.point', 'desc')
+                        ->get();
 
             }else{
 
@@ -190,8 +204,8 @@ class SummaryPointsController extends Controller
                         ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
                         ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc');
-
+                        ->orderBy('log_points.point', 'desc')
+                        ->get();
             }
 
             
@@ -199,15 +213,25 @@ class SummaryPointsController extends Controller
         }else{
 
             $log_points = DB::table('log_points')
-                        ->select('m_domain.npsn AS npsn', 'm_user.nama AS name', 'log_points.point AS point', 'm_domain.negara AS negara', 'm_domain.provinsi AS provinsi', 'm_domain.kab_kota AS kab_kota', 'm_domain.kecamatan AS kecamatan', 'm_domain.desa_kel AS desa_kel', 'm_domain.jenjang AS jenjang', 'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+                        ->select(
+                            'm_domain.npsn AS npsn',
+                            'm_user.nama AS name',
+                            'log_points.point AS point',
+                            'm_domain.negara AS negara',
+                            'm_domain.provinsi AS provinsi',
+                            'm_domain.kab_kota AS kab_kota',
+                            'm_domain.kecamatan AS kecamatan',
+                            'm_domain.desa_kel AS desa_kel',
+                            'm_domain.jenjang AS jenjang',
+                            'm_domain.jenis_institusi AS status',
+                            'm_domain.domain'
+                        )
                         ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
                         ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc');
-
+                        ->orderBy('log_points.point', 'desc')
+                        ->get();
         }
-        
-        
 
         return $log_points;
     }
