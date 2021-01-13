@@ -1,0 +1,96 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::redirect('/', '/login');
+
+Auth::routes(['register' => false, 'reset' => false, 'verify' => false,]);
+
+Route::group(['prefix' => 'backsite-filemanager', 'middleware' => ['auth']], function () {
+    \UniSharp\LaravelFilemanager\Lfm::routes();
+});
+
+Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
+
+    // ---------------------------------------------------
+        # root backsite
+    // ---------------------------------------------------
+    
+    // redirect / to /admin/dashboard
+    Route::redirect('/', '/backsite/dashboard');
+
+    // Dashboard
+    Route::resource('dashboard', 'DashboardController');
+
+    // Permissions
+    Route::resource('permissions', 'PermissionsController');
+
+    // Roles
+    Route::resource('roles', 'RolesController');
+
+    // Users
+    Route::resource('users', 'UsersController');
+
+    // ---------------------------------------------------
+        # group in group
+    // ---------------------------------------------------
+
+    Route::group(['namespace' => 'Profile'], function () {
+
+        // profile
+        Route::put('profiles/updateAccount/{id}', 'ProfilesController@updateAccount')->name('profiles.updateAccount');
+        Route::put('profiles/updateSecurity/{id}', 'ProfilesController@updateSecurity')->name('profiles.updateSecurity');
+        Route::put('profiles/uploadPhotoProfile/{id}', 'ProfilesController@uploadPhotoProfile')->name('profiles.uploadPhotoProfile');
+        Route::get('profiles/resetPhotoProfile/{id}', 'ProfilesController@resetPhotoProfile')->name('profiles.resetPhotoProfile');
+        Route::resource('profiles', 'ProfilesController');
+
+    });
+
+    Route::group(['namespace' => 'Setting'], function () {
+
+        // content points
+        Route::resource('content_points', 'ContentPointsController');
+
+        // activity points
+        Route::resource('activity_points', 'ActivityPointsController');
+        
+    });
+
+    Route::group(['namespace' => 'Report'], function () {
+
+        // school credential
+        Route::resource('school_credentials', 'SchoolCredentialsController');
+        
+    });
+
+    Route::group(['namespace' => 'Rank'], function () {
+
+        // smk - mak
+        Route::resource('rank_smk', 'SmkMakController');
+
+        // sma - ma
+        Route::resource('rank_sma', 'SmaMaController');
+        
+        // smp - mts
+        Route::resource('rank_smp', 'SmpMtsController');
+        
+        // sd - mi
+        Route::resource('rank_sd', 'SdMiController');
+        
+        // global
+        Route::resource('rank_globals', 'GlobalController');
+        
+    });
+
+});

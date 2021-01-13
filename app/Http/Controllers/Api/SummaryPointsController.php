@@ -1,0 +1,219 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+
+use App\User;
+use App\Models\Report\MUser;
+use App\Models\Report\MDomain;
+use App\Models\Report\LogPoints;
+use App\Models\Report\LogKomentar;
+use App\Models\Report\LogKonten;
+use App\Models\Report\LogLikeDislike;
+use App\Models\Report\LogViewer;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+use Gate;
+use File;
+use Excel;
+use Auth;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+
+class SummaryPointsController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $log_points = DB::table('log_points')
+                        ->select('m_domain.npsn AS npsn', 'm_user.nama AS name', 'log_points.point AS point', 'm_domain.negara AS negara', 'm_domain.provinsi AS provinsi', 'm_domain.kab_kota AS kab_kota', 'm_domain.kecamatan AS kecamatan', 'm_domain.desa_kel AS desa_kel', 'm_domain.jenjang AS jenjang', 'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
+                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->where('m_user.group_code', '=', 'NI')
+                        ->orderBy('log_points.point', 'desc')
+                        ->paginate(15);
+
+        return $log_points;
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        return abort(404);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        return abort(404);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        return abort(404);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        return abort(404);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        return abort(404);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        return abort(404);
+    }
+
+    // custom
+    public function smk()
+    {
+        return abort(404);
+    }
+
+    public function sma()
+    {
+        return abort(404);
+    }
+
+    public function smp()
+    {
+        return abort(404);
+    }
+
+    public function sd()
+    {
+        return abort(404);
+    }
+
+    public function global()
+    {
+        return abort(404);
+    }
+
+    // custom filter
+    public function filter(Request $request)
+    {
+        $get_jenjang       =   isset($request->jenjang) ? $request->jenjang : '';
+        $get_status        =   isset($request->status) ? $request->status : '';
+        $get_negara        =   isset($request->negara) ? $request->negara : '';
+        $get_provinsi      =   isset($request->provinsi) ? $request->provinsi : '';
+        $get_kabupaten     =   isset($request->kabupaten) ? $request->kabupaten : '';
+        $get_kecamatan     =   isset($request->kecamatan) ? $request->kecamatan : '';
+
+        if($get_jenjang != ''){
+
+            if($get_status != '' || $get_negara != '' || $get_provinsi != '' || $get_kabupaten != '' || $get_kecamatan != ''){
+
+                $log_points = DB::table('log_points')
+                        ->select(
+                            'm_user.npsn AS npsn', 
+                            'm_user.nama AS name', 
+                            'log_points.point AS point', 
+                            'm_domain.negara AS negara', 
+                            'm_domain.provinsi AS provinsi', 
+                            'm_domain.kab_kota AS kab_kota', 
+                            'm_domain.kecamatan AS kecamatan', 
+                            'm_domain.desa_kel AS desa_kel', 
+                            'm_domain.jenjang AS jenjang', 
+                            'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
+                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
+                        ->where('m_domain.jenis_institusi', 'ilike', '%'.$get_status.'%')
+                        ->where('m_domain.negara', 'ilike', '%'.$get_negara.'%')
+                        ->where('m_domain.provinsi', 'ilike', '%'.$get_provinsi.'%')
+                        ->where('m_domain.kab_kota', 'ilike', '%'.$get_kabupaten.'%')
+                        ->where('m_domain.kecamatan', 'ilike', '%'.$get_kecamatan.'%')
+                        ->where('m_user.group_code', '=', 'NI')
+                        ->orderBy('log_points.point', 'desc')
+                        ->paginate(15);
+
+            }else{
+
+                $log_points = DB::table('log_points')
+                        ->select(
+                            'm_user.npsn AS npsn', 
+                            'm_user.nama AS name', 
+                            'log_points.point AS point', 
+                            'm_domain.negara AS negara', 
+                            'm_domain.provinsi AS provinsi', 
+                            'm_domain.kab_kota AS kab_kota', 
+                            'm_domain.kecamatan AS kecamatan', 
+                            'm_domain.desa_kel AS desa_kel', 
+                            'm_domain.jenjang AS jenjang', 
+                            'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
+                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
+                        ->where('m_user.group_code', '=', 'NI')
+                        ->orderBy('log_points.point', 'desc')
+                        ->paginate(15);
+
+            }
+
+            
+
+        }else{
+
+            $log_points = DB::table('log_points')
+                        ->select('m_domain.npsn AS npsn', 'm_user.nama AS name', 'log_points.point AS point', 'm_domain.negara AS negara', 'm_domain.provinsi AS provinsi', 'm_domain.kab_kota AS kab_kota', 'm_domain.kecamatan AS kecamatan', 'm_domain.desa_kel AS desa_kel', 'm_domain.jenjang AS jenjang', 'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
+                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->where('m_user.group_code', '=', 'NI')
+                        ->orderBy('log_points.point', 'desc')
+                        ->paginate(15);
+
+        }
+        
+        
+
+        return $log_points;
+    }
+
+}
