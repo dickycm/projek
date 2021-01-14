@@ -50,28 +50,11 @@ class DashboardController extends Controller
     public function index()
     {
 
-        // $domain = MDomain::all();
-        
-        // foreach ($domain as $key => $value) {
-        //     $set_user = MUser::where('domain_id', $value['id'])->first();
+        // for content
+        // $get_log_konten = LogKonten::all();
 
-        //     $log_points = new LogPointDislikes;
-        //     $log_points->m_user_id = $set_user['id'];
-        //     $log_points->point = 0;
-        //     $log_points->last_check_date = date('Y-m-d h:i:s');
-        //     $log_points->save();
-        // }
-
-        // dd('done comment');
-
-        // $get_log_komentar = LogKomentar::all();
-        // $get_log_like_dislike = LogLikeDislike::all();
-        // $get_log_viewer = LogViewer::all();
-
-        // dd($get_log_viewer);
-
-        // foreach ($get_log_komentar as $key => $item_komentar) {
-        //     $get_domain = MDomain::where('id', $item_komentar['domain_id'])->first();
+        // foreach ($get_log_konten as $key => $item_konten) {
+        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
         //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
         //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
 
@@ -81,33 +64,87 @@ class DashboardController extends Controller
         //     $log_points->save();
         // }
 
-        // foreach ($get_log_like_dislike as $key => $item_like_dislike) {
-        //     $get_domain = MDomain::where('id', $item_like_dislike['domain_id'])->first();
+        // dd('content done');
+
+        // for content - comment
+        // $get_log_komentar = LogKomentar::all();
+
+        // foreach ($get_log_komentar as $key => $item_konten) {
+        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
+        //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
+        //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
+        //     $get_point_comment = LogPointComments::where('m_user_id', $get_user['id'])->first();
+
+        //     $log_points = LogPoints::find($get_point['id']);
+        //     $log_points->point = $get_point['point'] + 10;
+        //     $log_points->last_check_date = date('Y-m-d h:i:s');
+        //     $log_points->save();
+
+        //     $log_point_comments = LogPointComments::find($get_point_comment['id']);
+        //     $log_point_comments->point = $get_point_comment['point'] + 10;
+        //     $log_point_comments->last_check_date = date('Y-m-d h:i:s');
+        //     $log_point_comments->save();
+        // }
+
+        // dd('comment done');
+
+        // for like & dislikes
+        // $get_log_like_dislike = LogLikeDislike::all();
+
+        // foreach ($get_log_like_dislike as $key => $item_konten) {
+        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
         //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
         //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
 
-        //     $log_points = LogPoints::find($get_point['id']);
-        //     if($item_like_dislike['status'] != 1){
-        //         $log_points->point = $get_point['point'] + 2;
+        //     if($item_konten['status'] == 1){
+        //         $get_point_like_dislike = LogPointLikes::where('m_user_id', $get_user['id'])->first();
         //     }else{
+        //         $get_point_like_dislike = LogPointDislikes::where('m_user_id', $get_user['id'])->first();
+        //     }
+
+        //     $log_points = LogPoints::find($get_point['id']);
+        //     if($item_konten['status'] == 1){
         //         $log_points->point = $get_point['point'] + 5;
+        //     }else{
+        //         $log_points->point = $get_point['point'] + 2;
         //     }
         //     $log_points->last_check_date = date('Y-m-d h:i:s');
         //     $log_points->save();
+
+        //     if($item_konten['status'] == 1){
+        //         $log_point_like_dislikes = LogPointLikes::find($get_point_like_dislike['id']);
+        //         $log_point_like_dislikes->point = $get_point_like_dislike['point'] + 5;
+        //     }else{
+        //         $log_point_like_dislikes = LogPointDislikes::find($get_point_like_dislike['id']);
+        //         $log_point_like_dislikes->point = $get_point_like_dislike['point'] + 2;
+        //     }
+        //     $log_point_like_dislikes->last_check_date = date('Y-m-d h:i:s');
+        //     $log_point_like_dislikes->save();
         // }
 
-        // foreach ($get_log_viewer as $key => $item_view) {
-        //     $get_domain = MDomain::where('id', $item_view['domain_id'])->first();
+        // dd('like & dislikes done');
+
+        // for views
+        // $get_log_komentar = LogKomentar::all();
+
+        // foreach ($get_log_komentar as $key => $item_konten) {
+        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
         //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
         //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
+        //     $get_point_view = LogPointViews::where('m_user_id', $get_user['id'])->first();
 
         //     $log_points = LogPoints::find($get_point['id']);
-        //     $log_points->point = $get_point['point'] + 1;
+        //     $log_points->point = $get_point['point'] + 10;
         //     $log_points->last_check_date = date('Y-m-d h:i:s');
         //     $log_points->save();
+
+        //     $log_point_views = LogPointViews::find($get_point_view['id']);
+        //     $log_point_views->point = $get_point_view['point'] + 30;
+        //     $log_point_views->last_check_date = date('Y-m-d h:i:s');
+        //     $log_point_views->save();
         // }
 
-        // dd('process done');
+        // dd('views done');
 
         return view('pages.backsite.dashboard.index');
     }
