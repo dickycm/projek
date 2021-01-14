@@ -73,7 +73,7 @@
                                             "targets": [1],
                                             "orderable": true
                                             }],
-                                        "order": [[ 0, "desc" ]],
+                                        "order": [[ 1, "asc" ]],
                                         "info": {
                                             "totalQty": "#datatableEntriesInfoTotalQty"
                                         },

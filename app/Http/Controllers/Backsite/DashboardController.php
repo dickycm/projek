@@ -7,7 +7,13 @@ use App\Http\Controllers\Controller;
 use App\User;
 use App\Models\Report\MUser;
 use App\Models\Report\MDomain;
+
 use App\Models\Report\LogPoints;
+use App\Models\Report\LogPointViews;
+use App\Models\Report\LogPointComments;
+use App\Models\Report\LogPointLikes;
+use App\Models\Report\LogPointDislikes;
+
 use App\Models\Report\LogKomentar;
 use App\Models\Report\LogKonten;
 use App\Models\Report\LogLikeDislike;
@@ -49,14 +55,14 @@ class DashboardController extends Controller
         // foreach ($domain as $key => $value) {
         //     $set_user = MUser::where('domain_id', $value['id'])->first();
 
-        //     $log_points = new LogPoints;
+        //     $log_points = new LogPointDislikes;
         //     $log_points->m_user_id = $set_user['id'];
         //     $log_points->point = 0;
         //     $log_points->last_check_date = date('Y-m-d h:i:s');
         //     $log_points->save();
         // }
 
-        // dd('done');
+        // dd('done comment');
 
         // $get_log_komentar = LogKomentar::all();
         // $get_log_like_dislike = LogLikeDislike::all();

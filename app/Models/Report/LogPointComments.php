@@ -3,6 +3,7 @@
 namespace App\Models\Report;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class LogPointComments extends Model
 {
