@@ -43,7 +43,7 @@ class SchoolCredentialsController extends Controller
     {
         abort_if(Gate::denies('school_credential_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $m_domain = MDomain::orderBy('dibuat_tgl', 'desc')->paginate(100);
+        $m_domain = MDomain::whereHas('m_user', function ($query) { return $query->where('group_code', '=', 'NI'); })->orderBy('dibuat_tgl', 'desc')->paginate(100);
 
         return view('pages.backsite.report.school-credential.index', compact('m_domain'));
     }

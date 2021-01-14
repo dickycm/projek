@@ -43,7 +43,7 @@ class SmaMaController extends Controller
     {
         abort_if(Gate::denies('sma_ma_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $log_points = MUser::whereHas('m_domain', function ($query) { return $query->where('jenjang', '=', 'SMA/MA'); })      ->paginate(100);
+        $log_points = LogPoints::whereHas('m_user.m_domain', function ($query) { return $query->where('jenjang', '=', 'SMA/MA'); })->whereHas('m_user', function ($query) { return $query->where('group_code', '=', 'NI'); })->orderBy('point', 'desc')->paginate(100);
 
         return view('pages.backsite.rank.sma-ma.index', compact('log_points'));
     }

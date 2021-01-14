@@ -95,7 +95,6 @@
                                         <th>Jenjang</th>
                                         <th>Institusi</th>
                                         <th>Domain</th>
-                                        <th>Action</th>
                                     </tr>
 
                                     {{-- search --}}
@@ -115,9 +114,6 @@
                                         <th>
                                             <input type="text" id="column5_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
-                                        <th>
-                                            <input type="text" id="column6_search" class="form-control form-control-sm" placeholder="Search data">
-                                        </th>
                                     </tr>
                                 </thead>
                         
@@ -129,25 +125,6 @@
                                             <td>{{ $domain->jenjang ?? '' }}</td>
                                             <td>{{ $domain->jenis_institusi ?? '' }}</td>
                                             <td>{{ $domain->domain ?? '' }}</td>
-                                            <td class="text-center">
-                                                <!-- Dropdown -->
-                                                <div class="dropdown">
-                                                    <a class="btn btn-primary dropdown-toggle" href="#" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</a>
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                                                        @can('school_credential_show')
-                                                            <a href="#mymodal" 
-                                                                data-remote="{{ route('backsite.school_credentials.show', $domain->id) }}" 
-                                                                data-toggle="modal" 
-                                                                data-target="#mymodal" 
-                                                                data-title="Detail School Credential" 
-                                                                class="dropdown-item">
-                                                                View
-                                                            </a>
-                                                        @endcan
-                                                    </div>
-                                                </div>
-                                                <!-- End Dropdown -->
-                                            </td>
                                         </tr>
                                     @empty
                                         {{-- not found --}}
@@ -317,13 +294,6 @@
             $('#column5_search').on( 'keyup', function () {
                 datatable
                 .columns( 4 )
-                .search( this.value )
-                .draw();
-            });
-
-            $('#column6_search').on( 'keyup', function () {
-                datatable
-                .columns( 5 )
                 .search( this.value )
                 .draw();
             });

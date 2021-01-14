@@ -50,20 +50,40 @@
 
                             <!-- Dropdown -->
                             <ul id="navLinkReport" class="hs-sub-menu dropdown-menu dropdown-menu-lg" aria-labelledby="documentationReport" style="min-width: 16rem;">
-                                {{-- @can('content_access')
+                                @can('content_access')
                                 <li>
                                     <a class="dropdown-item" href="{{ url('/') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Content
+                                        <span class="tio-circle nav-indicator-icon"></span> Content Analysis
                                     </a>
                                 </li>
                                 @endcan
                                 @can('analys_access')
                                 <li>
                                     <a class="dropdown-item" href="{{ url('/') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Analysis
+                                        <span class="tio-circle nav-indicator-icon"></span> Views Analysis
                                     </a>
                                 </li>
-                                @endcan --}}
+                                <li>
+                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                        <span class="tio-circle nav-indicator-icon"></span> Comments Analysis
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                        <span class="tio-circle nav-indicator-icon"></span> Likes Analysis
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                        <span class="tio-circle nav-indicator-icon"></span> Disikes Analysis
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                        <span class="tio-circle nav-indicator-icon"></span> Point Analysis
+                                    </a>
+                                </li>
+                                @endcan
                                 @can('school_credential_access')
                                 <li>
                                     <a class="dropdown-item" href="{{ route('backsite.school_credentials.index') }}">

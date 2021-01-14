@@ -96,7 +96,6 @@
                                         <th>Institusi</th>
                                         <th>Domain</th>
                                         <th>Point</th>
-                                        <th>Action</th>
                                     </tr>
 
                                     {{-- search --}}
@@ -119,40 +118,18 @@
                                         <th>
                                             <input type="text" id="column6_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
-                                        <th>
-                                            <input type="text" id="column7_search" class="form-control form-control-sm" placeholder="Search data">
-                                        </th>
                                     </tr>
                                 </thead>
                         
                                 <tbody>
                                     @forelse($log_points as $key => $log_point)
                                         <tr>
-                                            <td>{{ date("d/m/Y H:i:s",strtotime($log_point->log_points->updated_at)) ?? '' }}</td>
-                                            <td>{{ $log_point->m_domain->npsn ?? '' }}</td>
-                                            <td>{{ $log_point->m_domain->jenjang ?? '' }}</td>
-                                            <td>{{ $log_point->m_domain->jenis_institusi ?? '' }}</td>
-                                            <td>{{ $log_point->m_domain->domain ?? '' }}</td>
-                                            <td>{{ $log_point->log_points->point ?? '' }}</td>
-                                            <td class="text-center">
-                                                <!-- Dropdown -->
-                                                <div class="dropdown">
-                                                    <a class="btn btn-primary dropdown-toggle" href="#" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</a>
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                                                        @can('global_show')
-                                                            <a href="#mymodal" 
-                                                                data-remote="{{ route('backsite.rank_globals.show', $log_point->id) }}" 
-                                                                data-toggle="modal" 
-                                                                data-target="#mymodal" 
-                                                                data-title="Detail Rank Global" 
-                                                                class="dropdown-item">
-                                                                View
-                                                            </a>
-                                                        @endcan
-                                                    </div>
-                                                </div>
-                                                <!-- End Dropdown -->
-                                            </td>
+                                            <td>{{ date("d/m/Y H:i:s",strtotime($log_point->updated_at)) ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->npsn ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->jenjang ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->jenis_institusi ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->domain ?? '' }}</td>
+                                            <td>{{ $log_point->point ?? '' }}</td>
                                         </tr>
                                     @empty
                                         {{-- not found --}}
@@ -329,13 +306,6 @@
             $('#column6_search').on( 'keyup', function () {
                 datatable
                 .columns( 5 )
-                .search( this.value )
-                .draw();
-            });
-
-            $('#column7_search').on( 'keyup', function () {
-                datatable
-                .columns( 6 )
                 .search( this.value )
                 .draw();
             });

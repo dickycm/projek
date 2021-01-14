@@ -43,7 +43,7 @@ class SmkMakController extends Controller
     {
         abort_if(Gate::denies('smk_mak_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $log_points = MUser::whereHas('m_domain', function ($query) { return $query->where('jenjang', '=', 'SMK/MAK'); })      ->paginate(100);
+        $log_points = LogPoints::whereHas('m_user.m_domain', function ($query) { return $query->where('jenjang', '=', 'SMK/MAK'); })->whereHas('m_user', function ($query) { return $query->where('group_code', '=', 'NI'); })->orderBy('point', 'desc')->paginate(100);
 
         return view('pages.backsite.rank.smk-mak.index', compact('log_points'));
     }
