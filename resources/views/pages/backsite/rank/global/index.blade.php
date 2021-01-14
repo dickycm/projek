@@ -73,7 +73,7 @@
                                             "targets": [1],
                                             "orderable": true
                                             }],
-                                        "order": [[ 5, "desc" ]],
+                                        "order": [[ 9, "desc" ]],
                                         "info": {
                                             "totalQty": "#datatableEntriesInfoTotalQty"
                                         },
@@ -91,6 +91,10 @@
                                     {{-- header table --}}
                                     <tr>
                                         <th>Date</th>
+                                        <th>Negara</th>
+                                        <th>Provinsi</th>
+                                        <th>Kecamatan</th>
+                                        <th>Kab/Kota</th>
                                         <th>NPSN</th>
                                         <th>Jenjang</th>
                                         <th>Institusi</th>
@@ -118,6 +122,18 @@
                                         <th>
                                             <input type="text" id="column6_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
+                                        <th>
+                                            <input type="text" id="column7_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
+                                        <th>
+                                            <input type="text" id="column8_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
+                                        <th>
+                                            <input type="text" id="column9_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
+                                        <th>
+                                            <input type="text" id="column10_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
                                     </tr>
                                 </thead>
                         
@@ -125,6 +141,10 @@
                                     @forelse($log_points as $key => $log_point)
                                         <tr>
                                             <td>{{ date("d/m/Y H:i:s",strtotime($log_point->updated_at)) ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->negara ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->provinsi ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->kecamatan ?? '' }}</td>
+                                            <td>{{ $log_point->m_user->m_domain->kab_kota ?? '' }}</td>
                                             <td>{{ $log_point->m_user->m_domain->npsn ?? '' }}</td>
                                             <td>{{ $log_point->m_user->m_domain->jenjang ?? '' }}</td>
                                             <td>{{ $log_point->m_user->m_domain->jenis_institusi ?? '' }}</td>
@@ -306,6 +326,34 @@
             $('#column6_search').on( 'keyup', function () {
                 datatable
                 .columns( 5 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column7_search').on( 'keyup', function () {
+                datatable
+                .columns( 6 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column8_search').on( 'keyup', function () {
+                datatable
+                .columns( 7 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column9_search').on( 'keyup', function () {
+                datatable
+                .columns( 8 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column10_search').on( 'keyup', function () {
+                datatable
+                .columns( 9 )
                 .search( this.value )
                 .draw();
             });
