@@ -38,4 +38,24 @@ class MUser extends Model
     {
         return $this->hasOne('App\Models\Report\LogPoints', 'm_user_id')->orderBy('point', 'desc');
     }
+
+    public function log_point_views()
+    {
+        return $this->hasOne('App\Models\Report\LogPointViews', 'm_user_id')->orderBy('point', 'desc');
+    }
+
+    public function log_point_comments()
+    {
+        return $this->hasOne('App\Models\Report\LogComments', 'm_user_id')->orderBy('point', 'desc');
+    }
+
+    public function log_point_likes()
+    {
+        return $this->hasOne('App\Models\Report\LogPointLikes', 'm_user_id')->orderBy('point', 'desc');
+    }
+
+    public function log_point_dislikes()
+    {
+        return $this->hasOne('App\Models\Report\LogPointDislikes', 'm_user_id')->orderBy('point', 'desc');
+    }
 }
