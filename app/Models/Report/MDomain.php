@@ -66,4 +66,14 @@ class MDomain extends Model
     {
         return $this->hasMany('App\Models\Report\MUser', 'domain_id');
     }
+
+    public function kustom_konten()
+    {
+        return $this->hasMany('App\Models\Report\KustomKonten', 'domain_id');
+    }
+
+    public function menu()
+    {
+        return $this->hasMany('App\Models\Report\Menu', 'domain_id');
+    }
 }

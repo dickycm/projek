@@ -58,4 +58,9 @@ class MUser extends Model
     {
         return $this->hasOne('App\Models\Report\LogPointDislikes', 'm_user_id')->orderBy('point', 'desc');
     }
+
+    public function kustom_konten()
+    {
+        return $this->hasMany('App\Models\Report\MUser', 'id');
+    }
 }

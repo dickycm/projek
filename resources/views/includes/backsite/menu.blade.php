@@ -52,29 +52,29 @@
                             <ul id="navLinkReport" class="hs-sub-menu dropdown-menu dropdown-menu-lg" aria-labelledby="documentationReport" style="min-width: 16rem;">
                                 @can('content_access')
                                 <li>
-                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                    <a class="dropdown-item" href="{{ route('backsite.content_analysis.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> Content Analysis
                                     </a>
                                 </li>
                                 @endcan
                                 @can('analys_access')
                                 <li>
-                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                    <a class="dropdown-item" href="{{ route('backsite.view_analysis.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> Views Analysis
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                    <a class="dropdown-item" href="{{ route('backsite.comment_analysis.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> Comments Analysis
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                    <a class="dropdown-item" href="{{ route('backsite.like_analysis.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> Likes Analysis
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                    <a class="dropdown-item" href="{{ route('backsite.dislike_analysis.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> Disikes Analysis
                                     </a>
                                 </li>

@@ -33,4 +33,9 @@ class LogLikeDislike extends Model
     {
         return $this->belongsTo('App\Models\Report\MDomain', 'domain_id', 'id');
     }
+
+    public function kustom_konten()
+    {
+        return $this->belongsTo('App\Models\Report\KustomKonten', 'konten_id', 'id');
+    }
 }

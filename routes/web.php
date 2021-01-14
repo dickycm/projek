@@ -69,6 +69,24 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
     Route::group(['namespace' => 'Report'], function () {
 
+        // content analysis
+        Route::resource('content_analysis', 'ContentAnalysisController');
+
+        // view analysis
+        Route::resource('view_analysis', 'ViewAnalysisController');
+
+        // comment analysis
+        Route::resource('comment_analysis', 'CommentAnalysisController');
+
+        // like analysis
+        Route::resource('like_analysis', 'LikeAnalysisController');
+
+        // dislike analysis
+        Route::resource('dislike_analysis', 'DislikeAnalysisController');
+
+        // point analysis
+        Route::resource('point_analysis', 'PointAnalysisController');
+
         // school credential
         Route::resource('school_credentials', 'SchoolCredentialsController');
         
