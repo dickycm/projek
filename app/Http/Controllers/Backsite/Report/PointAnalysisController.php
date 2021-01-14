@@ -3,10 +3,47 @@
 namespace App\Http\Controllers\Backsite\Report;
 
 use App\Http\Controllers\Controller;
+
+use App\User;
+use App\Models\Report\MUser;
+use App\Models\Report\MDomain;
+use App\Models\Report\KustomKonten;
+use App\Models\Report\Menu;
+
+use App\Models\Report\LogPoints;
+use App\Models\Report\LogPointViews;
+use App\Models\Report\LogPointComments;
+use App\Models\Report\LogPointLikes;
+use App\Models\Report\LogPointDislikes;
+
+use App\Models\Report\LogKomentar;
+use App\Models\Report\LogKonten;
+use App\Models\Report\LogLikeDislike;
+use App\Models\Report\LogViewer;
+
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+use Gate;
+use File;
+use Excel;
+use Auth;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class PointAnalysisController extends Controller
 {
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -14,7 +51,12 @@ class PointAnalysisController extends Controller
      */
     public function index()
     {
-        //
+        // abort_if(Gate::denies('smk_mak_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
+
+        $kustom_konten = KustomKonten::orderBy('dibuat_tgl', 'desc')->paginate(100);
+        // $m_user = MUser::paginate(100);
+
+        return view('pages.backsite.report.point-analysis.index', compact('kustom_konten'));
     }
 
     /**
@@ -24,7 +66,7 @@ class PointAnalysisController extends Controller
      */
     public function create()
     {
-        //
+        return abort(404);
     }
 
     /**
@@ -35,7 +77,7 @@ class PointAnalysisController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return abort(404);
     }
 
     /**
@@ -46,7 +88,7 @@ class PointAnalysisController extends Controller
      */
     public function show($id)
     {
-        //
+        return abort(404);
     }
 
     /**
@@ -57,7 +99,7 @@ class PointAnalysisController extends Controller
      */
     public function edit($id)
     {
-        //
+        return abort(404);
     }
 
     /**
@@ -69,7 +111,7 @@ class PointAnalysisController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        return abort(404);
     }
 
     /**
@@ -80,6 +122,6 @@ class PointAnalysisController extends Controller
      */
     public function destroy($id)
     {
-        //
+        return abort(404);
     }
 }

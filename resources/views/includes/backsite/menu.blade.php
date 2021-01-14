@@ -79,7 +79,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item" href="{{ url('/') }}">
+                                    <a class="dropdown-item" href="{{ route('backsite.point_analysis.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> Point Analysis
                                     </a>
                                 </li>
