@@ -50,6 +50,18 @@ class DashboardController extends Controller
     public function index()
     {
 
+        // clear point
+        // $log_points = LogPointViews::all();
+
+        // foreach ($log_points as $key => $value) {
+        //     $log_points = LogPointViews::find($value['id']);
+        //     $log_points->point = 0;
+        //     $log_points->last_check_date = date('Y-m-d h:i:s');
+        //     $log_points->save();
+        // }
+
+        // dd('clear done for views');
+
         // for content
         // $get_log_konten = LogKonten::all();
 
@@ -66,14 +78,21 @@ class DashboardController extends Controller
 
         // dd('content done');
 
-        // for content - comment
+        // for comment
         // $get_log_komentar = LogKomentar::all();
 
         // foreach ($get_log_komentar as $key => $item_konten) {
         //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
         //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
+
         //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
         //     $get_point_comment = LogPointComments::where('m_user_id', $get_user['id'])->first();
+
+        //     if($item_konten){
+
+        //     }else{
+
+        //     }
 
         //     $log_points = LogPoints::find($get_point['id']);
         //     $log_points->point = $get_point['point'] + 10;
