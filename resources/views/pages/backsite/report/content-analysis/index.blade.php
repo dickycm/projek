@@ -182,204 +182,204 @@
                                             <td>{{ $konten->menu->nama_menu }}</td>
                                             <td>{{ $konten->id ?? '' }}</td>
                                             
-                                            @if($konten->table == 'agenda')
+                                            @if($konten->tabel_konten == 'agenda')
                                                 {{-- agenda --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->agenda->judul ?? '' }}</td>
                                                 <td>{{ $konten->agenda->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->agenda->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'berita')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->agenda->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'berita')
                                                 {{-- berita --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->berita->judul ?? '' }}</td>
                                                 <td>{{ $konten->berita->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->berita->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'ekstrakulikuler')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->berita->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'ekstrakulikuler')
                                                 {{-- ekstrakulikuler --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->ekstrakulikuler->nama ?? '' }}</td>
                                                 <td>{{ $konten->ekstrakulikuler->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->ekstrakulikuler->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'galeri_album')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->ekstrakulikuler->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'galeri_album')
                                                 {{-- galeri album --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->galeri_album->judul ?? '' }}</td>
                                                 <td>{{ $konten->galeri_album->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->galeri_album->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'galeri_detail')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->galeri_album->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'galeri_detail')
                                                 {{-- galeri detail --}}
                                                 <td>{{ $konten->galeri_detail->gambar ?? '' }}</td>
                                                 <td>{{ $konten->galeri_detail->judul ?? '' }}</td>
                                                 <td>{{ $konten->galeri_detail->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->galeri_detail->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'jurusan')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->galeri_detail->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'jurusan')
                                                 {{-- jurusan --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->jurusan->nama ?? '' }}</td>
                                                 <td>{{ $konten->jurusan->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->jurusan->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'kepsek')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->jurusan->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'kepsek')
                                                 {{-- kepsek --}}
                                                 <td>{{ $konten->kepsek->foto ?? '' }}</td>
                                                 <td>{{ $konten->kepsek->nama ?? '' }}</td>
                                                 <td>{{ $konten->kepsek->sambutan ?? '' }}</td>
-                                                <td>{{ $konten->kepsek->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'kustom_konten')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->kepsek->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'kustom_konten')
                                                 {{-- kustom konten --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->kustom_konten->judul ?? '' }}</td>
                                                 <td>{{ $konten->kustom_konten->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->kustom_konten->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'opini')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->kustom_konten->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'opini')
                                                 {{-- opini --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->opini->judul ?? '' }}</td>
                                                 <td>{{ $konten->opini->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->opini->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'osis_kegiatan')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->opini->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'osis_kegiatan')
                                                 {{-- osis kegiatan --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->osis_kegiatan->judul ?? '' }}</td>
                                                 <td>{{ $konten->osis_kegiatan->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->osis_kegiatan->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'osis_pengurus')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->osis_kegiatan->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'osis_pengurus')
                                                 {{-- osis pengurus --}}
                                                 <td>{{ $konten->osis_pengurus->foto ?? '' }}</td>
                                                 <td>{{ $konten->osis_pengurus->nama ?? '' }}</td>
                                                 <td>{{ $konten->osis_pengurus->motto ?? '' }}</td>
-                                                <td>{{ $konten->osis_pengurus->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'osis_tentang')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->osis_pengurus->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'osis_tentang')
                                                 {{-- osis tentang --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->osis_tentang->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->osis_tentang->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'pengumuman')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->osis_tentang->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'pengumuman')
                                                 {{-- osis pengumuman --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->pengumuman->judul ?? '' }}</td>
                                                 <td>{{ $konten->pengumuman->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->pengumuman->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'prestasi')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->pengumuman->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'prestasi')
                                                 {{-- prestasi --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->prestasi->nama_kejuaraan ?? '' }}</td>
                                                 <td>{{ $konten->prestasi->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->prestasi->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'sarpras')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->prestasi->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'sarpras')
                                                 {{-- sarpras --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->sarpras->nama ?? '' }}</td>
                                                 <td>{{ '' }}</td>
-                                                <td>{{ $konten->sarpras->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'sarpras_prasarana')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->sarpras->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'sarpras_prasarana')
                                                 {{-- sarpras prasarana --}}
                                                 <td>{{ $konten->sarpras_prasarana->gambar ?? '' }}</td>
                                                 <td>{{ $konten->sarpras_prasarana->judul ?? '' }}</td>
                                                 <td>{{ $konten->sarpras_prasarana->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->sarpras_prasarana->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'sarpras_sarana')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->sarpras_prasarana->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'sarpras_sarana')
                                                 {{-- sarpras sarana --}}
                                                 <td>{{ $konten->sarpras_sarana->gambar ?? '' }}</td>
                                                 <td>{{ $konten->sarpras_sarana->judul ?? '' }}</td>
                                                 <td>{{ $konten->sarpras_sarana->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->sarpras_sarana->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'slide_album')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->sarpras_sarana->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'slide_album')
                                                 {{-- slide album --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->slide_album->judul ?? '' }}</td>
                                                 <td>{{ '' }}</td>
-                                                <td>{{ $konten->slide_album->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'slide_detail')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->slide_album->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'slide_detail')
                                                 {{-- slide detail --}}
                                                 <td>{{ $konten->slide_detail->gambar ?? '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ '' }}</td>
-                                                <td>{{ $konten->slide_detail->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_fasilitas_umum')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->slide_detail->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_fasilitas_umum')
                                                 {{-- tefa fasilitas umum --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_fasilitas_umum->judul ?? '' }}</td>
                                                 <td>{{ $konten->tefa_fasilitas_umum->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_fasilitas_umum->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_fasilitas_detail')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_fasilitas_umum->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_fasilitas_detail')
                                                 {{-- tefa fasilitas detail --}}
                                                 <td>{{ $konten->tefa_fasilitas_detail->gambar ?? '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_fasilitas_detail->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_fasilitas_detail->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_guru')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_fasilitas_detail->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_guru')
                                                 {{-- tefa guru --}}
                                                 <td>{{ $konten->tefa_guru->foto ?? '' }}</td>
                                                 <td>{{ $konten->tefa_guru->nama ?? '' }}</td>
                                                 <td>{{ $konten->tefa_guru->moto ?? '' }}</td>
-                                                <td>{{ $konten->tefa_guru->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_jadwal')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_guru->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_jadwal')
                                                 {{-- tefa jadwal --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_jadwal->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_jadwal->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_jobsheet')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_jadwal->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_jobsheet')
                                                 {{-- tefa job sheet --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_job_sheet->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_job_sheet->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_kompetensi_keahlian')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_job_sheet->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_kompetensi_keahlian')
                                                 {{-- tefa kompetensi keahlian --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_kompetensi_keahlian->judul ?? '' }}</td>
                                                 <td>{{ $konten->tefa_kompetensi_keahlian->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_kompetensi_keahlian->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_mitra')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_kompetensi_keahlian->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_mitra')
                                                 {{-- tefa mitra --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_mitra->judul ?? '' }}</td>
                                                 <td>{{ $konten->tefa_mitra->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_mitra->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_produk_album')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_mitra->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_produk_album')
                                                 {{-- tefa produk album --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_produk_album->judul ?? '' }}</td>
                                                 <td>{{ $konten->tefa_produk_album->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_produk_album->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_produk_detail')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_produk_album->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_produk_detail')
                                                 {{-- tefa produk detail --}}
                                                 <td>{{ $konten->tefa_produk_detail->foto ?? '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_produk_detail->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_produk_detail->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tefa_sertifikasi')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_produk_detail->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tefa_sertifikasi')
                                                 {{-- tefa sertifikasi --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tefa_sertifikasi->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tefa_sertifikasi->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'tentang_sekolah')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tefa_sertifikasi->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'tentang_sekolah')
                                                 {{-- tentang sekolah --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->tentang_sekolah->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->tentang_sekolah->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'unduhan')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->tentang_sekolah->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'unduhan')
                                                 {{-- unduhan --}}
                                                 <td>{{ $konten->unduhan->file ?? '' }}</td>
                                                 <td>{{ $konten->unduhan->judul ?? '' }}</td>
                                                 <td>{{ $konten->unduhan->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->unduhan->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'video')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->unduhan->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'video')
                                                 {{-- video --}}
                                                 <td>{{ $konten->video->video ?? '' }}</td>
                                                 <td>{{ $konten->video->judul ?? '' }}</td>
                                                 <td>{{ $konten->video->deskripsi ?? '' }}</td>
-                                                <td>{{ $konten->video->dibuat_oleh ?? '' }}</td>
-                                            @elseif($konten->table == 'visi_misi')
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->video->dibuat_tgl)) ?? '' }}</td>
+                                            @elseif($konten->tabel_konten == 'visi_misi')
                                                 {{-- visi misi --}}
                                                 <td>{{ '' }}</td>
                                                 <td>{{ $konten->visi_misi->visi ?? '' }}</td>
                                                 <td>{{ $konten->visi_misi->misi ?? '' }}</td>
-                                                <td>{{ $konten->visi_misi->dibuat_oleh ?? '' }}</td>
+                                                <td>{{ date("d/m/Y H:i:s",strtotime($konten->visi_misi->dibuat_tgl)) ?? '' }}</td>
                                             @else
                                                 {{-- non type content --}}
                                                 <td>{{ '' }}</td>
