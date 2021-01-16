@@ -86,8 +86,7 @@ class PointAnalysisController extends Controller
     {
         // abort_if(Gate::denies('smk_mak_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $m_domain = MDomain::whereHas('m_user', function ($query) { return $query->where('group_code', '=', 'NI'); })->orderBy('id', 'desc')->paginate(100);
-        // $m_user = MUser::paginate(100);
+        $m_domain = MDomain::orderBy('id', 'asc')->paginate(100);
 
         return view('pages.backsite.report.point-analysis.index', compact('m_domain'));
     }
