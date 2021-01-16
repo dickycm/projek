@@ -73,7 +73,7 @@
                                             "targets": [1],
                                             "orderable": true
                                             }],
-                                        "order": [[ 0, "desc" ]],
+                                        "order": [[ 6, "desc" ]],
                                         "info": {
                                             "totalQty": "#datatableEntriesInfoTotalQty"
                                         },
@@ -96,14 +96,21 @@
                                         <th>NPSN</th>
                                         <th>Domain</th>
 
-                                        <th>Menu</th>
-                                        <th>Sub Menu</th>
-                                        <th>ID Konten</th>
-                                        <th>Judul</th>
-                                        <th>Hari</th>
+                                        <th>Bobot (Contents)</th>
+                                        <th>Total (Contents)</th>
 
-                                        <th>Bobot</th>
-                                        <th>Total</th>
+                                        <th>Bobot (Views)</th>
+                                        <th>Total (Views)</th>
+
+                                        <th>Bobot (Comments)</th>
+                                        <th>Total (Comments)</th>
+
+                                        <th>Bobot (Likes)</th>
+                                        <th>Total (Likes)</th>
+
+                                        <th>Bobot (Dislikes)</th>
+                                        <th>Total (Dislikes)</th>
+
                                         <th>Nilai Total</th>
                                     </tr>
 
@@ -148,27 +155,43 @@
                                         <th>
                                             <input type="text" id="column13_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
+                                        <th>
+                                            <input type="text" id="column14_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
+                                        <th>
+                                            <input type="text" id="column15_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
+                                        <th>
+                                            <input type="text" id="column16_search" class="form-control form-control-sm" placeholder="Search data">
+                                        </th>
                                     </tr>
                                 </thead>
                         
                                 <tbody>
-                                    @forelse($kustom_konten as $key => $konten)
+                                    @forelse($m_domain as $key => $konten)
                                         <tr>
                                             <td>{{ date("d/m/Y H:i:s",strtotime($konten->dibuat_tgl)) ?? '' }}</td>
+                                            <td>{{ $konten->jenjang ?? '' }}</td>
                                             <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
+                                            <td>{{ $konten->npsn ?? '' }}</td>
+                                            <td>{{ $konten->domain ?? '' }}</td>
 
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
+                                            <td>{{ '100' }}</td>
+                                            <td>{{ $konten->log_points->point ?? '' }}</td>
 
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
+                                            <td>{{ '1' }}</td>
+                                            <td>{{ $konten->log_point_views->point ?? '' }}</td>
+
+                                            <td>{{ '10' }}</td>
+                                            <td>{{ $konten->log_point_comments->point ?? '' }}</td>
+
+                                            <td>{{ '5' }}</td>
+                                            <td>{{ $konten->log_point_likes->point ?? '' }}</td>
+                                            
+                                            <td>{{ '2' }}</td>
+                                            <td>{{ $konten->log_point_dislikes->point ?? '' }}</td>
+
+                                            <td>{{ $konten->log_points->point + $konten->log_point_views->point + $konten->log_point_comments->point + $konten->log_point_likes->point + $konten->log_point_dislikes->point }}</td>
                                         </tr>
                                     @empty
                                         {{-- not found --}}
@@ -226,54 +249,54 @@
                             <!-- Pagination -->
                             <nav aria-label="...">
                                 <div class="text-center">
-                                    @if ($kustom_konten->hasPages())
+                                    @if ($m_domain->hasPages())
                                         <hr>
                                         <h4 class="card-title">Pagination Page</h4>
-                                        <p class="mt-1"><code class="text-dark">Page {{ $kustom_konten->currentPage() }}</code> & <code>Total All Data {{ $kustom_konten->total() }}</code></p>
+                                        <p class="mt-1"><code class="text-dark">Page {{ $m_domain->currentPage() }}</code> & <code>Total All Data {{ $m_domain->total() }}</code></p>
                                     @endif
                                 </div>
-                                @if ($kustom_konten->hasPages())
+                                @if ($m_domain->hasPages())
                                     <ul class="pagination justify-content-center">
-                                        @if ($kustom_konten->onFirstPage())
+                                        @if ($m_domain->onFirstPage())
                                             <li class="page-item disabled">
                                                 <a class="page-link" href="{{ '' }}" tabindex="-1">Prev</a>
                                             </li>
                                         @else
                                             <li class="page-item">
-                                                <a class="page-link" href="{{ $kustom_konten->previousPageUrl() }}">Prev</a>
+                                                <a class="page-link" href="{{ $m_domain->previousPageUrl() }}">Prev</a>
                                             </li>
                                         @endif
 
-                                        @if($kustom_konten->currentPage() > 2)
-                                            <li class="page-item"><a class="page-link" href="{{ $kustom_konten->url(1) }}">1</a></li>
+                                        @if($m_domain->currentPage() > 2)
+                                            <li class="page-item"><a class="page-link" href="{{ $m_domain->url(1) }}">1</a></li>
                                         @endif
 
-                                        @if($kustom_konten->currentPage() > 3)
+                                        @if($m_domain->currentPage() > 3)
                                             <li class="page-item disabled"><a class="page-link" href="{{ '' }}">...</a></li>
                                         @endif
 
-                                        @foreach(range(1, $kustom_konten->lastPage()) as $i)
-                                            @if($i >= $kustom_konten->currentPage() - 1 && $i <= $kustom_konten->currentPage() + 1)
-                                                @if ($i == $kustom_konten->currentPage())
+                                        @foreach(range(1, $m_domain->lastPage()) as $i)
+                                            @if($i >= $m_domain->currentPage() - 1 && $i <= $m_domain->currentPage() + 1)
+                                                @if ($i == $m_domain->currentPage())
                                                     <li class="page-item active"><span class="page-link">{{ $i }}</span></li>
                                                 @else
-                                                    <li class="page-item"><a class="page-link" href="{{ $kustom_konten->url($i) }}">{{ $i }}</a></li>
+                                                    <li class="page-item"><a class="page-link" href="{{ $m_domain->url($i) }}">{{ $i }}</a></li>
                                                 @endif
                                             @endif
                                         @endforeach
 
-                                        @if($kustom_konten->currentPage() < $kustom_konten->lastPage() - 3)
+                                        @if($m_domain->currentPage() < $m_domain->lastPage() - 3)
                                             <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
                                         @endif
 
-                                        @if($kustom_konten->currentPage() < $kustom_konten->lastPage() - 2)
-                                            <li class="page-item"><a class="page-link" href="{{ $kustom_konten->url($kustom_konten->lastPage()) }}">{{ $kustom_konten->lastPage() }}</a></li>
+                                        @if($m_domain->currentPage() < $m_domain->lastPage() - 2)
+                                            <li class="page-item"><a class="page-link" href="{{ $m_domain->url($m_domain->lastPage()) }}">{{ $m_domain->lastPage() }}</a></li>
                                         @endif
 
                                         {{-- Next Page Link --}}
-                                        @if ($kustom_konten->hasMorePages())
+                                        @if ($m_domain->hasMorePages())
                                             <li class="page-item">
-                                                <a class="page-link" href="{{ $kustom_konten->nextPageUrl() }}">Next</a>
+                                                <a class="page-link" href="{{ $m_domain->nextPageUrl() }}">Next</a>
                                             </li>
                                         @else
                                             <li class="page-item disabled">
@@ -394,6 +417,27 @@
             $('#column13_search').on( 'keyup', function () {
                 datatable
                 .columns( 12 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column14_search').on( 'keyup', function () {
+                datatable
+                .columns( 13 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column15_search').on( 'keyup', function () {
+                datatable
+                .columns( 14 )
+                .search( this.value )
+                .draw();
+            });
+
+            $('#column16_search').on( 'keyup', function () {
+                datatable
+                .columns( 15 )
                 .search( this.value )
                 .draw();
             });

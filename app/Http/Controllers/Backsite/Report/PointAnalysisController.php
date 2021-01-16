@@ -86,10 +86,10 @@ class PointAnalysisController extends Controller
     {
         // abort_if(Gate::denies('smk_mak_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $kustom_konten = KustomKonten::orderBy('dibuat_tgl', 'desc')->paginate(100);
+        $m_domain = MDomain::orderBy('id', 'desc')->paginate(100);
         // $m_user = MUser::paginate(100);
 
-        return view('pages.backsite.report.point-analysis.index', compact('kustom_konten'));
+        return view('pages.backsite.report.point-analysis.index', compact('m_domain'));
     }
 
     /**
