@@ -9,7 +9,7 @@ class TefaJobSheet extends Model
 {
     // use SoftDeletes;
 
-    public $table = 'tefa_job_sheet';
+    public $table = 'tefa_jobsheet';
 
     protected $dates = [
         'dibuat_oleh',
