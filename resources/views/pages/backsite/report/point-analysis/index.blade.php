@@ -172,8 +172,8 @@
                                         <tr>
                                             <td>{{ date("d/m/Y H:i:s",strtotime($konten->dibuat_tgl)) ?? '' }}</td>
                                             <td>{{ $konten->jenjang ?? '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ $konten->npsn ?? '' }}</td>
+                                            <td>{{ $konten->m_user->nama ?? '' }}</td>
+                                            <td>{{ $konten->m_user->npsn ?? '' }}</td>
                                             <td>{{ $konten->domain ?? '' }}</td>
 
                                             {{-- <td>{{ '100' }}</td> --}}
