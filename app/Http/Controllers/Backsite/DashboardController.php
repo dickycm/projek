@@ -83,7 +83,7 @@ class DashboardController extends Controller
         // ============
 
 
-        // // content - fix
+        // content - fix
         // $log_points = LogPoints::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_points as $key => $value) {
         //     // get domain to set calculate points
@@ -110,29 +110,7 @@ class DashboardController extends Controller
         // ============
 
 
-        // // view - fix
-        // $activity_point = ActivityPoints::where('id', 2)->first()['point'];
-        // $log_point_views = LogPointViews::orderBy('last_check_date', 'asc')->get();
-        // foreach ($log_point_views as $key => $value) {
-        //     // get domain to set calculate points
-        //     // $log_konten = LogViewer::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
-        //                             // ->where('domain_id', 5)
-        //     $log_konten = LogViewer::where('dibuat_tgl', '>', $value['last_check_date'])
-        //                             ->where('domain_id', $value['domain_id'])
-        //                             ->orderBy('dibuat_tgl', 'asc')
-        //                             ->get();
-
-        //     if(count($log_konten)){
-        //         $get_last_point = $value['point'];
-        //         $get_total_content = count($log_konten);
-        //         $sum_total_content = $get_total_content * $activity_point;
-
-        //         $data = LogPointViews::find($value['id']);
-        //         $data->point = $sum_total_content;
-        //         $data->last_check_date = date('Y-m-d h:i:s');
-        //         $data->save();
-        //     }
-        // }
+         
 
         
         // ============
@@ -143,9 +121,9 @@ class DashboardController extends Controller
         // $log_point_comments = LogPointComments::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_point_comments as $key => $value) {
         //     // get domain to set calculate points
-        //     // $log_konten = LogKomentar::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //     $log_konten = LogKomentar::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
         //                             // ->where('domain_id', 5)
-        //     $log_konten = LogKomentar::where('dibuat_tgl', '>', $value['last_check_date'])
+        //     // $log_konten = LogKomentar::where('dibuat_tgl', '>', $value['last_check_date'])
         //                             ->where('domain_id', $value['domain_id'])
         //                             ->orderBy('dibuat_tgl', 'asc')
         //                             ->get();
@@ -190,6 +168,8 @@ class DashboardController extends Controller
         //         $data->save();
         //     }
         // }
+
+        // dd('done');
 
 
         // ============

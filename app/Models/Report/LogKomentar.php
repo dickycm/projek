@@ -12,11 +12,8 @@ class LogKomentar extends Model
     public $table = 'log_komentar';
 
     protected $dates = [
-        'disetujui_oleh',
         'disetujui_tgl',
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 
