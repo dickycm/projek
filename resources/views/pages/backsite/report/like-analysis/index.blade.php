@@ -171,8 +171,8 @@
                                             <td>{{ $konten->m_domain->kecamatan ?? '' }}</td>
                                             <td>{{ $konten->m_domain->jenjang ?? '' }}</td>
                                             <td>{{ $konten->m_domain->jenis_institusi ?? '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ '' }}</td>
+                                            <td>{{ $konten->m_user->nama ?? '' }}</td>
+                                            <td>{{ $konten->m_user->npsn ?? '' }}</td>
                                             <td>{{ $konten->m_domain->domain ?? '' }}</td>
                                             <td>{{ 'LIKE' }}</td>
                                             <td>{{ $konten->menu->nama_menu ?? '' }}</td>
