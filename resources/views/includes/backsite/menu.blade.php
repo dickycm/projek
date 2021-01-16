@@ -85,13 +85,13 @@
                                     </a>
                                 </li>
                                 @endcan
-                                @can('school_credential_access')
+                                {{-- @can('school_credential_access')
                                 <li>
                                     <a class="dropdown-item" href="{{ route('backsite.school_credentials.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> School Credential
                                     </a>
                                 </li>
-                                @endcan
+                                @endcan --}}
                             </ul>
                             <!-- End Dropdown -->
                         </li>
