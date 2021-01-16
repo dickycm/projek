@@ -136,6 +136,7 @@
                                 </li>
                                 @endcan
                                 @can('global_access')
+                                <li class="dropdown-divider"></li>
                                 <li>
                                     <a class="dropdown-item" href="{{ route('backsite.rank_globals.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> GLOBAL
