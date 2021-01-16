@@ -86,7 +86,7 @@ class ContentAnalysisController extends Controller
     {
         // abort_if(Gate::denies('smk_mak_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $log_konten = LogKonten::orderBy('dibuat_tgl', 'desc')->paginate(100);
+        $log_konten = LogKonten::where('tabel_konten', '<>', '')->orderBy('dibuat_tgl', 'desc')->paginate(100);
 
         return view('pages.backsite.report.content-analysis.index', compact('log_konten'));
     }

@@ -86,7 +86,7 @@ class ViewAnalysisController extends Controller
     {
         // abort_if(Gate::denies('smk_mak_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $log_viewer = LogViewer::where('user_viewer', '<>', '-')->orderBy('dibuat_tgl', 'desc')->paginate(100);
+        $log_viewer = LogViewer::where('user_viewer', '<>', '-')->where('tabel_konten', '<>', '')->orderBy('dibuat_tgl', 'desc')->paginate(100);
 
         return view('pages.backsite.report.view-analysis.index', compact('log_viewer'));
     }
