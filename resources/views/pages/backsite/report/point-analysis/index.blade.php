@@ -149,7 +149,7 @@
                                         <th>
                                             <input type="text" id="column11_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
-                                        <th>
+                                        {{-- <th>
                                             <input type="text" id="column12_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
                                         <th>
@@ -163,7 +163,7 @@
                                         </th>
                                         <th>
                                             <input type="text" id="column16_search" class="form-control form-control-sm" placeholder="Search data">
-                                        </th>
+                                        </th> --}}
                                     </tr>
                                 </thead>
                         
@@ -176,19 +176,19 @@
                                             <td>{{ $konten->npsn ?? '' }}</td>
                                             <td>{{ $konten->domain ?? '' }}</td>
 
-                                            <td>{{ '100' }}</td>
+                                            {{-- <td>{{ '100' }}</td> --}}
                                             <td>{{ $konten->log_points->point ?? '' }}</td>
 
-                                            <td>{{ '1' }}</td>
+                                            {{-- <td>{{ '1' }}</td> --}}
                                             <td>{{ $konten->log_point_views->point ?? '' }}</td>
 
-                                            <td>{{ '10' }}</td>
+                                            {{-- <td>{{ '5' }}</td> --}}
                                             <td>{{ $konten->log_point_comments->point ?? '' }}</td>
 
-                                            <td>{{ '5' }}</td>
+                                            {{-- <td>{{ '2' }}</td> --}}
                                             <td>{{ $konten->log_point_likes->point ?? '' }}</td>
                                             
-                                            <td>{{ '2' }}</td>
+                                            {{-- <td>{{ '1' }}</td> --}}
                                             <td>{{ $konten->log_point_dislikes->point ?? '' }}</td>
 
                                             <td>{{ $konten->log_points->point + $konten->log_point_views->point + $konten->log_point_comments->point + $konten->log_point_likes->point + $konten->log_point_dislikes->point }}</td>
@@ -406,41 +406,7 @@
                 .search( this.value )
                 .draw();
             });
-  
-            $('#column12_search').on( 'keyup', function () {
-                datatable
-                .columns( 11 )
-                .search( this.value )
-                .draw();
-            });
 
-            $('#column13_search').on( 'keyup', function () {
-                datatable
-                .columns( 12 )
-                .search( this.value )
-                .draw();
-            });
-
-            $('#column14_search').on( 'keyup', function () {
-                datatable
-                .columns( 13 )
-                .search( this.value )
-                .draw();
-            });
-
-            $('#column15_search').on( 'keyup', function () {
-                datatable
-                .columns( 14 )
-                .search( this.value )
-                .draw();
-            });
-
-            $('#column16_search').on( 'keyup', function () {
-                datatable
-                .columns( 15 )
-                .search( this.value )
-                .draw();
-            });
         });
 
         jQuery(document).ready(function($){
