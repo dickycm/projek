@@ -96,19 +96,19 @@
                                         <th>NPSN</th>
                                         <th>Domain</th>
 
-                                        <th>Bobot (Contents)</th>
+                                        {{-- <th>Bobot (Contents)</th> --}}
                                         <th>Total (Contents)</th>
 
-                                        <th>Bobot (Views)</th>
+                                        {{-- <th>Bobot (Views)</th> --}}
                                         <th>Total (Views)</th>
 
-                                        <th>Bobot (Comments)</th>
+                                        {{-- <th>Bobot (Comments)</th> --}}
                                         <th>Total (Comments)</th>
 
-                                        <th>Bobot (Likes)</th>
+                                        {{-- <th>Bobot (Likes)</th> --}}
                                         <th>Total (Likes)</th>
 
-                                        <th>Bobot (Dislikes)</th>
+                                        {{-- <th>Bobot (Dislikes)</th> --}}
                                         <th>Total (Dislikes)</th>
 
                                         <th>Nilai Total</th>
