@@ -171,8 +171,13 @@
                                             <td>{{ $konten->m_domain->kecamatan ?? '' }}</td>
                                             <td>{{ $konten->m_domain->jenjang ?? '' }}</td>
                                             <td>{{ $konten->m_domain->jenis_institusi ?? '' }}</td>
-                                            <td>{{ $konten->m_user->nama ?? '' }}</td>
-                                            <td>{{ $konten->m_user->npsn ?? '' }}</td>
+                                            @if($konten->user_viewer != '-')
+                                                <td>{{ $konten->m_user->nama ?? '' }}</td>
+                                                <td>{{ $konten->m_user->npsn ?? '' }}</td>
+                                            @else
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ '-' }}</td>
+                                            @endif
                                             <td>{{ $konten->m_domain->domain ?? '' }}</td>
                                             <td>{{ 'PENGUNJUNG' }}</td>
                                             <td>{{ $konten->menu->nama_menu ?? '' }}</td>
