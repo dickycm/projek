@@ -41,16 +41,16 @@ class MUser extends Model
 
     public function log_komentar()
     {
-        return $this->hasMany('App\Models\Report\LogKomentar', 'user_id');
+        return $this->hasMany('App\Models\Report\LogKomentar', 'dibuat_oleh');
     }
 
     public function log_viewer()
     {
-        return $this->hasMany('App\Models\Report\LogViewer', 'user_id');
+        return $this->hasMany('App\Models\Report\LogViewer', 'user_viewer');
     }
 
     public function log_like_dislike()
     {
-        return $this->hasMany('App\Models\Report\LogLikeDislike', 'user_id');
+        return $this->hasMany('App\Models\Report\LogLikeDislike', 'dibuat_oleh');
     }
 }

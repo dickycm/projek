@@ -33,7 +33,7 @@ class LogViewer extends Model
 
     public function m_user()
     {
-        return $this->belongsTo('App\Models\Report\MUser', 'user_id', 'id');
+        return $this->belongsTo('App\Models\Report\MUser', 'user_viewer', 'id');
     }
     
     public function menu()

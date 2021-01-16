@@ -141,14 +141,14 @@
                                     @forelse($log_points as $key => $log_point)
                                         <tr>
                                             <td>{{ date("d/m/Y H:i:s",strtotime($log_point->last_check_date)) ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->negara ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->provinsi ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->kecamatan ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->kab_kota ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->npsn ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->jenjang ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->jenis_institusi ?? '' }}</td>
-                                            <td>{{ $log_point->m_user->m_domain->domain ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->negara ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->provinsi ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->kecamatan ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->kab_kota ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->npsn ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->jenjang ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->jenis_institusi ?? '' }}</td>
+                                            <td>{{ $log_point->m_domain->domain ?? '' }}</td>
                                             <td>{{ $log_point->point ?? '' }}</td>
                                         </tr>
                                     @empty

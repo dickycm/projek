@@ -36,7 +36,7 @@ class LogLikeDislike extends Model
 
     public function m_user()
     {
-        return $this->belongsTo('App\Models\Report\MUser', 'user_id', 'id');
+        return $this->belongsTo('App\Models\Report\MUser', 'dibuat_oleh', 'id');
     }
     
     public function menu()

@@ -102,7 +102,6 @@
                                         <th>Domain</th>
                                         <th>Nama Aktifitas</th>
                                         <th>Menu</th>
-                                        <th>Sub Menu</th>
                                         <th>ID Konten</th>
                                         <th>Foto/Video</th>
                                         <th>Judul</th>
@@ -163,14 +162,11 @@
                                         <th>
                                             <input type="text" id="column17_search" class="form-control form-control-sm" placeholder="Search data">
                                         </th>
-                                        <th>
-                                            <input type="text" id="column18_search" class="form-control form-control-sm" placeholder="Search data">
-                                        </th>
                                     </tr>
                                 </thead>
                         
                                 <tbody>
-                                    @forelse($kustom_konten as $key => $konten)
+                                    @forelse($log_like_dislike as $key => $konten)
                                         <tr>
                                             <td>{{ date("d/m/Y H:i:s",strtotime($konten->dibuat_tgl)) ?? '' }}</td>
                                             <td>{{ $konten->m_domain->negara ?? '' }}</td>
@@ -180,16 +176,217 @@
                                             <td>{{ $konten->m_domain->jenjang ?? '' }}</td>
                                             <td>{{ $konten->m_domain->jenis_institusi ?? '' }}</td>
                                             <td>{{ '' }}</td>
-                                            <td>{{ $konten->m_domain->npsn ?? '' }}</td>
+                                            <td>{{ '' }}</td>
                                             <td>{{ $konten->m_domain->domain ?? '' }}</td>
-                                            <td>{{ 'KOMENTAR' }}</td>
+                                            <td>{{ 'DISLIKE' }}</td>
                                             <td>{{ $konten->menu->nama_menu ?? '' }}</td>
-                                            <td>{{ '' }}</td>
                                             <td>{{ $konten->id ?? '' }}</td>
-                                            <td>{{ '' }}</td>
-                                            <td>{{ $konten->judul ?? '' }}</td>
-                                            <td>{{ '-' }}</td>
-                                            <td>{{ '' }}</td>
+                                            
+                                            @if($konten->table == 'agenda')
+                                                {{-- agenda --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->agenda->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->agenda->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'berita')
+                                                {{-- berita --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->berita->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->berita->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'ekstrakulikuler')
+                                                {{-- ekstrakulikuler --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->ekstrakulikuler->nama ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->ekstrakulikuler->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'galeri_album')
+                                                {{-- galeri album --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->galeri_album->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->galeri_album->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'galeri_detail')
+                                                {{-- galeri detail --}}
+                                                <td>{{ $konten->galeri_detail->gambar ?? '' }}</td>
+                                                <td>{{ $konten->galeri_detail->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->galeri_detail->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'jurusan')
+                                                {{-- jurusan --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->jurusan->nama ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->jurusan->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'kepsek')
+                                                {{-- kepsek --}}
+                                                <td>{{ $konten->kepsek->foto ?? '' }}</td>
+                                                <td>{{ $konten->kepsek->nama ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->kepsek->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'kustom_konten')
+                                                {{-- kustom konten --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->kustom_konten->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->kustom_konten->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'opini')
+                                                {{-- opini --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->opini->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->opini->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'osis_kegiatan')
+                                                {{-- osis kegiatan --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->osis_kegiatan->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->osis_kegiatan->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'osis_pengurus')
+                                                {{-- osis pengurus --}}
+                                                <td>{{ $konten->osis_pengurus->foto ?? '' }}</td>
+                                                <td>{{ $konten->osis_pengurus->nama ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->osis_pengurus->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'osis_tentang')
+                                                {{-- osis tentang --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->osis_tentang->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'pengumuman')
+                                                {{-- osis pengumuman --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->pengumuman->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->pengumuman->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'prestasi')
+                                                {{-- prestasi --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->prestasi->nama_kejuaraan ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->prestasi->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'sarpras')
+                                                {{-- sarpras --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->sarpras->nama ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->sarpras->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'sarpras_prasarana')
+                                                {{-- sarpras prasarana --}}
+                                                <td>{{ $konten->sarpras_prasarana->gambar ?? '' }}</td>
+                                                <td>{{ $konten->sarpras_prasarana->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->sarpras_prasarana->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'sarpras_sarana')
+                                                {{-- sarpras sarana --}}
+                                                <td>{{ $konten->sarpras_sarana->gambar ?? '' }}</td>
+                                                <td>{{ $konten->sarpras_sarana->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->sarpras_sarana->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'slide_album')
+                                                {{-- slide album --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->slide_album->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->slide_album->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'slide_detail')
+                                                {{-- slide detail --}}
+                                                <td>{{ $konten->slide_detail->gambar ?? '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->slide_detail->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_fasilitas_umum')
+                                                {{-- tefa fasilitas umum --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->tefa_fasilitas_umum->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_fasilitas_umum->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_fasilitas_detail')
+                                                {{-- tefa fasilitas detail --}}
+                                                <td>{{ $konten->tefa_fasilitas_detail->gambar ?? '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_fasilitas_detail->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_guru')
+                                                {{-- tefa guru --}}
+                                                <td>{{ $konten->tefa_guru->foto ?? '' }}</td>
+                                                <td>{{ $konten->tefa_guru->nama ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_guru->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_jadwal')
+                                                {{-- tefa jadwal --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_jadwal->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_jobsheet')
+                                                {{-- tefa job sheet --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_job_sheet->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_kompetensi_keahlian')
+                                                {{-- tefa kompetensi keahlian --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->tefa_kompetensi_keahlian->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_kompetensi_keahlian->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_mitra')
+                                                {{-- tefa mitra --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->tefa_mitra->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_mitra->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_produk_album')
+                                                {{-- tefa produk album --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->tefa_produk_album->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_produk_album->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_produk_detail')
+                                                {{-- tefa produk detail --}}
+                                                <td>{{ $konten->tefa_produk_detail->foto ?? '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_produk_detail->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tefa_sertifikasi')
+                                                {{-- tefa sertifikasi --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tefa_sertifikasi->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'tentang_sekolah')
+                                                {{-- tentang sekolah --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->tentang_sekolah->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'unduhan')
+                                                {{-- unduhan --}}
+                                                <td>{{ $konten->unduhan->file ?? '' }}</td>
+                                                <td>{{ $konten->unduhan->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->unduhan->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'video')
+                                                {{-- video --}}
+                                                <td>{{ $konten->video->video ?? '' }}</td>
+                                                <td>{{ $konten->video->judul ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->video->dibuat_oleh ?? '' }}</td>
+                                            @elseif($konten->table == 'visi_misi')
+                                                {{-- visi misi --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ $konten->visi_misi->visi ?? '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ $konten->visi_misi->dibuat_oleh ?? '' }}</td>
+                                            @else
+                                                {{-- non type content --}}
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '' }}</td>
+                                                <td>{{ '-' }}</td>
+                                                <td>{{ '' }}</td>
+                                            @endif
                                         </tr>
                                     @empty
                                         {{-- not found --}}
@@ -247,54 +444,54 @@
                             <!-- Pagination -->
                             <nav aria-label="...">
                                 <div class="text-center">
-                                    @if ($kustom_konten->hasPages())
+                                    @if ($log_like_dislike->hasPages())
                                         <hr>
                                         <h4 class="card-title">Pagination Page</h4>
-                                        <p class="mt-1"><code class="text-dark">Page {{ $kustom_konten->currentPage() }}</code> & <code>Total All Data {{ $kustom_konten->total() }}</code></p>
+                                        <p class="mt-1"><code class="text-dark">Page {{ $log_like_dislike->currentPage() }}</code> & <code>Total All Data {{ $log_like_dislike->total() }}</code></p>
                                     @endif
                                 </div>
-                                @if ($kustom_konten->hasPages())
+                                @if ($log_like_dislike->hasPages())
                                     <ul class="pagination justify-content-center">
-                                        @if ($kustom_konten->onFirstPage())
+                                        @if ($log_like_dislike->onFirstPage())
                                             <li class="page-item disabled">
                                                 <a class="page-link" href="{{ '' }}" tabindex="-1">Prev</a>
                                             </li>
                                         @else
                                             <li class="page-item">
-                                                <a class="page-link" href="{{ $kustom_konten->previousPageUrl() }}">Prev</a>
+                                                <a class="page-link" href="{{ $log_like_dislike->previousPageUrl() }}">Prev</a>
                                             </li>
                                         @endif
 
-                                        @if($kustom_konten->currentPage() > 2)
-                                            <li class="page-item"><a class="page-link" href="{{ $kustom_konten->url(1) }}">1</a></li>
+                                        @if($log_like_dislike->currentPage() > 2)
+                                            <li class="page-item"><a class="page-link" href="{{ $log_like_dislike->url(1) }}">1</a></li>
                                         @endif
 
-                                        @if($kustom_konten->currentPage() > 3)
+                                        @if($log_like_dislike->currentPage() > 3)
                                             <li class="page-item disabled"><a class="page-link" href="{{ '' }}">...</a></li>
                                         @endif
 
-                                        @foreach(range(1, $kustom_konten->lastPage()) as $i)
-                                            @if($i >= $kustom_konten->currentPage() - 1 && $i <= $kustom_konten->currentPage() + 1)
-                                                @if ($i == $kustom_konten->currentPage())
+                                        @foreach(range(1, $log_like_dislike->lastPage()) as $i)
+                                            @if($i >= $log_like_dislike->currentPage() - 1 && $i <= $log_like_dislike->currentPage() + 1)
+                                                @if ($i == $log_like_dislike->currentPage())
                                                     <li class="page-item active"><span class="page-link">{{ $i }}</span></li>
                                                 @else
-                                                    <li class="page-item"><a class="page-link" href="{{ $kustom_konten->url($i) }}">{{ $i }}</a></li>
+                                                    <li class="page-item"><a class="page-link" href="{{ $log_like_dislike->url($i) }}">{{ $i }}</a></li>
                                                 @endif
                                             @endif
                                         @endforeach
 
-                                        @if($kustom_konten->currentPage() < $kustom_konten->lastPage() - 3)
+                                        @if($log_like_dislike->currentPage() < $log_like_dislike->lastPage() - 3)
                                             <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
                                         @endif
 
-                                        @if($kustom_konten->currentPage() < $kustom_konten->lastPage() - 2)
-                                            <li class="page-item"><a class="page-link" href="{{ $kustom_konten->url($kustom_konten->lastPage()) }}">{{ $kustom_konten->lastPage() }}</a></li>
+                                        @if($log_like_dislike->currentPage() < $log_like_dislike->lastPage() - 2)
+                                            <li class="page-item"><a class="page-link" href="{{ $log_like_dislike->url($log_like_dislike->lastPage()) }}">{{ $log_like_dislike->lastPage() }}</a></li>
                                         @endif
 
                                         {{-- Next Page Link --}}
-                                        @if ($kustom_konten->hasMorePages())
+                                        @if ($log_like_dislike->hasMorePages())
                                             <li class="page-item">
-                                                <a class="page-link" href="{{ $kustom_konten->nextPageUrl() }}">Next</a>
+                                                <a class="page-link" href="{{ $log_like_dislike->nextPageUrl() }}">Next</a>
                                             </li>
                                         @else
                                             <li class="page-item disabled">
@@ -443,13 +640,6 @@
             $('#column17_search').on( 'keyup', function () {
                 datatable
                 .columns( 16 )
-                .search( this.value )
-                .draw();
-            });
-
-            $('#column18_search').on( 'keyup', function () {
-                datatable
-                .columns( 17 )
                 .search( this.value )
                 .draw();
             });

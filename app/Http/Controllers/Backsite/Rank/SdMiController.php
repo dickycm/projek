@@ -43,7 +43,7 @@ class SdMiController extends Controller
     {
         abort_if(Gate::denies('sd_mi_access'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $log_points = LogPoints::whereHas('m_user.m_domain', function ($query) { return $query->where('jenjang', '=', 'SD/MI'); })->whereHas('m_user', function ($query) { return $query->where('group_code', '=', 'NI'); })->orderBy('point', 'desc')->paginate(100);
+        $log_points = LogPoints::whereHas('m_domain', function ($query) { return $query->where('jenjang', '=', 'SD/MI'); })->whereHas('m_domain.m_user', function ($query) { return $query->where('group_code', '=', 'NI'); })->orderBy('point', 'desc')->paginate(100);
 
         return view('pages.backsite.rank.sd-mi.index', compact('log_points'));
     }
