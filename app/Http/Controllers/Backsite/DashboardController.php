@@ -8,6 +8,8 @@ use App\User;
 use App\Models\Report\MUser;
 use App\Models\Report\MDomain;
 
+use App\Models\Setting\ActivityPoints;
+
 use App\Models\Report\LogPoints;
 use App\Models\Report\LogPointViews;
 use App\Models\Report\LogPointComments;
@@ -50,37 +52,146 @@ class DashboardController extends Controller
     public function index()
     {
         // content - fix
-        // $log_points = LogPoints::orderBy('last_check_date', 'ASC')->get();
-        // // $log_points = LogPoints::where('id', 5)->get();
+        // $log_points = LogPoints::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_points as $key => $value) {
         //     // get domain to set calculate points
-        //     $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
-        //                             ->where('domain_id', '5')
+        //     // $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //                             // ->where('domain_id', 5)
+        //     $log_konten = LogKonten::where('dibuat_tgl', '>', $value['last_check_date'])
+        //                             ->where('domain_id', $value['domain_id'])
+        //                             ->orderBy('dibuat_tgl', 'asc')
         //                             ->get();
 
-        //     rubah semua table log menggunakan domain id
-        //     perhatikan filter yang terjadi pada api
+        //     if(count($log_konten)){
+        //         $get_last_point = $value['point'];
+        //         $get_total_content = count($log_konten);
+        //         $sum_total_content = $get_total_content * 100;
 
-        //     dd($log_konten);
-
-        //     // validation
-        //     if(isset($log_konten)){
-        //         echo $log_konten['ada'].' ';
+        //         $data = LogPoints::find($value['id']);
+        //         $data->point = $sum_total_content;
+        //         $data->last_check_date = date('Y-m-d h:i:s');
+        //         $data->save();
         //     }
-
-            // $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-15 22:00:00')->get();
-            // foreach ($variable as $key => $value) {
-            //     # code...
-            // }
-            // if(count($log_konten)){
-            //     $get_user = MUser::where('domain_id', $log_konten['domain_id'])->first();
-            //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
-
-            //     dd($get_point);
-            // }
         // }
 
-        // dd('done');
+        
+        // ============
+
+
+        // // view - fix
+        // $activity_point = ActivityPoints::where('id', 2)->first()['point'];
+        // $log_point_views = LogPointViews::orderBy('last_check_date', 'asc')->get();
+        // foreach ($log_point_views as $key => $value) {
+        //     // get domain to set calculate points
+        //     // $log_konten = LogViewer::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //                             // ->where('domain_id', 5)
+        //     $log_konten = LogViewer::where('dibuat_tgl', '>', $value['last_check_date'])
+        //                             ->where('domain_id', $value['domain_id'])
+        //                             ->orderBy('dibuat_tgl', 'asc')
+        //                             ->get();
+
+        //     if(count($log_konten)){
+        //         $get_last_point = $value['point'];
+        //         $get_total_content = count($log_konten);
+        //         $sum_total_content = $get_total_content * $activity_point;
+
+        //         $data = LogPointViews::find($value['id']);
+        //         $data->point = $sum_total_content;
+        //         $data->last_check_date = date('Y-m-d h:i:s');
+        //         $data->save();
+        //     }
+        // }
+
+        
+        // ============
+
+
+        // // comment - fix
+        // $activity_point = ActivityPoints::where('id', 4)->first()['point'];
+        // $log_point_comments = LogPointComments::orderBy('last_check_date', 'asc')->get();
+        // foreach ($log_point_comments as $key => $value) {
+        //     // get domain to set calculate points
+        //     // $log_konten = LogKomentar::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //                             // ->where('domain_id', 5)
+        //     $log_konten = LogKomentar::where('dibuat_tgl', '>', $value['last_check_date'])
+        //                             ->where('domain_id', $value['domain_id'])
+        //                             ->orderBy('dibuat_tgl', 'asc')
+        //                             ->get();
+
+        //     if(count($log_konten)){
+        //         $get_last_point = $value['point'];
+        //         $get_total_content = count($log_konten);
+        //         $sum_total_content = $get_total_content * $activity_point;
+
+        //         $data = LogPointComments::find($value['id']);
+        //         $data->point = $sum_total_content;
+        //         $data->last_check_date = date('Y-m-d h:i:s');
+        //         $data->save();
+        //     }
+        // }
+
+
+        // ============
+
+
+        // // like - fix
+        // $activity_point = ActivityPoints::where('id', 5)->first()['point'];
+        // $log_point_likes = LogPointLikes::orderBy('last_check_date', 'asc')->get();
+        // foreach ($log_point_likes as $key => $value) {
+        //     // get domain to set calculate points
+        //     // $log_konten = LogLikeDislikes::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //                             // ->where('domain_id', 5)
+        //     $log_konten = LogLikeDislike::where('dibuat_tgl', '>', $value['last_check_date'])
+        //                             ->where('domain_id', $value['domain_id'])
+        //                             ->where('status', 1)
+        //                             ->orderBy('dibuat_tgl', 'asc')
+        //                             ->get();
+
+        //     if(count($log_konten)){
+        //         $get_last_point = $value['point'];
+        //         $get_total_content = count($log_konten);
+        //         $sum_total_content = $get_total_content * $activity_point;
+
+        //         $data = LogPointLikes::find($value['id']);
+        //         $data->point = $sum_total_content;
+        //         $data->last_check_date = date('Y-m-d h:i:s');
+        //         $data->save();
+        //     }
+        // }
+
+
+        // ============
+
+
+        // // dislike - fix
+        // $activity_point = ActivityPoints::where('id', 6)->first()['point'];
+        // $log_point_dislikes = LogPointDislikes::orderBy('last_check_date', 'asc')->get();
+        // foreach ($log_point_dislikes as $key => $value) {
+        //     // get domain to set calculate points
+        //     // $log_konten = LogLikeDislikes::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //                             // ->where('domain_id', 5)
+        //     $log_konten = LogLikeDislike::where('dibuat_tgl', '>', $value['last_check_date'])
+        //                             ->where('domain_id', $value['domain_id'])
+        //                             ->where('status', 0)
+        //                             ->orderBy('dibuat_tgl', 'asc')
+        //                             ->get();
+
+        //     if(count($log_konten)){
+        //         $get_last_point = $value['point'];
+        //         $get_total_content = count($log_konten);
+        //         $sum_total_content = $get_total_content * $activity_point;
+
+        //         $data = LogPointDislikes::find($value['id']);
+        //         $data->point = $sum_total_content;
+        //         $data->last_check_date = date('Y-m-d h:i:s');
+        //         $data->save();
+        //     }
+        // }
+
+
+        // ============
+
+
 
         // clear point
         // $log_points = LogPointViews::all();
@@ -92,111 +203,7 @@ class DashboardController extends Controller
         //     $log_points->save();
         // }
 
-        // dd('clear done for views');
-
-        // for content
-        // $get_log_konten = LogKonten::all();
-
-        // foreach ($get_log_konten as $key => $item_konten) {
-        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
-        //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
-        //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
-
-        //     $log_points = LogPoints::find($get_point['id']);
-        //     $log_points->point = $get_point['point'] + 10;
-        //     $log_points->last_check_date = date('Y-m-d h:i:s');
-        //     $log_points->save();
-        // }
-
-        // dd('content done');
-
-        // for comment
-        // $get_log_komentar = LogKomentar::all();
-
-        // foreach ($get_log_komentar as $key => $item_konten) {
-        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
-        //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
-
-        //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
-        //     $get_point_comment = LogPointComments::where('m_user_id', $get_user['id'])->first();
-
-        //     if($item_konten){
-
-        //     }else{
-
-        //     }
-
-        //     $log_points = LogPoints::find($get_point['id']);
-        //     $log_points->point = $get_point['point'] + 10;
-        //     $log_points->last_check_date = date('Y-m-d h:i:s');
-        //     $log_points->save();
-
-        //     $log_point_comments = LogPointComments::find($get_point_comment['id']);
-        //     $log_point_comments->point = $get_point_comment['point'] + 10;
-        //     $log_point_comments->last_check_date = date('Y-m-d h:i:s');
-        //     $log_point_comments->save();
-        // }
-
-        // dd('comment done');
-
-        // for like & dislikes
-        // $get_log_like_dislike = LogLikeDislike::all();
-
-        // foreach ($get_log_like_dislike as $key => $item_konten) {
-        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
-        //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
-        //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
-
-        //     if($item_konten['status'] == 1){
-        //         $get_point_like_dislike = LogPointLikes::where('m_user_id', $get_user['id'])->first();
-        //     }else{
-        //         $get_point_like_dislike = LogPointDislikes::where('m_user_id', $get_user['id'])->first();
-        //     }
-
-        //     $log_points = LogPoints::find($get_point['id']);
-        //     if($item_konten['status'] == 1){
-        //         $log_points->point = $get_point['point'] + 5;
-        //     }else{
-        //         $log_points->point = $get_point['point'] + 2;
-        //     }
-        //     $log_points->last_check_date = date('Y-m-d h:i:s');
-        //     $log_points->save();
-
-        //     if($item_konten['status'] == 1){
-        //         $log_point_like_dislikes = LogPointLikes::find($get_point_like_dislike['id']);
-        //         $log_point_like_dislikes->point = $get_point_like_dislike['point'] + 5;
-        //     }else{
-        //         $log_point_like_dislikes = LogPointDislikes::find($get_point_like_dislike['id']);
-        //         $log_point_like_dislikes->point = $get_point_like_dislike['point'] + 2;
-        //     }
-        //     $log_point_like_dislikes->last_check_date = date('Y-m-d h:i:s');
-        //     $log_point_like_dislikes->save();
-        // }
-
-        // dd('like & dislikes done');
-
-        // for views
-        // $get_log_komentar = LogKomentar::all();
-
-        // foreach ($get_log_komentar as $key => $item_konten) {
-        //     $get_domain = MDomain::where('id', $item_konten['domain_id'])->first();
-        //     $get_user = MUser::where('domain_id', $get_domain['id'])->first();
-        //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
-        //     $get_point_view = LogPointViews::where('m_user_id', $get_user['id'])->first();
-
-        //     $log_points = LogPoints::find($get_point['id']);
-        //     $log_points->point = $get_point['point'] + 10;
-        //     $log_points->last_check_date = date('Y-m-d h:i:s');
-        //     $log_points->save();
-
-        //     $log_point_views = LogPointViews::find($get_point_view['id']);
-        //     $log_point_views->point = $get_point_view['point'] + 30;
-        //     $log_point_views->last_check_date = date('Y-m-d h:i:s');
-        //     $log_point_views->save();
-        // }
-
-        // dd('views done');
-
+        
         return view('pages.backsite.dashboard.index');
     }
 
