@@ -18,7 +18,7 @@ class LogPointDisLikes extends Model
     ];
 
     protected $fillable = [
-        'm_user_id',
+        'domain_id',
         'point',
         'last_check_date',
         'deleted_at',
@@ -27,8 +27,8 @@ class LogPointDisLikes extends Model
     ];
 
     // one to many or many to one
-    public function m_user()
+    public function m_domain()
     {
-        return $this->belongsTo('App\Models\Report\MUser', 'm_user_id', 'id');
+        return $this->belongsTo('App\Models\Report\MDomain', 'domain_id', 'id');
     }
 }

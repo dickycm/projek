@@ -47,8 +47,8 @@ class SummaryPointsController extends Controller
                             'm_domain.jenis_institusi AS status',
                             'm_domain.domain'
                         )
-                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
-                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
+                        ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
                         ->where('m_user.group_code', '=', 'NI')
                         ->orderBy('log_points.point', 'desc')
                         ->get();
@@ -174,8 +174,8 @@ class SummaryPointsController extends Controller
                             'm_domain.desa_kel AS desa_kel', 
                             'm_domain.jenjang AS jenjang', 
                             'm_domain.jenis_institusi AS status', 'm_domain.domain') 
-                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
-                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
+                        ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
                         ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
                         ->where('m_domain.jenis_institusi', 'ilike', '%'.$get_status.'%')
                         ->where('m_domain.negara', 'ilike', '%'.$get_negara.'%')
@@ -200,8 +200,8 @@ class SummaryPointsController extends Controller
                             'm_domain.desa_kel AS desa_kel', 
                             'm_domain.jenjang AS jenjang', 
                             'm_domain.jenis_institusi AS status', 'm_domain.domain') 
-                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
-                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
+                        ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
                         ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
                         ->where('m_user.group_code', '=', 'NI')
                         ->orderBy('log_points.point', 'desc')
@@ -226,8 +226,8 @@ class SummaryPointsController extends Controller
                             'm_domain.jenis_institusi AS status',
                             'm_domain.domain'
                         )
-                        ->leftJoin('m_user', 'log_points.m_user_id', 'm_user.id')
-                        ->leftJoin('m_domain', 'm_user.domain_id', 'm_domain.id')
+                        ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
+                        ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
                         ->where('m_user.group_code', '=', 'NI')
                         ->orderBy('log_points.point', 'desc')
                         ->get();

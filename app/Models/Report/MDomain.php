@@ -62,6 +62,33 @@ class MDomain extends Model
         return $this->hasMany('App\Models\Report\LogViewer', 'domain_id');
     }
 
+    // for result point
+    public function log_points()
+    {
+        return $this->hasMany('App\Models\Report\LogPoints', 'domain_id');
+    }
+
+    public function log_point_views()
+    {
+        return $this->hasMany('App\Models\Report\LogPointViews', 'domain_id');
+    }
+
+    public function log_point_comments()
+    {
+        return $this->hasMany('App\Models\Report\LogPointComments', 'domain_id');
+    }
+
+    public function log_point_likes()
+    {
+        return $this->hasMany('App\Models\Report\LogPointLikes', 'domain_id');
+    }
+
+    public function log_point_dislikes()
+    {
+        return $this->hasMany('App\Models\Report\LogPointDislikes', 'domain_id');
+    }
+
+
     public function m_user()
     {
         return $this->hasMany('App\Models\Report\MUser', 'domain_id');

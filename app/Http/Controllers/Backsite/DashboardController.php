@@ -49,6 +49,38 @@ class DashboardController extends Controller
      */
     public function index()
     {
+        // content - fix
+        // $log_points = LogPoints::orderBy('last_check_date', 'ASC')->get();
+        // // $log_points = LogPoints::where('id', 5)->get();
+        // foreach ($log_points as $key => $value) {
+        //     // get domain to set calculate points
+        //     $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //                             ->where('domain_id', '5')
+        //                             ->get();
+
+        //     rubah semua table log menggunakan domain id
+        //     perhatikan filter yang terjadi pada api
+
+        //     dd($log_konten);
+
+        //     // validation
+        //     if(isset($log_konten)){
+        //         echo $log_konten['ada'].' ';
+        //     }
+
+            // $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-15 22:00:00')->get();
+            // foreach ($variable as $key => $value) {
+            //     # code...
+            // }
+            // if(count($log_konten)){
+            //     $get_user = MUser::where('domain_id', $log_konten['domain_id'])->first();
+            //     $get_point = LogPoints::where('m_user_id', $get_user['id'])->first();
+
+            //     dd($get_point);
+            // }
+        // }
+
+        // dd('done');
 
         // clear point
         // $log_points = LogPointViews::all();

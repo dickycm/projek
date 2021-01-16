@@ -15,8 +15,8 @@ class CreateLogPointCommentsTable extends Migration
     {
         Schema::create('log_point_comments', function (Blueprint $table) {
             $table->id();
-            $table->integer('m_user_id');
-            $table->string('point');
+            $table->integer('domain_id');
+            $table->integer('point');
             $table->datetime('last_check_date')->nullable();
             $table->softDeletes();
             $table->timestamps();
