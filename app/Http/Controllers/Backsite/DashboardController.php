@@ -51,7 +51,39 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        // content - fix
+
+        // pengurangan points
+        // $log_konten = DB::select("SELECT * FROM log_konten WHERE dibuat_tgl > NOW() - INTERVAL '61 DAYS' ORDER BY dibuat_tgl ASC");
+        
+        // foreach ($log_konten as $key => $value) {
+
+        //     // validation check date
+        //     $now = time();
+        //     $date_content = strtotime($value->dibuat_tgl);
+        //     $datediff = $now - $date_content;
+        //     $days = round($datediff / (60 * 60 * 24));
+
+        //     // get id points
+        //     $log_points = LogPoints::where('domain_id', $value->domain_id)->first();
+
+        //     // validation not to be min value
+        //     if($log_points['point'] > 0){
+        //     // update points to minus
+        //         $data = LogPoints::find($log_points['id']);
+        //         if($days < 31){
+        //             $data->point = $log_points['point'] - 2;
+        //         }else if($days > 30){
+        //             $data->point = $log_points['point'] - 1;
+        //         }
+        //         $data->save();
+        //     }
+
+        // }
+
+        // ============
+
+
+        // // content - fix
         // $log_points = LogPoints::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_points as $key => $value) {
         //     // get domain to set calculate points
@@ -74,7 +106,7 @@ class DashboardController extends Controller
         //     }
         // }
 
-        
+
         // ============
 
 
@@ -191,13 +223,11 @@ class DashboardController extends Controller
 
         // ============
 
-
-
         // clear point
-        // $log_points = LogPointViews::all();
+        // $log_points = LogPoints::all();
 
         // foreach ($log_points as $key => $value) {
-        //     $log_points = LogPointViews::find($value['id']);
+        //     $log_points = LogPoints::find($value['id']);
         //     $log_points->point = 0;
         //     $log_points->last_check_date = date('Y-m-d h:i:s');
         //     $log_points->save();
