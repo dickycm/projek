@@ -103,4 +103,171 @@ class MDomain extends Model
     {
         return $this->hasMany('App\Models\Report\Menu', 'domain_id');
     }
+
+
+    // jenis content relations
+    public function agenda()
+    {
+        return $this->hasMany('App\Models\Content\Agenda', 'domain_id');
+    }
+
+    public function berita()
+    {
+        return $this->hasMany('App\Models\Content\Berita', 'domain_id');
+    }
+
+    public function ekstrakurikuler()
+    {
+        return $this->hasMany('App\Models\Content\Ekstrakurikuler', 'domain_id');
+    }
+
+    public function galeri_album()
+    {
+        return $this->hasMany('App\Models\Content\GaleriAlbum', 'domain_id');
+    }
+
+    public function galeri_detail()
+    {
+        return $this->hasMany('App\Models\Content\GaleriDetail', 'domain_id');
+    }
+
+    public function jurusan()
+    {
+        return $this->hasMany('App\Models\Content\Jurusan', 'domain_id');
+    }
+
+    public function kepsek()
+    {
+        return $this->hasMany('App\Models\Content\Kepsek', 'domain_id');
+    }
+
+    public function kostum_konten()
+    {
+        return $this->hasMany('App\Models\Content\KostumKonten', 'domain_id');
+    }
+
+    public function opini()
+    {
+        return $this->hasMany('App\Models\Content\Opini', 'domain_id');
+    }
+
+    public function osis_kegiatan()
+    {
+        return $this->hasMany('App\Models\Content\OsisKegiatan', 'domain_id');
+    }
+
+    public function osis_pengurus()
+    {
+        return $this->hasMany('App\Models\Content\OsisPengurus', 'domain_id');
+    }
+
+    public function osis_tentang()
+    {
+        return $this->hasMany('App\Models\Content\OsisTentang', 'domain_id');
+    }
+
+    public function pengumuman()
+    {
+        return $this->hasMany('App\Models\Content\Pengumuman', 'domain_id');
+    }
+
+    public function prestasi()
+    {
+        return $this->hasMany('App\Models\Content\Prestasi', 'domain_id');
+    }
+
+    public function sarpras()
+    {
+        return $this->hasMany('App\Models\Content\Sarpras', 'domain_id');
+    }
+
+    public function sarpras_prasarana()
+    {
+        return $this->hasMany('App\Models\Content\SarprasPrasarana', 'domain_id');
+    }
+
+    public function sarpras_sarana()
+    {
+        return $this->hasMany('App\Models\Content\SarprasSarana', 'domain_id');
+    }
+
+    public function slide_album()
+    {
+        return $this->hasMany('App\Models\Content\SlideAlbum', 'domain_id');
+    }
+
+    public function slide_detail()
+    {
+        return $this->hasMany('App\Models\Content\SlideDetail', 'domain_id');
+    }
+
+    public function tefa_fasilitas_album()
+    {
+        return $this->hasMany('App\Models\Content\TefaFasilitasAlbum', 'domain_id');
+    }
+
+    public function tefa_fasilitas_detail()
+    {
+        return $this->hasMany('App\Models\Content\TefaFasilitasDetail', 'domain_id');
+    }
+
+    public function tefa_guru()
+    {
+        return $this->hasMany('App\Models\Content\TefaGuru', 'domain_id');
+    }
+
+    public function tefa_jadwal()
+    {
+        return $this->hasMany('App\Models\Content\TefaJadwal', 'domain_id');
+    }
+
+    public function tefa_job_sheet()
+    {
+        return $this->hasMany('App\Models\Content\TefaJobSheet', 'domain_id');
+    }
+
+    public function tefa_kompetensi_keahlian()
+    {
+        return $this->hasMany('App\Models\Content\TefaKompetensiKeahlian', 'domain_id');
+    }
+
+    public function tefa_mitra()
+    {
+        return $this->hasMany('App\Models\Content\TefaMitra', 'domain_id');
+    }
+
+    public function tefa_produk_album()
+    {
+        return $this->hasMany('App\Models\Content\TefaProdukAlbum', 'domain_id');
+    }
+
+    public function tefa_produk_detail()
+    {
+        return $this->hasMany('App\Models\Content\TefaProdukDetail', 'domain_id');
+    }
+
+    public function tefa_sertifikasi()
+    {
+        return $this->hasMany('App\Models\Content\TefaSertifikasi', 'domain_id');
+    }
+
+    public function tentang_sekolah()
+    {
+        return $this->hasMany('App\Models\Content\TentangSekolah', 'domain_id');
+    }
+
+    public function unduhan()
+    {
+        return $this->hasMany('App\Models\Content\Unduhan', 'domain_id');
+    }
+
+    public function video()
+    {
+        return $this->hasMany('App\Models\Content\Video', 'domain_id');
+    }
+
+    public function visi_misi()
+    {
+        return $this->hasMany('App\Models\Content\VisiMisi', 'domain_id');
+    }
 }

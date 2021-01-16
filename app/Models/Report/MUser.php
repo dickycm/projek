@@ -34,8 +34,23 @@ class MUser extends Model
         return $this->belongsTo('App\Models\Report\MDomain', 'domain_id', 'id');
     }
 
-    public function kustom_konten()
+    public function log_konten()
     {
-        return $this->hasMany('App\Models\Report\MUser', 'id');
+        return $this->hasMany('App\Models\Report\LogKonten', 'user_id');
+    }
+
+    public function log_komentar()
+    {
+        return $this->hasMany('App\Models\Report\LogKomentar', 'user_id');
+    }
+
+    public function log_viewer()
+    {
+        return $this->hasMany('App\Models\Report\LogViewer', 'user_id');
+    }
+
+    public function log_like_dislike()
+    {
+        return $this->hasMany('App\Models\Report\LogLikeDislike', 'user_id');
     }
 }
