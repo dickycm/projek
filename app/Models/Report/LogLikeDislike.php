@@ -12,9 +12,7 @@ class LogLikeDislike extends Model
     public $table = 'log_like_dislike';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 
