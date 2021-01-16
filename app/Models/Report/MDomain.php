@@ -91,7 +91,7 @@ class MDomain extends Model
 
     public function m_user()
     {
-        return $this->hasMany('App\Models\Report\MUser', 'domain_id');
+        return $this->hasMany('App\Models\Report\MUser', 'domain_id')->where('group_code', 'NI');
     }
 
     public function kustom_konten()
