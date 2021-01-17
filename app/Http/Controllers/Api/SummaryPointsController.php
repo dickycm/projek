@@ -37,7 +37,13 @@ class SummaryPointsController extends Controller
                         ->select(
                             'm_domain.npsn AS npsn',
                             'm_user.nama AS name',
+                            
                             'log_points.point AS point',
+                            'log_point_comments.point AS point_comment',
+                            'log_point_views.point AS point_view',
+                            'log_point_likes.point AS point_like',
+                            'log_point_dislikes.point AS point_dislike',
+
                             'm_domain.negara AS negara',
                             'm_domain.provinsi AS provinsi',
                             'm_domain.kab_kota AS kab_kota',
@@ -49,8 +55,12 @@ class SummaryPointsController extends Controller
                         )
                         ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
                         ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
+                        ->leftJoin('log_point_comments', 'm_domain.id', 'log_point_comments.domain_id')
+                        ->leftJoin('log_point_views', 'm_domain.id', 'log_point_views.domain_id')
+                        ->leftJoin('log_point_likes', 'm_domain.id', 'log_point_likes.domain_id')
+                        ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
                         ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc')
+                        // ->orderBy('log_points.point', 'desc')
                         ->get();
 
         return $log_points;
@@ -166,7 +176,13 @@ class SummaryPointsController extends Controller
                         ->select(
                             'm_user.npsn AS npsn', 
                             'm_user.nama AS name', 
-                            'log_points.point AS point', 
+
+                            'log_points.point AS point',
+                            'log_point_comments.point AS point_comment',
+                            'log_point_views.point AS point_view',
+                            'log_point_likes.point AS point_like',
+                            'log_point_dislikes.point AS point_dislike',
+
                             'm_domain.negara AS negara', 
                             'm_domain.provinsi AS provinsi', 
                             'm_domain.kab_kota AS kab_kota', 
@@ -174,8 +190,14 @@ class SummaryPointsController extends Controller
                             'm_domain.desa_kel AS desa_kel', 
                             'm_domain.jenjang AS jenjang', 
                             'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+
                         ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
                         ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
+                        ->leftJoin('log_point_comments', 'm_domain.id', 'log_point_comments.domain_id')
+                        ->leftJoin('log_point_views', 'm_domain.id', 'log_point_views.domain_id')
+                        ->leftJoin('log_point_likes', 'm_domain.id', 'log_point_likes.domain_id')
+                        ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
+
                         ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
                         ->where('m_domain.jenis_institusi', 'ilike', '%'.$get_status.'%')
                         ->where('m_domain.negara', 'ilike', '%'.$get_negara.'%')
@@ -192,7 +214,13 @@ class SummaryPointsController extends Controller
                         ->select(
                             'm_user.npsn AS npsn', 
                             'm_user.nama AS name', 
-                            'log_points.point AS point', 
+
+                            'log_points.point AS point',
+                            'log_point_comments.point AS point_comment',
+                            'log_point_views.point AS point_view',
+                            'log_point_likes.point AS point_like',
+                            'log_point_dislikes.point AS point_dislike',
+ 
                             'm_domain.negara AS negara', 
                             'm_domain.provinsi AS provinsi', 
                             'm_domain.kab_kota AS kab_kota', 
@@ -200,8 +228,14 @@ class SummaryPointsController extends Controller
                             'm_domain.desa_kel AS desa_kel', 
                             'm_domain.jenjang AS jenjang', 
                             'm_domain.jenis_institusi AS status', 'm_domain.domain') 
+
                         ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
                         ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
+                        ->leftJoin('log_point_comments', 'm_domain.id', 'log_point_comments.domain_id')
+                        ->leftJoin('log_point_views', 'm_domain.id', 'log_point_views.domain_id')
+                        ->leftJoin('log_point_likes', 'm_domain.id', 'log_point_likes.domain_id')
+                        ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
+
                         ->where('m_domain.jenjang', 'ilike', '%'.$get_jenjang.'%')
                         ->where('m_user.group_code', '=', 'NI')
                         ->orderBy('log_points.point', 'desc')
@@ -213,24 +247,34 @@ class SummaryPointsController extends Controller
         }else{
 
             $log_points = DB::table('log_points')
-                        ->select(
-                            'm_domain.npsn AS npsn',
-                            'm_user.nama AS name',
-                            'log_points.point AS point',
-                            'm_domain.negara AS negara',
-                            'm_domain.provinsi AS provinsi',
-                            'm_domain.kab_kota AS kab_kota',
-                            'm_domain.kecamatan AS kecamatan',
-                            'm_domain.desa_kel AS desa_kel',
-                            'm_domain.jenjang AS jenjang',
-                            'm_domain.jenis_institusi AS status',
-                            'm_domain.domain'
-                        )
-                        ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
-                        ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
-                        ->where('m_user.group_code', '=', 'NI')
-                        ->orderBy('log_points.point', 'desc')
-                        ->get();
+                            ->select(
+                                'm_domain.npsn AS npsn',
+                                'm_user.nama AS name',
+                                
+                                'log_points.point AS point',
+                                'log_point_comments.point AS point_comment',
+                                'log_point_views.point AS point_view',
+                                'log_point_likes.point AS point_like',
+                                'log_point_dislikes.point AS point_dislike',
+
+                                'm_domain.negara AS negara',
+                                'm_domain.provinsi AS provinsi',
+                                'm_domain.kab_kota AS kab_kota',
+                                'm_domain.kecamatan AS kecamatan',
+                                'm_domain.desa_kel AS desa_kel',
+                                'm_domain.jenjang AS jenjang',
+                                'm_domain.jenis_institusi AS status',
+                                'm_domain.domain'
+                            )
+                            ->leftJoin('m_domain', 'log_points.domain_id', 'm_domain.id')
+                            ->leftJoin('m_user', 'm_domain.id', 'm_user.domain_id')
+                            ->leftJoin('log_point_comments', 'm_domain.id', 'log_point_comments.domain_id')
+                            ->leftJoin('log_point_views', 'm_domain.id', 'log_point_views.domain_id')
+                            ->leftJoin('log_point_likes', 'm_domain.id', 'log_point_likes.domain_id')
+                            ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
+                            ->where('m_user.group_code', '=', 'NI')
+                            // ->orderBy('log_points.point', 'desc')
+                            ->get();
         }
 
         return $log_points;

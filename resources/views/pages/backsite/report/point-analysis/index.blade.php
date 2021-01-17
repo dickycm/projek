@@ -247,7 +247,7 @@
                         {{-- pagination --}}
                         <div class="table-responsive">
                             <!-- Pagination -->
-                            <nav aria-label="...">
+                            {{-- <nav aria-label="...">
                                 <div class="text-center">
                                     @if ($m_domain->hasPages())
                                         <hr>
@@ -293,7 +293,7 @@
                                             <li class="page-item"><a class="page-link" href="{{ $m_domain->url($m_domain->lastPage()) }}">{{ $m_domain->lastPage() }}</a></li>
                                         @endif
 
-                                        {{-- Next Page Link --}}
+                                        <!-- next page link -->
                                         @if ($m_domain->hasMorePages())
                                             <li class="page-item">
                                                 <a class="page-link" href="{{ $m_domain->nextPageUrl() }}">Next</a>
@@ -305,7 +305,7 @@
                                         @endif
                                     </ul>
                                 @endif
-                            </nav>
+                            </nav> --}}
                             <!-- End Pagination -->
                         </div>
                     </div>

@@ -87,7 +87,7 @@ class DashboardController extends Controller
         // $log_points = LogPoints::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_points as $key => $value) {
         //     // get domain to set calculate points
-        //     // $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //     // $log_konten = LogKonten::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
         //                             // ->where('domain_id', 5)
         //     $log_konten = LogKonten::where('dibuat_tgl', '>', $value['last_check_date'])
         //                             ->where('domain_id', $value['domain_id'])
@@ -106,22 +106,14 @@ class DashboardController extends Controller
         //     }
         // }
 
-
         // ============
-
-
-         
-
-        
-        // ============
-
 
         // // comment - fix
         // $activity_point = ActivityPoints::where('id', 4)->first()['point'];
         // $log_point_comments = LogPointComments::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_point_comments as $key => $value) {
         //     // get domain to set calculate points
-        //     // $log_konten = LogKomentar::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //     // $log_konten = LogKomentar::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
         //                             // ->where('domain_id', 5)
         //     $log_konten = LogKomentar::where('dibuat_tgl', '>', $value['last_check_date'])
         //                             ->where('domain_id', $value['domain_id'])
@@ -149,7 +141,7 @@ class DashboardController extends Controller
         // $log_point_likes = LogPointLikes::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_point_likes as $key => $value) {
         //     // get domain to set calculate points
-        //     // $log_konten = LogLikeDislikes::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //     // $log_konten = LogLikeDislike::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
         //                             // ->where('domain_id', 5)
         //     $log_konten = LogLikeDislike::where('dibuat_tgl', '>', $value['last_check_date'])
         //                             ->where('domain_id', $value['domain_id'])
@@ -178,7 +170,7 @@ class DashboardController extends Controller
         // $log_point_dislikes = LogPointDislikes::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_point_dislikes as $key => $value) {
         //     // get domain to set calculate points
-        //     // $log_konten = LogLikeDislikes::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //     // $log_konten = LogLikeDislike::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
         //                             // ->where('domain_id', 5)
         //     $log_konten = LogLikeDislike::where('dibuat_tgl', '>', $value['last_check_date'])
         //                             ->where('domain_id', $value['domain_id'])
@@ -207,7 +199,7 @@ class DashboardController extends Controller
         // $log_point_views = LogPointViews::orderBy('last_check_date', 'asc')->get();
         // foreach ($log_point_views as $key => $value) {
         //     // get domain to set calculate points
-        //     // $log_konten = LogLikeDislikes::where('dibuat_tgl', '>', '2021-01-15 22:00:00')
+        //     // $log_konten = LogViewer::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
         //                             // ->where('domain_id', 5)
         //     $log_konten = LogViewer::where('dibuat_tgl', '>', $value['last_check_date'])
         //                             ->where('domain_id', $value['domain_id'])
@@ -226,14 +218,13 @@ class DashboardController extends Controller
         //     }
         // }
 
-
         // ============
 
-        // // clear point
-        // $log_points = LogPoints::all();
+        // clear point
+        // $log_points = LogPointDislikes::all();
 
         // foreach ($log_points as $key => $value) {
-        //     $log_points = LogPoints::find($value['id']);
+        //     $log_points = LogPointDislikes::find($value['id']);
         //     $log_points->point = 0;
         //     $log_points->last_check_date = date('Y-m-d h:i:s');
         //     $log_points->save();

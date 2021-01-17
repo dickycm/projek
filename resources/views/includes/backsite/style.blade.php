@@ -7,3 +7,4 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/css/theme.min.css') }}">
 
 <!-- CSS Custom -->
+<link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/css/custom.css') }}">

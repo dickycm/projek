@@ -7,19 +7,43 @@
 
 <!-- ========== MAIN CONTENT ========== -->
 <main id="content" role="main" class="main">
-    <!-- Content -->
-    <div class="content container-fluid">
-        <div class="row justify-content-sm-center text-center py-10">
-            <div class="col-sm-7 col-md-5">
-                <img class="img-fluid mb-5" src="{{ asset('/back-design/assets/svg/illustrations/graphs.svg') }}" alt="Welcome CMS Center" style="max-width: 21rem;">
 
-                <h1>Hello, nice to see you!</h1>
-                <p>You are now minutes away from creativity than ever before. Enjoy!</p>
+    {{-- Content --}}
+    <div class="content container">
+        {{-- Page --}}
+        <div class="page-header">
+            
+            {{-- breadcump --}}
+            <div class="row align-items-end pt-lg-5 pt-xl-10">
+                <div class="col-sm mb-2 mb-sm-0">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb breadcrumb-no-gutter">
+                            <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                        </ol>
+                    </nav>
+
+                    <h3 class="page-title">Activity</h3>
+                </div>
             </div>
+
+            <hr class="mb-5">
+
+            <iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id/" frameborder="0">
+            </iframe>
+
+            <iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id/" frameborder="0">
+            </iframe>
+
+            <iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id/" frameborder="0">
+            </iframe>
+
+            <iframe class="iframe-dashboard" src="https://sman1bukitbm.sch.id/" frameborder="0">
+            </iframe>
+
         </div>
-        <!-- End Row -->
+        {{-- End Page --}}
     </div>
-    <!-- End Content -->
+    
 </main>
 <!-- ========== END MAIN CONTENT ========== -->
 
