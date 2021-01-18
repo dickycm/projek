@@ -35,6 +35,13 @@
                                     </a>
                                 </li>
                                 @endcan
+                                {{-- @can('activity_point_access') --}}
+                                <li>
+                                    <a class="dropdown-item {{ request()->is('backsite/generate_manuals') || request()->is('backsite/generate_manuals/*') || request()->is('backsite/*/generate_manuals') || request()->is('backsite/*/generate_manuals/*') ? 'active' : '' }}" href="{{ route('backsite.generate_manuals.index') }}">
+                                        <span class="tio-circle nav-indicator-icon"></span> Generate Manuals
+                                    </a>
+                                </li>
+                                {{-- @endcan --}}
                             </ul>
                             <!-- End Dropdown -->
                         </li>
