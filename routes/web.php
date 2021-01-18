@@ -65,12 +65,21 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         // activity points
         Route::resource('activity_points', 'ActivityPointsController');
 
-        // generate manuals
+        // generate manuals reset
         Route::get('generate/reset/content', 'GenerateManualsController@reset_point_content')->name('generate.reset.content');
         Route::get('generate/reset/comment', 'GenerateManualsController@reset_point_comment')->name('generate.reset.comment');
         Route::get('generate/reset/view', 'GenerateManualsController@reset_point_view')->name('generate.reset.view');
         Route::get('generate/reset/like', 'GenerateManualsController@reset_point_like')->name('generate.reset.like');
         Route::get('generate/reset/dislike', 'GenerateManualsController@reset_point_dislike')->name('generate.reset.dislike');
+
+        Route::get('generate/daily/calculate', 'GenerateManualsController@daily_calculate')->name('generate.daily.calculate');
+        
+        Route::get('generate/manual/content', 'GenerateManualsController@manual_content')->name('generate.manual.content');
+        Route::get('generate/manual/comment', 'GenerateManualsController@manual_comment')->name('generate.manual.comment');
+        Route::get('generate/manual/view', 'GenerateManualsController@manual_view')->name('generate.manual.view');
+        Route::get('generate/manual/like', 'GenerateManualsController@manual_like')->name('generate.manual.like');
+        Route::get('generate/manual/dislike', 'GenerateManualsController@manual_dislike')->name('generate.manual.dislike');
+
         Route::resource('generate_manuals', 'GenerateManualsController');
         
     });
