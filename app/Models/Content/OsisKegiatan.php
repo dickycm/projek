@@ -12,9 +12,7 @@ class OsisKegiatan extends Model
     public $table = 'osis_kegiatan';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

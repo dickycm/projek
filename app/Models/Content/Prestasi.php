@@ -12,9 +12,7 @@ class Prestasi extends Model
     public $table = 'prestasi';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

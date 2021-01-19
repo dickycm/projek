@@ -12,9 +12,7 @@ class TefaSertifikasi extends Model
     public $table = 'tefa_sertifikasi';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

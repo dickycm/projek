@@ -12,9 +12,7 @@ class TefaFasilitasAlbum extends Model
     public $table = 'tefa_fasilitas_album';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

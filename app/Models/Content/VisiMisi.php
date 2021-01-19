@@ -12,9 +12,7 @@ class VisiMisi extends Model
     public $table = 'visi_misi';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

@@ -12,9 +12,7 @@ class OsisPengurus extends Model
     public $table = 'osis_pengurus';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

@@ -12,9 +12,7 @@ class Kepsek extends Model
     public $table = 'kepsek';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

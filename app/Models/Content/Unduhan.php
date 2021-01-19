@@ -12,9 +12,7 @@ class Unduhan extends Model
     public $table = 'unduhan';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

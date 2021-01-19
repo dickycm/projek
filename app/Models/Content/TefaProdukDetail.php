@@ -12,9 +12,7 @@ class TefaProdukDetail extends Model
     public $table = 'tefa_produk_detail';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

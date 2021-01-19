@@ -12,9 +12,7 @@ class Jurusan extends Model
     public $table = 'jurusan';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

@@ -12,9 +12,7 @@ class Pengumuman extends Model
     public $table = 'pengumuman';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

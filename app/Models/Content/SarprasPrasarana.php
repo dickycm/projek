@@ -12,9 +12,7 @@ class SarprasPrasarana extends Model
     public $table = 'sarpras_prasarana';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

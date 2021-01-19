@@ -12,9 +12,7 @@ class KustomKonten extends Model
     public $table = 'kustom_konten';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

@@ -12,9 +12,7 @@ class SlideDetail extends Model
     public $table = 'slide_detail';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

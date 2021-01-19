@@ -12,9 +12,7 @@ class TefaKompetensiKeahlian extends Model
     public $table = 'tefa_kompetensi_keahlian';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

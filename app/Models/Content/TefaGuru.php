@@ -12,9 +12,7 @@ class TefaGuru extends Model
     public $table = 'tefa_guru';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

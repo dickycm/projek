@@ -12,9 +12,7 @@ class TentangSekolah extends Model
     public $table = 'tentang_sekolah';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

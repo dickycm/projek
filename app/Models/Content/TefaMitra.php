@@ -12,9 +12,7 @@ class TefaMitra extends Model
     public $table = 'tefa_mitra';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

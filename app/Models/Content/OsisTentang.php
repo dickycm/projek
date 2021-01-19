@@ -12,9 +12,7 @@ class OsisTentang extends Model
     public $table = 'osis_tentang';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

@@ -12,9 +12,7 @@ class Sarpras extends Model
     public $table = 'sarpras';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

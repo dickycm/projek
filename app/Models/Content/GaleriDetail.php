@@ -12,9 +12,7 @@ class GaleriDetail extends Model
     public $table = 'galeri_detail';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 

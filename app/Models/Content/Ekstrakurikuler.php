@@ -12,9 +12,7 @@ class Ekstrakurikuler extends Model
     public $table = 'ekstrakurikuler';
 
     protected $dates = [
-        'dibuat_oleh',
         'dibuat_tgl',
-        'diubah_oleh',
         'diubah_tgl',
     ];
 
