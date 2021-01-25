@@ -170,7 +170,7 @@
                                 <tbody>
                                     @forelse($m_domain as $key => $konten)
                                         <tr>
-                                            <td>{{ date("d/m/Y H:i:s",strtotime($konten->dibuat_tgl)) ?? '' }}</td>
+                                            <td>{{ isset($konten->dibuat_tgl) ? date("d/m/Y H:i:s",strtotime($konten->dibuat_tgl)) : '' }}</td>
                                             <td>{{ $konten->jenjang ?? '' }}</td>
                                             <td>{{ $konten->m_user->nama ?? '' }}</td>
                                             <td>{{ $konten->m_user->npsn ?? '' }}</td>
