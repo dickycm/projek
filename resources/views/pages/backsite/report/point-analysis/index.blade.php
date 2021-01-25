@@ -191,7 +191,7 @@
                                             {{-- <td>{{ '1' }}</td> --}}
                                             <td>{{ $konten->log_point_dislikes->point ?? '' }}</td>
 
-                                            <td>{{ $konten->log_points->point + $konten->log_point_views->point + $konten->log_point_comments->point + $konten->log_point_likes->point + $konten->log_point_dislikes->point }}</td>
+                                            <td>{{ isset($konten->log_points->point) ?? 0 + isset($konten->log_point_views->point) ?? 0 + isset($konten->log_point_comments->point) ?? 0 + isset($konten->log_point_likes->point) ?? 0 + isset($konten->log_point_dislikes->point) ?? 0 }}</td>
                                         </tr>
                                     @empty
                                         {{-- not found --}}
