@@ -44,6 +44,7 @@ class SummaryPointsController extends Controller
                             'log_point_likes.point AS point_like',
                             'log_point_dislikes.point AS point_dislike',
 
+                            'm_domain.id AS id_domain', 
                             'm_domain.negara AS negara',
                             'm_domain.provinsi AS provinsi',
                             'm_domain.kab_kota AS kab_kota',
@@ -183,6 +184,7 @@ class SummaryPointsController extends Controller
                             'log_point_likes.point AS point_like',
                             'log_point_dislikes.point AS point_dislike',
 
+                            'm_domain.id AS id_domain', 
                             'm_domain.negara AS negara', 
                             'm_domain.provinsi AS provinsi', 
                             'm_domain.kab_kota AS kab_kota', 
@@ -221,6 +223,7 @@ class SummaryPointsController extends Controller
                             'log_point_likes.point AS point_like',
                             'log_point_dislikes.point AS point_dislike',
  
+                            'm_domain.id AS id_domain', 
                             'm_domain.negara AS negara', 
                             'm_domain.provinsi AS provinsi', 
                             'm_domain.kab_kota AS kab_kota', 
@@ -257,6 +260,7 @@ class SummaryPointsController extends Controller
                                 'log_point_likes.point AS point_like',
                                 'log_point_dislikes.point AS point_dislike',
 
+                                'm_domain.id AS id_domain', 
                                 'm_domain.negara AS negara',
                                 'm_domain.provinsi AS provinsi',
                                 'm_domain.kab_kota AS kab_kota',
@@ -278,6 +282,27 @@ class SummaryPointsController extends Controller
         }
 
         return $log_points;
+    }
+
+    // detail for get wilayah
+    public function detail(Request $request)
+    {
+        $data = DB::table('m_domain')
+                    ->select(
+                        'm_domain.id AS id_domain', 
+                        'm_domain.negara AS negara',
+                        'm_domain.provinsi AS provinsi',
+                        'm_domain.kab_kota AS kab_kota',
+                        'm_domain.kecamatan AS kecamatan',
+                        'm_domain.desa_kel AS desa_kel',
+                        'm_domain.jenjang AS jenjang',
+                        'm_domain.jenis_institusi AS status',
+                        'm_domain.domain'
+                    )
+                    ->where('id', $request->id)
+                    ->get();
+
+        return $data;
     }
 
 }

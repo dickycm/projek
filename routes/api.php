@@ -33,6 +33,7 @@ Route::group(['namespace' => 'Api'], function () {
     // Route::get('summary_point/filter/global', 'SummaryPointsController@filter_global')->name('summary.filter.global');
 
     Route::get('summary_point/filter/', 'SummaryPointsController@filter')->name('summary.filter');
+    Route::get('summary_point/detail/', 'SummaryPointsController@detail')->name('summary.detail');
 
     Route::resource('summary_point', 'SummaryPointsController');
 
