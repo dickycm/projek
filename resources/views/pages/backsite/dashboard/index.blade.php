@@ -28,16 +28,16 @@
 
             <hr class="mb-5">
 
-            <iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id/" frameborder="0">
+            <iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id?iframe=true" frameborder="0">
             </iframe>
 
-            <iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id/" frameborder="0">
+            <iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id?iframe=true" frameborder="0">
             </iframe>
 
-            <iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id/" frameborder="0">
+            <iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id?iframe=true" frameborder="0">
             </iframe>
 
-            <iframe class="iframe-dashboard" src="https://sman1bukitbm.sch.id/" frameborder="0">
+            <iframe class="iframe-dashboard" src="https://sman1bukitbm.sch.id?iframe=true" frameborder="0">
             </iframe>
 
         </div>
