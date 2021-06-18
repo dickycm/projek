@@ -6,192 +6,260 @@
                 <ul class="navbar-nav flex-grow-1">
                     <!-- Dashboards -->
                     <li class="navbar-nav-item">
-                        <a class="navbar-nav-link nav-link {{ request()->is('backsite/dashboard') || request()->is('backsite/dashboard/*') || request()->is('backsite/*/dashboard') || request()->is('backsite/*/dashboard/*') ? 'active' : '' }}" href="{{ route('backsite.dashboard.index') }}">
+                        <a class="navbar-nav-link nav-link {{ request()->is('backsite/dashboard') || request()->is('backsite/dashboard/*') || request()->is('backsite/*/dashboard') || request()->is('backsite/*/dashboard/*') ? 'active' : '' }}"
+                            href="{{ route('backsite.dashboard.index') }}">
                             <i class="tio-home-vs-1-outlined nav-icon"></i> Dashboards
                         </a>
                     </li>
                     <!-- End Dashboards -->
 
-                    @can('setting_access')
-                        <!-- Seeting -->
-                        <li class="hs-has-sub-menu navbar-nav-item">
-                            <a id="documentationSetting" class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') || request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}" href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
-                                <i class="tio-settings-outlined nav-icon"></i> Setting
-                            </a>
+                    {{-- Score --}}
+                    <li class="hs-has-sub-menu navbar-nav-item">
+                        <a id="documentationSetting"
+                            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') || request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}"
+                            href="javascript:;" aria-haspopup="true" aria-expanded="false"
+                            aria-labelledby="navLinkSetting">
+                            <i class="tio-settings-outlined nav-icon"></i> Score
+                        </a>
 
-                            <!-- Dropdown -->
-                            <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg" aria-labelledby="documentationSetting" style="min-width: 16rem;">
-                                @can('content_point_access')
-                                <li>
-                                    <a class="dropdown-item {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') ? 'active' : '' }}" href="{{ route('backsite.content_points.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Content Points
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('activity_point_access')
-                                <li>
-                                    <a class="dropdown-item {{ request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}" href="{{ route('backsite.activity_points.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Activity Points
-                                    </a>
-                                </li>
-                                @endcan
-                                {{-- @can('activity_point_access') --}}
-                                <li>
-                                    <a class="dropdown-item {{ request()->is('backsite/generate_manuals') || request()->is('backsite/generate_manuals/*') || request()->is('backsite/*/generate_manuals') || request()->is('backsite/*/generate_manuals/*') ? 'active' : '' }}" href="{{ route('backsite.generate_manuals.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Generate Manuals
-                                    </a>
-                                </li>
-                                {{-- @endcan --}}
-                            </ul>
-                            <!-- End Dropdown -->
-                        </li>
-                        <!-- End Seeting -->
-                    @endcan
+                        <!-- Dropdown -->
+                        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+                            aria-labelledby="documentationSetting" style="min-width: 16rem;">
 
-                    @can('report_access')
-                        <!-- Reports -->
-                        <li class="hs-has-sub-menu navbar-nav-item">
-                            <a id="documentationReport" class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle" href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkReport">
-                                <i class="tio-documents nav-icon"></i> Reports
-                            </a>
+                            @can('setting_access')
+                                <!-- Seeting -->
+                                <li class="hs-has-sub-menu navbar-nav-item">
+                                    <a id="documentationSetting"
+                                        class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') || request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}"
+                                        href="javascript:;" aria-haspopup="true" aria-expanded="false"
+                                        aria-labelledby="navLinkSetting">
+                                        <i class="tio-settings-outlined nav-icon ml-3"></i> Setting
+                                    </a>
 
-                            <!-- Dropdown -->
-                            <ul id="navLinkReport" class="hs-sub-menu dropdown-menu dropdown-menu-lg" aria-labelledby="documentationReport" style="min-width: 16rem;">
-                                @can('content_access')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.content_analysis.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Content Analysis
-                                    </a>
+                                    <!-- Dropdown -->
+                                    <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg mt-3"
+                                        aria-labelledby="documentationSetting" style="min-width: 16rem;">
+                                        @can('content_point_access')
+                                            <li>
+                                                <a class="dropdown-item {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') ? 'active' : '' }}"
+                                                    href="{{ route('backsite.content_points.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Content Points
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('activity_point_access')
+                                            <li>
+                                                <a class="dropdown-item {{ request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}"
+                                                    href="{{ route('backsite.activity_points.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Activity Points
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        {{-- @can('activity_point_access') --}}
+                                        <li>
+                                            <a class="dropdown-item {{ request()->is('backsite/generate_manuals') || request()->is('backsite/generate_manuals/*') || request()->is('backsite/*/generate_manuals') || request()->is('backsite/*/generate_manuals/*') ? 'active' : '' }}"
+                                                href="{{ route('backsite.generate_manuals.index') }}">
+                                                <span class="tio-circle nav-indicator-icon"></span> Generate Manuals
+                                            </a>
+                                        </li>
+                                        {{-- @endcan --}}
+                                    </ul>
+                                    <!-- End Dropdown -->
                                 </li>
-                                @endcan
-                                @can('analys_access')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.view_analysis.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Views Analysis
+                                <!-- End Seeting -->
+                            @endcan
+                            {{-- Report --}}
+                            @can('report_access')
+                                <!-- Reports -->
+                                <li class="hs-has-sub-menu navbar-nav-item">
+                                    <a id="documentationReport"
+                                        class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle"
+                                        href="javascript:;" aria-haspopup="true" aria-expanded="false"
+                                        aria-labelledby="navLinkReport">
+                                        <i class="tio-documents nav-icon"></i> Reports
                                     </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.comment_analysis.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Comments Analysis
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.like_analysis.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Likes Analysis
-                                    </a>
-                                </li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.dislike_analysis.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Disikes Analysis
-                                    </a>
-                                </li>
-                                <li class="dropdown-divider"></li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.point_analysis.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Point Analysis
-                                    </a>
-                                </li>
-                                @endcan
-                                {{-- @can('school_credential_access')
+
+                                    <!-- Dropdown -->
+                                    <ul id="navLinkReport" class="hs-sub-menu dropdown-menu dropdown-menu-lg mt-3"
+                                        aria-labelledby="documentationReport" style="min-width: 16rem;">
+                                        @can('content_access')
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('backsite.content_analysis.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Content Analysis
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('analys_access')
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.view_analysis.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Views Analysis
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('backsite.comment_analysis.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Comments Analysis
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.like_analysis.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Likes Analysis
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="{{ route('backsite.dislike_analysis.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Disikes Analysis
+                                                </a>
+                                            </li>
+                                            <li class="dropdown-divider"></li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.point_analysis.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Point Analysis
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        {{-- @can('school_credential_access')
                                 <li>
                                     <a class="dropdown-item" href="{{ route('backsite.school_credentials.index') }}">
                                         <span class="tio-circle nav-indicator-icon"></span> School Credential
                                     </a>
                                 </li>
                                 @endcan --}}
-                            </ul>
-                            <!-- End Dropdown -->
-                        </li>
-                        <!-- End Reports -->
-                    @endcan
+                                    </ul>
+                                    <!-- End Dropdown -->
+                                </li>
+                                <!-- End Reports -->
+                            @endcan
+                            {{-- endReport --}}
+                            @can('rank_access')
+                                <!-- Rank -->
+                                <li class="hs-has-sub-menu navbar-nav-item">
+                                    <a id="documentationRank"
+                                        class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle"
+                                        href="javascript:;" aria-haspopup="true" aria-expanded="false"
+                                        aria-labelledby="navLinkRank">
+                                        <i class="tio-award-outlined nav-icon"></i> Rank
+                                    </a>
 
-                    @can('rank_access')
-                        <!-- Rank -->
-                        <li class="hs-has-sub-menu navbar-nav-item">
-                            <a id="documentationRank" class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle" href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkRank">
-                                <i class="tio-award-outlined nav-icon"></i> Rank
-                            </a>
+                                    <!-- Dropdown -->
+                                    <ul id="navLinkRank" class="hs-sub-menu dropdown-menu dropdown-menu-lg mt-3"
+                                        aria-labelledby="documentationRank" style="min-width: 16rem;">
+                                        @can('smk_mak_access')
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.rank_smk.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> SMK/MAK
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('sma_ma_access')
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.rank_sma.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> SMA/MA
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('smp_mts_access')
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.rank_smp.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> SMP/MTS
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('sd_mi_access')
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.rank_sd.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> SD/MI
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('global_access')
+                                            <li class="dropdown-divider"></li>
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('backsite.rank_globals.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> GLOBAL
+                                                </a>
+                                            </li>
+                                        @endcan
+                                    </ul>
+                                    <!-- End Dropdown -->
+                                </li>
+                                <!-- End Rank -->
+                            @endcan
+                            {{-- User Management --}}
+                            @can('management_access')
+                                <!-- User Management -->
+                                <li class="hs-has-sub-menu navbar-nav-item">
+                                    <a id="documentationUserManagement"
+                                        class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/permissions') || request()->is('backsite/permissions/*') || request()->is('backsite/*/permissions') || request()->is('backsite/*/permissions/*') || request()->is('backsite/roles') || request()->is('backsite/roles/*') || request()->is('backsite/*/roles') || request()->is('backsite/*/roles/*') || request()->is('backsite/users') || request()->is('backsite/users/*') || request()->is('backsite/*/users') || request()->is('backsite/*/users/*') ? 'active' : '' }}"
+                                        href="javascript:;" aria-haspopup="true" aria-expanded="false"
+                                        aria-labelledby="navLinkUserManagement">
+                                        <i class="tio-tune-vertical nav-icon"></i> Management
+                                    </a>
+                                    <!-- Dropdown -->
+                                    <ul id="navLinkUserManagement" class="hs-sub-menu dropdown-menu dropdown-menu-lg mt-3"
+                                        aria-labelledby="documentationUserManagement" style="min-width: 16rem;">
+                                        @can('permission_access')
+                                            <li>
+                                                <a class="dropdown-item {{ request()->is('backsite/permissions') || request()->is('backsite/permissions/*') || request()->is('backsite/*/permissions') || request()->is('backsite/*/permissions/*') ? 'active' : '' }}"
+                                                    href="{{ route('backsite.permissions.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Permission
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('role_access')
+                                            <li>
+                                                <a class="dropdown-item {{ request()->is('backsite/roles') || request()->is('backsite/roles/*') || request()->is('backsite/*/roles') || request()->is('backsite/*/roles/*') ? 'active' : '' }}"
+                                                    href="{{ route('backsite.roles.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> Role
+                                                </a>
+                                            </li>
+                                        @endcan
+                                        @can('user_access')
+                                            <li>
+                                                <a class="dropdown-item {{ request()->is('backsite/users') || request()->is('backsite/users/*') || request()->is('backsite/*/users') || request()->is('backsite/*/users/*') ? 'active' : '' }}"
+                                                    href="{{ route('backsite.users.index') }}">
+                                                    <span class="tio-circle nav-indicator-icon"></span> User
+                                                </a>
+                                            </li>
+                                        @endcan
+                                    </ul>
+                                    <!-- End Dropdown -->
+                                </li>
+                                <!-- End User Management -->
+                            @endcan
+                            {{-- end User Management --}}
+                        </ul>
+                        <!-- End Dropdown -->
+                    </li>
+                    {{-- End Score --}}
 
-                            <!-- Dropdown -->
-                            <ul id="navLinkRank" class="hs-sub-menu dropdown-menu dropdown-menu-lg" aria-labelledby="documentationRank" style="min-width: 16rem;">
-                                @can('smk_mak_access')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.rank_smk.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> SMK/MAK
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('sma_ma_access')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.rank_sma.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> SMA/MA
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('smp_mts_access')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.rank_smp.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> SMP/MTS
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('sd_mi_access')
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.rank_sd.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> SD/MI
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('global_access')
-                                <li class="dropdown-divider"></li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ route('backsite.rank_globals.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> GLOBAL
-                                    </a>
-                                </li>
-                                @endcan
-                            </ul>
-                            <!-- End Dropdown -->
-                        </li>
-                        <!-- End Rank -->
-                    @endcan
+                       <!-- Content -->
+                       <li class="hs-has-sub-menu navbar-nav-item">
+                        <a id="documentationSetting"
+                            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') || request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}"
+                            href="javascript:;" aria-haspopup="true" aria-expanded="false"
+                            aria-labelledby="navLinkSetting">
+                            <i class="tio-tune-vertical nav-icon"></i> Content
+                        </a>
 
-                    @can('management_access')
-                        <!-- User Management -->
-                        <li class="hs-has-sub-menu navbar-nav-item">
-                            <a id="documentationUserManagement" class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/permissions') || request()->is('backsite/permissions/*') || request()->is('backsite/*/permissions') || request()->is('backsite/*/permissions/*') || request()->is('backsite/roles') || request()->is('backsite/roles/*') || request()->is('backsite/*/roles') || request()->is('backsite/*/roles/*') || request()->is('backsite/users') || request()->is('backsite/users/*') || request()->is('backsite/*/users') || request()->is('backsite/*/users/*') ? 'active' : '' }}" href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkUserManagement">
-                                <i class="tio-tune-vertical nav-icon"></i> Management
-                            </a>
-
-                            <!-- Dropdown -->
-                            <ul id="navLinkUserManagement" class="hs-sub-menu dropdown-menu dropdown-menu-lg" aria-labelledby="documentationUserManagement" style="min-width: 16rem;">
-                                @can('permission_access')
-                                <li>
-                                    <a class="dropdown-item {{ request()->is('backsite/permissions') || request()->is('backsite/permissions/*') || request()->is('backsite/*/permissions') || request()->is('backsite/*/permissions/*') ? 'active' : '' }}" href="{{ route('backsite.permissions.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Permission
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('role_access')
-                                <li>
-                                    <a class="dropdown-item {{ request()->is('backsite/roles') || request()->is('backsite/roles/*') || request()->is('backsite/*/roles') || request()->is('backsite/*/roles/*') ? 'active' : '' }}" href="{{ route('backsite.roles.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> Role
-                                    </a>
-                                </li>
-                                @endcan
-                                @can('user_access')
-                                <li>
-                                    <a class="dropdown-item {{ request()->is('backsite/users') || request()->is('backsite/users/*') || request()->is('backsite/*/users') || request()->is('backsite/*/users/*') ? 'active' : '' }}" href="{{ route('backsite.users.index') }}">
-                                        <span class="tio-circle nav-indicator-icon"></span> User
-                                    </a>
-                                </li>
-                                @endcan
-                            </ul>
-                            <!-- End Dropdown -->
-                        </li>
-                        <!-- End User Management -->
-                    @endcan
-
+                        <!-- Dropdown -->
+                        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+                            aria-labelledby="documentationSetting" style="min-width: 16rem;">
+                            <li>
+                                <a href="" class="dropdown-item">Berita</a>
+                            </li>
+                            <li>
+                                <a href="" class="dropdown-item">Galery</a>
+                            </li>
+                            <li>
+                                <a href="" class="dropdown-item">Video</a>
+                            </li>
+                        </ul>
+                        <!-- End Dropdown -->
+                    </li>
+                    <!-- End Content -->
                 </ul>
             </div>
         </div>
