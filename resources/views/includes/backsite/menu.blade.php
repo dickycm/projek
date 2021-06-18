@@ -248,7 +248,7 @@
                         <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
                             aria-labelledby="documentationSetting" style="min-width: 16rem;">
                             <li>
-                                <a href="" class="dropdown-item">Berita</a>
+                                <a href="{{ route('backsite.berita.index') }}" class="dropdown-item">Berita</a>
                             </li>
                             <li>
                                 <a href="" class="dropdown-item">Galery</a>

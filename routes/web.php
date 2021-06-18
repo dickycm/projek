@@ -26,7 +26,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     // ---------------------------------------------------
         # root backsite
     // ---------------------------------------------------
-    
+
     // redirect / to /admin/dashboard
     Route::redirect('/', '/backsite/dashboard');
 
@@ -73,7 +73,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('generate/reset/dislike', 'GenerateManualsController@reset_point_dislike')->name('generate.reset.dislike');
 
         Route::get('generate/daily/calculate', 'GenerateManualsController@daily_calculate')->name('generate.daily.calculate');
-        
+
         Route::get('generate/manual/content', 'GenerateManualsController@manual_content')->name('generate.manual.content');
         Route::get('generate/manual/comment', 'GenerateManualsController@manual_comment')->name('generate.manual.comment');
         Route::get('generate/manual/view', 'GenerateManualsController@manual_view')->name('generate.manual.view');
@@ -81,7 +81,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('generate/manual/dislike', 'GenerateManualsController@manual_dislike')->name('generate.manual.dislike');
 
         Route::resource('generate_manuals', 'GenerateManualsController');
-        
+
     });
 
     Route::group(['namespace' => 'Report'], function () {
@@ -106,7 +106,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // school credential
         Route::resource('school_credentials', 'SchoolCredentialsController');
-        
+
     });
 
     Route::group(['namespace' => 'Rank'], function () {
@@ -116,16 +116,29 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // sma - ma
         Route::resource('rank_sma', 'SmaMaController');
-        
+
         // smp - mts
         Route::resource('rank_smp', 'SmpMtsController');
-        
+
         // sd - mi
         Route::resource('rank_sd', 'SdMiController');
-        
+
         // global
         Route::resource('rank_globals', 'GlobalController');
-        
+
+    });
+
+    Route::group(['namespace' => 'Content'], function () {
+
+        // Berita
+        Route::resource('berita', 'BeritaController');
+
+        // Galery
+        Route::resource('galery', 'GaleryController');
+
+        // Video
+        Route::resource('video', 'VideoController');
+
     });
 
 });
