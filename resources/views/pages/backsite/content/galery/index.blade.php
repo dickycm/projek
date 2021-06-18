@@ -91,9 +91,11 @@
                                         <th>No</th>
                                         <th>Cover Album</th>
                                         <th>Nama Album</th>
+                                        <th>User Pembuat</th>
                                         <th>Waktu Buat</th>
-                                        <th>Status</th>
                                         <th>Action</th>
+                                        <th>Jadwal Tayang</th>
+                                        <th>Status</th>
                                     </tr>
                                 </thead>
                         
@@ -102,23 +104,34 @@
                                             <td>1</td>
                                             <td>i.jpg</td>
                                             <td>Album 1</td>
+                                            <td>User 1</td>
                                             <td>Rabu, 16 Desember 2020 09:10 WIB</td>
-                                            <td>Sedang dikirim</td>
                                             <td class="text-center">
                                                 <!-- Dropdown -->
                                                 <div class="dropdown">
                                                     <a class="btn btn-primary dropdown-toggle" href="#" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</a>
                                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                                                            <a class="dropdown-item" href="">
+                                                                Komentar
+                                                            </a>
+                                                            <a class="dropdown-item" href="">
+                                                                Trafik
+                                                            </a>
+                                                            <a class="dropdown-item" href="">
+                                                                Detail
+                                                            </a>
                                                             <a class="dropdown-item" href="" data-toggle="modal" data-target="#modal-tambah">
                                                                 Edit
                                                             </a>
                                                             <a class="dropdown-item" href="">
-                                                                Kirim
+                                                                Hapus
                                                             </a>
                                                     </div>
                                                 </div>
                                                 <!-- End Dropdown -->
                                             </td>
+                                            <td>Jumat, 18 Juni 2021 09:10 WIB</td>
+                                            <td>Sedang dikirim</td>
                                         </tr>
                                 </tbody>
                             </table>
@@ -234,8 +247,13 @@
                 </section>
         </div>
         {{--End content --}}
-
     </main>
-
+@endsection
+@section('script')
+    <script>
     
+    
+    
+    
+    </script>
 @endsection
