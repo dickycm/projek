@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+
+
 Route::redirect('/', '/login');
 
 Auth::routes(['register' => false, 'reset' => false, 'verify' => false,]);
