@@ -29,13 +29,16 @@
             <hr class="mb-5">
 
             <div class="carousel">
-                <div><iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id?iframe=true" frameborder="0">
+                <div>
+                    <iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id?iframe=true" frameborder="0">
                     </iframe>
                 </div>
-                <div><iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id?iframe=true" frameborder="0">
+                <div>
+                    <iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id?iframe=true" frameborder="0">
                     </iframe>
                 </div>
-                <div><iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id?iframe=true" frameborder="0">
+                <div>
+                    <iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id?iframe=true" frameborder="0">
                     </iframe>
                 </div>
             </div>
@@ -58,8 +61,40 @@
 <script>
     $(document).ready(function() {
         $('.carousel').slick({
-            dots: true,
+            centerMode: true,
             autoplay: true,
+            dots: true,
+            slidesToShow: 1,
+            slideToScroll: 3,
+            responsive: [{
+                    breakpoint: 1024,
+                    settings: {
+                        slidesToShow: 1,
+                        slidesToScroll: 3,
+                        infinite: true,
+                        dots: true,
+                        centerMode: true,
+                        centerPadding: '30px'
+                    }
+                },
+                {
+                    breakpoint: 600,
+                    settings: {
+                        arrows: false,
+                        slidesToShow: 1,
+                        slideToScroll: 3,
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        arrows: false,
+                        slidesToShow: 1,
+                        SlideToScroll: 3,
+                        variableWidth: true,
+                    }
+                }
+            ]
             // autoplaySpeed: 500,
         });
     });
