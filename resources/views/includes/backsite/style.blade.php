@@ -2,6 +2,8 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/icon-set/style.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/select2/dist/css/select2.min.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/slick/slick/slick.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/slick/slick/slick-theme.css') }}">
 
 <!-- CSS Front Template -->
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/css/theme.min.css') }}">
