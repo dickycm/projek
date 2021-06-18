@@ -14,7 +14,7 @@ class BeritaController extends Controller
      */
     public function index()
     {
-        return view('pages/backsite/content.berita');
+        return view('pages/backsite/content.news.index');
     }
 
     /**
