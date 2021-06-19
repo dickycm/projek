@@ -164,6 +164,13 @@
                 "brick",
                 "math"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/brick/math/issues",
+                "source": "https://github.com/brick/math/tree/0.9.2"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://tidelift.com/funding/github/packagist/brick/math",
@@ -825,6 +832,13 @@
             "keywords": [
                 "promise"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/guzzle/promises/issues",
+                "source": "https://github.com/guzzle/promises/tree/1.4.1"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-03-07T09:25:29+00:00"
         },
         {
@@ -896,6 +910,13 @@
                 "uri",
                 "url"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/guzzle/psr7/issues",
+                "source": "https://github.com/guzzle/psr7/tree/1.8.2"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-04-26T09:17:50+00:00"
         },
         {
@@ -1124,6 +1145,13 @@
                 "framework",
                 "laravel"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/laravel/framework/issues",
+                "source": "https://github.com/laravel/framework"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-01-21T14:10:48+00:00"
         },
         {
@@ -1188,6 +1216,13 @@
                 "laravel",
                 "psysh"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/laravel/tinker/issues",
+                "source": "https://github.com/laravel/tinker/tree/v2.6.1"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-03-02T16:53:12+00:00"
         },
         {
@@ -1467,6 +1502,13 @@
                 }
             ],
             "description": "Mime-type detection for Flysystem",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/thephpleague/mime-type-detection/issues",
+                "source": "https://github.com/thephpleague/mime-type-detection/tree/1.7.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/frankdejonge",
@@ -1541,6 +1583,13 @@
                 "php",
                 "phpspreadsheet"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/Maatwebsite/Laravel-Excel/issues",
+                "source": "https://github.com/Maatwebsite/Laravel-Excel/tree/3.1.31"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://laravel-excel.com/commercial-support",
@@ -1709,6 +1758,13 @@
                 "complex",
                 "mathematics"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/MarkBaker/PHPComplex/issues",
+                "source": "https://github.com/MarkBaker/PHPComplex/tree/2.0.3"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-06-02T09:44:11+00:00"
         },
         {
@@ -1779,6 +1835,13 @@
                 "matrix",
                 "vector"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/MarkBaker/PHPMatrix/issues",
+                "source": "https://github.com/MarkBaker/PHPMatrix/tree/2.1.3"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-05-25T15:42:17+00:00"
         },
         {
@@ -1917,6 +1980,13 @@
             "keywords": [
                 "enum"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/myclabs/php-enum/issues",
+                "source": "https://github.com/myclabs/php-enum/tree/1.8.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/mnapoli",
@@ -2068,6 +2138,13 @@
                 "parser",
                 "php"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/nikic/PHP-Parser/issues",
+                "source": "https://github.com/nikic/PHP-Parser/tree/v4.10.5"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-05-03T19:11:20+00:00"
         },
         {
@@ -2129,6 +2206,13 @@
                 "serialization",
                 "serialize"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/opis/closure/issues",
+                "source": "https://github.com/opis/closure/tree/3.6.2"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-04-09T13:42:10+00:00"
         },
         {
@@ -2306,6 +2390,13 @@
                 "xls",
                 "xlsx"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/PHPOffice/PhpSpreadsheet/issues",
+                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/1.18.0"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-05-31T18:21:15+00:00"
         },
         {
@@ -2415,6 +2506,13 @@
                 "container-interop",
                 "psr"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/php-fig/container/issues",
+                "source": "https://github.com/php-fig/container/tree/1.1.1"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-03-05T17:36:06+00:00"
         },
         {
@@ -2659,6 +2757,12 @@
                 "psr",
                 "psr-3"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/php-fig/log/tree/1.1.4"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-05-03T11:20:27+00:00"
         },
         {
@@ -2778,6 +2882,13 @@
                 "interactive",
                 "shell"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/bobthecow/psysh/issues",
+                "source": "https://github.com/bobthecow/psysh/tree/v0.10.8"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-04-10T16:23:39+00:00"
         },
         {
@@ -2881,6 +2992,13 @@
                 "queue",
                 "set"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/ramsey/collection/issues",
+                "source": "https://github.com/ramsey/collection/tree/1.1.3"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/ramsey",
@@ -3168,6 +3286,13 @@
                 "mail",
                 "mailer"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/swiftmailer/swiftmailer/issues",
+                "source": "https://github.com/swiftmailer/swiftmailer/tree/v6.2.7"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/fabpot",
@@ -3259,6 +3384,12 @@
                 "console",
                 "terminal"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/console/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3321,6 +3452,12 @@
             ],
             "description": "Converts CSS selectors to XPath expressions",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/css-selector/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3385,6 +3522,12 @@
             ],
             "description": "A generic function and convention to trigger deprecation notices",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/deprecation-contracts/tree/v2.4.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3451,6 +3594,12 @@
             ],
             "description": "Provides tools to manage errors and ease debugging PHP code",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/error-handler/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3533,6 +3682,12 @@
             ],
             "description": "Provides tools that allow your application components to communicate with each other by dispatching events and listening to them",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/event-dispatcher/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3609,6 +3764,12 @@
                 "interoperability",
                 "standards"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/event-dispatcher-contracts/tree/v2.4.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3667,6 +3828,12 @@
             ],
             "description": "Finds files and directories via an intuitive fluent interface",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/finder/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3742,6 +3909,12 @@
                 "interoperability",
                 "standards"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/http-client-contracts/tree/v2.4.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3812,6 +3985,12 @@
             ],
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/http-foundation/tree/v5.3.1"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -3921,6 +4100,12 @@
             ],
             "description": "Provides a structured process for converting a Request into a Response",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/http-kernel/tree/v5.3.1"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4001,6 +4186,12 @@
                 "mime",
                 "mime-type"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/mime/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4077,6 +4268,12 @@
                 "polyfill",
                 "portable"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-ctype/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4154,6 +4351,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-iconv/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4232,6 +4435,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-intl-grapheme/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4316,6 +4525,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-intl-idn/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4397,6 +4612,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-intl-normalizer/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4474,6 +4695,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-mbstring/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4547,6 +4774,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php72/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4623,6 +4856,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php73/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4703,6 +4942,12 @@
                 "portable",
                 "shim"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/polyfill-php80/tree/v1.23.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4762,6 +5007,12 @@
             ],
             "description": "Executes commands in sub-processes",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/process/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4849,6 +5100,12 @@
                 "uri",
                 "url"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/routing/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -4925,6 +5182,12 @@
                 "interoperability",
                 "standards"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/service-contracts/tree/v2.4.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -5005,6 +5268,12 @@
                 "utf-8",
                 "utf8"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/string/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -5097,6 +5366,12 @@
             ],
             "description": "Provides tools to internationalize your application",
             "homepage": "https://symfony.com",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/translation/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -5172,6 +5447,12 @@
                 "interoperability",
                 "standards"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/translation-contracts/tree/v2.4.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -5257,6 +5538,12 @@
                 "debug",
                 "dump"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "source": "https://github.com/symfony/var-dumper/tree/v5.3.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://symfony.com/sponsor",
@@ -5459,6 +5746,13 @@
                 "env",
                 "environment"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/vlucas/phpdotenv/issues",
+                "source": "https://github.com/vlucas/phpdotenv/tree/v4.2.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/GrahamCampbell",
@@ -5661,6 +5955,13 @@
                 "flare",
                 "reporting"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/facade/flare-client-php/issues",
+                "source": "https://github.com/facade/flare-client-php/tree/1.8.1"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/spatie",
@@ -5738,6 +6039,15 @@
                 "laravel",
                 "page"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "docs": "https://flareapp.io/docs/ignition-for-laravel/introduction",
+                "forum": "https://twitter.com/flareappio",
+                "issues": "https://github.com/facade/ignition/issues",
+                "source": "https://github.com/facade/ignition"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-06-11T06:57:25+00:00"
         },
         {
@@ -5848,6 +6158,13 @@
                 "throwable",
                 "whoops"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/filp/whoops/issues",
+                "source": "https://github.com/filp/whoops/tree/2.13.0"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://github.com/denis-sokolov",
@@ -6020,6 +6337,13 @@
                 "test double",
                 "testing"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/mockery/mockery/issues",
+                "source": "https://github.com/mockery/mockery/tree/1.4.3"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-02-24T09:51:49+00:00"
         },
         {
@@ -6261,6 +6585,13 @@
                 }
             ],
             "description": "Library for handling version information and constraints",
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/phar-io/version/issues",
+                "source": "https://github.com/phar-io/version/tree/3.1.0"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-02-23T14:00:09+00:00"
         },
         {
@@ -6470,6 +6801,13 @@
                 "spy",
                 "stub"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/phpspec/prophecy/issues",
+                "source": "https://github.com/phpspec/prophecy/tree/1.13.0"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-03-17T13:42:18+00:00"
         },
         {
@@ -6830,6 +7168,13 @@
                 "testing",
                 "xunit"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/sebastianbergmann/phpunit/issues",
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/8.5.16"
+            },
+>>>>>>> .merge_file_a12008
             "funding": [
                 {
                     "url": "https://phpunit.de/donate.html",
@@ -7621,6 +7966,13 @@
                 "check",
                 "validate"
             ],
+<<<<<<< .merge_file_a13892
+=======
+            "support": {
+                "issues": "https://github.com/webmozarts/assert/issues",
+                "source": "https://github.com/webmozarts/assert/tree/1.10.0"
+            },
+>>>>>>> .merge_file_a12008
             "time": "2021-03-09T10:59:23+00:00"
         }
     ],

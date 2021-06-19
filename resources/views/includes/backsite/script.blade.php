@@ -10,6 +10,8 @@
 <script src="{{ asset('/back-design/assets/vendor/hs-go-to/dist/hs-go-to.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/select2/dist/js/select2.full.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/slick/slick/slick.min.js') }}"></script>
+<!-- <script src="{{ asset('/back-design/assets/vendor/bootstrap-toggle/js/bootstrap-toggle.min.js') }}"></script> -->
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
 
 <!-- JS Front -->
 <script src="{{ asset('/back-design/assets/js/theme.min.js') }}"></script>

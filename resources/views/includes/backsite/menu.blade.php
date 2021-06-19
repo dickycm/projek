@@ -251,10 +251,10 @@
                                 <a href="{{ route('backsite.berita.index') }}" class="dropdown-item">Berita</a>
                             </li>
                             <li>
-                                <a href="" class="dropdown-item">Galery</a>
+                                <a href="{{ route('backsite.galery.index') }}" class="dropdown-item">Galery</a>
                             </li>
                             <li>
-                                <a href="" class="dropdown-item">Video</a>
+                                <a href="{{ route('backsite.video.index') }}" class="dropdown-item">Video</a>
                             </li>
                         </ul>
                         <!-- End Dropdown -->
