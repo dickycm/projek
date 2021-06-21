@@ -248,9 +248,6 @@
 @endsection
 
 @push('after-script')
-    <link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.min.css') }}">
-    <script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}"></script>
-    <link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/fontawesome/css/all.min.css') }}">
     <script>
         $(document).on('ready', function (){
             //init datepicker
@@ -258,5 +255,40 @@
                 minDateTime:true,
             });
         });
+        var no_foto = 0;
+        // tambah foto
+        $('#tambah-foto').on('click', function(e) {
+            e.preventDefault()
+            $('#file_belum_dipilih').hide()
+            var form = `
+            <div class="row foto${no_foto}" style="margin-bottom: 20px">
+            <div class="col-md-4 cc-selector-2">
+                <div class="isi_foto_${no_foto}" style="display: none">
+                <input style="position: absolute; z-index: 99; left: 21px; top: 3px" type="radio" name="cover" value="${no_foto}" id="foto_radio_${no_foto}">
+                <label class="drinkcard-cc" id="foto_${no_foto}" for="foto_radio_${no_foto}"></label>
+                </div>
+                <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
+                <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
+            </div>
+            <div class="col-md-8">
+                <div class="form-group">
+                <label>Judul</label>
+                <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Masukkan Judul">
+                </div>
+                <div class="form-group">
+                <label>Keterangan</label>
+                <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Masukkan Keterangan"></textarea>
+                </div>
+            </div>
+            </div>
+            `
+            $('#temp_gambar').append(form)
+            no_foto++
+        })
+            // hapus foto (modal)
+        function hapus_foto(id) {
+            $('.foto'+id).remove()
+        }
+
     </script>
 @endpush
