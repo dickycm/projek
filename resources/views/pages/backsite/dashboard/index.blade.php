@@ -61,23 +61,11 @@
 <script>
     $(document).ready(function() {
         $('.carousel').slick({
-            centerMode: true,
             autoplay: true,
             dots: true,
             slidesToShow: 1,
             slideToScroll: 3,
             responsive: [{
-                    breakpoint: 1024,
-                    settings: {
-                        slidesToShow: 1,
-                        slidesToScroll: 3,
-                        infinite: true,
-                        dots: true,
-                        centerMode: true,
-                        centerPadding: '30px'
-                    }
-                },
-                {
                     breakpoint: 600,
                     settings: {
                         arrows: false,
