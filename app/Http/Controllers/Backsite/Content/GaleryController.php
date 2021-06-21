@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backsite\Content;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\content\Galery;
 
 class GaleryController extends Controller
 {
@@ -14,7 +15,8 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        return view('pages.backsite.content.galery.index');
+        $galery = Galery::paginate(10);
+        return view('pages.backsite.content.galery.index',compact('galery'));
     }
 
     /**

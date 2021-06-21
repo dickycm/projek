@@ -136,6 +136,9 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         // Galery
         Route::resource('galery', 'GaleryController');
 
+        // Galery
+        Route::resource('galerydetail', 'GaleryDetailController');
+
         // Video
         Route::resource('video', 'VideoController');
 

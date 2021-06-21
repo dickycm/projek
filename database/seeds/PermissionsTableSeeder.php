@@ -380,8 +380,18 @@ class PermissionsTableSeeder extends Seeder
                 'created_at' => '2021-06-20 16:21:30',
                 'updated_at' => '2021-06-20 16:21:30',
             ],
+            [
+                'id'         => '63',
+                'title'      => 'galery_access',
+                'created_at' => '2021-06-20 16:21:30',
+                'updated_at' => '2021-06-20 16:21:30',
+            ],
+            
         ];
-
-        Permission::insert($permissions);
+        for ($i=0 ; $i < count($permissions); $i++){
+            if(Permission::where('id', '=', $permissions[$i])->first() == null){
+                Permission::insert($permissions[$i]);
+            }
+        };
     }
 }
