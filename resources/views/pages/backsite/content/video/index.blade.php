@@ -77,7 +77,7 @@
                                         "entries": "#datatableEntries",
                                         "orderCellsTop": true,
                                         "search": "Pencarian",
-                                        "isResponsive": false,
+                                        "isResponsive": true,
                                         "isShowPaging": false,
                                         "paging": true,
                                         "pagination": "tableHomePagination",
@@ -96,6 +96,7 @@
                                 <th class="text-center">Waktu Upload</th>
                                 <th class="text-center">Tayang</th>
                                 <th class="text-center">Moderator</th>
+                                <th class="text-center">Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -105,8 +106,8 @@
                                 <td>1</td>
                                 <td>i.jpg</td>
                                 <td>Video 1</td>
-                                <td>Rabu, 16 Desember 2020 09:10 WIB</td>
-                                <td>Admin</td>
+                                <td>this video about what?</td>
+                                <td>sma@schoolmedia.id</td>
                                 <td>Rabu, 16 Desember 2020 10:00 WIB</td>
                                 <td>Kamis, 17 Desember 2020 10:00 WIB</td>
                                 <td>
@@ -117,6 +118,7 @@
                                         </div>
                                     </label>
                                 </td>
+                                <td>Proses</td>
                                 <td class=" text-center">
                                     <!-- Dropdown -->
                                     <div class="dropdown">
@@ -195,33 +197,31 @@
                         <div class="modal-body">
                             <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
                                 <div class="form-group col-md-12 padding-0">
-                                    <label for="">Judul Video</label>
-                                    <input type="text" name="judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
+                                    <label for="judul" style="font-weight: bold; ">Judul Video</label>
+                                    <input type="text" id="judul" name="judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
                                     <span class="focus-border"></span>
                                 </div>
-                                <div class="form-group">
-                                    <label>Upload Video</label><br>
+                                <div class="form-group col-md-12 padding-0">
+                                    <label for="fileupload" style="font-weight: bold;">Upload Video</label>
                                     <div id="PreviewVideo"></div>
-                                    <center><button type="button" style="display: none;" id="btnCreateThumb" class="btn btn-raised btn-flat btn-success ripple-effect" onclick="GetThumb()">Jadikan
-                                            Thumbnail</button></center><br>
-                                    <label for="fileupload" class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm label-upload" style="width: 100%">
-                                        <i class="fa fa-video-camera"></i> Pilih Video
-                                    </label>
-                                    <input type="file" class="input-upload file_multi_video custom-file-input" name="video" id="fileupload" accept="video/*, video/x-matroska">
+                                    <center><button type="button" style="display: none;" id="btnCreateThumb" class="btn btn-raised btn-flat btn-success ripple-effect" onclick="GetThumb()">Jadikan Thumbnail</button></center>
+                                    <div class="custom-file mt-3">
+                                        <input type="file" class="input-upload file_multi_video custom-file-input btn btn-primary" id="fileupload" accept="video/*, video/x-matroska">
+                                        <label class="custom-file-label text-center" for="fileupload"><i class="fa fa-video-camera"></i> Pilih Video</label>
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label for="">Thumbnail</label>
+                                <div class="form-group col-md-12 padding-0">
+                                    <label for="thumbnail" style="font-weight: bold;  ">Thumbnail</label>
                                     <img style="width: 100%;height: auto;" id="thumbnail-src" src="">
                                     <input type="hidden" name="thumbnail" id="thumbnail" required>
                                 </div>
                                 <div class="form-group col-md-12 padding-0">
-                                    <label for="tayang">Tayang</label>
+                                    <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
                                     <input type="date" name="tayang" class="effect-2 form-control" id="tayang" required>
                                     <span class="focus-border"></span>
                                 </div>
-                                <label for="">Keterangan</label>
                                 <div class="form-group col-md-12 padding-0">
-                                    <label for="keterangan">Keterangan</label>
+                                    <label for="keterangan" style="font-weight: bold; ">Keterangan</label>
                                     <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4" cols="20" class="form-control effect-9 form-text" id="keterangan" required></textarea>
                                     <span class="focus-border"></span>
                                 </div>
@@ -312,10 +312,49 @@
 
 @push('after-script')
 <script>
-    $('#toggle-moderator').change(function() {
-        $('#toggle-moderator').val($(this).is(':checked'));
-        $('#toggle-moderator').prop('checked', $('#toggle-moderator').is(':checked'));
-        $('#toggle-moderator').val($('#toggle-moderator').is(':checked'));
+    // preview video
+    $(document).on("change", ".file_multi_video", function(evt) {
+        document.getElementById('btnCreateThumb').style.display = "";
+        var source = document.createElement('video');
+        $(source).attr('controls', '');
+        source.id = 'IdVideo';
+        source.style.cssText = 'width:100%;height: 300px;';
+
+        var sourceChild = document.createElement('source');
+        sourceChild.id = "SourceId";
+        sourceChild.src = "";
+        // sourceChild.type = type;
+
+        source.appendChild(sourceChild);
+        $("#PreviewVideo").html(source);
+
+        var source = $('#SourceId');
+        source[0].src = URL.createObjectURL(this.files[0]);
+        source.parent()[0].load();
+    });
+
+    function GetThumb() {
+        var video = document.getElementById('IdVideo');
+        // video.setAttribute("crossOrigin", "anonymous");
+        //video.setAttribute('crossOrigin', 'anonymous');
+        var canvas = document.createElement('CANVAS');
+        var context = canvas.getContext('2d');
+        canvas.width = 640;
+        canvas.height = 480;
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        var dataURI = canvas.toDataURL('image/jpeg');
+        // var dataBase64 = dataURI.replace(/^data:image\/(png|jpg|jpeg);base64,/, "")
+        // alert(canvas.toDataURL());
+        $('#thumbnail-src').attr("src", dataURI);
+        $('#thumbnail').attr('value', dataURI);
+    }
+
+    var dulu = $(".label-upload").html();
+    $(document).on('change', '.input-upload', function(event) {
+        event.preventDefault();
+        var filenya = event.target.files[0].name;
+        var baru = ' ' + dulu + ' ' + filenya;
+        $(".label-upload").html(baru);
     });
 </script>
 @endpush

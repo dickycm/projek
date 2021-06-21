@@ -5,6 +5,7 @@
     width:850px;
     height:300px;
 }
+/* Toggle Moderator */
 .switch {
     position: relative;
     display: inline-block;
@@ -53,8 +54,6 @@ input:checked+.slider:before {
     -ms-transform: translateX(90px);
     transform: translateX(90px);
 }
-
-/*------ ADDED CSS ---------*/
 .on {
     color: white;
     display: none;
@@ -84,9 +83,7 @@ input:checked+.slider .off {
     display: none;
 }
 
-/*--------- END --------*/
-
-/* Rounded sliders */
+/* Rounded toggle moderator */
 .slider.round {
     border-radius: 34px;
 }
