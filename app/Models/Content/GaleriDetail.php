@@ -54,4 +54,8 @@ class GaleriDetail extends Model
     {
         return $this->belongsTo('App\Models\Report\MDomain', 'domain_id', 'id');
     }
+    public function galerialbum()
+    {
+        return $this->belongTo('App\Models\Content\GaleriAlbum','id');
+    }
 }

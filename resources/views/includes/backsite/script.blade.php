@@ -28,6 +28,9 @@
 <script src="{{ asset('/back-design/assets/formatter/dist/jquery.formatter.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/formatter/dist/formatter.min.js') }}"></script>
 
+{{-- datetimepicker --}}
+<script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}"></script>
+
 {{-- ordering datatable --}}
 <script>
     $(function() {

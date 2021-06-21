@@ -14,3 +14,7 @@
 
 <!-- CSS Custom -->
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/css/custom.css') }}">
+
+<!-- datetimepicker -->
+<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.min.css') }}">
+<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/fontawesome/css/all.min.css') }}">
