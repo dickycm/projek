@@ -8,10 +8,8 @@ class GaleryDetail extends Model
 {
     public $table = 'konten_galeri_detail';
 
-    protected $date = [
-        'dibuat_tgl',
-        'diubah_tgl',
-    ];
+    const CREATED_AT = 'dibuat_tgl';
+    const UPDATED_AT = 'diubah_tgl';
 
     protected $fillable = [
         'id',

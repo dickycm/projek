@@ -12,7 +12,7 @@
     <div class="content container">
         {{-- Page --}}
         <div class="page-header">
-            
+
             {{-- breadcump --}}
             <div class="row align-items-end pt-lg-5 pt-xl-10">
                 <div class="col-sm mb-2 mb-sm-0">
@@ -28,23 +28,64 @@
 
             <hr class="mb-5">
 
-            <iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id?iframe=true" frameborder="0">
-            </iframe>
+            <div class="carousel">
+                <div>
+                    <iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id?iframe=true" frameborder="0">
+                    </iframe>
+                </div>
+                <div>
+                    <iframe class="iframe-dashboard" src="https://sman1kontukowuna.sch.id?iframe=true" frameborder="0">
+                    </iframe>
+                </div>
+                <div>
+                    <iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id?iframe=true" frameborder="0">
+                    </iframe>
+                </div>
+            </div>
 
-            <iframe class="iframe-dashboard" src="https://smakristenkapan.sch.id?iframe=true" frameborder="0">
-            </iframe>
-
-            <iframe class="iframe-dashboard" src="https://sman1wakorut.sch.id?iframe=true" frameborder="0">
-            </iframe>
-
+            <!-- 
             <iframe class="iframe-dashboard" src="https://sman1bukitbm.sch.id?iframe=true" frameborder="0">
-            </iframe>
+            </iframe> -->
 
         </div>
         {{-- End Page --}}
     </div>
-    
+
 </main>
 <!-- ========== END MAIN CONTENT ========== -->
 
 @endsection
+
+@push('after-script')
+
+<script>
+    $(document).ready(function() {
+        $('.carousel').slick({
+            autoplay: true,
+            dots: true,
+            slidesToShow: 1,
+            slideToScroll: 3,
+            responsive: [{
+                    breakpoint: 600,
+                    settings: {
+                        arrows: false,
+                        slidesToShow: 1,
+                        slideToScroll: 3,
+                    }
+                },
+                {
+                    breakpoint: 480,
+                    settings: {
+                        arrows: false,
+                        slidesToShow: 1,
+                        SlideToScroll: 3,
+                        variableWidth: true,
+                    }
+                }
+            ]
+            // autoplaySpeed: 500,
+        });
+    });
+</script>
+
+@endpush

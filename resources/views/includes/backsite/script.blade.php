@@ -9,6 +9,9 @@
 <script src="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/hs-go-to/dist/hs-go-to.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/select2/dist/js/select2.full.min.js') }}"></script>
+<script src="{{ asset('/back-design/assets/vendor/slick/slick/slick.min.js') }}"></script>
+<!-- <script src="{{ asset('/back-design/assets/vendor/bootstrap-toggle/js/bootstrap-toggle.min.js') }}"></script> -->
+<script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script>
 
 <!-- JS Front -->
 <script src="{{ asset('/back-design/assets/js/theme.min.js') }}"></script>
@@ -30,21 +33,21 @@
 
 {{-- ordering datatable --}}
 <script>
-    $(function () {
+    $(function() {
         $(":input").inputmask();
     });
 </script>
 
 <!-- JS Plugins Init. -->
 <script>
-    $(document).on('ready', function () {
+    $(document).on('ready', function() {
         // initialization of unfold
-        $('.js-hs-unfold-invoker').each(function () {
+        $('.js-hs-unfold-invoker').each(function() {
             var unfold = new HSUnfold($(this)).init();
         });
 
         // initialization of go to
-        $('.js-go-to').each(function () {
+        $('.js-go-to').each(function() {
             var goTo = new HSGoTo($(this)).init();
         });
 

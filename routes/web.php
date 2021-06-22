@@ -134,9 +134,10 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::resource('berita', 'BeritaController');
 
         // Galery
+        Route::get('galery/data', 'GaleryController@data')->name('galery.data');
         Route::resource('galery', 'GaleryController');
 
-        // Galery
+        // Galery Detail
         Route::resource('galerydetail', 'GaleryDetailController');
 
         // Video

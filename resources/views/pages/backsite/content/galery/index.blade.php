@@ -65,7 +65,7 @@
 
                         {{-- Table --}}
                         <div class="table-responsive datatable-custom">
-                            <table class="table table-striped bordered " id="datatable" width="100%">
+                            <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -79,48 +79,7 @@
                                         <th>Action</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                @foreach($galery as $galery)
-                                    <tr>
-                                            <td> {{$loop->iteration}} </td>
-                                            <td> 
-                                            {{$galery->galery_detail[0]->gambar}}
- 
-                                            </td>
-                                            <td> {{$galery->judul}}</td>
-                                            <td> {{$galery->dibuat_oleh}}</td>
-                                            <td> {{Carbon\Carbon::parse($galery->dibuat_tgl)->isoFormat('dddd, D MMMM Y HH:mm')}} WIB</td>
-                                            <td>Rabu, 16 Desember 2020 09:10 WIB</td>
-                                            <td>Sedang dikirim</td>
-                                            <td>
-                                                <div class="custom-control custom-switch">
-                                                    <input type="checkbox" class="custom-control-input" id="customSwitch{{$galery->id}}">
-                                                    <label class="custom-control-label" for="customSwitch{{$galery->id}}">Moderator</label>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <div class="dropdown">
-                                                    <a class="btn btn-primary dropdown-toggle" href="#"
-                                                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                                                        aria-haspopup="true" aria-expanded="false">
-                                                        Action
-                                                    </a>
-
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                                                    <a class="dropdown-item" href="#">Komentar</a>
-                                                    <a class="dropdown-item" href="#">Trafik</a>
-                                                    <a class="dropdown-item" href="#">Detail</a>
-                                                    <a class="dropdown-item" href="#">Edit</a>
-                                                    <a class="dropdown-item" href="#">Delete</a>
-                                                    </div>
-                                                </div>
-                                                <div class="mt-2">
-                                                    <a href="" class="btn btn-success">Details</a>
-                                                </div>
-                                            </td>
-                                    </tr>
-                                @endforeach
-                                    </tbody>
+                                
                                 </table>
                         </div>
                         {{-- End Table --}}
@@ -179,6 +138,7 @@
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                             <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
+                            @csrf
                                 <div class="modal-header">
                                     <h4 class="modal-title" id="">Upload</h4>
                                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
@@ -210,9 +170,9 @@
                                     </div>
                                 </div>
                                     <div class="form-group col-md-4 padding-0">
-                                        <label>Tanggal Tayang</label>
+                                        <label>Jadwal Tayang</label>
                                         <div class="input-group-prepend">
-                                        <input type="text" class="form-control" id="date">
+                                        <input type="text" class="form-control" id="date" nama="jadwal_tayang">
                                         <button type="button" id="toggle-date" class="input-group-text"><i class="fa fa-calendar-alt"></i>
                                         </button>
                                         </div>
@@ -249,6 +209,65 @@
 
 @push('after-script')
     <script>
+        var table_galeri = $('#tb_galeri').DataTable({
+        scrollX: true,
+        serverSide: true,
+        processing: true,
+        ajax: {
+          url: "{{ route('backsite.galery.data') }}"
+        },
+        columns: [
+          {data: 'DT_RowIndex'},
+          {data: 'galery_detail.0.gambar', render: function(data) {
+            var html = `
+            <center><img style="width: 100px !important;height: auto;" src="{{ asset('storage/app/public/galery/${data}') }}"><center>`
+            return html
+          }},
+          {data: 'judul'},
+          {data: 'dibuat_oleh'},
+          {data: 'dibuat_tgl', className: 'text-center'},
+          {data: 'jadwal_tayang'},
+          {data: 'status_konten'},
+          {data: 'moderator', render: function(data, type, row) {
+            return `<div class="custom-control custom-switch">
+                        <input type="checkbox" class="custom-control-input" id="customSwitch">
+                        <label class="custom-control-label" for="customSwitch">Moderator</label>
+                    </div>`;
+          }},
+          {
+            data: null, orderable: false, searchable: false,
+            render: function(data, type, row) {
+              var html = `
+              <div class="dropdown">
+                <a class="btn btn-primary dropdown-toggle" href="#"
+                    role="button" id="dropdownMenuLink" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                    Action
+                </a>
+
+                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                    <a class="dropdown-item" href="#">Komentar</a>
+                    <a class="dropdown-item" href="#">Trafik</a>
+                    <a class="dropdown-item" href="#">Detail</a>
+                    <a class="dropdown-item" href="#">Edit</a>
+                    <a class="dropdown-item" href="#">Delete</a>
+                    </div>
+                    </div>
+                    <div class="mt-2">
+                <a href="{{ route('backsite.galerydetail.index') }}" class="btn btn-success">Details</a>
+            </div>`;
+              return html;
+            }
+          }
+        ],
+        fnDrawCallback: function() {
+          $('.toggle-moderator').bootstrapToggle({
+            on: 'Moderator',
+            off: 'Tidak',
+            size: 'small'
+          })
+        }
+      })
         $(document).on('ready', function (){
             //init datepicker
             $('#date').datetimepicker({
@@ -285,10 +304,93 @@
             $('#temp_gambar').append(form)
             no_foto++
         })
-            // hapus foto (modal)
+         // pilih foto
+        function pilih_foto(id) {
+            var input = document.getElementById('input_foto_'+id)
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+            var dataURL = e.target.result;
+            $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
+            // var output = document.getElementById('foto_'+id);
+            // output.src = dataURL
+            }
+            reader.readAsDataURL(input.files[0])
+            $('.isi_foto_'+id).show()
+        }
+        // hapus foto (modal)
         function hapus_foto(id) {
             $('.foto'+id).remove()
         }
+        // simpan galeri
+        $("#form-tambah").submit(function(event) {
+            event.preventDefault();
+
+            if ($('input:radio').is(':checked')) {
+            var form = document.getElementById('form-tambah');
+            var formData = new FormData(form);
+            // $('.classRadio').each(function() {
+            //   formData.append('radioId[]', $(this).val());
+            // });
+
+            $('.btn-tambah').addClass('disabled');
+            $('.btn-tambah').html('<i class="fa fa-spinner fa-spin"></i> Tunggu');
+            $('.progress-tambah').show();
+            $.ajax({
+                xhr: function() {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener("progress", function(evt) {
+                    if (evt.lengthComputable) {
+                        var percentComplete = evt.loaded / evt.total;
+                        percentComplete = parseInt(percentComplete * 100);
+                        $('.progress-bar').css('width',percentComplete+"%");
+                        $('.progress-bar').html(percentComplete+"%");
+                        if (percentComplete === 100) {
+                    }
+                    }
+                }, false);
+                return xhr;
+                },
+                url: "{{ route('backsite.galery.store') }}",
+                type: 'POST',
+                dataType: 'json',
+                data: formData,
+                contentType: false,
+                cache      : false,
+                processData: false,
+            })
+            .done(function(res) {
+                console.log(res)
+                if (res.status) {
+                swal('Berhasil !', res.message, 'success').then(function(){
+                    $("#modal-tambah").modal('hide');
+                    $('.form-tambah').val(null).trigger('change');
+                    no_foto = 0;
+                    $('#temp_gambar').empty()
+                    $('#file_belum_dipilih').show()
+                    table_galeri.draw();
+                });
+                } else {
+                var errors = ''
+                res.message.forEach(function(e) {
+                    errors += e + "\n"
+                })
+                swal('Gagal !', errors,'warning')
+                }
+            })
+            .fail(function(res) {
+
+            })
+            .always(function() {
+                $('.progress-tambah').hide();
+                $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                $('.btn-tambah').removeClass('disabled');
+                $(".btn-tambah").html('<i class="fa fa-floppy-o"></i> Simpan');
+            });
+            }else{
+                swal ( "Perhatian" ,  "Pilih Salah Satu Sebagai Cover Dengan Cara Klik Salah Satu Gambar" ,  "error" )
+            }
+        });
 
     </script>
 @endpush

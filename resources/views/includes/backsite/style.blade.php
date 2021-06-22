@@ -1,7 +1,12 @@
 <!-- CSS Implementing Plugins -->
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/icon-set/style.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.css') }}">
+<!-- <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/bootstrap-toggle/css/bootstrap2-toggle.min.css') }}"> -->
+<link href="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/css/bootstrap4-toggle.min.css" rel="stylesheet">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/select2/dist/css/select2.min.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/slick/slick/slick.css') }}">
+<link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/slick/slick/slick-theme.css') }}">
+
 
 <!-- CSS Front Template -->
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/css/theme.min.css') }}">
