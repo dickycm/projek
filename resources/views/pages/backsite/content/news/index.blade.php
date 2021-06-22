@@ -4,6 +4,7 @@
 @section('title', ' News')
 
 @section('content')
+    <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -22,19 +23,11 @@
                         </nav>
 
                         <h3 class="page-title">Article</h3>
-
-                        {{-- Button Tambah --}}
-                        <p>
-                            <button class="btn btn-primary float-right" style="position: relative; margin-right: 50px;"
-                                type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false"
-                                aria-controls="collapseExample">
-                                Tambah
-                            </button>
-                        </p>
                     </div>
                 </div>
 
                 <hr class="mb-5">
+
                 {{-- Content --}}
                 <div class="container">
                     <div class="col-lg-12 col-md-12">
@@ -48,49 +41,6 @@
                                 </ul>
                             </div>
                         @endif
-
-                        {{-- Form --}}
-                        <div class="col-md-12 col-12">
-                            <div class="collapse" id="collapseExample">
-                                <div class="card card-body">
-                                    <!-- general form elements -->
-                                    <div class="card card-success">
-                                        <div class="card-header">
-                                            <h3 class="card-title">Form Article</h3>
-                                        </div>
-                                        <!-- /.card-header -->
-                                        <!-- form start -->
-                                        <form action="{{ route('backsite.berita.store') }}" method="POST" id="form">
-                                            <input type="hidden" name="id" id="id" value="">
-                                            @csrf
-                                            <div class="card-body">
-                                                <div class="form-group">
-                                                    <label for="title">Title</label>
-                                                    <input id="title" class="form-control" type="text" name="title">
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="paragraf">Paragraf</label>
-                                                    <textarea id="paragraf" class="form-control ckeditor" name="paragraf"
-                                                        rows="3"></textarea>
-                                                </div>
-                                            </div>
-                                            <!-- /.card-body -->
-
-                                            <div class="card-footer">
-                                                <button type="submit" class="btn btn-secondary">Draf</button>
-                                                <button type="reset" class="btn btn-danger float-right">Reset</button>
-                                                <button type="submit" class="btn btn-success float-right mr-1">
-                                                    <i class="fas fa-save"></i>
-                                                    Save
-                                                </button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <!-- /.card -->
-                                </div>
-                            </div>
-                        </div>
-                        {{-- End Form --}}
                         <div class="row">
                             <div class="col-md-12 col-lg-12">
                                 <div class="card card-success shadow">
@@ -103,168 +53,30 @@
                                                     <h3 class="card-header-title">List Article</h3>
                                                 </div>
                                             </div>
-
-                                            <div class="col-md-auto">
-                                                {{-- search --}}
-                                                <div class="row align-items-center">
-                                                    <div class="col">
-                                                        <form>
-                                                            <!-- Search -->
-                                                            <div class="input-group input-group-merge input-group-flush">
-                                                                <div class="input-group-prepend">
-                                                                    <div class="input-group-text">
-                                                                        <i class="tio-search"></i>
-                                                                    </div>
-                                                                </div>
-                                                                <input id="tableHomeSearch" type="search"
-                                                                    class="form-control" placeholder="Search data"
-                                                                    aria-label="Search data">
-                                                            </div>
-                                                            <!-- End Search -->
-                                                        </form>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </div>
                                     </div>
                                     {{-- End Header table --}}
 
                                     {{-- Table --}}
                                     <div class="card-body">
+                                        <button type="button" class="btn btn-sm btn-primary float-right mb-3"
+                                            data-toggle="modal" data-target="#modal-lg" id="btn-tambah">
+                                            Tambah Data
+                                        </button>
+
                                         <div class="table-responsive">
-                                            <table
-                                                class="table table-bordered table-striped table-thead-bordered table-nowrap table-align-middle card-table"
-                                                id="tableHome" width="100%" data-hs-datatables-options='{
-                                                                    "columnDefs": [{
-                                                                        "targets": [1],
-                                                                        "orderable": true
-                                                                        }],
-                                                                    "order": [[ 9, "desc" ]],
-                                                                    "info": {
-                                                                        "totalQty": "#datatableEntriesInfoTotalQty"
-                                                                    },
-                                                                    "entries": "#datatableEntries",
-                                                                    "orderCellsTop": true,
-                                                                    "search": "#tableHomeSearch",
-                                                                    "isResponsive": false,
-                                                                    "isShowPaging": false,
-                                                                    "paging": true,
-                                                                    "pagination": "tableHomePagination",
-                                                                    "pageLength": 5
-                                                                }'>
+                                            <table class="table table-striped bordered " id="datatable" width="100%"
+                                                width="100%">
                                                 <thead>
                                                     <tr>
-                                                        <th>Photo</th>
+                                                        <th>Image</th>
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
+                                                        <th>Tayang</th>
+                                                        <th>Komentar</th>
                                                         <th>Actions</th>
                                                     </tr>
-
-                                                    {{-- search --}}
-                                                    <tr>
-                                                        <th>
-                                                            <input type="text" id="column1_search"
-                                                                class="form-control form-control-sm"
-                                                                placeholder="Search data">
-                                                        </th>
-                                                        <th>
-                                                            <input type="text" id="column2_search"
-                                                                class="form-control form-control-sm"
-                                                                placeholder="Search data">
-                                                        </th>
-                                                        <th>
-                                                            <input type="text" id="column3_search"
-                                                                class="form-control form-control-sm"
-                                                                placeholder="Search data">
-                                                        </th>
-                                                    </tr>
                                                 </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>
-                                                            <img width="100px"
-                                                                src="{{ asset('/back-design/assets/img/client/user-profile.svg') }}"
-                                                                alt="">
-                                                        </td>
-                                                        <td>News</td>
-                                                        <td>News content</td>
-                                                        <td>
-                                                            <div class="dropdown">
-                                                                <a class="btn btn-primary btn-sm dropdown-toggle" href="#"
-                                                                    role="button" id="dropdownMenuLink"
-                                                                    data-toggle="dropdown" aria-haspopup="true"
-                                                                    aria-expanded="false">
-                                                                    Action
-                                                                </a>
-
-                                                                <div class="dropdown-menu"
-                                                                    aria-labelledby="dropdownMenuLink">
-                                                                    <a class="dropdown-item" href="#"
-                                                                        class="btn btn-sm btn-primary mb-2 float-right"
-                                                                        data-toggle="modal" data-target="#modal-lg"
-                                                                        id="btn-edit">Edit</a>
-                                                                    <a class="dropdown-item" href="#">Delete</a>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <img width="100px"
-                                                                src="{{ asset('/back-design/assets/img/client/user-profile.svg') }}"
-                                                                alt="">
-                                                        </td>
-                                                        <td>Berita</td>
-                                                        <td>News content</td>
-                                                        <td>
-                                                            <div class="dropdown">
-                                                                <a class="btn btn-primary btn-sm dropdown-toggle" href="#"
-                                                                    role="button" id="dropdownMenuLink"
-                                                                    data-toggle="dropdown" aria-haspopup="true"
-                                                                    aria-expanded="false">
-                                                                    Action
-                                                                </a>
-
-                                                                <div class="dropdown-menu"
-                                                                    aria-labelledby="dropdownMenuLink">
-                                                                    <a class="dropdown-item" href="#"
-                                                                        class="btn btn-sm btn-primary mb-2 float-right"
-                                                                        data-toggle="modal" data-target="#modal-lg"
-                                                                        id="btn-edit">Edit</a>
-                                                                    <a class="dropdown-item" href="#">Delete</a>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>
-                                                            <img width="100px"
-                                                                src="{{ asset('/back-design/assets/img/client/user-profile.svg') }}"
-                                                                alt="">
-                                                        </td>
-                                                        <td>News</td>
-                                                        <td>News content</td>
-                                                        <td>
-                                                            <div class="dropdown">
-                                                                <a class="btn btn-primary btn-sm dropdown-toggle" href="#"
-                                                                    role="button" id="dropdownMenuLink"
-                                                                    data-toggle="dropdown" aria-haspopup="true"
-                                                                    aria-expanded="false">
-                                                                    Action
-                                                                </a>
-
-                                                                <div class="dropdown-menu"
-                                                                    aria-labelledby="dropdownMenuLink">
-                                                                    <a class="dropdown-item" href="#"
-                                                                        class="btn btn-sm btn-primary mb-2 float-right"
-                                                                        data-toggle="modal" data-target="#modal-lg"
-                                                                        id="btn-edit">Edit</a>
-                                                                    <a class="dropdown-item" href="#">Delete</a>
-                                                                </div>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </tbody>
                                             </table>
                                         </div>
                                     </div>
@@ -273,6 +85,87 @@
                         </div>
                     </div>
                 </div>
+
+                {{-- Modal --}}
+                <div class="modal fade" id="modal-lg">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Tambah/Edit</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <!-- general form elements -->
+                                <div class="card card-success">
+                                    <div class="card-header">
+                                        <h3 class="card-title">Form Article</h3>
+                                    </div>
+                                    <!-- /.card-header -->
+                                    <!-- form start -->
+                                    <form action="{{ route('backsite.berita.store') }}" method="POST" id="form"
+                                        enctype="multipart/form-data">
+                                        <input type="hidden" name="id" id="id" value="">
+                                        @csrf
+                                        <div class="card-body">
+                                            <div class="form-group">
+                                                <label for="title">Title</label>
+                                                <input id="title" class="form-control" type="text" name="title"
+                                                    autocomplete="off">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="paragraf">Paragraf</label>
+                                                <textarea id="paragraf" class="form-control ckeditor" name="paragraf"
+                                                    rows="3"></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="jadwal_tayang">Jadwal Tayang</label>
+                                                <input id="jadwal_tayang" class="form-control" type="date"
+                                                    name="jadwal_tayang" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="status_kontent">Status Artikel</label>
+                                                <select id="status_kontent" class="form-control" name="status_kontent">
+                                                    <option value="" selected disabled>Pilih Status</option>
+                                                    <option value="0">Draf</option>
+                                                    <option value="1">Menunggu</option>
+                                                    <option value="2">tayang</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="status_blast">Teruskan Berita</label>
+                                                <select id="status_blast" class="form-control" name="status_blast">
+                                                    <option value="" selected disabled>Pilih</option>
+                                                    <option value="0">Ya Semua</option>
+                                                    <option value="1">Tidak Semua</option>
+                                                    <option value="2">Sebagian</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <!-- /.card-body -->
+
+                                        <div class="card-footer">
+                                            <button type="reset" class="btn btn-danger float-right">Reset</button>
+                                            <button type="submit" class="btn btn-success float-right mr-1">
+                                                <i class="fas fa-save"></i>
+                                                Save
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <!-- /.card -->
+                            </div>
+                            <div class="modal-footer justify-content-between">
+                                <button type="button" class="btn btn-default" data-dismiss="modal"
+                                    id="btn-tutup">Close</button>
+                            </div>
+                        </div>
+                        <!-- /.modal-content -->
+                    </div>
+                    <!-- /.modal-dialog -->
+                </div>
+                <!-- /.modal -->
                 {{-- End Content --}}
 
             </div>
@@ -280,36 +173,215 @@
         </div>
     </main>
     <!-- ========== END MAIN CONTENT ========== -->
+
+    <script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
+    <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 @endsection
 @push('after-script')
-    <script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
     <script type="text/javascript">
         $(document).ready(function() {
-            $('.ckeditor').ckeditor();
 
-            // initialization of datatables
-            var datatable = $.HSCore.components.HSDatatables.init($('#tableHome'));
+            $('#btn-tambah').click(function(e) {
+                e.preventDefault()
+                $('#form')[0].reset()
+                $('#paragraf').val('')
+            })
 
-            $('#column1_search').on('keyup', function() {
-                datatable
-                    .columns(0)
-                    .search(this.value)
-                    .draw();
+            CKEDITOR.replace('paragraf', {
+                filebrowserUploadUrl: "{{ route('backsite.ckeditor.upload', ['_token' => csrf_token()]) }}",
+                filebrowserUploadMethod: 'form'
             });
 
-            $('#column2_search').on('keyup', function() {
-                datatable
-                    .columns(1)
-                    .search(this.value)
-                    .draw();
-            });
-
-            $('#column3_search').on('keyup', function() {
-                datatable
-                    .columns(2)
-                    .search(this.value)
-                    .draw();
-            });
+            //datatable
+            $('#datatable').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ route('backsite.berita.index') }}"
+                },
+                columns: [{
+                        data: 'gambar',
+                        name: 'gambar'
+                    },
+                    {
+                        data: 'judul',
+                        name: 'judul'
+                    },
+                    {
+                        data: 'deskripsi',
+                        name: 'deskripsi'
+                    },
+                    {
+                        data: 'tayang',
+                        name: 'tayang'
+                    },
+                    {
+                        data: 'moderator',
+                        name: 'moderator'
+                    },
+                    {
+                        data: 'aksi',
+                        name: 'aksi',
+                        orderable: false,
+                    },
+                ]
+            })
         });
+
+        //Store
+        $(document).on('submit', 'form', function(event) {
+            event.preventDefault();
+            $.ajax({
+                url: $(this).attr('action'),
+                type: $(this).attr('method'),
+                typeData: "JSON",
+                data: new FormData(this),
+                processData: false,
+                contentType: false,
+                success: function(res) {
+                    console.log(res)
+                    $('#form')[0].reset()
+                    $('#btn-tutup').click()
+                    $('#form')[0].reset()
+                    $('#datatable').DataTable().ajax.reload()
+                    Swal.fire({
+                        icon: 'success',
+                        title: res.message,
+                        showConfirmButton: false,
+                        timer: 1500
+                    })
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
+        })
+
+        //Edit
+        $(document).on('click', '.edit', function() {
+            $('#modal-lg').modal()
+            $('#form').attr('action', "{{ route('backsite.berita.update') }}")
+            let id = $(this).attr('id')
+            $.ajax({
+                url: "{{ route('backsite.berita.edit') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    $('#id').val(res.id)
+                    $('#title').val(res.judul)
+                    $('#paragraf').val(res.deskripsi)
+                    $('#jadwal_tayang').val(res.jadwal_tayang)
+                    $('#status_kontent').val(res.status_konten)
+                    $('#status_blast').val(res.blast)
+                    $('#btn-tutup').click()
+                    $('#datatable').DataTable().ajax.reload()
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
+        })
+
+        //Button Tayang
+        $(document).on('click', '.tayang', function() {
+            let id = $(this).attr('id')
+            $.ajax({
+                url: "{{ route('backsite.berita.tayang') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    // $('#datatable').DataTable().ajax.reload()
+                    $('.tayang').text('Off').attr('class', 'off btn btn-sm btn-danger')
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
+        })
+
+        $(document).on('click', '.off', function() {
+            let id = $(this).attr('id')
+            $.ajax({
+                url: "{{ route('backsite.berita.tayang') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    // $('#datatable').DataTable().ajax.reload()
+                    $('.off').text('On').attr('class', 'tayang btn btn-sm btn-primary')
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
+        })
+
+
+        //Hapus
+        $(document).on('click', '.hapus', function() {
+            Swal.fire({
+                title: 'Apakah Anda Yakin?',
+                text: "Data Akan Dihapus Permanen!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    let id = $(this).attr('id')
+                    $.ajax({
+                        url: "{{ route('backsite.berita.destroy') }}",
+                        type: 'POST',
+                        data: {
+                            id: id,
+                            _token: "{{ csrf_token() }}"
+                        },
+                        success: function(res) {
+                            console.log(res);
+                            $('#datatable').DataTable().ajax.reload()
+                        },
+                        error: function(xhr) {
+                            console.log(xhr);
+
+                        }
+                    })
+                    Swal.fire(
+                        'Deleted!',
+                        'Your data has been deleted.',
+                        'success'
+                    )
+                }
+            })
+
+        })
     </script>
 @endpush

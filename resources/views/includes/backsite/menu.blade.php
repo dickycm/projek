@@ -235,8 +235,8 @@
                     </li>
                     {{-- End Score --}}
 
-                       <!-- Content -->
-                       <li class="hs-has-sub-menu navbar-nav-item">
+                    <!-- Content -->
+                    <li class="hs-has-sub-menu navbar-nav-item">
                         <a id="documentationSetting"
                             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') || request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}"
                             href="javascript:;" aria-haspopup="true" aria-expanded="false"
@@ -248,7 +248,7 @@
                         <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
                             aria-labelledby="documentationSetting" style="min-width: 16rem;">
                             <li>
-                                <a href="{{ route('backsite.berita.index') }}" class="dropdown-item">Berita</a>
+                                <a href="{{ route('backsite.berita.index') }}" class="dropdown-item ">Berita</a>
                             </li>
                             <li>
                                 <a href="{{ route('backsite.galery.index') }}" class="dropdown-item">Galery</a>
