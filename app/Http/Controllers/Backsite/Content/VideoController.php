@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Backsite\Content;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\Content\Video;
+use App\Models\Content\KontenVideo;
 
 use Validator;
 use Auth;
@@ -21,7 +21,7 @@ class VideoController extends Controller
      */
     public function index()
     {
-        $videos = Video::all();
+        $videos = KontenVideo::all();
         return view('pages.backsite.content.video.index', compact('videos'));
     }
 
@@ -51,7 +51,7 @@ class VideoController extends Controller
             'deskripsi' => 'required'
         ]);
 
-        $video = new Video;
+        $video = new KontenVideo;
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
 
@@ -73,6 +73,7 @@ class VideoController extends Controller
         $video->status_konten = 0;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
+        $video->slug = 0;
         $video->save();
         // dd($video); die();
         return back()->with('message', 'Video Berhasil Disimpan');
@@ -99,7 +100,7 @@ class VideoController extends Controller
      */
     public function edit(Request $request)
     {
-        $videos = Video::find($request->id);
+        $videos = KontenVideo::find($request->id);
         return response()->json($videos);
     }
 
@@ -116,11 +117,16 @@ class VideoController extends Controller
         $judul = $request->input('edit_judul');
         $deskripsi = $request->input('edit_keterangan');
 
-        $videos = Video::find($editid);
+        $videos = KontenVideo::find($editid);
         $videos->judul = $judul;
         $videos->deskripsi = $deskripsi;
         $videos->save();
-        return redirect()->route('backsite.video.index')->with('message', 'Data Berhasil Dihapus');
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Data Berhasil Diubah'
+        ], 200);
+
 
 
     }
@@ -133,12 +139,12 @@ class VideoController extends Controller
      */
     public function destroy($id)
     {
-        $videos = Video::find($id);
+        $videos = KontenVideo::find($id);
         // dd($videos);
         // die();
 
-        \File::delete('storage/thumbnail/' . $videos->cover);
-        \File::delete('storage/video/' . $videos->video);
+        \File::delete('storage/app/public/thumbnail/' . $videos->cover);
+        \File::delete('storage/app/public/video/' . $videos->video);
 
         $videos->delete();
         return redirect()->route('backsite.video.index')->with('message', 'Data Berhasil Dihapus');

@@ -9,7 +9,7 @@ class Video extends Model
 {
     // use SoftDeletes;
 
-    public $table = 'konten_video';
+    public $table = 'video';
     public $timestamps = false;
     protected $dates = [
         'dibuat_tgl',
@@ -17,7 +17,7 @@ class Video extends Model
     ];
 
     protected $fillable = [
-        // 'domain_id',
+        'domain_id',
         'judul',
         'video',
         'deskripsi',

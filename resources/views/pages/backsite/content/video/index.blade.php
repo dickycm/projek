@@ -100,7 +100,7 @@
                                 <th class="text-center">User Pembuat</th>
                                 <th class="text-center">Waktu Upload</th>
                                 <th class="text-center">Tayang</th>
-                                <!-- <th class="text-center">Moderator</th> -->
+                                <th class="text-center">Moderator</th>
                                 <th class="text-center">Status</th>
                                 <th>Action</th>
                             </tr>
@@ -111,20 +111,20 @@
                             @foreach($videos as $video )
                             <tr>
                                 <td>{{ $i++ }}</td>
-                                <td> <img src="{{ asset('/storage/thumbnail/' . $video->cover) }}" alt="" width="160" height="120"> </td>
+                                <td> <img src="{{ asset('storage/thumbnail/' . $video->cover) }}" alt="" width="160" height="120"> </td>
                                 <td>{{ $video->judul }}</td>
                                 <td>{{ $video->deskripsi }}</td>
                                 <td>{{ $video->dibuat_oleh }}</td>
                                 <td>{{ date('d-m-Y H:i:s', strtotime($video->dibuat_tgl)) }}</td>
                                 <td>{{ date('d-m-Y', strtotime($video->jadwal_tayang)) }}</td>
-                                <!-- <td>
+                                <td>
                                     <label class="switch"><input type="checkbox" id="togBtn">
                                         <div class="slider round">
                                             <span class="on">Moderator</span>
                                             <span class="off">Tidak</span>
                                         </div>
                                     </label>
-                                </td> -->
+                                </td>
                                 <td>Proses</td>
                                 <td class=" text-center">
                                     <form action="{{route('backsite.video.destroy', $video->id)}}" method="post">
@@ -133,7 +133,7 @@
                                         <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')">Delete</button>
                                     </form>
                                     <div class="box-header">
-                                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" id="button_modal-edit" data-target="#modal-edit" data-id="{{ $video->id }}" data-resource="video">
+                                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right button_modal-edit" data-id="{{ $video->id }}" data-resource="video">
                                             Edit
                                         </button>
                                     </div>
@@ -259,7 +259,9 @@
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
                         <div class="modal-body">
-                            <form id="form-edit" action="" enctype="multipart/form-data" accept-charset="utf-8">
+                            <form id="form-edit" enctype="multipart/form-data" accept-charset="utf-8">
+                                {{ method_field('PUT') }}
+                                @csrf
                                 <input type="hidden" name="edit_id" id="edit_id">
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="">Judul Video</label>
@@ -348,22 +350,8 @@
 
 <!-- edit data -->
 <script>
-    function toDatetimeLocal() {
-        const date = new Date(),
-            ten = (i) => ((i < 10 ? '0' : '') + i),
-            YYYY = date.getFullYear(),
-            MTH = ten(date.getMonth() + 1),
-            DAY = ten(date.getDate()),
-            HH = ten(date.getHours()),
-            MM = ten(date.getMinutes()),
-            SS = ten(date.getSeconds())
-        // MS = ten(date.getMilliseconds())
-
-        return `${YYYY}-${MTH}-${DAY} ${HH}:${MM}:${SS}`
-
-
-    }
-    $('body').on('click', '#button_modal-edit', function() {
+    const modalEdit = $('#modal-edit')
+    $('body').on('click', '.button_modal-edit', function() {
         var id = $(this).data('id');
         var resource = $(this).data("resource");
         $.ajax({
@@ -378,31 +366,35 @@
                 $('#edit_judul').val(data.judul);
                 // $('#edit_tayang').val(dateTime);
                 $('#edit_keterangan').val(data.deskripsi);
-
+                modalEdit.modal('show')
             }
         });
     });
 
-    $('body').on('click', '#edit_simpan', function() {
+    $('body').on('submit', '#form-edit', function(e) {
+        e.preventDefault()
 
-        let id = $('#edit_id').val();
-        var $data = {};
-        $data.id = $('#edit_id').val();
-        $data.judul = $('#edit_judul').val();
-        $data.deskripsi = $('#edit_keterangan');
-        alert('data anda');
-        $data._token = document.getElementsByName("_token")[0].value
+        let data = new FormData(this)
+
+        var id = $('#edit_id').val();
+
         $.ajax({
             url: '/backsite/video/' + id,
-            method: 'PUT',
-            data: $data,
+            // method: 'PUT',
+            type: 'POST',
+            processData: false,
+            contentType: false,
+            data: data,
             success: function(data) {
-                alert(data)
-                // alert('Your data updated');
-                // return data;
+                console.log(data)
+                if (data.status) {
+                    // alert('Your data updated');
+                    modalEdit.modal('hide');
+                }
             }
 
         });
+
     });
 </script>
 @endpush

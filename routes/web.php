@@ -158,8 +158,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // Video
         Route::resource('video', 'VideoController');
-        // Route::put('video/update', [VideoController::class, 'update'])->name('video.update');
-
+        
     });
 
 });
