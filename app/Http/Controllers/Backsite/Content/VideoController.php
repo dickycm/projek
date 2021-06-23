@@ -112,23 +112,16 @@ class VideoController extends Controller
      */
     public function update(Request $request)
     {
-        dd(Request::method());
-        die();
-        $id = Input::get('id');
-        $videos = Video::find($id);
-        $request->validate([
-            'judul' => 'required',
-            'description' => 'required',
-        ]);
+        $editid = $request->input('edit_id');
+        $judul = $request->input('edit_judul');
+        $deskripsi = $request->input('edit_keterangan');
 
-        $judul = $request->input('judul');
-        $deskripsi = $request->input('deskripsi');
-
+        $videos = Video::find($editid);
         $videos->judul = $judul;
         $videos->deskripsi = $deskripsi;
         $videos->save();
+        return redirect()->route('backsite.video.index')->with('message', 'Data Berhasil Dihapus');
 
-        return back()->with('message', 'Data Berhasil Diubah');
 
     }
 

@@ -259,9 +259,7 @@
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
                         <div class="modal-body">
-                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
                             <form id="form-edit" action="" enctype="multipart/form-data" accept-charset="utf-8">
-                                <input type="hidden" name="_method" value="PUT">
                                 <input type="hidden" name="edit_id" id="edit_id">
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="">Judul Video</label>
@@ -387,123 +385,19 @@
 
     $('body').on('click', '#edit_simpan', function() {
 
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-
-        var id = $('#edit_id').val();
-        var judul = $('#edit_judul').val();
-        var deskripsi = $('#edit_keterangan');
-        // console.log(judul)
-        // var resource = $(this).data("resource");
+        let id = $('#edit_id').val();
+        var $data = {};
+        $data.id = $('#edit_id').val();
+        $data.judul = $('#edit_judul').val();
+        $data.deskripsi = $('#edit_keterangan');
+        alert('data anda');
+        $data._token = document.getElementsByName("_token")[0].value
         $.ajax({
-            url: {
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                
-                {
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-               
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-                                                                                        }
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            }
-            // dataType: 'json',
-            type: 'PUT',
-            data: $(this).serialize(),
+            url: '/backsite/video/' + id,
+            method: 'PUT',
+            data: $data,
             success: function(data) {
-                console.log(data)
+                alert(data)
                 // alert('Your data updated');
                 // return data;
             }

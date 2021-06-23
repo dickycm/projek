@@ -157,8 +157,8 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::resource('galery', 'GaleryController');
 
         // Video
-        Route::resource('video', 'VideoController', ['only' => ['index', 'show', 'store', 'create', 'edit', 'destroy',]]);
-        Route::put('video/update', [VideoController::class, 'update'])->name('video.update');
+        Route::resource('video', 'VideoController');
+        // Route::put('video/update', [VideoController::class, 'update'])->name('video.update');
 
     });
 
