@@ -42,7 +42,7 @@
                         </div>
                         <div class="box-header">
                             <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
-                                <i class="fa fa-image"></i> Tambah Video
+                                <i class="fa fa-video"></i> Tambah Video
                             </button>
                         </div>
                         <div class="col-md-auto">
@@ -130,11 +130,11 @@
                                     <form action="{{route('backsite.video.destroy', $video->id)}}" method="post">
                                         {{ method_field('DELETE') }}
                                         @csrf
-                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')">Delete</button>
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')"><i class="fa fa-trash"></i> Delete</button>
                                     </form>
                                     <div class="box-header">
                                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right button_modal-edit" data-id="{{ $video->id }}" data-resource="video">
-                                            Edit
+                                            <i class="fa fa-edit"></i>Edit
                                         </button>
                                     </div>
                                 </td>

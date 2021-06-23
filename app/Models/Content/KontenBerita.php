@@ -10,6 +10,5 @@ class KontenBerita extends Model
     protected $guarded = [];
 
     CONST CREATED_AT = 'dibuat_tgl';
-    CONST UPDATED_AT = 'diubah_tgl';
-
+    CONST UPDATED_AT = 'dibuat_tgl';
 }

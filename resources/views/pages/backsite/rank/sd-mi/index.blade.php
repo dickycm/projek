@@ -11,7 +11,7 @@
         <div class="content container">
             {{-- Page --}}
             <div class="page-header">
-
+                
                 {{-- breadcump --}}
                 <div class="row align-items-end pt-lg-5 pt-xl-10">
                     <div class="col-sm mb-2 mb-sm-0">
@@ -41,7 +41,7 @@
                                         <h3 class="card-header-title">List Rank SD / MI</h3>
                                     </div>
                                 </div>
-
+                        
                                 <div class="col-md-auto">
                                     {{-- search --}}
                                     <div class="row align-items-center">
@@ -64,7 +64,7 @@
                             </div>
                         </div>
                         {{-- End Header table --}}
-
+                
                         {{-- Table --}}
                         <div class="table-responsive datatable-custom">
                             <table id="tableHome" class="table table-bordered table-striped table-thead-bordered table-nowrap table-align-middle card-table"
@@ -136,7 +136,7 @@
                                         </th>
                                     </tr>
                                 </thead>
-
+                        
                                 <tbody>
                                     @forelse($log_points as $key => $log_point)
                                         <tr>
@@ -158,7 +158,7 @@
                             </table>
                         </div>
                         {{-- End Table --}}
-
+                    
                         {{-- Footer table --}}
                         <div class="card-footer table-responsive">
                             <!-- Pagination -->
@@ -166,7 +166,7 @@
                                 <div class="col-sm mb-2 mb-sm-0">
                                     <div class="d-flex justify-content-center justify-content-sm-start align-items-center">
                                         <span class="mr-2">Showing:</span>
-
+                            
                                         <!-- Select -->
                                         <select id="datatableEntries" class="js-select2-custom"
                                                 data-hs-select2-options='{
@@ -183,14 +183,14 @@
                                         <option value="100">100</option>
                                         </select>
                                         <!-- End Select -->
-
+                            
                                         <span class="text-secondary mr-2">of</span>
-
+                            
                                         <!-- Pagination Quantity -->
                                         <span id="datatableEntriesInfoTotalQty"></span>
                                     </div>
                                 </div>
-
+                        
                                 <div class="col-sm-auto">
                                     <div class="d-flex justify-content-center justify-content-sm-end">
                                         <!-- Pagination -->
@@ -201,7 +201,7 @@
                             <!-- End Pagination -->
                         </div>
                         {{-- End Footer table --}}
-
+                        
                         {{-- pagination --}}
                         <div class="table-responsive">
                             <!-- Pagination -->
@@ -272,7 +272,7 @@
             </div>
             {{-- End Page --}}
         </div>
-
+        
     </main>
 
 @endsection
@@ -287,14 +287,14 @@
 
             // initialization of datatables
             var datatable = $.HSCore.components.HSDatatables.init($('#tableHome'));
-
+  
             $('#column1_search').on( 'keyup', function () {
                 datatable
                 .columns( 0 )
                 .search( this.value )
                 .draw();
             });
-
+  
             $('#column2_search').on( 'keyup', function () {
                 datatable
                 .columns( 1 )

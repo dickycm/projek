@@ -8,17 +8,17 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
+
 
 class BeritaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+
+    //Index + Datatable
     public function index(Request $request)
     {
-        $data = KontenBerita::all();
+        $domain = DB::table('m_domain')->get();
+        $data = KontenBerita::orderBy('id', 'desc')->get();
         if ($request->ajax()) {
             return datatables()->of($data)
                 ->addcolumn('gambar', function ($data) {
@@ -29,58 +29,60 @@ class BeritaController extends Controller
                     $str = substr($string, 0, 200) . '...';
                     return $str;
                 })->addcolumn('tayang', function ($data) {
-                    $button = '<button class="tayang btn btn-sm " id="' . $data->id . '" name="tayang" >On</button>';
+                    $tayang = $data->tayang == '1' ? 'checked' : '';
+                    $button = '
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="tayang custom-control-input" id="tayang-' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
+                        <label class="custom-control-label" for="tayang-' . $data->id . '" ></label>
+                    </div>';
                     return $button;
                 })
                 ->addcolumn('moderator', function ($data) {
-                    $button = '<button class="moderator btn btn-primary btn-sm" id="' . $data->id . '" name="moderator" >Moderator</button>';
+                    $moderator = $data->moderator == '1' ? 'checked' : '';
+                    $button = '
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="moderator custom-control-input" id="moderator' . $data->id . '" ' . $moderator . ' value="' . $data->id . '">
+                        <label class="custom-control-label" for="moderator' . $data->id . '"></label>
+                    </div>';
                     return $button;
                 })
                 ->addColumn('aksi', function ($data) {
-                    $button = '<div class="btn-group"><button class="edit btn btn-primary btn-sm mr-1" id="' . $data->id . '" name="edit" >Edit</button>';
-                    $button .= '<button class="hapus btn btn-danger btn-sm " id="' . $data->id . '" name="hapus">Hapus</button> </div>';
+                    $button = ' <div class="dropdown">
+                    <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                      <li>
+                      <button class="edit btn btn-sm mr-1" id="' . $data->id . '" name="edit" >Edit</button>
+                      </li>
+                      <li>
+                      <button class="hapus btn btn-sm " id="' . $data->id . '" name="hapus">Delete</button>
+                      </li>
+                    </ul>
+                </div>';
                     return $button;
                 })
                 ->rawColumns(['aksi', 'tayang', 'moderator', 'gambar'])
                 ->make(true);
         }
 
-        return view('pages/backsite/content.news.index', compact('data'));
+        return view('pages/backsite/content.news.index', compact('data', 'domain'));
     }
 
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+    //Store
     public function store(Request $request)
     {
         $rules = [
             'title' => 'required|string',
-            'paragraf' => 'required',
+            'deskripsi' => 'required',
             'jadwal_tayang' => 'required',
             'status_kontent' => 'required',
-            'status_blast' => 'required',
         ];
 
         $message = [
             'title.required' => 'Kolom judul tidak boleh kosong!',
-            'paragraf.required' => 'Kolom paragraf tidak boleh kosong!',
+            'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
             'jadwal_tayang.required' => 'Kolom jadwal tidak boleh kosong!',
             'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
-            'status_blast.required' => 'Kolom teruskan berita tidak boleh kosong!',
         ];
 
         $validasi = Validator::make($request->all(), $rules, $message);
@@ -91,7 +93,7 @@ class BeritaController extends Controller
         $data = new kontenBerita;
         //$data->foto = $request->foto;
         $data->judul = $request->title;
-        $data->deskripsi = $request->paragraf;
+        $data->deskripsi = $request->deskripsi;
         $data->tayang = 1;
         $data->moderator = 0;
         $data->slug = Str::slug($request->title);
@@ -99,7 +101,6 @@ class BeritaController extends Controller
         $data->dibuat_tgl = date('Y-m-d H:i:s');
         $data->jadwal_tayang = $request->jadwal_tayang;
         $data->status_konten = $request->status_kontent;
-        $data->blast = $request->status_blast;
         $data->save();
 
         if ($data) {
@@ -131,58 +132,30 @@ class BeritaController extends Controller
         }
     }
 
-    //Change status tayang
-    public function tayang(Request $request)
-    {
-        $data = KontenBerita::find($request->id);
-        if ($data->tayang == 0) {
-            $data->tayang = 1;
 
-            $data->update();
-        } elseif ($data->tayang == 1) {
-            $data->tayang = 0;
-
-            $data->update();
-        }
-
-        return response()->json(['success' => 'Status change successfully.']);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    //Get data edit
     public function edit(Request $request)
     {
         $data = KontenBerita::find($request->id);
         return response()->json($data);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
+    //Update
     public function update(Request $request)
     {
         $rules = [
             'title' => 'required|string',
-            'paragraf' => 'required',
+            'deskripsi' => 'required',
             'jadwal_tayang' => 'required',
             'status_kontent' => 'required',
-            'status_blast' => 'required',
         ];
 
         $message = [
             'title.required' => 'Kolom judul tidak boleh kosong!',
-            'paragraf.required' => 'Kolom paragraf tidak boleh kosong!',
+            'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
             'jadwal_tayang.required' => 'Kolom jadwal tidak boleh kosong!',
             'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
-            'status_blast.required' => 'Kolom teruskan berita tidak boleh kosong!',
         ];
 
         $validasi = Validator::make($request->all(), $rules, $message);
@@ -193,7 +166,7 @@ class BeritaController extends Controller
         $data = KontenBerita::find($request->id);
         //$data->foto = $request->foto;
         $data->judul = $request->title;
-        $data->deskripsi = $request->paragraf;
+        $data->deskripsi = $request->deskripsi;
         $data->tayang = 1;
         $data->moderator = 0;
         $data->slug = Str::slug($request->title);
@@ -201,31 +174,60 @@ class BeritaController extends Controller
         $data->dibuat_tgl = date('Y-m-d H:i:s');
         $data->jadwal_tayang = $request->jadwal_tayang;
         $data->status_konten = $request->status_kontent;
-        $data->blast = $request->blast;
         $data->update();
 
         if ($data) {
-            return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
+            return response()->json(['message' => 'Data Berhasil Diupdate'], 200);
         } else {
-            return response()->json(['message' => 'Data Gagal Disimpan'], 422);
+            return response()->json(['message' => 'Data Gagal Diupdate'], 422);
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
+    //Delete
     public function destroy(Request $request)
     {
         $data = KontenBerita::find($request->id);
-        $data->delete($data);
-
         if ($data) {
-            return response()->json(['message' => 'Data Berhasil Dihapus']);
+            $data->delete();
+
+            return response()->json(['message' => 'Data berhasil dihapus!'], 202);
         } else {
-            return response()->json(['message' => 'Data Gagal Dihapus']);
+            return response()->json(['message' => 'Data gagal dihapus!'], 422);
         }
+    }
+
+    //Change status moderator
+    public function moderator(Request $request)
+    {
+        $data = KontenBerita::find($request->id);
+        if ($data->moderator == 0) {
+            $data->moderator = 1;
+
+            $data->save();
+        } else {
+            $data->moderator = 0;
+
+            $data->save();
+        }
+
+        return response()->json(['success' => 'Status berhasil diubah'], 200);
+    }
+
+    //Change status tayang
+    public function tayang(Request $request)
+    {
+        $data = KontenBerita::find($request->id);
+        if ($data->tayang == 0) {
+            $data->tayang = 1;
+
+            $data->save();
+        } else {
+            $data->tayang = 0;
+
+            $data->save();
+        }
+
+        return response()->json(['success' => 'Status berhasil diubah'], 200);
     }
 }

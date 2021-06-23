@@ -28,6 +28,9 @@
 <script src="{{ asset('/back-design/assets/formatter/dist/jquery.formatter.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/formatter/dist/formatter.min.js') }}"></script>
 
+{{-- datetimepicker --}}
+<script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}"></script>
+
 {{-- ordering datatable --}}
 <script>
     $(function() {
@@ -58,7 +61,17 @@
     });
 </script>
 
+
 <!-- IE Support -->
 <script>
-    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write('<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
+    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write(
+        '<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
 </script>
+
+{{-- Ck Editor --}}
+<script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>
+{{-- Sweetalert cdn --}}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{{-- <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script> --}}
+{{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
