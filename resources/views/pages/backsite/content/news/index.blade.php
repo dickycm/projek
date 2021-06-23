@@ -4,7 +4,10 @@
 @section('title', ' News')
 
 @section('content')
+
     <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -115,8 +118,8 @@
                                                     autocomplete="off">
                                             </div>
                                             <div class="form-group">
-                                                <label for="paragraf">Paragraf</label>
-                                                <textarea id="paragraf" class="form-control ckeditor" name="paragraf"
+                                                <label for="deskripsi">Paragraf</label>
+                                                <textarea id="deskripsi" class="form-control ckeditor" name="deskripsi"
                                                     rows="3"></textarea>
                                             </div>
                                             <div class="form-group">
@@ -125,22 +128,31 @@
                                                     name="jadwal_tayang" value="">
                                             </div>
                                             <div class="form-group">
-                                                <label for="status_kontent">Status Artikel</label>
-                                                <select id="status_kontent" class="form-control" name="status_kontent">
-                                                    <option value="" selected disabled>Pilih Status</option>
-                                                    <option value="0">Draf</option>
-                                                    <option value="1">Menunggu</option>
-                                                    <option value="2">tayang</option>
+                                                <label for="domain">Domain</label>
+                                                <select id="domain" class="js-example-basic-multiple form-control"
+                                                    name="domain[]" multiple="multiple">
+                                                    @foreach ($domain as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->domain }}</option>
+                                                    @endforeach
+
                                                 </select>
                                             </div>
-                                            <div class="form-group">
-                                                <label for="status_blast">Teruskan Berita</label>
-                                                <select id="status_blast" class="form-control" name="status_blast">
-                                                    <option value="" selected disabled>Pilih</option>
-                                                    <option value="0">Ya Semua</option>
-                                                    <option value="1">Tidak Semua</option>
-                                                    <option value="2">Sebagian</option>
-                                                </select>
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="form-group">
+                                                        <label for="status_kontent">Status Artikel</label>
+                                                        <select id="status_kontent" class="form-control"
+                                                            name="status_kontent">
+                                                            <option value="" selected disabled>Pilih Status</option>
+                                                            <option value="0">Draf</option>
+                                                            <option value="1">Menunggu</option>
+                                                            <option value="2">tayang</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col">
+
+                                                </div>
                                             </div>
                                         </div>
                                         <!-- /.card-body -->
@@ -148,8 +160,7 @@
                                         <div class="card-footer">
                                             <button type="reset" class="btn btn-danger float-right">Reset</button>
                                             <button type="submit" class="btn btn-success float-right mr-1">
-                                                <i class="fas fa-save"></i>
-                                                Save
+                                                <i class="tio-save"></i> Save
                                             </button>
                                         </div>
                                     </form>
@@ -174,21 +185,33 @@
     </main>
     <!-- ========== END MAIN CONTENT ========== -->
 
-    <script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
-    <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 @endsection
 @push('after-script')
+    <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="
+        crossorigin="anonymous"></script> ___scripts_1___
+    <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
     <script type="text/javascript">
         $(document).ready(function() {
 
+            //reset form
             $('#btn-tambah').click(function(e) {
                 e.preventDefault()
                 $('#form')[0].reset()
-                $('#paragraf').val('')
+                $('#deskripsi').val('')
             })
 
-            CKEDITOR.replace('paragraf', {
+            //select2
+            $('.js-example-basic-multiple').select2({
+                placeholder: "Select a state",
+                allowClear: true,
+                width: 'element'
+            });
+
+            //ck editor upload
+            CKEDITOR.replace('deskripsi', {
                 filebrowserUploadUrl: "{{ route('backsite.ckeditor.upload', ['_token' => csrf_token()]) }}",
                 filebrowserUploadMethod: 'form'
             });
@@ -278,61 +301,12 @@
                     console.log(res);
                     $('#id').val(res.id)
                     $('#title').val(res.judul)
-                    $('#paragraf').val(res.deskripsi)
+                    $('#deskripsi').val(res.deskripsi)
                     $('#jadwal_tayang').val(res.jadwal_tayang)
                     $('#status_kontent').val(res.status_konten)
                     $('#status_blast').val(res.blast)
                     $('#btn-tutup').click()
                     $('#datatable').DataTable().ajax.reload()
-                },
-                error: function(xhr) {
-                    console.log(xhr);
-                    Swal.fire({
-                        icon: 'error',
-                        title: xhr.responseJSON.message,
-                    })
-                }
-            })
-        })
-
-        //Button Tayang
-        $(document).on('click', '.tayang', function() {
-            let id = $(this).attr('id')
-            $.ajax({
-                url: "{{ route('backsite.berita.tayang') }}",
-                type: 'POST',
-                data: {
-                    id: id,
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(res) {
-                    console.log(res);
-                    // $('#datatable').DataTable().ajax.reload()
-                    $('.tayang').text('Off').attr('class', 'off btn btn-sm btn-danger')
-                },
-                error: function(xhr) {
-                    console.log(xhr);
-                    Swal.fire({
-                        icon: 'error',
-                        title: xhr.responseJSON.message,
-                    })
-                }
-            })
-        })
-
-        $(document).on('click', '.off', function() {
-            let id = $(this).attr('id')
-            $.ajax({
-                url: "{{ route('backsite.berita.tayang') }}",
-                type: 'POST',
-                data: {
-                    id: id,
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(res) {
-                    console.log(res);
-                    // $('#datatable').DataTable().ajax.reload()
-                    $('.off').text('On').attr('class', 'tayang btn btn-sm btn-primary')
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -382,6 +356,66 @@
                 }
             })
 
+        })
+
+
+        //Button Tayang
+        $(document).on('change', '.tayang', function() {
+            let id = $(this).attr('value')
+            $.ajax({
+                url: "{{ route('backsite.berita.tayang') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    $('#datatable').DataTable().ajax.reload()
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Status berhasil diubah',
+                        showConfirmButton: false,
+                        timer: 1000
+                    })
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
+        })
+        //Button Moderator
+        $(document).on('change', '.moderator', function() {
+            let id = $(this).attr('value')
+            $.ajax({
+                url: "{{ route('backsite.berita.moderator') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    $('#datatable').DataTable().ajax.reload()
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Status berhasil diubah',
+                        showConfirmButton: false,
+                        timer: 1000
+                    })
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
         })
     </script>
 @endpush
