@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Backsite\Content\BeritaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,7 +25,7 @@ Route::group(['prefix' => 'backsite-filemanager', 'middleware' => ['auth']], fun
 Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
     // ---------------------------------------------------
-        # root backsite
+    # root backsite
     // ---------------------------------------------------
 
     // redirect / to /admin/dashboard
@@ -43,7 +44,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::resource('users', 'UsersController');
 
     // ---------------------------------------------------
-        # group in group
+    # group in group
     // ---------------------------------------------------
 
     Route::group(['namespace' => 'Profile'], function () {
@@ -54,7 +55,6 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::put('profiles/uploadPhotoProfile/{id}', 'ProfilesController@uploadPhotoProfile')->name('profiles.uploadPhotoProfile');
         Route::get('profiles/resetPhotoProfile/{id}', 'ProfilesController@resetPhotoProfile')->name('profiles.resetPhotoProfile');
         Route::resource('profiles', 'ProfilesController');
-
     });
 
     Route::group(['namespace' => 'Setting'], function () {
@@ -81,7 +81,6 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('generate/manual/dislike', 'GenerateManualsController@manual_dislike')->name('generate.manual.dislike');
 
         Route::resource('generate_manuals', 'GenerateManualsController');
-
     });
 
     Route::group(['namespace' => 'Report'], function () {
@@ -106,7 +105,6 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // school credential
         Route::resource('school_credentials', 'SchoolCredentialsController');
-
     });
 
     Route::group(['namespace' => 'Rank'], function () {
@@ -125,21 +123,20 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // global
         Route::resource('rank_globals', 'GlobalController');
-
     });
 
     Route::group(['namespace' => 'Content'], function () {
 
         // Berita
-        Route::post('upload_image','BeritaController@ckEditorUpload')->name('ckeditor.upload');
-        Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
-        Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
-        Route::post('berita/edit',[BeritaController::class,'edit'])->name('berita.edit');
-        Route::post('berita/update',[BeritaController::class,'update'])->name('berita.update');
-        Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
+        Route::post('upload_image', 'BeritaController@ckEditorUpload')->name('ckeditor.upload');
+        Route::get('berita/index', [BeritaController::class, 'index'])->name('berita.index');
+        Route::post('berita/store', [BeritaController::class, 'store'])->name('berita.store');
+        Route::post('berita/edit', [BeritaController::class, 'edit'])->name('berita.edit');
+        Route::post('berita/update', [BeritaController::class, 'update'])->name('berita.update');
+        Route::post('berita/destroy', [BeritaController::class, 'destroy'])->name('berita.destroy');
 
-        Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
-        Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
+        Route::post('berita/tayang', [BeritaController::class, 'tayang'])->name('berita.tayang');
+        Route::post('berita/moderator', [BeritaController::class, 'moderator'])->name('berita.moderator');
 
 
 
@@ -152,7 +149,5 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // Video
         Route::resource('video', 'VideoController');
-
     });
-
 });

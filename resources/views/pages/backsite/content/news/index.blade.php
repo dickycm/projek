@@ -104,15 +104,14 @@
                                             <div class="form-group">
                                                 <label for="jadwal_tayang">Jadwal Tayang</label>
                                                 <input id="jadwal_tayang" class="form-control" type="text"
-                                                    name="jadwal_tayang">
+                                                    name="jadwal_tayang" autocomplete="off">
                                             </div>
                                             <div class="row">
                                                 <div class="col">
                                                     <div class="form-group">
                                                         <label for="status_kontent">Status Article</label>
                                                         <select id="status_kontent" class="form-control"
-                                                            name="status_kontent">
-                                                            <option value="" selected disabled>Select Status</option>
+                                                            name="status_kontent" style="width: 50%">
                                                             <option value="0">Draf</option>
                                                             <option value="1">Menunggu</option>
                                                             <option value="2">tayang</option>
@@ -122,7 +121,7 @@
                                                 <div class="col">
                                                     <div class="form-group">
                                                         <label for="domain">Domain</label>
-                                                        <select id="domain" class="domain form-control" name="domain[]"
+                                                        <select id="domain" class="form-control" name="domain[]"
                                                             multiple="multiple" style="width: 75%">
                                                             @foreach ($domain as $item)
                                                                 <option value="{{ $item->id }}">{{ $item->domain }}
@@ -137,7 +136,6 @@
                                         <!-- /.card-body -->
 
                                         <div class="card-footer">
-                                            <button type="submit" class="btn btn-secondary">Draf</button>
                                             <button type="reset" class="btn btn-danger float-right">Reset</button>
                                             <button type="submit" class="btn btn-success float-right mr-1">
                                                 <i class="tio-save"></i> Save
@@ -166,18 +164,11 @@
     <script type="text/javascript">
         $(document).ready(function() {
 
-            //reset form
-            $('#btn-tambah').click(function(e) {
-                e.preventDefault()
-                $('#form')[0].reset()
-                $('#deskripsi').val('')
-            })
-
             //datetime picker
-            // $('#jadwal_tayang').datepicker();
+            $('#jadwal_tayang').datetimepicker();
 
             //select2
-            $('.domain').select2({
+            $('#domain').select2({
                 placeholder: "Select a domain",
                 allowClear: true,
                 // width: 'resolve',
@@ -245,7 +236,7 @@
                     console.log(res)
                     CKEDITOR.instances['deskripsi'].setData('');
                     $('#form')[0].reset()
-                    $('#btn-tutup').click()
+                    $('#btn-close').click()
                     $('#form')[0].reset()
                     $('#datatable').DataTable().ajax.reload()
                     Swal.fire({
@@ -281,9 +272,13 @@
                     console.log(res);
                     $('#id').val(res.id)
                     $('#title').val(res.judul)
-                    $('#jadwal_tayang').val(res.data.jadwal_tayang)
-                    $('#status_kontent').val(res.status_konten)
-                    CKEDITOR.instances['#deskripsi'].setData(res.deskripsi);
+                    $('#jadwal_tayang').val(res.jadwal_tayang)
+                    $("#status_kontent").select2("trigger", "select", {
+                        data: {
+                            id: res.status_konten
+                        }
+                    });
+                    CKEDITOR.instances['deskripsi'].setData(res.deskripsi);
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -396,4 +391,4 @@
             })
         })
     </script>
-@endsection
+@endpush

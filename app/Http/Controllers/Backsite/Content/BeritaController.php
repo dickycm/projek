@@ -3,20 +3,19 @@
 namespace App\Http\Controllers\Backsite\Content;
 
 use App\Http\Controllers\Controller;
+use App\Models\Content\KontenBerita;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
+
 class BeritaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function index()
+
+    //Index + Datatable
+    public function index(Request $request)
     {
         $domain = DB::table('m_domain')->get();
         $data = KontenBerita::orderBy('id', 'desc')->get();
@@ -47,10 +46,6 @@ class BeritaController extends Controller
                     </div>';
                     return $button;
                 })
-                // ->addcolumn('moderator', function ($data) {
-                //     $button = '<button class="moderator btn btn-primary btn-sm" id="' . $data->id . '" name="moderator" >Moderator</button>';
-                //     return $button;
-                // })
                 ->addColumn('aksi', function ($data) {
                     $button = ' <div class="dropdown">
                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
@@ -72,22 +67,8 @@ class BeritaController extends Controller
         return view('pages/backsite/content.news.index', compact('data', 'domain'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
+    //Store
     public function store(Request $request)
     {
         $rules = [
@@ -151,64 +132,17 @@ class BeritaController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
+
+    //Get data edit
+    public function edit(Request $request)
     {
         $data = KontenBerita::find($request->id);
-        if ($data->tayang == 0) {
-            $data->tayang = 1;
-
-            $data->save();
-        } else {
-            $data->tayang = 0;
-
-            $data->save();
-        }
-
-        return response()->json(['success' => 'Status berhasil diubah'], 200);
+        return response()->json($data);
     }
 
-    //Change status moderator
-    public function moderator(Request $request)
-    {
-        $data = KontenBerita::find($request->id);
-        if ($data->moderator == 0) {
-            $data->moderator = 1;
 
-            $data->save();
-        } else {
-            $data->moderator = 0;
-
-            $data->save();
-        }
-
-        return response()->json(['success' => 'Status berhasil diubah'], 200);
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
+    //Update
+    public function update(Request $request)
     {
         $rules = [
             'title' => 'required|string',
@@ -243,20 +177,57 @@ class BeritaController extends Controller
         $data->update();
 
         if ($data) {
-            return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
+            return response()->json(['message' => 'Data Berhasil Diupdate'], 200);
         } else {
-            return response()->json(['message' => 'Data Gagal Disimpan'], 422);
+            return response()->json(['message' => 'Data Gagal Diupdate'], 422);
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
+
+    //Delete
+    public function destroy(Request $request)
     {
-        //
+        $data = KontenBerita::find($request->id);
+        if ($data) {
+            $data->delete();
+
+            return response()->json(['message' => 'Data berhasil dihapus!'], 202);
+        } else {
+            return response()->json(['message' => 'Data gagal dihapus!'], 422);
+        }
+    }
+
+    //Change status moderator
+    public function moderator(Request $request)
+    {
+        $data = KontenBerita::find($request->id);
+        if ($data->moderator == 0) {
+            $data->moderator = 1;
+
+            $data->save();
+        } else {
+            $data->moderator = 0;
+
+            $data->save();
+        }
+
+        return response()->json(['success' => 'Status berhasil diubah'], 200);
+    }
+
+    //Change status tayang
+    public function tayang(Request $request)
+    {
+        $data = KontenBerita::find($request->id);
+        if ($data->tayang == 0) {
+            $data->tayang = 1;
+
+            $data->save();
+        } else {
+            $data->tayang = 0;
+
+            $data->save();
+        }
+
+        return response()->json(['success' => 'Status berhasil diubah'], 200);
     }
 }
