@@ -18,8 +18,7 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        $galery = Galery::paginate(10);
-        return view('pages.backsite.content.galery.index',compact('galery'));
+        return view('pages.backsite.content.galery.index');
     }
 
     /**
@@ -65,11 +64,12 @@ class GaleryController extends Controller
         $album->status_konten = 2;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = 1;
+        $album->slug = "slugs";
         $album->save();
 
         // simpan foto
-        $simpan_foto = [];
-        $simpan_foto['id_foreign_galeri_sekolah'] = $album->id;
+        // $simpan_foto = [];
+        // $simpan_foto['id_foreign_galeri_sekolah'] = $album->id;
         foreach ($request->foto as $key => $value) {
             if ($key == $request->cover) {
                 $cover = 1;
@@ -80,7 +80,7 @@ class GaleryController extends Controller
 
             $foto = new GaleryDetail;
             $foto->judul = $value['judul'];
-            $foto->galeri_album_id = $album->id;
+            $foto->konten_galeri_album_id = $album->id;
             $foto->deskripsi = $value['deskripsi'];
             $gambar = $value['file']->store('/galery', 'public');
             $foto->gambar = pathinfo($gambar)['basename'];
@@ -115,7 +115,12 @@ class GaleryController extends Controller
      */
     public function show($id)
     {
-        //
+        $galeri = Galery::where('id',$id)->get();
+        if ($galeri) {
+            return view('pages.backsite.content.galery_detail.index', compact('galeri'));
+        } else {
+            abort(404);
+        }
     }
 
     /**
@@ -126,7 +131,12 @@ class GaleryController extends Controller
      */
     public function edit($id)
     {
-        //
+        $galery = Galery::where('id', $id)->findOrFail($id);
+
+        return response()->json([
+            'status' => TRUE,
+            'data' => $galery
+        ], 200);
     }
 
     /**
@@ -138,7 +148,15 @@ class GaleryController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $galeri = Galery::where('id', $id)->findOrFail($id);
+        $galeri->judul = $request->judul;
+        $galeri->deskripsi = $request->deskripsi;
+        $galeri->save();
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Galeri berhasil diubah'
+        ], 200);
     }
 
     /**
@@ -149,13 +167,26 @@ class GaleryController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $album = Galery::where('id', $id)
+        ->findOrFail($id);
+
+        // return $album->galeri_detail()->get();
+        foreach ($album->galery_detail()->get() as $key => $value) {
+            \File::delete("storage/galeri/".$value['gambar']);
+        }   
+        $album->galery_detail()->delete();
+        $album->delete();
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Album berhasil dihapus'
+        ], 200);
     }
     public function data() 
     {
         $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl'])
         ->with(['galery_detail' => function($query) {
-            $query->select('id', 'galeri_album_id', 'gambar');
+            $query->select('id', 'konten_galeri_album_id', 'gambar');
         }])->orderBy('dibuat_tgl', 'desc')->get();
 
         return DataTables::of($galeri)->addIndexColumn()

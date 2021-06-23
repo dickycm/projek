@@ -31,6 +31,9 @@
 {{-- datetimepicker --}}
 <script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}"></script>
 
+{{-- sweet alert --}}
+<script src="{{ asset('/back-design/assets/vendor/sweetalert/sweetalert.min.js') }}"></script>
+
 {{-- ordering datatable --}}
 <script>
     $(function() {
@@ -59,8 +62,12 @@
             }
         }).init();
     });
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
 </script>
-
 
 <!-- IE Support -->
 <script>

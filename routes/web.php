@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Backsite\Content\BeritaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -131,13 +132,24 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::group(['namespace' => 'Content'], function () {
 
         // Berita
-        Route::resource('berita', 'BeritaController');
+        Route::post('upload_image','BeritaController@ckEditorUpload')->name('ckeditor.upload');
+        Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
+        Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
+        Route::post('berita/edit',[BeritaController::class,'edit'])->name('berita.edit');
+        Route::put('berita/update',[BeritaController::class,'update'])->name('berita.update');
+        Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
+
+        Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
+
+
 
         // Galery
         Route::get('galery/data', 'GaleryController@data')->name('galery.data');
+        Route::delete('backsite/galerydetail/{galerydetail', 'GaleryController@destroy');
         Route::resource('galery', 'GaleryController');
 
         // Galery Detail
+        Route::get('galerydetail/data/{id}', 'GaleryDetailController@data')->name('galerydetail.data');
         Route::resource('galerydetail', 'GaleryDetailController');
 
         // Video
