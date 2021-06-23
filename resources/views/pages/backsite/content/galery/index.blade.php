@@ -91,9 +91,17 @@
                                         <th>No</th>
                                         <th>Cover Album</th>
                                         <th>Nama Album</th>
+<<<<<<< HEAD
                                         <th>Waktu Buat</th>
                                         <th>Status</th>
                                         <th>Action</th>
+=======
+                                        <th>User Pembuat</th>
+                                        <th>Waktu Buat</th>
+                                        <th>Action</th>
+                                        <th>Jadwal Tayang</th>
+                                        <th>Status</th>
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
                                     </tr>
                                 </thead>
                         
@@ -102,23 +110,49 @@
                                             <td>1</td>
                                             <td>i.jpg</td>
                                             <td>Album 1</td>
+<<<<<<< HEAD
                                             <td>Rabu, 16 Desember 2020 09:10 WIB</td>
                                             <td>Sedang dikirim</td>
+=======
+                                            <td>User 1</td>
+                                            <td>Rabu, 16 Desember 2020 09:10 WIB</td>
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
                                             <td class="text-center">
                                                 <!-- Dropdown -->
                                                 <div class="dropdown">
                                                     <a class="btn btn-primary dropdown-toggle" href="#" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</a>
                                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+<<<<<<< HEAD
+=======
+                                                            <a class="dropdown-item" href="">
+                                                                Komentar
+                                                            </a>
+                                                            <a class="dropdown-item" href="">
+                                                                Trafik
+                                                            </a>
+                                                            <a class="dropdown-item" href="">
+                                                                Detail
+                                                            </a>
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
                                                             <a class="dropdown-item" href="" data-toggle="modal" data-target="#modal-tambah">
                                                                 Edit
                                                             </a>
                                                             <a class="dropdown-item" href="">
+<<<<<<< HEAD
                                                                 Kirim
+=======
+                                                                Hapus
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
                                                             </a>
                                                     </div>
                                                 </div>
                                                 <!-- End Dropdown -->
                                             </td>
+<<<<<<< HEAD
+=======
+                                            <td>Jumat, 18 Juni 2021 09:10 WIB</td>
+                                            <td>Sedang dikirim</td>
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
                                         </tr>
                                 </tbody>
                             </table>
@@ -234,8 +268,20 @@
                 </section>
         </div>
         {{--End content --}}
+<<<<<<< HEAD
 
     </main>
 
     
+=======
+    </main>
+@endsection
+@section('script')
+    <script>
+    
+    
+    
+    
+    </script>
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
 @endsection

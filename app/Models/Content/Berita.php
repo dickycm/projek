@@ -16,6 +16,9 @@ class Berita extends Model
         'diubah_tgl',
     ];
 
+    CONST CREATED_AT = 'dibuat_tgl';
+    CONST UPDATED_AT = 'diubah_tgl';
+
     protected $fillable = [
         'domain_id',
         'judul',

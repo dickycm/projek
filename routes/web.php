@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Backsite\Content\BeritaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,19 +44,27 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::resource('users', 'UsersController');
 
     // ---------------------------------------------------
-        # group in group
+    # group in group
     // ---------------------------------------------------
 
-    Route::group(['namespace' => 'Profile'], function () {
+    Route::group(
+        ['namespace' => 'Profile'],
+        function () {
 
-        // profile
-        Route::put('profiles/updateAccount/{id}', 'ProfilesController@updateAccount')->name('profiles.updateAccount');
-        Route::put('profiles/updateSecurity/{id}', 'ProfilesController@updateSecurity')->name('profiles.updateSecurity');
-        Route::put('profiles/uploadPhotoProfile/{id}', 'ProfilesController@uploadPhotoProfile')->name('profiles.uploadPhotoProfile');
-        Route::get('profiles/resetPhotoProfile/{id}', 'ProfilesController@resetPhotoProfile')->name('profiles.resetPhotoProfile');
-        Route::resource('profiles', 'ProfilesController');
-
-    });
+            // profile
+            Route::put(
+                'profiles/updateAccount/{id}',
+                'ProfilesController@updateAccount'
+            )->name('profiles.updateAccount');
+            Route::put(
+                'profiles/updateSecurity/{id}',
+                'ProfilesController@updateSecurity'
+            )->name('profiles.updateSecurity');
+            Route::put('profiles/uploadPhotoProfile/{id}', 'ProfilesController@uploadPhotoProfile')->name('profiles.uploadPhotoProfile');
+            Route::get('profiles/resetPhotoProfile/{id}', 'ProfilesController@resetPhotoProfile')->name('profiles.resetPhotoProfile');
+            Route::resource('profiles', 'ProfilesController');
+        }
+    );
 
     Route::group(['namespace' => 'Setting'], function () {
 
@@ -96,7 +105,10 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::resource('comment_analysis', 'CommentAnalysisController');
 
         // like analysis
-        Route::resource('like_analysis', 'LikeAnalysisController');
+        Route::resource(
+            'like_analysis',
+            'LikeAnalysisController'
+        );
 
         // dislike analysis
         Route::resource('dislike_analysis', 'DislikeAnalysisController');
@@ -125,19 +137,28 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // global
         Route::resource('rank_globals', 'GlobalController');
-
     });
 
     Route::group(['namespace' => 'Content'], function () {
 
         // Berita
-        Route::resource('berita', 'BeritaController');
+        Route::post('upload_image','BeritaController@ckEditorUpload')->name('ckeditor.upload');
+        Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
+        Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
+        Route::post('berita/edit',[BeritaController::class,'edit'])->name('berita.edit');
+        Route::put('berita/update',[BeritaController::class,'update'])->name('berita.update');
+        Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
+
+        Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
+
+
 
         // Galery
         Route::resource('galery', 'GaleryController');
 
         // Video
-        Route::resource('video', 'VideoController');
+        Route::resource('video', 'VideoController', ['only' => ['index', 'show', 'store', 'create', 'edit', 'destroy',]]);
+        Route::put('video/update', [VideoController::class, 'update'])->name('video.update');
 
     });
 

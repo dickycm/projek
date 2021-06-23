@@ -24,6 +24,11 @@
             </div>
 
             <hr class="mb-5">
+            @if(session()->has('message'))
+            <div class="alert alert-success">
+                {{ session()->get('message') }}
+            </div>
+            @endif
             {{-- Table --}}
             <div class="card">
                 {{-- Header table --}}
@@ -95,53 +100,54 @@
                                 <th class="text-center">User Pembuat</th>
                                 <th class="text-center">Waktu Upload</th>
                                 <th class="text-center">Tayang</th>
-                                <th class="text-center">Moderator</th>
+                                <!-- <th class="text-center">Moderator</th> -->
                                 <th class="text-center">Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
 
                         <tbody>
+                            <?php $i = 1; ?>
+                            @foreach($videos as $video )
                             <tr>
-                                <td>1</td>
-                                <td>i.jpg</td>
-                                <td>Video 1</td>
-                                <td>this video about what?</td>
-                                <td>sma@schoolmedia.id</td>
-                                <td>Rabu, 16 Desember 2020 10:00 WIB</td>
-                                <td>Kamis, 17 Desember 2020 10:00 WIB</td>
-                                <td>
+                                <td>{{ $i++ }}</td>
+                                <td> <img src="{{ asset('/storage/thumbnail/' . $video->cover) }}" alt="" width="160" height="120"> </td>
+                                <td>{{ $video->judul }}</td>
+                                <td>{{ $video->deskripsi }}</td>
+                                <td>{{ $video->dibuat_oleh }}</td>
+                                <td>{{ date('d-m-Y H:i:s', strtotime($video->dibuat_tgl)) }}</td>
+                                <td>{{ date('d-m-Y', strtotime($video->jadwal_tayang)) }}</td>
+                                <!-- <td>
                                     <label class="switch"><input type="checkbox" id="togBtn">
                                         <div class="slider round">
                                             <span class="on">Moderator</span>
                                             <span class="off">Tidak</span>
                                         </div>
                                     </label>
-                                </td>
+                                </td> -->
                                 <td>Proses</td>
                                 <td class=" text-center">
-                                    <!-- Dropdown -->
-                                    <div class="dropdown">
-                                        <a class="btn btn-primary dropdown-toggle" href="#" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Action</a>
-                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                                            <a class="dropdown-item" href="" data-toggle="modal" data-target="#modal-edit">
-                                                Edit
-                                            </a>
-                                            <a class="dropdown-item" href="">
-                                                Kirim
-                                            </a>
-                                        </div>
+                                    <form action="{{route('backsite.video.destroy', $video->id)}}" method="post">
+                                        {{ method_field('DELETE') }}
+                                        @csrf
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')">Delete</button>
+                                    </form>
+                                    <div class="box-header">
+                                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" id="button_modal-edit" data-target="#modal-edit" data-id="{{ $video->id }}" data-resource="video">
+                                            Edit
+                                        </button>
                                     </div>
-                                    <!-- End Dropdown -->
                                 </td>
                             </tr>
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
                 {{-- End Table --}}
 
+
                 {{-- Footer table --}}
-                <div class="card-footer table-responsive">
+                <div class="          card-footer table-responsive">
                     <!-- Pagination -->
                     <div class="row justify-content-center justify-content-sm-between align-items-sm-center">
                         <div class="col-sm mb-2 mb-sm-0">
@@ -195,7 +201,8 @@
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
                         <div class="modal-body">
-                            <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
+                            <form id="form-tambah" method="post" name="videoUpload" enctype="multipart/form-data" accept-charset="utf-8">
+                                @csrf
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="judul" style="font-weight: bold; ">Judul Video</label>
                                     <input type="text" id="judul" name="judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
@@ -206,7 +213,7 @@
                                     <div id="PreviewVideo"></div>
                                     <center><button type="button" style="display: none;" id="btnCreateThumb" class="btn btn-raised btn-flat btn-success ripple-effect" onclick="GetThumb()">Jadikan Thumbnail</button></center>
                                     <div class="custom-file mt-3">
-                                        <input type="file" class="input-upload file_multi_video custom-file-input btn btn-primary" id="fileupload" accept="video/*, video/x-matroska">
+                                        <input type="file" class="input-upload file_multi_video custom-file-input btn btn-primary" id="fileupload" name="video" accept="video/*, video/x-matroska">
                                         <label class="custom-file-label text-center" for="fileupload"><i class="fa fa-video-camera"></i> Pilih Video</label>
                                     </div>
                                 </div>
@@ -217,7 +224,7 @@
                                 </div>
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
-                                    <input type="date" name="tayang" class="effect-2 form-control" id="tayang" required>
+                                    <input type="datetime-local" name="tayang" class="effect-2 form-control" id="tayang" required>
                                     <span class="focus-border"></span>
                                 </div>
                                 <div class="form-group col-md-12 padding-0">
@@ -248,39 +255,27 @@
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h4 class="modal-title" id="">Upload</h4>
+                            <h4 class="modal-title" id="">Edit</h4>
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
                         <div class="modal-body">
-                            <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            <form id="form-edit" action="" enctype="multipart/form-data" accept-charset="utf-8">
+                                <input type="hidden" name="_method" value="PUT">
+                                <input type="hidden" name="edit_id" id="edit_id">
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="">Judul Video</label>
-                                    <input type="text" name="judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
+                                    <input type="text" name="edit_judul" id="edit_judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
                                     <span class="focus-border"></span>
                                 </div>
-                                <div class="form-group">
-                                    <label>Upload Video</label><br>
-                                    <div id="PreviewVideo"></div>
-                                    <center><button type="button" style="display: none;" id="btnCreateThumb" class="btn btn-raised btn-flat btn-success ripple-effect" onclick="GetThumb()">Jadikan
-                                            Thumbnail</button></center><br>
-                                    <label for="fileupload" class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm label-upload" style="width: 100%">
-                                        <i class="fa fa-video-camera"></i> Pilih Video
-                                    </label>
-                                    <input type="file" class="input-upload file_multi_video custom-file-input" name="video" id="fileupload" accept="video/*, video/x-matroska">
-                                </div>
-                                <div class="form-group">
-                                    <label for="">Thumbnail</label>
-                                    <img style="width: 100%;height: auto;" id="thumbnail-src" src="">
-                                    <input type="hidden" name="thumbnail" id="thumbnail" required>
-                                </div>
-                                <div class="form-group col-md-12 padding-0">
+                                <!-- <div class="form-group col-md-12 padding-0">
                                     <label for="tayang">Tayang</label>
-                                    <input type="date" name="tayang" class="effect-2 form-control" required>
+                                    <input type="datetime-local" name="edit_tayang" id="edit_tayang" class="effect-2 form-control" placeholder="Y-mm-dd H:i:s" required>
                                     <span class="focus-border"></span>
-                                </div>
+                                </div> -->
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="keterangan">Keterangan</label>
-                                    <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4" cols="20" class="form-control effect-9 form-text" id="keterangan" required></textarea>
+                                    <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan" rows="4" cols="20" class="form-control effect-9 form-text" id="edit_keterangan" required></textarea>
                                     <span class="focus-border"></span>
                                 </div>
                                 <div class="progress-tambah" style="background-color: white;">
@@ -289,9 +284,8 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="submit" class="btn btn-raised btn-flat btn-secondary ripple-effect mr-auto">Draf</button>
                                     <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i class="fa fa-paper-plane"></i> Simpan</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah" id="edit_simpan" data-resource="video"><i class="fa fa-paper-plane"></i> Simpan</button>
                                 </div>
                             </form>
                         </div>
@@ -335,16 +329,12 @@
 
     function GetThumb() {
         var video = document.getElementById('IdVideo');
-        // video.setAttribute("crossOrigin", "anonymous");
-        //video.setAttribute('crossOrigin', 'anonymous');
         var canvas = document.createElement('CANVAS');
         var context = canvas.getContext('2d');
         canvas.width = 640;
         canvas.height = 480;
         context.drawImage(video, 0, 0, canvas.width, canvas.height);
         var dataURI = canvas.toDataURL('image/jpeg');
-        // var dataBase64 = dataURI.replace(/^data:image\/(png|jpg|jpeg);base64,/, "")
-        // alert(canvas.toDataURL());
         $('#thumbnail-src').attr("src", dataURI);
         $('#thumbnail').attr('value', dataURI);
     }
@@ -355,6 +345,170 @@
         var filenya = event.target.files[0].name;
         var baru = ' ' + dulu + ' ' + filenya;
         $(".label-upload").html(baru);
+    });
+</script>
+
+<!-- edit data -->
+<script>
+    function toDatetimeLocal() {
+        const date = new Date(),
+            ten = (i) => ((i < 10 ? '0' : '') + i),
+            YYYY = date.getFullYear(),
+            MTH = ten(date.getMonth() + 1),
+            DAY = ten(date.getDate()),
+            HH = ten(date.getHours()),
+            MM = ten(date.getMinutes()),
+            SS = ten(date.getSeconds())
+        // MS = ten(date.getMilliseconds())
+
+        return `${YYYY}-${MTH}-${DAY} ${HH}:${MM}:${SS}`
+
+
+    }
+    $('body').on('click', '#button_modal-edit', function() {
+        var id = $(this).data('id');
+        var resource = $(this).data("resource");
+        $.ajax({
+            url: '/backsite/' + resource + '/' + id + '/edit',
+            dataType: 'json',
+            type: 'get',
+            data: {
+                id: id
+            },
+            success: function(data) {
+                $('#edit_id').val(data.id);
+                $('#edit_judul').val(data.judul);
+                // $('#edit_tayang').val(dateTime);
+                $('#edit_keterangan').val(data.deskripsi);
+
+            }
+        });
+    });
+
+    $('body').on('click', '#edit_simpan', function() {
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
+        var id = $('#edit_id').val();
+        var judul = $('#edit_judul').val();
+        var deskripsi = $('#edit_keterangan');
+        // console.log(judul)
+        // var resource = $(this).data("resource");
+        $.ajax({
+            url: {
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                {
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+                                                                                        }
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            }
+            // dataType: 'json',
+            type: 'PUT',
+            data: $(this).serialize(),
+            success: function(data) {
+                console.log(data)
+                // alert('Your data updated');
+                // return data;
+            }
+
+        });
     });
 </script>
 @endpush
