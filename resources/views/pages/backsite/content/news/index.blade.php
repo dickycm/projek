@@ -5,10 +5,6 @@
 
 @section('content')
 
-    <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-
-
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -65,7 +61,7 @@
                                     <div class="card-body">
                                         <button type="button" class="btn btn-sm btn-primary float-right mb-3"
                                             data-toggle="modal" data-target="#modal-lg" id="btn-tambah">
-                                            Tambah Data
+                                            Add Article
                                         </button>
 
                                         <div class="table-responsive">
@@ -76,8 +72,8 @@
                                                         <th>Image</th>
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
-                                                        <th>Tayang</th>
-                                                        <th>Komentar</th>
+                                                        <th>Show</th>
+                                                        <th>Comment</th>
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -95,7 +91,7 @@
                     <div class="modal-dialog modal-lg">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h4 class="modal-title">Tambah/Edit</h4>
+                                <h4 class="modal-title">Add/Edit</h4>
                                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
                                     <span aria-hidden="true">&times;</span>
                                 </button>
@@ -125,26 +121,16 @@
                                             </div>
                                             <div class="form-group">
                                                 <label for="jadwal_tayang">Jadwal Tayang</label>
-                                                <input id="jadwal_tayang" class="form-control" type="date"
-                                                    name="jadwal_tayang" value="">
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="domain">Domain</label>
-                                                <select id="domain" class="js-example-basic-multiple form-control"
-                                                    name="domain[]" multiple="multiple">
-                                                    @foreach ($domain as $item)
-                                                        <option value="{{ $item->id }}">{{ $item->domain }}</option>
-                                                    @endforeach
-
-                                                </select>
+                                                <input id="jadwal_tayang" class="form-control" type="text"
+                                                    name="jadwal_tayang">
                                             </div>
                                             <div class="row">
                                                 <div class="col">
                                                     <div class="form-group">
-                                                        <label for="status_kontent">Status Artikel</label>
+                                                        <label for="status_kontent">Status Article</label>
                                                         <select id="status_kontent" class="form-control"
                                                             name="status_kontent">
-                                                            <option value="" selected disabled>Pilih Status</option>
+                                                            <option value="" selected disabled>Select Status</option>
                                                             <option value="0">Draf</option>
                                                             <option value="1">Menunggu</option>
                                                             <option value="2">tayang</option>
@@ -152,6 +138,16 @@
                                                     </div>
                                                 </div>
                                                 <div class="col">
+                                                    <div class="form-group">
+                                                        <label for="domain">Domain</label>
+                                                        <select id="domain" class="domain form-control" name="domain[]"
+                                                            multiple="multiple" style="width: 75%">
+                                                            @foreach ($domain as $item)
+                                                                <option value="{{ $item->id }}">{{ $item->domain }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
 
                                                 </div>
                                             </div>
@@ -188,13 +184,6 @@
 
 @endsection
 @push('after-script')
-    <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="
-        crossorigin="anonymous"></script>
-    <script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>
-    <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
     <script type="text/javascript">
         $(document).ready(function() {
 
@@ -205,11 +194,20 @@
                 $('#deskripsi').val('')
             })
 
+            //datetime picker
+            // $('#jadwal_tayang').datepicker();
+
             //select2
-            $('.js-example-basic-multiple').select2({
-                placeholder: "Select a state",
+            $('.domain').select2({
+                placeholder: "Select a domain",
                 allowClear: true,
-                width: 'element'
+                // width: 'resolve',
+            });
+
+            $('#status_kontent').select2({
+                placeholder: "Select a status",
+                allowClear: true,
+                // width: 'resolve',
             });
 
             //ck editor upload
@@ -266,6 +264,7 @@
                 contentType: false,
                 success: function(res) {
                     console.log(res)
+                    CKEDITOR.instances['deskripsi'].setData('');
                     $('#form')[0].reset()
                     $('#btn-tutup').click()
                     $('#form')[0].reset()
@@ -303,12 +302,9 @@
                     console.log(res);
                     $('#id').val(res.id)
                     $('#title').val(res.judul)
-                    $('#deskripsi').val(res.deskripsi)
-                    $('#jadwal_tayang').val(res.jadwal_tayang)
+                    $('#jadwal_tayang').val(res.data.jadwal_tayang)
                     $('#status_kontent').val(res.status_konten)
-                    $('#status_blast').val(res.blast)
-                    $('#btn-tutup').click()
-                    $('#datatable').DataTable().ajax.reload()
+                    CKEDITOR.instances['#deskripsi'].setData(res.deskripsi);
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -390,6 +386,7 @@
                 }
             })
         })
+
         //Button Moderator
         $(document).on('change', '.moderator', function() {
             let id = $(this).attr('value')

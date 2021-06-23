@@ -136,7 +136,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
         Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
         Route::post('berita/edit',[BeritaController::class,'edit'])->name('berita.edit');
-        Route::put('berita/update',[BeritaController::class,'update'])->name('berita.update');
+        Route::post('berita/update',[BeritaController::class,'update'])->name('berita.update');
         Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
 
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');

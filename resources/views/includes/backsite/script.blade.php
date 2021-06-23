@@ -27,21 +27,21 @@
 
 {{-- ordering datatable --}}
 <script>
-    $(function () {
+    $(function() {
         $(":input").inputmask();
     });
 </script>
 
 <!-- JS Plugins Init. -->
 <script>
-    $(document).on('ready', function () {
+    $(document).on('ready', function() {
         // initialization of unfold
-        $('.js-hs-unfold-invoker').each(function () {
+        $('.js-hs-unfold-invoker').each(function() {
             var unfold = new HSUnfold($(this)).init();
         });
 
         // initialization of go to
-        $('.js-go-to').each(function () {
+        $('.js-go-to').each(function() {
             var goTo = new HSGoTo($(this)).init();
         });
 
@@ -57,5 +57,14 @@
 
 <!-- IE Support -->
 <script>
-    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write('<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
+    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write(
+        '<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
 </script>
+
+{{-- Ck Editor --}}
+<script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>
+{{-- Sweetalert cdn --}}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{{-- <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script> --}}
+{{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

@@ -53,15 +53,24 @@ class BeritaController extends Controller
                 //     return $button;
                 // })
                 ->addColumn('aksi', function ($data) {
-                    $button = '<div class="btn-group"><button class="edit btn btn-primary btn-sm mr-1" id="' . $data->id . '" name="edit" >Edit</button>';
-                    $button .= '<button class="hapus btn btn-danger btn-sm " id="' . $data->id . '" name="hapus">Hapus</button> </div>';
+                    $button = ' <div class="dropdown">
+                    <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                      <li>
+                      <button class="edit btn btn-sm mr-1" id="' . $data->id . '" name="edit" >Edit</button>
+                      </li>
+                      <li>
+                      <button class="hapus btn btn-sm " id="' . $data->id . '" name="hapus">Delete</button>
+                      </li>
+                    </ul>
+                </div>';
                     return $button;
                 })
                 ->rawColumns(['aksi', 'tayang', 'moderator', 'gambar'])
                 ->make(true);
         }
 
-        return view('pages/backsite/content.news.index', compact('data','domain'));
+        return view('pages/backsite/content.news.index', compact('data', 'domain'));
     }
 
 
@@ -88,7 +97,6 @@ class BeritaController extends Controller
             'deskripsi' => 'required',
             'jadwal_tayang' => 'required',
             'status_kontent' => 'required',
-            'status_blast' => 'required',
         ];
 
         $message = [
@@ -96,7 +104,6 @@ class BeritaController extends Controller
             'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
             'jadwal_tayang.required' => 'Kolom jadwal tidak boleh kosong!',
             'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
-            'status_blast.required' => 'Kolom teruskan berita tidak boleh kosong!',
         ];
 
         $validasi = Validator::make($request->all(), $rules, $message);
@@ -115,7 +122,6 @@ class BeritaController extends Controller
         $data->dibuat_tgl = date('Y-m-d H:i:s');
         $data->jadwal_tayang = $request->jadwal_tayang;
         $data->status_konten = $request->status_kontent;
-        $data->blast = $request->status_blast;
         $data->save();
 
         if ($data) {
@@ -161,7 +167,7 @@ class BeritaController extends Controller
             $data->save();
         }
 
-        return response()->json(['success' => 'Status berhasil diubah'],200);
+        return response()->json(['success' => 'Status berhasil diubah'], 200);
     }
 
     //Change status moderator
@@ -178,7 +184,7 @@ class BeritaController extends Controller
             $data->save();
         }
 
-        return response()->json(['success' => 'Status berhasil diubah'],200);
+        return response()->json(['success' => 'Status berhasil diubah'], 200);
     }
 
     /**
@@ -207,7 +213,6 @@ class BeritaController extends Controller
             'deskripsi' => 'required',
             'jadwal_tayang' => 'required',
             'status_kontent' => 'required',
-            'status_blast' => 'required',
         ];
 
         $message = [
@@ -215,7 +220,6 @@ class BeritaController extends Controller
             'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
             'jadwal_tayang.required' => 'Kolom jadwal tidak boleh kosong!',
             'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
-            'status_blast.required' => 'Kolom blast berita tidak boleh kosong!',
         ];
 
         $validasi = Validator::make($request->all(), $rules, $message);
@@ -234,7 +238,6 @@ class BeritaController extends Controller
         $data->dibuat_tgl = date('Y-m-d H:i:s');
         $data->jadwal_tayang = $request->jadwal_tayang;
         $data->status_konten = $request->status_kontent;
-        $data->blast = $request->blast;
         $data->update();
 
         if ($data) {
