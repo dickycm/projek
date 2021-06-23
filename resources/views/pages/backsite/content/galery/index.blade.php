@@ -125,11 +125,11 @@
                                         <select class="form-control" id="select2-dropdown">
                                             <option value="">Select Option</option>
                                             @foreach($domain as $row)
-                                            <option value="">{{ $row }}</option>
+                                            <option value="">{{ $row->domain }}</option>
                                             @endforeach
                                         </select>
                                         </select>
-                                        </div>
+                                    </div>
                                     <div class="form-group col-md-12 padding-0">
                                     <label for="">Album Description</label>
                                         <textarea rows="4" id="keterangan_album" cols="20" name="deskripsi" class="form-control form-tambah form-text effect-9" required></textarea>
@@ -194,7 +194,9 @@
                 minDateTime:true,
             });
             //select 2
-            $('#select2-dropdown').select2();
+            $('#select2-dropdown').select2({
+
+            });
         });
         //datatables
         var table_galeri = $('#tb_galeri').DataTable({

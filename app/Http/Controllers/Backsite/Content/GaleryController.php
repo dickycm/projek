@@ -19,7 +19,7 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        $domain= Mdomain::all('domain');
+        $domain= Mdomain::select('domain')->get();
         return view('pages.backsite.content.galery.index', compact('domain'));
     }
 

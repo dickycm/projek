@@ -72,14 +72,9 @@
                                                         <th>Image</th>
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
-<<<<<<< HEAD
-                                                        <th>Tayang</th>
-                                                        <th>Komentar</th>
-=======
                                                         <th>Show</th>
                                                         <th>Comment</th>
                                                         <th>Detail</th>
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -91,74 +86,6 @@
                         </div>
                     </div>
                 </div>
-<<<<<<< HEAD
-
-                {{-- Modal --}}
-                <div class="modal fade" id="modal-lg">
-                    <div class="modal-dialog modal-lg">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h4 class="modal-title">Tambah/Edit</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <!-- general form elements -->
-                                <div class="card card-success">
-                                    <div class="card-header">
-                                        <h3 class="card-title">Form Article</h3>
-                                    </div>
-                                    <!-- /.card-header -->
-                                    <!-- form start -->
-                                    <form action="{{ route('backsite.berita.store') }}" method="POST" id="form"
-                                        enctype="multipart/form-data">
-                                        <input type="hidden" name="id" id="id" value="">
-                                        @csrf
-                                        <div class="card-body">
-                                            <div class="form-group">
-                                                <label for="title">Title</label>
-                                                <input id="title" class="form-control" type="text" name="title"
-                                                    autocomplete="off">
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="paragraf">Paragraf</label>
-                                                <textarea id="paragraf" class="form-control ckeditor" name="paragraf"
-                                                    rows="3"></textarea>
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="jadwal_tayang">Jadwal Tayang</label>
-                                                <input id="jadwal_tayang" class="form-control" type="date"
-                                                    name="jadwal_tayang" value="">
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="status_kontent">Status Artikel</label>
-                                                <select id="status_kontent" class="form-control" name="status_kontent">
-                                                    <option value="" selected disabled>Pilih Status</option>
-                                                    <option value="0">Draf</option>
-                                                    <option value="1">Menunggu</option>
-                                                    <option value="2">tayang</option>
-                                                </select>
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="status_blast">Teruskan Berita</label>
-                                                <select id="status_blast" class="form-control" name="status_blast">
-                                                    <option value="" selected disabled>Pilih</option>
-                                                    <option value="0">Ya Semua</option>
-                                                    <option value="1">Tidak Semua</option>
-                                                    <option value="2">Sebagian</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <!-- /.card-body -->
-
-                                        <div class="card-footer">
-                                            <button type="reset" class="btn btn-danger float-right">Reset</button>
-                                            <button type="submit" class="btn btn-success float-right mr-1">
-                                                <i class="fas fa-save"></i>
-                                                Save
-                                            </button>
-=======
                 {{-- End Content --}}
             </div>
             {{-- End Page --}}
@@ -225,20 +152,11 @@
                                                     </option>
                                                 @endforeach
                                             </select>
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                                         </div>
 
                                     </div>
                                 </div>
                             </div>
-<<<<<<< HEAD
-                            <div class="modal-footer justify-content-between">
-                                <button type="button" class="btn btn-default" data-dismiss="modal"
-                                    id="btn-tutup">Close</button>
-                            </div>
-                        </div>
-                        <!-- /.modal-content -->
-=======
                             <!-- /.card-body -->
 
                             <div class="card-footer">
@@ -248,7 +166,6 @@
                                 </button>
                             </div>
                         </form>
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                     </div>
                     <!-- /.card -->
                 </div>
@@ -277,32 +194,14 @@
                 </div>
             </div>
         </div>
-<<<<<<< HEAD
-    </main>
-    <!-- ========== END MAIN CONTENT ========== -->
-
-    <script src="//cdn.ckeditor.com/4.14.1/standard/ckeditor.js"></script>
-    <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-=======
     </div>
     <!-- End Modal Detail-->
     <!-- ========== END MODAL ========== -->
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
 @endsection
 @push('after-script')
     <script type="text/javascript">
         $(document).ready(function() {
 
-<<<<<<< HEAD
-            $('#btn-tambah').click(function(e) {
-                e.preventDefault()
-                $('#form')[0].reset()
-                $('#paragraf').val('')
-            })
-
-            CKEDITOR.replace('paragraf', {
-=======
             //datetime picker
             $('#jadwal_tayang').datetimepicker({
                 format: 'Y-m-d H:i:s'
@@ -323,7 +222,6 @@
 
             //ck editor upload
             CKEDITOR.replace('deskripsi', {
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                 filebrowserUploadUrl: "{{ route('backsite.ckeditor.upload', ['_token' => csrf_token()]) }}",
                 filebrowserUploadMethod: 'form'
             });
@@ -356,14 +254,11 @@
                         name: 'moderator'
                     },
                     {
-<<<<<<< HEAD
-=======
                         data: 'detail',
                         name: 'detail',
                         orderable: false,
                     },
                     {
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                         data: 'aksi',
                         name: 'aksi',
                         orderable: false,
@@ -384,14 +279,9 @@
                 contentType: false,
                 success: function(res) {
                     console.log(res)
-<<<<<<< HEAD
-                    $('#form')[0].reset()
-                    $('#btn-tutup').click()
-=======
                     CKEDITOR.instances['deskripsi'].setData('');
                     $('#form')[0].reset()
                     $('#btn-close').click()
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                     $('#form')[0].reset()
                     $('#datatable').DataTable().ajax.reload()
                     Swal.fire({
@@ -427,39 +317,6 @@
                     console.log(res);
                     $('#id').val(res.id)
                     $('#title').val(res.judul)
-<<<<<<< HEAD
-                    $('#paragraf').val(res.deskripsi)
-                    $('#jadwal_tayang').val(res.jadwal_tayang)
-                    $('#status_kontent').val(res.status_konten)
-                    $('#status_blast').val(res.blast)
-                    $('#btn-tutup').click()
-                    $('#datatable').DataTable().ajax.reload()
-                },
-                error: function(xhr) {
-                    console.log(xhr);
-                    Swal.fire({
-                        icon: 'error',
-                        title: xhr.responseJSON.message,
-                    })
-                }
-            })
-        })
-
-        //Button Tayang
-        $(document).on('click', '.tayang', function() {
-            let id = $(this).attr('id')
-            $.ajax({
-                url: "{{ route('backsite.berita.tayang') }}",
-                type: 'POST',
-                data: {
-                    id: id,
-                    _token: "{{ csrf_token() }}"
-                },
-                success: function(res) {
-                    console.log(res);
-                    // $('#datatable').DataTable().ajax.reload()
-                    $('.tayang').text('Off').attr('class', 'off btn btn-sm btn-danger')
-=======
                     $('#jadwal_tayang').val(res.jadwal_tayang)
                     $("#status_kontent").select2("trigger", "select", {
                         data: {
@@ -467,7 +324,6 @@
                         }
                     });
                     CKEDITOR.instances['deskripsi'].setData(res.deskripsi);
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -479,12 +335,6 @@
             })
         })
 
-<<<<<<< HEAD
-        $(document).on('click', '.off', function() {
-            let id = $(this).attr('id')
-            $.ajax({
-                url: "{{ route('backsite.berita.tayang') }}",
-=======
         //Detail
         $(document).on('click', '.detail', function() {
             $('#preview').modal()
@@ -492,7 +342,6 @@
             let id = $(this).attr('id')
             $.ajax({
                 url: "{{ route('backsite.berita.edit') }}",
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                 type: 'POST',
                 data: {
                     id: id,
@@ -500,16 +349,11 @@
                 },
                 success: function(res) {
                     console.log(res);
-<<<<<<< HEAD
-                    // $('#datatable').DataTable().ajax.reload()
-                    $('.off').text('On').attr('class', 'tayang btn btn-sm btn-primary')
-=======
                     let result = '';
                     result += `
                     <h2>${res.judul}</h2>
                     <p>${res.deskripsi}</p>`;
                     $('#modal-content').html(result)
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -560,8 +404,6 @@
             })
 
         })
-<<<<<<< HEAD
-=======
 
 
         //Button Tayang
@@ -623,6 +465,5 @@
                 }
             })
         })
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
     </script>
 @endpush
