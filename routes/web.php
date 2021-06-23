@@ -44,19 +44,27 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::resource('users', 'UsersController');
 
     // ---------------------------------------------------
-        # group in group
+    # group in group
     // ---------------------------------------------------
 
-    Route::group(['namespace' => 'Profile'], function () {
+    Route::group(
+        ['namespace' => 'Profile'],
+        function () {
 
-        // profile
-        Route::put('profiles/updateAccount/{id}', 'ProfilesController@updateAccount')->name('profiles.updateAccount');
-        Route::put('profiles/updateSecurity/{id}', 'ProfilesController@updateSecurity')->name('profiles.updateSecurity');
-        Route::put('profiles/uploadPhotoProfile/{id}', 'ProfilesController@uploadPhotoProfile')->name('profiles.uploadPhotoProfile');
-        Route::get('profiles/resetPhotoProfile/{id}', 'ProfilesController@resetPhotoProfile')->name('profiles.resetPhotoProfile');
-        Route::resource('profiles', 'ProfilesController');
-
-    });
+            // profile
+            Route::put(
+                'profiles/updateAccount/{id}',
+                'ProfilesController@updateAccount'
+            )->name('profiles.updateAccount');
+            Route::put(
+                'profiles/updateSecurity/{id}',
+                'ProfilesController@updateSecurity'
+            )->name('profiles.updateSecurity');
+            Route::put('profiles/uploadPhotoProfile/{id}', 'ProfilesController@uploadPhotoProfile')->name('profiles.uploadPhotoProfile');
+            Route::get('profiles/resetPhotoProfile/{id}', 'ProfilesController@resetPhotoProfile')->name('profiles.resetPhotoProfile');
+            Route::resource('profiles', 'ProfilesController');
+        }
+    );
 
     Route::group(['namespace' => 'Setting'], function () {
 
@@ -97,7 +105,10 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::resource('comment_analysis', 'CommentAnalysisController');
 
         // like analysis
-        Route::resource('like_analysis', 'LikeAnalysisController');
+        Route::resource(
+            'like_analysis',
+            'LikeAnalysisController'
+        );
 
         // dislike analysis
         Route::resource('dislike_analysis', 'DislikeAnalysisController');
@@ -126,7 +137,6 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // global
         Route::resource('rank_globals', 'GlobalController');
-
     });
 
     Route::group(['namespace' => 'Content'], function () {
@@ -154,7 +164,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // Video
         Route::resource('video', 'VideoController');
-
+        
     });
 
 });
