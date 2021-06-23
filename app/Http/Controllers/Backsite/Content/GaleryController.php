@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\content\Galery;
 use App\Models\content\GaleryDetail;
+use App\Models\Report\Mdomain;
 
 use DataTables;
 
@@ -18,7 +19,8 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        return view('pages.backsite.content.galery.index');
+        $domain= Mdomain::all('domain');
+        return view('pages.backsite.content.galery.index', compact('domain'));
     }
 
     /**
@@ -61,7 +63,7 @@ class GaleryController extends Controller
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
-        $album->status_konten = 2;
+        $album->status_konten = $request->status_konten;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = 1;
         $album->slug = "slugs";

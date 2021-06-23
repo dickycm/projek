@@ -150,10 +150,10 @@
                                 </div>
                                 <div class="modal-footer">
                                 <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect"
-                                    data-dismiss="modal">Tutup</button>
+                                    data-dismiss="modal">Close</button>
                                 <button id="btn-edit" type="submit"
                                     class="btn btn-raised btn-flat btn-primary ripple-effect"><i
-                                    class="fa fa-paper-plane"></i> Simpan</button>
+                                    class="fa fa-paper-plane"></i>Save</button>
                                 </div>
                             </form>
                             </div>

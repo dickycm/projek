@@ -112,8 +112,8 @@
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
-                                        <label for="status_kontent">Status Galery</label>
-                                        <select id="status_kontent" class="form-control" name="status_kontent">
+                                        <label for="status_konten">Status Galery</label>
+                                        <select id="status_konten" class="form-control" name="status_kontent">
                                             <option value="" selected disabled>Select Status</option>
                                             <option value="0">Draf</option>
                                             <option value="1">Waiting</option>
@@ -121,12 +121,13 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
-                                        <label for="status_blast">Forward News</label>
-                                        <select id="status_blast" class="form-control" name="status_blast">
-                                            <option value="" selected disabled>Pilih</option>
-                                            <option value="0">Yes to all</option>
-                                            <option value="1">No one</option>
-                                            <option value="2">Half</option>
+                                        <label for="select2-dropdown">Forward Album</label>
+                                        <select class="form-control" id="select2-dropdown">
+                                            <option value="">Select Option</option>
+                                            @foreach($domain as $row)
+                                            <option value="">{{ $row }}</option>
+                                            @endforeach
+                                        </select>
                                         </select>
                                         </div>
                                     <div class="form-group col-md-12 padding-0">
@@ -192,6 +193,8 @@
             $('#date').datetimepicker({
                 minDateTime:true,
             });
+            //select 2
+            $('#select2-dropdown').select2();
         });
         //datatables
         var table_galeri = $('#tb_galeri').DataTable({
@@ -511,6 +514,8 @@
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+        //select2
+        
 
     </script>
 @endpush
