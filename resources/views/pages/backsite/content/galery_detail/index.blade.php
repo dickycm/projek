@@ -33,32 +33,13 @@
                                 <div class="col-12 col-md">
                                     {{-- title table --}}
                                     <div class="d-flex justify-content-between align-items-center">
-                                        <h3 class="card-header-title">List Foto</h3>
+                                        <h3 class="card-header-title">List Photo</h3>
                                     </div>
                                 </div>
                                 <div class="box-header">
                                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
-                                        <i class="fa fa-image"></i> Tambah Foto
+                                        <i class="fa fa-image"></i>Add Photo
                                     </button>
-                                </div>
-                                <div class="col-md-auto">
-                                    {{-- search --}}
-                                    <div class="row align-items-center">
-                                        <div class="col">
-                                            <form>
-                                                <!-- Search -->
-                                                <div class="input-group input-group-merge input-group-flush">
-                                                    <div class="input-group-prepend">
-                                                        <div class="input-group-text">
-                                                            <i class="tio-search"></i>
-                                                        </div>
-                                                    </div>
-                                                    <input id="tableHomeSearch" type="search" class="form-control" placeholder="Search data" aria-label="Search data">
-                                                </div>
-                                                <!-- End Search -->
-                                            </form>
-                                        </div>
-                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -70,11 +51,11 @@
                                 <thead>
                                     <tr>
                                         <th>No</th>
-                                        <th>Foto</th>
-                                        <th>Judul</th>
+                                        <th>Photo</th>
+                                        <th>Title</th>
                                         <th>Cover</th>
-                                        <th>Tayang</th>
-                                        <th>Aksi</th>
+                                        <th>Showtimes</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                             </table>
@@ -92,7 +73,7 @@
                             <div class="modal-content">
                             <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
                                 <div class="modal-header">
-                                <h4 class="modal-title" id="">Tambah</h4>
+                                <h4 class="modal-title" id="">Add</h4>
                                 <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                                 </div>
                                 <div class="modal-body">
@@ -103,9 +84,9 @@
 
                                     <div>
                                     <p>
-                                        <strong>Daftar Foto :</strong>
+                                        <strong>Photo list :</strong>
                                     </p>
-                                    <div class="well" id="file_belum_dipilih">File belum dipilih...</div>
+                                    <div class="well" id="file_belum_dipilih">File not selected...</div>
                                     <div id="temp_gambar">
                                     </div>
                                     </div>
@@ -123,10 +104,10 @@
                                 </div>
                                 <div class="modal-footer">
                                 <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect"
-                                    data-dismiss="modal">Tutup</button>
+                                    data-dismiss="modal">Close</button>
                                 <button type="submit"
                                     class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i
-                                    class="fa fa-paper-plane"></i> Simpan</button>
+                                    class="fa fa-paper-plane"></i> Save</button>
                                 </div>
                             </form>
                             </div>
@@ -207,7 +188,7 @@
                 return `
                 <div class="custom-control custom-switch toggle-tayang">
                     <input type="checkbox" class="custom-control-input" id="customSwitch${row.id}">
-                    <label class="custom-control-label" for="customSwitch${row.id}">Tayang</label>
+                    <label class="custom-control-label" for="customSwitch${row.id}">Show</label>
                 </div`;
                 }
             },

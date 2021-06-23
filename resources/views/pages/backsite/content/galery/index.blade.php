@@ -113,7 +113,7 @@
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
                                         <label for="status_konten">Status Galery</label>
-                                        <select id="status_konten" class="form-control" name="status_kontent">
+                                        <select id="status_konten" class="form-control" name="status_konten">
                                             <option value="" selected disabled>Select Status</option>
                                             <option value="0">Draf</option>
                                             <option value="1">Waiting</option>
@@ -278,11 +278,11 @@
             <div class="col-md-8">
                 <div class="form-group">
                 <label>Judul</label>
-                <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Masukkan Judul">
+                <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Input title">
                 </div>
                 <div class="form-group">
                 <label>Keterangan</label>
-                <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Masukkan Keterangan"></textarea>
+                <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Input description"></textarea>
                 </div>
             </div>
             </div>
