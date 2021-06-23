@@ -51,134 +51,16 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Cover Album</th>
-<<<<<<< HEAD
                                         <th>Album Name</th>
                                         <th>User Created</th>
                                         <th>Created Date</th>
                                         <th>Showtimes</th>
-=======
-                                        <th>Nama Album</th>
-<<<<<<< HEAD
-<<<<<<< HEAD
-                                        <th>Waktu Buat</th>
                                         <th>Status</th>
-                                        <th>Action</th>
-=======
-=======
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
-                                        <th>User Pembuat</th>
-                                        <th>Waktu Buat</th>
-                                        <th>Jadwal Tayang</th>
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
-                                        <th>Status</th>
-<<<<<<< HEAD
->>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
-=======
                                         <th>Moderator</th>
                                         <th>Action</th>
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
                                     </tr>
-<<<<<<< HEAD
                                 </thead>    
                             </table>
-=======
-                                </thead>
-                                <tbody>
-<<<<<<< HEAD
-                                        <tr>
-                                            <td>1</td>
-                                            <td>i.jpg</td>
-                                            <td>Album 1</td>
-<<<<<<< HEAD
-                                            <td>Rabu, 16 Desember 2020 09:10 WIB</td>
-                                            <td>Sedang dikirim</td>
-=======
-                                            <td>User 1</td>
-                                            <td>Rabu, 16 Desember 2020 09:10 WIB</td>
->>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
-                                            <td class="text-center">
-                                                <!-- Dropdown -->
-=======
-                                @foreach($galery as $galery)
-                                    <tr>
-                                            <td> {{$loop->iteration}} </td>
-                                            <td> 
-                                            {{$galery->galery_detail[0]->gambar}}
- 
-                                            </td>
-                                            <td> {{$galery->judul}}</td>
-                                            <td> {{$galery->dibuat_oleh}}</td>
-                                            <td> {{Carbon\Carbon::parse($galery->dibuat_tgl)->isoFormat('dddd, D MMMM Y HH:mm')}} WIB</td>
-                                            <td>Rabu, 16 Desember 2020 09:10 WIB</td>
-                                            <td>Sedang dikirim</td>
-                                            <td>
-                                                <div class="custom-control custom-switch">
-                                                    <input type="checkbox" class="custom-control-input" id="customSwitch{{$galery->id}}">
-                                                    <label class="custom-control-label" for="customSwitch{{$galery->id}}">Moderator</label>
-                                                </div>
-                                            </td>
-                                            <td>
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
-                                                <div class="dropdown">
-                                                    <a class="btn btn-primary dropdown-toggle" href="#"
-                                                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                                                        aria-haspopup="true" aria-expanded="false">
-                                                        Action
-                                                    </a>
-
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-                                                            <a class="dropdown-item" href="">
-                                                                Komentar
-                                                            </a>
-                                                            <a class="dropdown-item" href="">
-                                                                Trafik
-                                                            </a>
-                                                            <a class="dropdown-item" href="">
-                                                                Detail
-                                                            </a>
->>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
-                                                            <a class="dropdown-item" href="" data-toggle="modal" data-target="#modal-tambah">
-                                                                Edit
-                                                            </a>
-                                                            <a class="dropdown-item" href="">
-<<<<<<< HEAD
-                                                                Kirim
-=======
-                                                                Hapus
->>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
-                                                            </a>
-=======
-                                                    <a class="dropdown-item" href="#">Komentar</a>
-                                                    <a class="dropdown-item" href="#">Trafik</a>
-                                                    <a class="dropdown-item" href="#">Detail</a>
-                                                    <a class="dropdown-item" href="#">Edit</a>
-                                                    <a class="dropdown-item" href="#">Delete</a>
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
-                                                    </div>
-                                                </div>
-                                                <div class="mt-2">
-                                                <a href="{{ route('galery.detail',$galery->id) }}" method="POST"><button class="btn btn-raised btn-flat btn-success ripple-effect btn-sm dropdown-toggle btn-circle" type="button"><i class="fa fa-image"></i></button></a>
-                                                </div>
-                                            </td>
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-                                            <td>Jumat, 18 Juni 2021 09:10 WIB</td>
-                                            <td>Sedang dikirim</td>
->>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
-                                        </tr>
-                                </tbody>
-                            </table>
-=======
-                                    </tr>
-                                @endforeach
-                                    </tbody>
-                                </table>
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
->>>>>>> 87ab306d26aecb278b6e2b84be0f6ef53e215c04
                         </div>
                         {{-- End Table --}}
 
@@ -298,18 +180,8 @@
             </div>
         </div>
         {{--End content --}}
-<<<<<<< HEAD
-<<<<<<< HEAD
-
     </main>
 
-    
-=======
-    </main>
-=======
-    </main>
-
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
 @endsection
 
 @push('after-script')
@@ -646,9 +518,4 @@
         
 
     </script>
-<<<<<<< HEAD
->>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
-@endsection
-=======
 @endpush
->>>>>>> 183d1266424eb71288f5fc4357f65b955a9239d9
