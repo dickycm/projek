@@ -1,5 +1,4 @@
 <!-- CSS Implementing Plugins -->
-<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/bootstrap/dist/css/bootstrap.min.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/icon-set/style.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.css') }}">
 <!-- <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/bootstrap-toggle/css/bootstrap2-toggle.min.css') }}"> -->

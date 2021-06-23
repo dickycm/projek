@@ -7,10 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Galery extends Model
 {
     public $table = 'konten_galeri_album';
-    protected $dates = [
-        'dibuat_tgl',
-        'diubah_tgl',
-    ];
+    const CREATED_AT = 'dibuat_tgl';
+    const UPDATED_AT = 'diubah_tgl';
     
     protected $fillable = [
         'id',
