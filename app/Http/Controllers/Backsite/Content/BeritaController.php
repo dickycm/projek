@@ -60,7 +60,11 @@ class BeritaController extends Controller
                 </div>';
                     return $button;
                 })
-                ->rawColumns(['aksi', 'tayang', 'moderator', 'gambar'])
+                ->addColumn('detail', function ($data) {
+                    $button = '<button class="detail btn btn-sm btn-secondary" id="' . $data->id . '" name="edit" >Preview</button>';
+                    return $button;
+                })
+                ->rawColumns(['aksi', 'detail', 'tayang', 'moderator', 'gambar'])
                 ->make(true);
         }
 

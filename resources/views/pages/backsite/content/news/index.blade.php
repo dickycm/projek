@@ -59,6 +59,7 @@
                                                         <th>Paragraf</th>
                                                         <th>Show</th>
                                                         <th>Comment</th>
+                                                        <th>Detail</th>
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -70,102 +71,126 @@
                         </div>
                     </div>
                 </div>
-                {{-- Modal --}}
-                <div class="modal fade" id="modal-lg">
-                    <div class="modal-dialog modal-lg">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h4 class="modal-title">Add/Edit</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                <!-- general form elements -->
-                                <div class="card card-success">
-                                    <div class="card-header">
-                                        <h3 class="card-title">Form Article</h3>
-                                    </div>
-                                    <!-- /.card-header -->
-                                    <!-- form start -->
-                                    <form action="{{ route('backsite.berita.store') }}" method="POST" id="form">
-                                        <input type="hidden" name="id" id="id" value="">
-                                        @csrf
-                                        <div class="card-body">
-                                            <div class="form-group">
-                                                <label for="title">Title</label>
-                                                <input id="title" class="form-control" type="text" name="title">
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="deskripsi">Paragraf</label>
-                                                <textarea id="deskripsi" class="form-control ckeditor" name="deskripsi"
-                                                    rows="3"></textarea>
-                                            </div>
-                                            <div class="form-group">
-                                                <label for="jadwal_tayang">Jadwal Tayang</label>
-                                                <input id="jadwal_tayang" class="form-control" type="text"
-                                                    name="jadwal_tayang" autocomplete="off">
-                                            </div>
-                                            <div class="row">
-                                                <div class="col">
-                                                    <div class="form-group">
-                                                        <label for="status_kontent">Status Article</label>
-                                                        <select id="status_kontent" class="form-control"
-                                                            name="status_kontent" style="width: 50%">
-                                                            <option value="0">Draf</option>
-                                                            <option value="1">Menunggu</option>
-                                                            <option value="2">tayang</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-group">
-                                                        <label for="domain">Domain</label>
-                                                        <select id="domain" class="form-control" name="domain[]"
-                                                            multiple="multiple" style="width: 75%">
-                                                            @foreach ($domain as $item)
-                                                                <option value="{{ $item->id }}">{{ $item->domain }}
-                                                                </option>
-                                                            @endforeach
-                                                        </select>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- /.card-body -->
-
-                                        <div class="card-footer">
-                                            <button type="reset" class="btn btn-danger float-right">Reset</button>
-                                            <button type="submit" class="btn btn-success float-right mr-1">
-                                                <i class="tio-save"></i> Save
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>
-                                <!-- /.card -->
-                            </div>
-                        </div>
-                        <!-- /.modal-content -->
-                    </div>
-                    <!-- /.modal-dialog -->
-                </div>
-                <!-- /.modal -->
                 {{-- End Content --}}
-
             </div>
             {{-- End Page --}}
         </div>
     </main>
     <!-- ========== END MAIN CONTENT ========== -->
 
+    <!-- ========== MODAL  ========== -->
+    {{-- Modal Add/Edit --}}
+    <div class="modal fade" id="modal-lg">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add/Edit</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- general form elements -->
+                    <div class="card card-success">
+                        <div class="card-header">
+                            <h3 class="card-title">Form Article</h3>
+                        </div>
+                        <!-- /.card-header -->
+                        <!-- form start -->
+                        <form action="{{ route('backsite.berita.store') }}" method="POST" id="form">
+                            <input type="hidden" name="id" id="id" value="">
+                            @csrf
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label for="title">Title</label>
+                                    <input id="title" class="form-control" type="text" name="title">
+                                </div>
+                                <div class="form-group">
+                                    <label for="deskripsi">Paragraf</label>
+                                    <textarea id="deskripsi" class="form-control ckeditor" name="deskripsi"
+                                        rows="3"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="jadwal_tayang">Jadwal Tayang</label>
+                                    <input id="jadwal_tayang" class="form-control" type="text" name="jadwal_tayang"
+                                        autocomplete="off">
+                                </div>
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label for="status_kontent">Status Article</label>
+                                            <select id="status_kontent" class="form-control" name="status_kontent"
+                                                style="width: 50%">
+                                                <option value="0">Draf</option>
+                                                <option value="1">Menunggu</option>
+                                                <option value="2">tayang</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label for="domain">Domain</label>
+                                            <select id="domain" class="form-control" name="domain[]" multiple="multiple"
+                                                style="width: 75%">
+                                                @foreach ($domain as $item)
+                                                    <option value="{{ $item->id }}">{{ $item->domain }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /.card-body -->
+
+                            <div class="card-footer">
+                                <button type="reset" class="btn btn-danger float-right">Reset</button>
+                                <button type="submit" class="btn btn-success float-right mr-1">
+                                    <i class="tio-save"></i> Save
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- /.card -->
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /End Modal Add/Edit -->
+
+    <!-- Modal Detail-->
+    <div class="modal fade" id="preview" tabindex="-1" aria-labelledby="previewLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="previewLabel">Preview</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-content">
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Modal Detail-->
+    <!-- ========== END MODAL ========== -->
 @endsection
 @push('after-script')
     <script type="text/javascript">
         $(document).ready(function() {
 
             //datetime picker
-            $('#jadwal_tayang').datetimepicker();
+            $('#jadwal_tayang').datetimepicker({
+                format: 'Y-m-d H:i:s'
+            });
 
             //select2
             $('#domain').select2({
@@ -212,6 +237,11 @@
                     {
                         data: 'moderator',
                         name: 'moderator'
+                    },
+                    {
+                        data: 'detail',
+                        name: 'detail',
+                        orderable: false,
                     },
                     {
                         data: 'aksi',
@@ -279,6 +309,36 @@
                         }
                     });
                     CKEDITOR.instances['deskripsi'].setData(res.deskripsi);
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    Swal.fire({
+                        icon: 'error',
+                        title: xhr.responseJSON.message,
+                    })
+                }
+            })
+        })
+
+        //Detail
+        $(document).on('click', '.detail', function() {
+            $('#preview').modal()
+            $('#form').attr('action', "{{ route('backsite.berita.update') }}")
+            let id = $(this).attr('id')
+            $.ajax({
+                url: "{{ route('backsite.berita.edit') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    let result = '';
+                    result += `
+                    <h2>${res.judul}</h2>
+                    <p>${res.deskripsi}</p>`;
+                    $('#modal-content').html(result)
                 },
                 error: function(xhr) {
                     console.log(xhr);
