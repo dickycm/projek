@@ -14,7 +14,7 @@ class VideoController extends Controller
      */
     public function index()
     {
-        //
+        return view('pages.backsite.content.video.index');
     }
 
     /**

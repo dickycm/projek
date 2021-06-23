@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Backsite\Content;
 
 use App\Http\Controllers\Controller;
-use App\Models\Content\KontenBerita;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -17,7 +16,7 @@ class BeritaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index()
     {
         $domain = DB::table('m_domain')->get();
         $data = KontenBerita::orderBy('id', 'desc')->get();
@@ -72,7 +71,6 @@ class BeritaController extends Controller
 
         return view('pages/backsite/content.news.index', compact('data', 'domain'));
     }
-
 
     /**
      * Show the form for creating a new resource.
@@ -153,8 +151,13 @@ class BeritaController extends Controller
         }
     }
 
-    //Change status tayang
-    public function tayang(Request $request)
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
     {
         $data = KontenBerita::find($request->id);
         if ($data->tayang == 0) {
@@ -193,10 +196,9 @@ class BeritaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Request $request)
+    public function edit($id)
     {
-        $data = KontenBerita::find($request->id);
-        return response()->json($data);
+        //
     }
 
     /**
@@ -206,7 +208,7 @@ class BeritaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request)
+    public function update(Request $request, $id)
     {
         $rules = [
             'title' => 'required|string',
@@ -253,15 +255,8 @@ class BeritaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Request $request)
+    public function destroy($id)
     {
-        $data = KontenBerita::find($request->id);
-        $data->delete($data);
-
-        if ($data) {
-            return response()->json(['message' => 'Data Berhasil Dihapus']);
-        } else {
-            return response()->json(['message' => 'Data Gagal Dihapus']);
-        }
+        //
     }
 }

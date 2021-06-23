@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Backsite\Content\BeritaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -145,7 +144,11 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
 
         // Galery
+        Route::get('galery/data', 'GaleryController@data')->name('galery.data');
         Route::resource('galery', 'GaleryController');
+
+        // Galery Detail
+        Route::resource('galerydetail', 'GaleryDetailController');
 
         // Video
         Route::resource('video', 'VideoController');

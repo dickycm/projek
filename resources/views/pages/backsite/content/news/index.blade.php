@@ -4,7 +4,6 @@
 @section('title', ' News')
 
 @section('content')
-
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -44,22 +43,8 @@
                         <div class="row">
                             <div class="col-md-12 col-lg-12">
                                 <div class="card card-success shadow">
-                                    {{-- Header table --}}
-                                    <div class="card-header">
-                                        <div class="row justify-content-between align-items-center flex-grow-1">
-                                            <div class="col-12 col-md">
-                                                {{-- title table --}}
-                                                <div class="d-flex justify-content-between align-items-center">
-                                                    <h3 class="card-header-title">List Article</h3>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- End Header table --}}
-
-                                    {{-- Table --}}
                                     <div class="card-body">
-                                        <button type="button" class="btn btn-sm btn-primary float-right mb-3"
+                                        <button type="button" class="btn btn-sm btn-primary mb-2 float-right"
                                             data-toggle="modal" data-target="#modal-lg" id="btn-tambah">
                                             Add Article
                                         </button>
@@ -85,7 +70,6 @@
                         </div>
                     </div>
                 </div>
-
                 {{-- Modal --}}
                 <div class="modal fade" id="modal-lg">
                     <div class="modal-dialog modal-lg">
@@ -104,15 +88,13 @@
                                     </div>
                                     <!-- /.card-header -->
                                     <!-- form start -->
-                                    <form action="{{ route('backsite.berita.store') }}" method="POST" id="form"
-                                        enctype="multipart/form-data">
+                                    <form action="{{ route('backsite.berita.store') }}" method="POST" id="form">
                                         <input type="hidden" name="id" id="id" value="">
                                         @csrf
                                         <div class="card-body">
                                             <div class="form-group">
                                                 <label for="title">Title</label>
-                                                <input id="title" class="form-control" type="text" name="title"
-                                                    autocomplete="off">
+                                                <input id="title" class="form-control" type="text" name="title">
                                             </div>
                                             <div class="form-group">
                                                 <label for="deskripsi">Paragraf</label>
@@ -155,6 +137,7 @@
                                         <!-- /.card-body -->
 
                                         <div class="card-footer">
+                                            <button type="submit" class="btn btn-secondary">Draf</button>
                                             <button type="reset" class="btn btn-danger float-right">Reset</button>
                                             <button type="submit" class="btn btn-success float-right mr-1">
                                                 <i class="tio-save"></i> Save
@@ -163,10 +146,6 @@
                                     </form>
                                 </div>
                                 <!-- /.card -->
-                            </div>
-                            <div class="modal-footer justify-content-between">
-                                <button type="button" class="btn btn-default" data-dismiss="modal"
-                                    id="btn-tutup">Close</button>
                             </div>
                         </div>
                         <!-- /.modal-content -->
@@ -417,4 +396,4 @@
             })
         })
     </script>
-@endpush
+@endsection
