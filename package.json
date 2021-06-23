@@ -23,7 +23,11 @@
         "vue": "^2.5.17",
         "vue-template-compiler": "^2.6.10"
     },
+<<<<<<< HEAD
     "dependencies": {
         "slick-carousel": "^1.8.1"
     }
+=======
+    "dependencies": {}
+>>>>>>> c4a8eb3579b01087dd79cc77b0f53bf52443d881
 }
