@@ -63,6 +63,7 @@
                                     <div class="card-body">
                                         <button type="button" class="btn btn-sm btn-primary float-right mb-3"
                                             data-toggle="modal" data-target="#modal-lg" id="btn-tambah">
+                                            <i class="fas fa-plus-circle"></i>
                                             Add Article
                                         </button>
 
