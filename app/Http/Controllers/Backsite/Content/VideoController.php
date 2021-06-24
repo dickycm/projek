@@ -10,7 +10,8 @@ use App\Models\Report\MDomain;
 use Validator;
 use Auth;
 use File;
-use Illuminate\Support\Facades\Storage;
+Use Str;
+use Storage;
 
 
 class VideoController extends Controller
@@ -20,11 +21,41 @@ class VideoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $videos = KontenVideo::all();
+        $data = KontenVideo::all();
         $domains = MDomain::paginate(10);
-        return view('pages.backsite.content.video.index', compact('videos', 'domains'));
+        // $gambar = {{ asset("/storage/thumbnail/" . $data->cover) }};
+
+        if ($request->ajax()) {
+            return datatables()->of($data)
+                ->addColumn('cover', function ($data) {
+                    $cover = '<img src="" alt="">';
+                    return $cover;
+                })
+                ->addColumn('detail', function ($data) {
+                    $button = '<button class="detail btn btn-sm btn-secondary" id="' . $data->id . '" name="preview" data-toggle="modal" data-target="#modal_detail"><i class="fas fa-eye"></i> Preview</button>';
+                    return $button;
+                })
+                ->addColumn('aksi', function ($data) {
+                    $button = ' <div class="dropdown">
+                    <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                      <li>
+                      <button class="edit btn btn-sm mr-1 button_modal-edit" id="' . $data->id . '" name="edit" data-toggle="modal" data-target="#modal_edit" data-id="'. $data->id .'">Edit</button>
+                      </li>
+                      <li>
+                      <button class="hapus btn btn-sm button_delete" id="' . $data->id . '" name="hapus" data-id="'. $data->id .'">Delete</button>
+                      </li>
+                    </ul>
+                </div>';
+                    return $button;
+                })
+                ->rawColumns(['detail', 'cover', 'aksi'])
+                ->make(true);
+        }
+
+        return view('pages/backsite/content.video.index', compact('data', 'domains'));
     }
 
     /**
@@ -45,13 +76,27 @@ class VideoController extends Controller
      */
     public function store(Request $request)
     {
-        $validasi = Validator::make($request->all(), [
-            'judul' => 'required',
-            'video' => 'mimes:mp4,webm,wmv,avi,mov|max:100040|required',
-            'thumbnail' => 'mimes:jpeg, jpg, png|max:10040|required',
+        $rules = [
+            'judul' => 'required|string',
+            'video' => 'required',
+            'thumbnail' => 'required',
+            'status' => 'required',
             'tayang' => 'required',
             'deskripsi' => 'required'
-        ]);
+        ];
+
+        $message = [
+            'judul.required' => 'Kolom judul tidak boleh kosong!',
+            'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
+            'tayang.required' => 'Kolom jadwal tidak boleh kosong!',
+            'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
+        ];
+
+        $validasi = Validator::make($request->all(), $rules, $message);
+        if ($validasi->fails()) {
+            return response()->json(['message' => $validasi->errors()->first()], 422);
+        }
+        // dd($validasi);
 
         $video = new KontenVideo;
         $video->judul = $request->judul;
@@ -72,13 +117,15 @@ class VideoController extends Controller
         $video->video = pathinfo($upload_video)['basename'];
 
         $video->jadwal_tayang = $request->tayang;
-        $video->status_konten = 0;
+        $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
-        $video->slug = 0;
         $video->save();
         // dd($video); die();
-        return back()->with('message', 'Video Berhasil Disimpan');
+        return response()->json([
+            'status' => true,
+            'message' => 'Data Berhasil Diubah'
+        ], 200);
         
         
     }
@@ -139,16 +186,27 @@ class VideoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        $videos = KontenVideo::find($id);
+        $videos = KontenVideo::find($request->id);
         // dd($videos);
         // die();
 
-        \File::delete('storage/app/public/thumbnail/' . $videos->cover);
-        \File::delete('storage/app/public/video/' . $videos->video);
+        if($videos){
+            \File::delete('storage/app/public/thumbnail/' . $videos->cover);
+            \File::delete('storage/app/public/video/' . $videos->video);
 
-        $videos->delete();
-        return redirect()->route('backsite.video.index')->with('message', 'Data Berhasil Dihapus');
+            $videos->delete();
+            return response()->json([
+                'status' => true,
+                'message' => 'Data Berhasil Dihapus!'
+            ], 200);
+        }else{
+            return response()->json([
+                'status' => true,
+                'message' => 'Data Gagal Dihapus!'
+            ], 200);
+        }
+        
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Models\Content;
 
 use Illuminate\Database\Eloquent\Model;
+use Cviebrock\EloquentSluggable\Sluggable;
 
 class KontenVideo extends Model
 {
@@ -11,5 +12,16 @@ class KontenVideo extends Model
 
     CONST CREATED_AT = 'dibuat_tgl';
     CONST UPDATED_AT = 'diubah_tgl';
+
+    use Sluggable;
+
+	public function sluggable()
+	{
+		return [
+			'slug' => [
+				'source' => 'judul'
+			]
+		];
+	}
 
 }
