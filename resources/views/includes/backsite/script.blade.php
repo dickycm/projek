@@ -32,6 +32,9 @@
 <script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}">
 </script>
 
+{{-- sweet alert --}}
+<script src="{{ asset('/back-design/assets/vendor/sweetalert/sweetalert.min.js') }}"></script>
+
 {{-- ordering datatable --}}
 <script>
     $(function() {
@@ -60,8 +63,12 @@
             }
         }).init();
     });
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
 </script>
-
 
 <!-- IE Support -->
 <script>
@@ -72,7 +79,7 @@
 {{-- Ck Editor --}}
 <script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>
 {{-- Sweetalert cdn --}}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
 
-{{-- <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script> --}}
-{{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+ <!-- <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script> -->
+ <!-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> -->

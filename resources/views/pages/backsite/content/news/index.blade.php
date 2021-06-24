@@ -4,6 +4,7 @@
 @section('title', ' News')
 
 @section('content')
+    <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -45,8 +46,22 @@
                         <div class="row">
                             <div class="col-md-12 col-lg-12">
                                 <div class="card card-success shadow">
+                                    {{-- Header table --}}
+                                    <div class="card-header">
+                                        <div class="row justify-content-between align-items-center flex-grow-1">
+                                            <div class="col-12 col-md">
+                                                {{-- title table --}}
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <h3 class="card-header-title">List Article</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- End Header table --}}
+
+                                    {{-- Table --}}
                                     <div class="card-body">
-                                        <button type="button" class="btn btn-sm btn-primary mb-2 float-right"
+                                        <button type="button" class="btn btn-sm btn-primary float-right mb-3"
                                             data-toggle="modal" data-target="#modal-lg" id="btn-tambah">
                                             Add Article
                                         </button>
