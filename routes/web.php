@@ -150,6 +150,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
 
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
+        Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
 
 
 

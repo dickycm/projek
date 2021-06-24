@@ -54,7 +54,7 @@
                                         <th>Photo</th>
                                         <th>Title</th>
                                         <th>Cover</th>
-                                        <th>Showtimes</th>
+                                        <th>Show</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -177,7 +177,7 @@
                 var checked = row.cover == 1 ? 'checked' : '';
                 return `
                 <div style="display: flex; justify-content: center">
-                    <input type="radio" name="radio1" checked data-toggle="toggle" data-on="Cover" data-off="Not Cover" data-onstyle="success" data-offstyle="danger">
+                    <input type="radio" name="radio1" class="toggle-cover" checked data-toggle="toggle" data-on="Cover" data-off="Not Cover" data-onstyle="success" data-offstyle="danger">
                 </div>`
                 }
             },
@@ -480,6 +480,20 @@
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+        $(document).on('change', ".toggle-cover", function(event){
+            swal({
+            title: "Yakin ?",
+            text: "Ganti Cover !",
+            buttons: true,
+            })
+        })
+        $(document).on('change', ".toggle-tayang", function(event){
+            swal({
+            title: "Yakin ?",
+            text: "Ditayangkan !",
+            buttons: true,
+            })
+        })
 
     </script>
 @endpush
