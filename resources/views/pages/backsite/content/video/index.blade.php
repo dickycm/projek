@@ -102,6 +102,7 @@
                                 <th class="text-center">Tayang</th>
                                 <th class="text-center">Moderator</th>
                                 <th class="text-center">Status</th>
+                                <th class="text-center">Detail</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -125,18 +126,24 @@
                                         </div>
                                     </label>
                                 </td>
-                                <td>Proses</td>
+                                <td>Menunggu</td>
+                                <td>
+                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal_detail">Detail</button>
+                                </td>
                                 <td class=" text-center">
-                                    <form action="{{route('backsite.video.destroy', $video->id)}}" method="post">
+                                    <div class="dropdown">
+                                          <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">Actions</button>
+                                          <ul class="dropdown-menu dropdown-menu-right">
+                                            <li><form action="{{route('backsite.video.destroy', $video->id)}}" method="post">
                                         {{ method_field('DELETE') }}
                                         @csrf
-                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')"><i class="fa fa-trash"></i> Delete</button>
-                                    </form>
-                                    <div class="box-header">
-                                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right button_modal-edit" data-id="{{ $video->id }}" data-resource="video">
+                                        <button type="submit" class="btn btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')"><i class="fa fa-trash"></i> Delete</button>
+                                    </form></li>
+                                    <li><button class="btn btn-raised btn-flat ripple-effect btn-foto pull-right button_modal-edit" data-id="{{ $video->id }}" data-resource="video">
                                             <i class="fa fa-edit"></i>Edit
-                                        </button>
-                                    </div>
+                                        </button></li>
+                                          </ul>
+                                        </div>
                                 </td>
                             </tr>
                             @endforeach
@@ -192,9 +199,57 @@
         {{-- End Table --}}
         {{-- Modal --}}
         <section class="col-lg-5 connectedSortable">
+
+            <!-- Modal Detail -->
+            <div class="modal fade" id="modal_detail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
+              <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+
+                  <!-- //End Modal Header -->
+                  <div class="modal-body">
+                    <div class="container">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                          <li class="nav-item">
+                            <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Video</a>
+                          </li>
+                          <li class="nav-item">
+                            <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Detail Informasi</a>
+                          </li>
+                        </ul>
+                        <div class="tab-content" id="myTabContent">
+                          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                              <video class="mt-1" alt="" width="100%" height="400px" controls>
+                                  <source src="{{ asset('storage/video/' . $video->video) }}">
+                              </video>
+                          </div>
+                          <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <tr><td>Judul</td><td>{{ $video->judul }}</td></tr>
+                                    <tr><td>Keterangan</td><td>{{ $video->deskripsi }}</td></tr>
+                                    <tr><td>Tayang</td><td>{{ $video->tayang }}</td></tr>
+                                    <tr><td>Dibuat&nbsp;oleh</td><td>{{ $video->dibuat_oleh }}</td></tr>
+                                    <tr><td>Tanggal buat</td><td>{{ date('d-m-Y H:i:s', strtotime($video->dibuat_tgl)) }}</td></tr>
+                                    <tr><td>Diedit&nbsp;oleh</td><td>{{ $video->diubah_oleh }}</td></tr>
+                                    <tr><td>Tanggal edit</td><td>{{ date('d-m-Y H:i:s', strtotime($video->diubah_tgl)) }}</td></tr>
+                                </table>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+                  <!-- End Modal Body -->
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
             <!-- modal tambah -->
             <div class="modal fade" id="modal-tambah" role="dialog" aria-labelledby="" aria-hidden="true">
-                <div class="modal-dialog">
+                <div class="modal-dialog modal-lg">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h4 class="modal-title" id="">Upload</h4>
@@ -222,11 +277,36 @@
                                     <img style="width: 100%;height: auto;" id="thumbnail-src" src="">
                                     <input type="hidden" name="thumbnail" id="thumbnail" required>
                                 </div>
-                                <div class="form-group col-md-12 padding-0">
-                                    <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
-                                    <input type="datetime-local" name="tayang" class="effect-2 form-control" id="tayang" required>
-                                    <span class="focus-border"></span>
+                                
+                                <div class="row">
+                                    <div class="col-md">
+                                        <div class="form-group col-md-12 padding-0">
+                                            <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
+                                            <input type="text" name="tayang" class="form-control" id="tayang" required>
+                                        </div>
+                                    </div>
+                                
+                                    <div class="col-md">
+                                        <div class="form-group col-md-12 padding-0">
+                                            <label for="status" style="font-weight: bold; ">Status Konten</label>
+                                            <select class="form-control" id="status" name="status" >
+                                                <option value="0" selected>Draf</option>
+                                                <option value="1">Menunggu</option>
+                                                <option value="2">Tayang</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
+
+                                <div class="form-group col-md-12 padding-0">
+                                    <label for="domain" style="font-weight: bold;">Domain</label>
+                                    <select class="form-control select2" style="width: 100%;" id="domain" name="states[]" multiple="multiple">
+                                        @foreach( $domains as $domain )
+                                            <option value="{{ $domain->id }}">{{ $domain->domain }}</option>
+                                        @endforeach/
+                                    </select>
+                                </div>
+
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="keterangan" style="font-weight: bold; ">Keterangan</label>
                                     <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4" cols="20" class="form-control effect-9 form-text" id="keterangan" required></textarea>
@@ -238,7 +318,6 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="submit" class="btn btn-raised btn-flat btn-secondary ripple-effect mr-auto">Draf</button>
                                     <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Tambah</button>
                                 </div>
@@ -306,6 +385,26 @@
 
 @push('after-script')
 <script>
+    //menampilkan tanggal / jam tayang
+    $(document).ready(function(){     
+        $('#tayang').datetimepicker({
+            format: 'Y-m-d H:i:s'
+        });
+
+        $('#domain').select2({
+            tags: true,
+            placeholder: 'Select Domain',
+            allowClear: true
+        });
+
+        $('#myTab a').on('click', function (e) {
+          e.preventDefault()
+          $(this).tab('show')
+        })
+    });
+</script>
+
+<script>
     // preview video
     $(document).on("change", ".file_multi_video", function(evt) {
         document.getElementById('btnCreateThumb').style.display = "";
@@ -327,6 +426,7 @@
         source.parent()[0].load();
     });
 
+    //mengambil thumbnail
     function GetThumb() {
         var video = document.getElementById('IdVideo');
         var canvas = document.createElement('CANVAS');

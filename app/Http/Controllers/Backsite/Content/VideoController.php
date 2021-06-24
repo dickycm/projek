@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backsite\Content;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Content\KontenVideo;
+use App\Models\Report\MDomain;
 
 use Validator;
 use Auth;
@@ -22,7 +23,8 @@ class VideoController extends Controller
     public function index()
     {
         $videos = KontenVideo::all();
-        return view('pages.backsite.content.video.index', compact('videos'));
+        $domains = MDomain::paginate(10);
+        return view('pages.backsite.content.video.index', compact('videos', 'domains'));
     }
 
     /**

@@ -515,9 +515,7 @@
             $('#btn-edit').removeClass('disabled');
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
-        });
-        //select2
-        
+        });       
 
     </script>
 @endpush
