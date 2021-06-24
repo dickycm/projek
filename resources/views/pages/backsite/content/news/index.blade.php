@@ -114,13 +114,14 @@
                         </div>
                         <!-- /.card-header -->
                         <!-- form start -->
-                        <form action="{{ route('backsite.berita.store') }}" method="POST" id="form">
+                        <form action="" method="POST" id="form">
                             <input type="hidden" name="id" id="id" value="">
                             @csrf
                             <div class="card-body">
                                 <div class="form-group">
                                     <label for="title">Title</label>
-                                    <input id="title" class="form-control" type="text" name="title" autocomplete="off" placeholder="Enter Title">
+                                    <input id="title" class="form-control" type="text" name="title" autocomplete="off"
+                                        placeholder="Enter Title">
                                 </div>
                                 <div class="form-group">
                                     <label for="deskripsi">Paragraf</label>
@@ -227,14 +228,26 @@
                 filebrowserUploadMethod: 'form'
             });
 
-            //Reset form add
-            $('#btn-tambah').click(function () {
+            //Reset form tambah
+            $('#btn-tambah').click(function() {
                 $('#form')[0].reset()
-                $('#')
-                $('#status_kontent').select2({data: [{id: '', text: ''}]});
-                $('#domain').select2({data: [{id: '', text: ''}]});
+                $('#id').val('')
+                $('form').attr('action', "{{ route('backsite.berita.store') }}")
+                $('#status_kontent').select2({
+                    data: [{
+                        id: '',
+                        text: ''
+                    }]
+                });
+                $('#domain').select2({
+                    data: [{
+                        id: '',
+                        text: ''
+                    }]
+                });
                 CKEDITOR.instances['deskripsi'].setData('');
             })
+
 
             //datatable
             $('#datatable').DataTable({
@@ -277,6 +290,7 @@
             })
         });
 
+
         //Store
         $(document).on('submit', 'form', function(event) {
             event.preventDefault();
@@ -293,22 +307,15 @@
                     $('#form')[0].reset()
                     $('#btn-close').click()
                     $('#datatable').DataTable().ajax.reload()
-                    Swal.fire({
-                        icon: 'success',
-                        title: res.message,
-                        showConfirmButton: false,
-                        timer: 1500
-                    })
+                    swal('Success !', res.message, 'success');
                 },
                 error: function(xhr) {
                     console.log(xhr);
-                    Swal.fire({
-                        icon: 'error',
-                        title: xhr.responseJSON.message,
-                    })
+                    swal('Success !', res.responseJSON.message, 'success');
                 }
             })
         })
+
 
         //Edit
         $(document).on('click', '.edit', function() {
@@ -376,44 +383,48 @@
         })
 
 
-        //Hapus
-        $(document).on('click', '.hapus', function() {
-            Swal.fire({
-                title: 'Apakah Anda Yakin?',
-                text: "Data Akan Dihapus Permanen!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    let id = $(this).attr('id')
-                    $.ajax({
-                        url: "{{ route('backsite.berita.destroy') }}",
-                        type: 'POST',
-                        data: {
-                            id: id,
-                            _token: "{{ csrf_token() }}"
-                        },
-                        success: function(res) {
-                            console.log(res);
-                            $('#datatable').DataTable().ajax.reload()
-                        },
-                        error: function(xhr) {
-                            console.log(xhr);
+        // Hapus
+        $(document).on('click', ".hapus", function(event) {
+            event.preventDefault();
+            var id = $(this).attr('id');
+            swal({
+                    title: "Yakin ?",
+                    text: "Data Akan dihapus !",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        $.ajax({
+                                url: "{{ route('backsite.berita.destroy') }}",
+                                type: 'post',
+                                data: {
+                                    id: id,
+                                    _token: "{{ csrf_token() }}"
+                                }
+                            })
+                            .done(function(res) {
+                                if (res.message) {
+                                    swal("Data Berhasil dihapus !", {
+                                        icon: "success",
+                                    });
+                                } else {
+                                    swal("Data gagal dihapus !", {
+                                        icon: 'warning'
+                                    });
+                                }
+                            })
+                            .fail(function() {
 
-                        }
-                    })
-                    Swal.fire(
-                        'Deleted!',
-                        'Your data has been deleted.',
-                        'success'
-                    )
-                }
-            })
-
-        })
+                            })
+                    } else {
+                        swal("Penghapusan dibatalkan !", {
+                            icon: 'success'
+                        });
+                    }
+                });
+        });
 
 
         //Button Tayang
@@ -429,22 +440,15 @@
                 success: function(res) {
                     console.log(res);
                     $('#datatable').DataTable().ajax.reload()
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Status berhasil diubah',
-                        showConfirmButton: false,
-                        timer: 1000
-                    })
+                    swal("Success!", res.message, "success");
                 },
                 error: function(xhr) {
                     console.log(xhr);
-                    Swal.fire({
-                        icon: 'error',
-                        title: xhr.responseJSON.message,
-                    })
+                    swal('Gagal !', res.message, 'warning');
                 }
             })
         })
+
 
         //Button Moderator
         $(document).on('change', '.moderator', function() {
@@ -459,21 +463,14 @@
                 success: function(res) {
                     console.log(res);
                     $('#datatable').DataTable().ajax.reload()
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Status berhasil diubah',
-                        showConfirmButton: false,
-                        timer: 1000
-                    })
+                    swal("Success!", res.message, "success");
                 },
                 error: function(xhr) {
                     console.log(xhr);
-                    Swal.fire({
-                        icon: 'error',
-                        title: xhr.responseJSON.message,
-                    })
+                    swal('Gagal !', res.message, 'warning');
                 }
             })
         })
+
     </script>
 @endpush

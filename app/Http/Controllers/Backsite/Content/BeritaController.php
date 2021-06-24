@@ -213,7 +213,7 @@ class BeritaController extends Controller
             $data->save();
         }
 
-        return response()->json(['success' => 'Status berhasil diubah'], 200);
+        return response()->json(['message' => 'Status berhasil diubah'], 200);
     }
 
     //Change status tayang
@@ -230,6 +230,6 @@ class BeritaController extends Controller
             $data->save();
         }
 
-        return response()->json(['success' => 'Status berhasil diubah'], 200);
+        return response()->json(['message' => 'Status berhasil diubah'], 200);
     }
 }
