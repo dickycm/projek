@@ -61,7 +61,7 @@ class BeritaController extends Controller
                     return $button;
                 })
                 ->addColumn('detail', function ($data) {
-                    $button = '<button class="detail btn btn-sm btn-secondary" id="' . $data->id . '" name="edit" >Preview</button>';
+                    $button = '<button class="detail btn btn-sm btn-secondary" id="' . $data->id . '" name="preview" >Preview</button>';
                     return $button;
                 })
                 ->rawColumns(['aksi', 'detail', 'tayang', 'moderator', 'gambar'])
@@ -171,8 +171,6 @@ class BeritaController extends Controller
         //$data->foto = $request->foto;
         $data->judul = $request->title;
         $data->deskripsi = $request->deskripsi;
-        $data->tayang = 1;
-        $data->moderator = 0;
         $data->slug = Str::slug($request->title);
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');

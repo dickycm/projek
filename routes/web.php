@@ -150,11 +150,18 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
 
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
+        Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
 
 
 
         // Galery
+        Route::get('galery/data', 'GaleryController@data')->name('galery.data');
+        Route::delete('backsite/galerydetail/{galerydetail', 'GaleryController@destroy');
         Route::resource('galery', 'GaleryController');
+
+        // Galery Detail
+        Route::get('galerydetail/data/{id}', 'GaleryDetailController@data')->name('galerydetail.data');
+        Route::resource('galerydetail', 'GaleryDetailController');
 
         // Video
         Route::resource('video', 'VideoController');
