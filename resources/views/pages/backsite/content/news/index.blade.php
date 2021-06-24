@@ -111,11 +111,23 @@
                                         rows="3"></textarea>
                                 </div>
                                 <div class="form-group">
-                                    <label for="jadwal_tayang">Jadwal Tayang</label>
-                                    <input id="jadwal_tayang" class="form-control" type="text" name="jadwal_tayang"
-                                        autocomplete="off">
+                                    <label for="domain">Domain</label>
+                                    <select id="domain" class="form-control" name="domain[]" multiple="multiple"
+                                        style="width: 75%">
+                                        @foreach ($domain as $item)
+                                            <option value="{{ $item->id }}">{{ $item->domain }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                                 <div class="row">
+                                    <div class="col">
+                                        <div class="form-group">
+                                            <label for="jadwal_tayang">Jadwal Tayang</label>
+                                            <input id="jadwal_tayang" class="form-control" type="text" name="jadwal_tayang"
+                                                autocomplete="off">
+                                        </div>
+                                    </div>
                                     <div class="col">
                                         <div class="form-group">
                                             <label for="status_kontent">Status Article</label>
@@ -123,22 +135,9 @@
                                                 style="width: 50%">
                                                 <option value="0">Draf</option>
                                                 <option value="1">Menunggu</option>
-                                                <option value="2">tayang</option>
+                                                <option value="2">Tayang</option>
                                             </select>
                                         </div>
-                                    </div>
-                                    <div class="col">
-                                        <div class="form-group">
-                                            <label for="domain">Domain</label>
-                                            <select id="domain" class="form-control" name="domain[]" multiple="multiple"
-                                                style="width: 75%">
-                                                @foreach ($domain as $item)
-                                                    <option value="{{ $item->id }}">{{ $item->domain }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-
                                     </div>
                                 </div>
                             </div>
@@ -211,6 +210,15 @@
                 filebrowserUploadMethod: 'form'
             });
 
+            //Reset form add
+            $('#btn-tambah').click(function () {
+                $('#form')[0].reset()
+                $('#')
+                $('#status_kontent').select2({data: [{id: '', text: ''}]});
+                $('#domain').select2({data: [{id: '', text: ''}]});
+                CKEDITOR.instances['deskripsi'].setData('');
+            })
+
             //datatable
             $('#datatable').DataTable({
                 serverSide: true,
@@ -267,7 +275,6 @@
                     CKEDITOR.instances['deskripsi'].setData('');
                     $('#form')[0].reset()
                     $('#btn-close').click()
-                    $('#form')[0].reset()
                     $('#datatable').DataTable().ajax.reload()
                     Swal.fire({
                         icon: 'success',

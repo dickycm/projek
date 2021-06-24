@@ -11,7 +11,6 @@
 <script src="{{ asset('/back-design/assets/vendor/select2/dist/js/select2.full.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/slick/slick/slick.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/bootstrap-toggle/js/bootstrap-toggle.min.js') }}"></script>
-{{-- <script src="https://cdn.jsdelivr.net/gh/gitbrent/bootstrap4-toggle@3.6.1/js/bootstrap4-toggle.min.js"></script> --}}
 
 <!-- JS Front -->
 <script src="{{ asset('/back-design/assets/js/theme.min.js') }}"></script>
@@ -29,7 +28,8 @@
 <script src="{{ asset('/back-design/assets/formatter/dist/formatter.min.js') }}"></script>
 
 {{-- datetimepicker --}}
-<script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}"></script>
+<script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}">
+</script>
 
 {{-- ordering datatable --}}
 <script>
@@ -72,6 +72,3 @@
 <script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>
 {{-- Sweetalert cdn --}}
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-{{-- <script src="//cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script> --}}
-{{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
