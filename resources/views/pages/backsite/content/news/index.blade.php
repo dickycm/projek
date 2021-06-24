@@ -18,10 +18,12 @@
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb breadcrumb-no-gutter">
                                 <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                                <li class="breadcrumb-item active" aria-current="page">Content</li>
+                                <li class="breadcrumb-item active" aria-current="page">News</li>
                             </ol>
                         </nav>
 
-                        <h3 class="page-title">Article</h3>
+                        <h3 class="page-title">News</h3>
                     </div>
                 </div>
 
@@ -103,7 +105,7 @@
                             <div class="card-body">
                                 <div class="form-group">
                                     <label for="title">Title</label>
-                                    <input id="title" class="form-control" type="text" name="title">
+                                    <input id="title" class="form-control" type="text" name="title" autocomplete="off" placeholder="Enter Title">
                                 </div>
                                 <div class="form-group">
                                     <label for="deskripsi">Paragraf</label>
@@ -114,10 +116,10 @@
                                     <label for="domain">Domain</label>
                                     <select id="domain" class="form-control" name="domain[]" multiple="multiple"
                                         style="width: 75%">
-                                        @foreach ($domain as $item)
-                                            <option value="{{ $item->id }}">{{ $item->domain }}
-                                            </option>
-                                        @endforeach
+                                        <option value="1">schoolmdeia.id</option>
+                                        <option value="2">schoolmdeia.sch</option>
+                                        <option value="3">schoolmdeia.com</option>
+                                        <option value="4">schoolmdeia.org</option>
                                     </select>
                                 </div>
                                 <div class="row">
@@ -125,14 +127,14 @@
                                         <div class="form-group">
                                             <label for="jadwal_tayang">Jadwal Tayang</label>
                                             <input id="jadwal_tayang" class="form-control" type="text" name="jadwal_tayang"
-                                                autocomplete="off">
+                                                autocomplete="off" placeholder="YY-mm-dd">
                                         </div>
                                     </div>
                                     <div class="col">
                                         <div class="form-group">
                                             <label for="status_kontent">Status Article</label>
                                             <select id="status_kontent" class="form-control" name="status_kontent"
-                                                style="width: 50%">
+                                                style="width: 100%">
                                                 <option value="0">Draf</option>
                                                 <option value="1">Menunggu</option>
                                                 <option value="2">Tayang</option>
@@ -326,6 +328,7 @@
                 }
             })
         })
+
 
         //Detail
         $(document).on('click', '.detail', function() {
