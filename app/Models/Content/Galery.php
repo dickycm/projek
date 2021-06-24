@@ -2,14 +2,31 @@
 
 namespace App\Models\Content;
 
+use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Model;
 use DateTimeInterface;
 
 class Galery extends Model
 {
+    use Sluggable;
     public $table = 'konten_galeri_album';
     const CREATED_AT = 'dibuat_tgl';
     const UPDATED_AT = 'diubah_tgl';
+
+    const STATUS_KONTEN = [
+        '0' => 'Draf',
+        '1' => 'Menunggu',
+        '2' => 'Terkirim'
+    ];
+    
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'judul'
+            ]
+        ];
+    }
     
     protected $fillable = [
         'id',

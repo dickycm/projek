@@ -66,7 +66,6 @@ class GaleryController extends Controller
         $album->status_konten = $request->status_konten;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = 1;
-        $album->slug = "slugs";
         $album->save();
 
         // simpan foto
@@ -115,9 +114,9 @@ class GaleryController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($slug)
     {
-        $galeri = Galery::where('id',$id)->get();
+        $galeri = Galery::where('slug',$slug)->get();
         if ($galeri) {
             return view('pages.backsite.content.galery_detail.index', compact('galeri'));
         } else {
@@ -186,13 +185,16 @@ class GaleryController extends Controller
     }
     public function data() 
     {
-        $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl'])
+        $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl', 'moderator', 'slug'])
         ->with(['galery_detail' => function($query) {
             $query->select('id', 'konten_galeri_album_id', 'gambar');
         }])->orderBy('dibuat_tgl', 'desc')->get();
 
-        return DataTables::of($galeri)->addIndexColumn()
-                                      ->make(true);
+        return DataTables::of($galeri)  ->addIndexColumn()
+                                        ->editColumn('status_konten', function($data) {
+                                            return Galery::STATUS_KONTEN[$data->status_konten];
+                                        })
+                                        ->make(true);
     }
 
 }
