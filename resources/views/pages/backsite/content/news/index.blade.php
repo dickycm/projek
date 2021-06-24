@@ -68,8 +68,7 @@
                                         </button>
 
                                         <div class="table-responsive">
-                                            <table class="table table-striped bordered " id="datatable" width="100%"
-                                                width="100%">
+                                            <table class="table table-striped bordered " id="datatable" width="100%">
                                                 <thead>
                                                     <tr>
                                                         <th>Image</th>
@@ -78,6 +77,7 @@
                                                         <th>Show</th>
                                                         <th>Comment</th>
                                                         <th>Detail</th>
+                                                        <th>Kirim</th>
                                                         <th>Actions</th>
                                                     </tr>
                                                 </thead>
@@ -102,7 +102,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Add/Edit</h4>
+                    <h4 class="modal-title">Add</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -144,17 +144,16 @@
                                         <div class="form-group">
                                             <label for="jadwal_tayang">Jadwal Tayang</label>
                                             <input id="jadwal_tayang" class="form-control" type="text" name="jadwal_tayang"
-                                                autocomplete="off" placeholder="YY-mm-dd">
+                                                autocomplete="off" placeholder="YY-mm-dd" value="">
                                         </div>
                                     </div>
                                     <div class="col">
                                         <div class="form-group">
-                                            <label for="status_kontent">Status Article</label>
+                                            <label for="status_kontent">Status</label>
                                             <select id="status_kontent" class="form-control" name="status_kontent"
                                                 style="width: 100%">
-                                                <option value="0">Draf</option>
-                                                <option value="1">Menunggu</option>
-                                                <option value="2">Tayang</option>
+                                                <option value="0">Approvel</option>
+                                                <option value="1">Urgent</option>
                                             </select>
                                         </div>
                                     </div>
@@ -163,9 +162,13 @@
                             <!-- /.card-body -->
 
                             <div class="card-footer">
+                                <button type="button" class="btn btn-sm btn-secondary float-left" data-dismiss="modal"
+                                    aria-label="Close" id="btn-close">
+                                    Close
+                                </button>
                                 <button type="reset" class="btn btn-danger float-right">Reset</button>
                                 <button type="submit" class="btn btn-success float-right mr-1">
-                                    <i class="tio-save"></i> Save
+                                    <i class="fas fa-save"></i> Save
                                 </button>
                             </div>
                         </form>
@@ -204,7 +207,6 @@
 @push('after-script')
     <script type="text/javascript">
         $(document).ready(function() {
-
             //datetime picker
             $('#jadwal_tayang').datetimepicker({
                 format: 'Y-m-d H:i:s'
@@ -249,6 +251,11 @@
                 CKEDITOR.instances['deskripsi'].setData('');
             })
 
+            // //Draf
+            // $('#btn-draf').click(function() {
+            //     $('form').attr('action', "{{ route('backsite.berita.draf') }}")
+            //     $('form').submit()
+            // })
 
             //datatable
             $('#datatable').DataTable({
@@ -283,6 +290,11 @@
                         orderable: false,
                     },
                     {
+                        data: 'kirim',
+                        name: 'kirim',
+                        orderable: false,
+                    },
+                    {
                         data: 'aksi',
                         name: 'aksi',
                         orderable: false,
@@ -312,7 +324,7 @@
                 },
                 error: function(xhr) {
                     console.log(xhr);
-                    swal('Success !', res.responseJSON.message, 'success');
+                    swal('Ups!', xhr.responseJSON.message, 'warning');
                 }
             })
         })
@@ -321,6 +333,7 @@
         //Edit
         $(document).on('click', '.edit', function() {
             $('#modal-lg').modal()
+            $('.modal-title').text('Edit')
             $('#form').attr('action', "{{ route('backsite.berita.update') }}")
             let id = $(this).attr('id')
             $.ajax({
@@ -377,7 +390,7 @@
                     console.log(xhr);
                     Swal.fire({
                         icon: 'error',
-                        title: xhr.responseJSON.message,
+                        title: 'Tidak dapat menampilkan preview!',
                     })
                 }
             })
@@ -406,18 +419,15 @@
                                 }
                             })
                             .done(function(res) {
-                                if (res.message) {
-                                    swal("Data Berhasil dihapus !", {
-                                        icon: "success",
-                                    });
-                                } else {
-                                    swal("Data gagal dihapus !", {
-                                        icon: 'warning'
-                                    });
-                                }
+                                $('#datatable').DataTable().ajax.reload()
+                                swal("Data berhasil dihapus !", {
+                                    icon: 'success'
+                                });
                             })
                             .fail(function() {
-
+                                swal("Data gagal dihapus !", {
+                                    icon: 'error'
+                                });
                             })
                     } else {
                         swal("Penghapusan dibatalkan !", {
@@ -445,7 +455,7 @@
                 },
                 error: function(xhr) {
                     console.log(xhr);
-                    swal('Gagal !', res.message, 'warning');
+                    swal('Gagal !', res.responseJSON.message, 'warning');
                 }
             })
         })
@@ -468,10 +478,9 @@
                 },
                 error: function(xhr) {
                     console.log(xhr);
-                    swal('Gagal !', res.message, 'warning');
+                    swal('Gagal !', xhr.responseJSON.message, 'warning');
                 }
             })
         })
-
     </script>
 @endpush
