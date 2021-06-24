@@ -34,7 +34,7 @@ class VideoController extends Controller
                     return $cover;
                 })
                 ->addColumn('detail', function ($data) {
-                    $button = '<button class="detail btn btn-sm btn-secondary" id="' . $data->id . '" name="preview" data-toggle="modal" data-target="#modal_detail"><i class="fas fa-eye"></i> Preview</button>';
+                    $button = '<button class="detail btn btn-sm btn-secondary" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"><i class="fas fa-eye"></i> Preview</button>';
                     return $button;
                 })
                 ->addColumn('aksi', function ($data) {
@@ -169,6 +169,7 @@ class VideoController extends Controller
         $videos = KontenVideo::find($editid);
         $videos->judul = $judul;
         $videos->deskripsi = $deskripsi;
+        $video->slug;
         $videos->save();
 
         return response()->json([
@@ -193,8 +194,15 @@ class VideoController extends Controller
         // die();
 
         if($videos){
-            \File::delete('storage/app/public/thumbnail/' . $videos->cover);
-            \File::delete('storage/app/public/video/' . $videos->video);
+            Storage::disk('thumbnail')->delete($videos->cover);
+            Storage::disk('public')->delete('video/'. $videos->video);
+
+            // if(Storage::exists('storage/thumbnail/' . $videos->cover)){
+            //     alert('Success Hapus');
+            //     die();
+            // }else{
+            //     dd(Storage::disk('public')->delete('video/'. $videos->video));
+            // }
 
             $videos->delete();
             return response()->json([

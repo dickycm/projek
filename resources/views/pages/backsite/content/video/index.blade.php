@@ -99,20 +99,14 @@
                         </ul>
                         <div class="tab-content" id="myTabContent">
                           <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                              <video class="mt-1" alt="" width="100%" height="400px" controls>
-                                  <source src="">
+                              <video class="mt-1 video_preview" alt="" width="100%" height="400px" controls>
+                                  
                               </video>
                           </div>
                           <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                             <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <tr><td>Judul</td><td>Judul Video</td></tr>
-                                    <tr><td>Keterangan</td><td>Keterangan</td></tr>
-                                    <tr><td>Tayang</td><td>tayang</td></tr>
-                                    <tr><td>Dibuat&nbsp;oleh</td><td>Dibuat Oleh</td></tr>
-                                    <tr><td>Tanggal buat</td><td>tanggal oleh</td></tr>
-                                    <tr><td>Diedit&nbsp;oleh</td><td>diubah oleh</td></tr>
-                                    <tr><td>Tanggal edit</td><td>Tanggal edit</td></tr>
+                                <table class="table table-hover modal_preview" id="modal_preview">
+                                    
                                 </table>
                             </div>
                           </div>
@@ -170,10 +164,9 @@
                                     <div class="col-md">
                                         <div class="form-group col-md-12 padding-0">
                                             <label for="status" style="font-weight: bold; ">Status Konten</label>
-                                            <select class="form-control" id="status" name="status" >
-                                                <option value="0" selected>Draf</option>
-                                                <option value="1">Menunggu</option>
-                                                <option value="2">Tayang</option>
+                                            <select class="form-control" style="width: 100%;" id="status" name="status" >
+                                                <option value="0" selected>Urgent</option>
+                                                <option value="1">Approval</option>
                                             </select>
                                         </div>
                                     </div>
@@ -195,7 +188,7 @@
                                 </div>
 
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
+                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect btn-close" id="close-video" data-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect">Tambah</button>
                                 </div>
                             </form>
@@ -223,11 +216,10 @@
                                     <input type="text" name="edit_judul" id="edit_judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
                                     <span class="focus-border"></span>
                                 </div>
-                                <!-- <div class="form-group col-md-12 padding-0">
+                                <div class="form-group col-md-12 padding-0">
                                     <label for="tayang">Tayang</label>
-                                    <input type="datetime-local" name="edit_tayang" id="edit_tayang" class="effect-2 form-control" placeholder="Y-mm-dd H:i:s" required>
-                                    <span class="focus-border"></span>
-                                </div> -->
+                                    <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
+                                </div>
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="keterangan">Keterangan</label>
                                     <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan" rows="4" cols="20" class="form-control effect-9 form-text" id="edit_keterangan" required></textarea>
@@ -394,13 +386,13 @@
             contentType: false,
             success: function(data) {
                 // console.log(data.message);
+                $('#modal-tambah').modal('hide');
                 $('#form-tambah').trigger('reset')
                 $('#PreviewVideo video source').attr('src', '')
                 $('#PreviewVideo video')[0].load()
                 $('#thumbnail-src').attr('src', '')
-                // $('#btn-close').click();
+                $('#btn-close').click();
                 $('#datatable').DataTable().ajax.reload()
-                $('#form-tambah').modal('hide');
                 swal('Success !', data.message, 'success');
             },
             error: function(xhr) {
@@ -414,7 +406,6 @@
     const modalEdit = $('#modal_edit')
     $('body').on('click', '.button_modal-edit', function() {
         var id = $(this).data('id');
-        var resource = $(this).data("resource");
 
         $.ajax({
             url: '{{ route('backsite.video.edit') }}',
@@ -424,12 +415,12 @@
                 id: id
             },
             success: function(data) {
-                // alert(data.id)
+                // alert(data.judul)
                 $('#edit_id').val(data.id);
                 $('#edit_judul').val(data.judul);
                 // $('#edit_tayang').val(dateTime);
                 $('#edit_keterangan').val(data.deskripsi);
-                modalEdit.modal('show')
+                modalEdit.modal('show');
             }
         });
     });
@@ -484,8 +475,8 @@
                         _token: "{{ csrf_token() }}"
                     }
                 })
-                .done(function(res) {
-                    if (res.message) {
+                .done(function(data) {
+                    if (data.message) {
                         swal("Data Berhasil dihapus !", {
                             icon: "success",
                         });
@@ -503,6 +494,40 @@
                 swal("Penghapusan dibatalkan !", {
                     icon: 'success'
                 });
+            }
+        });
+    });
+
+    //Detail Informasi Video
+    $('body').on('click', '.detail', function() {
+        var id = $(this).data('id');
+
+        $.ajax({
+            url: '{{ route('backsite.video.edit') }}',
+            // dataType: 'json',
+            type: 'POST',
+            data: {
+                id: id,
+                _token: "{{ csrf_token() }}"
+            },
+            success: function(data) {
+                // console.log(data.id);
+
+                //Menampilkan Video
+                //Belum Terpikirkan logicnya
+
+                //Menampilkan Detail Informasi
+                let result = '';
+                result += `
+                <tr><td>Judul</td><td>${data.judul}</td></tr>
+                <tr><td>Keterangan</td><td>${data.deskripsi}</td></tr>
+                <tr><td>Dibuat&nbsp;oleh</td><td>${data.dibuat_oleh}</td></tr>
+                <tr><td>Tanggal buat</td><td>${data.dibuat_tgl}</td></tr>
+                <tr><td>Diedit&nbsp;oleh</td><td>${data.diubah_oleh}</td></tr>
+                <tr><td>Tanggal edit</td><td>${data.diubah_tgl}</td></tr>
+                `;
+                $('#modal_preview').html(result);
+
             }
         });
     });
