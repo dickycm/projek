@@ -41,63 +41,25 @@
                             </div>
                         </div>
                         <div class="box-header">
-                            <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
+                            <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right btn-tambah" data-toggle="modal" data-target="#modal-tambah">
                                 <i class="fa fa-video"></i> Tambah Video
                             </button>
                         </div>
-                        <div class="col-md-auto">
-                            {{-- search --}}
-                            <div class="row align-items-center">
-                                <div class="col">
-                                    <form>
-                                        <!-- Search -->
-                                        <div class="input-group input-group-merge input-group-flush">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text">
-                                                    <i class="tio-search"></i>
-                                                </div>
-                                            </div>
-                                            <input id="tableHomeSearch" type="search" class="form-control" placeholder="Search data" aria-label="Search data">
-                                        </div>
-                                        <!-- End Search -->
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
+                        
                     </div>
                 </div>
                 {{-- End Header table --}}
 
                 {{-- Table --}}
-                <div class="table-responsive datatable-custom">
-                    <table id="tableHome" class="table table-bordered table-striped table-thead-bordered table-nowrap table-align-middle card-table" data-hs-datatables-options='{
-                                        "columnDefs": [{
-                                            "targets": [1],
-                                            "orderable": true
-                                            }],
-                                        "order": [[ 0, "desc" ]],
-                                        "info": {
-                                            "totalQty": "#datatableEntriesInfoTotalQty"
-                                        },
-                                        "entries": "#datatableEntries",
-                                        "orderCellsTop": true,
-                                        "search": "Pencarian",
-                                        "isResponsive": true,
-                                        "isShowPaging": false,
-                                        "paging": true,
-                                        "pagination": "tableHomePagination",
-                                        "pageLength": 5,
-                                        "scroller": false
-                                    }'>
+                <div class="table-responsive ">
+                    <table id="datatable" class="table table-bordered table-striped" width="100%">
 
                         <thead class="thead-light">
                             {{-- header table --}}
                             <tr>
-                                <th class="text-center">No</th>
                                 <th class="text-center">Cover</th>
                                 <th class="text-center">Judul</th>
                                 <th class="text-center">Keterangan Video</th>
-                                <th class="text-center">User Pembuat</th>
                                 <th class="text-center">Waktu Upload</th>
                                 <th class="text-center">Tayang</th>
                                 <th class="text-center">Moderator</th>
@@ -106,94 +68,13 @@
                                 <th>Action</th>
                             </tr>
                         </thead>
-
-                        <tbody>
-                            <?php $i = 1; ?>
-                            @foreach($videos as $video )
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td> <img src="{{ asset('storage/thumbnail/' . $video->cover) }}" alt="" width="160" height="120"> </td>
-                                <td>{{ $video->judul }}</td>
-                                <td>{{ $video->deskripsi }}</td>
-                                <td>{{ $video->dibuat_oleh }}</td>
-                                <td>{{ date('d-m-Y H:i:s', strtotime($video->dibuat_tgl)) }}</td>
-                                <td>{{ date('d-m-Y', strtotime($video->jadwal_tayang)) }}</td>
-                                <td>
-                                    <label class="switch"><input type="checkbox" id="togBtn">
-                                        <div class="slider round">
-                                            <span class="on">Moderator</span>
-                                            <span class="off">Tidak</span>
-                                        </div>
-                                    </label>
-                                </td>
-                                <td>Menunggu</td>
-                                <td>
-                                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal_detail">Detail</button>
-                                </td>
-                                <td class=" text-center">
-                                    <div class="dropdown">
-                                          <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">Actions</button>
-                                          <ul class="dropdown-menu dropdown-menu-right">
-                                            <li><form action="{{route('backsite.video.destroy', $video->id)}}" method="post">
-                                        {{ method_field('DELETE') }}
-                                        @csrf
-                                        <button type="submit" class="btn btn-sm" onclick="return confirm('Apakah Anda Yakin Menghapus Data Ini')"><i class="fa fa-trash"></i> Delete</button>
-                                    </form></li>
-                                    <li><button class="btn btn-raised btn-flat ripple-effect btn-foto pull-right button_modal-edit" data-id="{{ $video->id }}" data-resource="video">
-                                            <i class="fa fa-edit"></i>Edit
-                                        </button></li>
-                                          </ul>
-                                        </div>
-                                </td>
-                            </tr>
-                            @endforeach
-                        </tbody>
+                        
                     </table>
                 </div>
                 {{-- End Table --}}
 
 
-                {{-- Footer table --}}
-                <div class="          card-footer table-responsive">
-                    <!-- Pagination -->
-                    <div class="row justify-content-center justify-content-sm-between align-items-sm-center">
-                        <div class="col-sm mb-2 mb-sm-0">
-                            <div class="d-flex justify-content-center justify-content-sm-start align-items-center">
-                                <span class="mr-2">Showing:</span>
-
-                                <!-- Select -->
-                                <select id="datatableEntries" class="js-select2-custom" data-hs-select2-options='{
-                                                "minimumResultsForSearch": "Infinity",
-                                                "customClass": "custom-select custom-select-sm custom-select-borderless",
-                                                "dropdownAutoWidth": true,
-                                                "width": true
-                                                }'>
-                                    <option value="5" selected>5</option>
-                                    <option value="10">10</option>
-                                    <option value="15">15</option>
-                                    <option value="20">20</option>
-                                    <option value="50">50</option>
-                                    <option value="100">100</option>
-                                </select>
-                                <!-- End Select -->
-
-                                <span class="text-secondary mr-2">of</span>
-
-                                <!-- Pagination Quantity -->
-                                <span id="datatableEntriesInfoTotalQty"></span>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-auto">
-                            <div class="d-flex justify-content-center justify-content-sm-end">
-                                <!-- Pagination -->
-                                <nav id="tableHomePagination" aria-label="Activity pagination"></nav>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Pagination -->
-                </div>
-                {{-- End Footer table --}}
+                
             </div>
         </div>
         {{-- End Table --}}
@@ -219,19 +100,19 @@
                         <div class="tab-content" id="myTabContent">
                           <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
                               <video class="mt-1" alt="" width="100%" height="400px" controls>
-                                  <source src="{{ asset('storage/video/' . $video->video) }}">
+                                  <source src="">
                               </video>
                           </div>
                           <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                             <div class="table-responsive">
                                 <table class="table table-hover">
-                                    <tr><td>Judul</td><td>{{ $video->judul }}</td></tr>
-                                    <tr><td>Keterangan</td><td>{{ $video->deskripsi }}</td></tr>
-                                    <tr><td>Tayang</td><td>{{ $video->tayang }}</td></tr>
-                                    <tr><td>Dibuat&nbsp;oleh</td><td>{{ $video->dibuat_oleh }}</td></tr>
-                                    <tr><td>Tanggal buat</td><td>{{ date('d-m-Y H:i:s', strtotime($video->dibuat_tgl)) }}</td></tr>
-                                    <tr><td>Diedit&nbsp;oleh</td><td>{{ $video->diubah_oleh }}</td></tr>
-                                    <tr><td>Tanggal edit</td><td>{{ date('d-m-Y H:i:s', strtotime($video->diubah_tgl)) }}</td></tr>
+                                    <tr><td>Judul</td><td>Judul Video</td></tr>
+                                    <tr><td>Keterangan</td><td>Keterangan</td></tr>
+                                    <tr><td>Tayang</td><td>tayang</td></tr>
+                                    <tr><td>Dibuat&nbsp;oleh</td><td>Dibuat Oleh</td></tr>
+                                    <tr><td>Tanggal buat</td><td>tanggal oleh</td></tr>
+                                    <tr><td>Diedit&nbsp;oleh</td><td>diubah oleh</td></tr>
+                                    <tr><td>Tanggal edit</td><td>Tanggal edit</td></tr>
                                 </table>
                             </div>
                           </div>
@@ -256,7 +137,7 @@
                             <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                         </div>
                         <div class="modal-body">
-                            <form id="form-tambah" method="post" name="videoUpload" enctype="multipart/form-data" accept-charset="utf-8">
+                            <form id="form-tambah" action="" method="POST" name="videoUpload" enctype="multipart/form-data" accept-charset="utf-8">
                                 @csrf
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="judul" style="font-weight: bold; ">Judul Video</label>
@@ -282,7 +163,7 @@
                                     <div class="col-md">
                                         <div class="form-group col-md-12 padding-0">
                                             <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
-                                            <input type="text" name="tayang" class="form-control" id="tayang" required>
+                                            <input type="text" name="tayang" class="form-control" id="tayang" required autocomplete="off">
                                         </div>
                                     </div>
                                 
@@ -309,17 +190,13 @@
 
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="keterangan" style="font-weight: bold; ">Keterangan</label>
-                                    <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4" cols="20" class="form-control effect-9 form-text" id="keterangan" required></textarea>
+                                    <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4" cols="20" class="form-control effect-9 form-text" id="deskripsi" required></textarea>
                                     <span class="focus-border"></span>
                                 </div>
-                                <div class="progress-tambah" style="background-color: white;">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
-                                        <span></span>
-                                    </div>
-                                </div>
+
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Tambah</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect">Tambah</button>
                                 </div>
                             </form>
                         </div>
@@ -330,7 +207,7 @@
             <!-- End Modal Tambah -->
 
             <!-- Start Modal Edit -->
-            <div class="modal fade" id="modal-edit" role="dialog" aria-labelledby="" aria-hidden="true">
+            <div class="modal fade" id="modal_edit" role="dialog" aria-labelledby="" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -339,7 +216,6 @@
                         </div>
                         <div class="modal-body">
                             <form id="form-edit" enctype="multipart/form-data" accept-charset="utf-8">
-                                {{ method_field('PUT') }}
                                 @csrf
                                 <input type="hidden" name="edit_id" id="edit_id">
                                 <div class="form-group col-md-12 padding-0">
@@ -356,11 +232,6 @@
                                     <label for="keterangan">Keterangan</label>
                                     <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan" rows="4" cols="20" class="form-control effect-9 form-text" id="edit_keterangan" required></textarea>
                                     <span class="focus-border"></span>
-                                </div>
-                                <div class="progress-tambah" style="background-color: white;">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
-                                        <span></span>
-                                    </div>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
@@ -385,8 +256,57 @@
 
 @push('after-script')
 <script>
-    //menampilkan tanggal / jam tayang
-    $(document).ready(function(){     
+    $(document).ready(function(){
+
+    //datatable
+        $('#datatable').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ route('backsite.video.index') }}"
+            },
+            columns: [
+                {
+                    data: 'cover',
+                    name: 'cover'
+                },
+                {
+                    data: 'judul',
+                    name: 'judul'
+                },
+                {
+                    data: 'deskripsi',
+                    name: 'deskripsi'
+                },
+                {
+                    data: 'dibuat_tgl',
+                    name: 'Waktu Upload'
+                },
+                {
+                    data: 'jadwal_tayang',
+                    name: 'jadwal tayang',
+                },
+                {
+                    data: 'moderator',
+                    name: 'moderator'
+                },
+                {
+                    data: 'status_konten',
+                    name: 'status konten',
+                },
+                {
+                    data: 'detail',
+                    name: 'detail',
+                    orderable: false,
+                },
+                {
+                    data: 'aksi',
+                    name: 'aksi',
+                    orderable: false,
+                }
+            ]
+        })
+
         $('#tayang').datetimepicker({
             format: 'Y-m-d H:i:s'
         });
@@ -402,10 +322,8 @@
           $(this).tab('show')
         })
     });
-</script>
 
-<script>
-    // preview video
+    // Preview Video
     $(document).on("change", ".file_multi_video", function(evt) {
         document.getElementById('btnCreateThumb').style.display = "";
         var source = document.createElement('video');
@@ -426,7 +344,7 @@
         source.parent()[0].load();
     });
 
-    //mengambil thumbnail
+    //Mengambil Thumbnail
     function GetThumb() {
         var video = document.getElementById('IdVideo');
         var canvas = document.createElement('CANVAS');
@@ -446,22 +364,67 @@
         var baru = ' ' + dulu + ' ' + filenya;
         $(".label-upload").html(baru);
     });
-</script>
 
-<!-- edit data -->
-<script>
-    const modalEdit = $('#modal-edit')
+    $('.btn-tambah').click(function() {
+        $('#form-tambah')[0].reset()
+            // $('#id').val('')
+            $('#form-tambah').attr('action', "{{ route('backsite.video.store') }}")
+            $('#status').select2({
+                data: [{
+                    id: '',
+                    text: ''
+                }]
+            });
+            $('#domain').select2({
+                data: [{
+                    id: '',
+                    text: ''
+                }]
+            });
+    })
+
+    $(document).on('submit', '#form-tambah', function(event) {
+        event.preventDefault();
+        $.ajax({
+            url: $(this).attr('action'),
+            type: $(this).attr('method'),
+            typeData: "JSON",
+            data: new FormData(this),
+            processData: false,
+            contentType: false,
+            success: function(data) {
+                // console.log(data.message);
+                $('#form-tambah').trigger('reset')
+                $('#PreviewVideo video source').attr('src', '')
+                $('#PreviewVideo video')[0].load()
+                $('#thumbnail-src').attr('src', '')
+                // $('#btn-close').click();
+                $('#datatable').DataTable().ajax.reload()
+                $('#form-tambah').modal('hide');
+                swal('Success !', data.message, 'success');
+            },
+            error: function(xhr) {
+                console.log(xhr);
+                swal('Success !', data.responseJSON.message, 'success');
+            }
+        })
+    })
+
+    // Modal Edit Data
+    const modalEdit = $('#modal_edit')
     $('body').on('click', '.button_modal-edit', function() {
         var id = $(this).data('id');
         var resource = $(this).data("resource");
+
         $.ajax({
-            url: '/backsite/' + resource + '/' + id + '/edit',
+            url: '{{ route('backsite.video.edit') }}',
             dataType: 'json',
-            type: 'get',
+            type: 'POST',
             data: {
                 id: id
             },
             success: function(data) {
+                // alert(data.id)
                 $('#edit_id').val(data.id);
                 $('#edit_judul').val(data.judul);
                 // $('#edit_tayang').val(dateTime);
@@ -471,6 +434,7 @@
         });
     });
 
+    //Modal Update Data
     $('body').on('submit', '#form-edit', function(e) {
         e.preventDefault()
 
@@ -479,7 +443,7 @@
         var id = $('#edit_id').val();
 
         $.ajax({
-            url: '/backsite/video/' + id,
+            url: ' {{ route('backsite.video.update') }} ',
             // method: 'PUT',
             type: 'POST',
             processData: false,
@@ -488,7 +452,9 @@
             success: function(data) {
                 console.log(data)
                 if (data.status) {
+                    swal('Success !', data.message, 'success');
                     // alert('Your data updated');
+                    $('#datatable').DataTable().ajax.reload()
                     modalEdit.modal('hide');
                 }
             }
@@ -496,5 +462,51 @@
         });
 
     });
+
+    //Modal Button Delete
+    $(document).on('click', ".button_delete", function(event) {
+        event.preventDefault();
+        var id = $(this).attr('id');
+        swal({
+            title: "Yakin ?",
+            text: "Data Akan dihapus !",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+        .then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: "{{ route('backsite.video.destroy') }}",
+                    type: 'post',
+                    data: {
+                        id: id,
+                        _token: "{{ csrf_token() }}"
+                    }
+                })
+                .done(function(res) {
+                    if (res.message) {
+                        swal("Data Berhasil dihapus !", {
+                            icon: "success",
+                        });
+                        $('#datatable').DataTable().ajax.reload()
+                    } else {
+                        swal("Data gagal dihapus !", {
+                            icon: 'warning'
+                        });
+                    }
+                })
+                .fail(function() {
+
+                })
+            } else {
+                swal("Penghapusan dibatalkan !", {
+                    icon: 'success'
+                });
+            }
+        });
+    });
+    
+
 </script>
 @endpush
