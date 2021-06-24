@@ -160,7 +160,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::resource('galery', 'GaleryController');
 
         // Galery Detail
-        Route::get('galerydetail/data/{id}', 'GaleryDetailController@data')->name('galerydetail.data');
+        Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
         Route::resource('galerydetail', 'GaleryDetailController');
 
         // Video

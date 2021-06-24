@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\content\Galery;
 use App\Models\content\GaleryDetail;
-
+use Validator;
 use DataTables;
 
 class GaleryDetailController extends Controller
@@ -39,24 +39,8 @@ class GaleryDetailController extends Controller
      */
     public function store(Request $request)
     {
-        // $validator = Validator::make($request->all(), [
-        //     'album' => 'required|exists:galeri_album,slug',
-        //     'foto.*.judul' => 'required',
-        //     'foto.*.deskripsi' => 'required',
-        //     'foto.*.file' => 'required|mimes:jpeg,jpg,gif,bmp,png'
-        // ],[
-        //     'required' => 'Form :attribute wajib diisi'
-        // ]);
-
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'status' => FALSE,
-        //         'message' => $validator->errors()->all()
-        //     ], 200);
-        // }
-
         // cek album
-        $album = Galery::find($request->album);
+        $album = Galery::where(['slug'=>$request->album])->first();
 
         // simpan ke news
         foreach ($request->foto as $key => $value) {
@@ -162,8 +146,8 @@ class GaleryDetailController extends Controller
             'message' => 'Foto berhasil dihapus'
         ], 200);
     }
-    public function data($id) {
-        $galeri = Galery::where('id',$id)->first();
+    public function data($slug) {
+        $galeri = Galery::where('slug',$slug)->first();
 
         $data = GaleryDetail::where('konten_galeri_album_id', $galeri->id)->orderBy('dibuat_tgl', 'desc')->get();
 

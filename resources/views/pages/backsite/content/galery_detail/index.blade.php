@@ -187,7 +187,7 @@
                 var active = row.tayang == 1 ? 'checked' : '';
                 return `
                 <div class="custom-control custom-switch toggle-tayang">
-                    <input type="checkbox" class="custom-control-input" id="customSwitch${row.id}">
+                    <input ${active} type="checkbox" class="custom-control-input" id="customSwitch${row.id}">
                     <label class="custom-control-label" for="customSwitch${row.id}">Show</label>
                 </div`;
                 }
@@ -211,7 +211,6 @@
                         </div>
                         </div>
                         <div class="mt-2">
-                    <a href="{{ url('backsite/galery') }}/${row.id}" class="btn btn-success">Details</a>
                 </div>`;
                 return html;
                 }

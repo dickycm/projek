@@ -219,8 +219,9 @@
             {data: 'jadwal_tayang'},
             {data: 'status_konten'},
             {data: 'moderator', render: function(data, type, row) {
+                var checked = data == '1' ? 'checked' : '';
                 return `<div class="custom-control custom-switch">
-                            <input type="checkbox" class="custom-control-input" id="customSwitch${row.id}">
+                            <input type="checkbox" ${checked} class="toggle-moderator custom-control-input" id="customSwitch${row.id}">
                             <label class="custom-control-label" for="customSwitch${row.id}">Moderator</label>
                         </div>`;
             }},
@@ -238,10 +239,11 @@
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit" href="#">Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#">Delete </a>
+                        <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item">Details</a>
                         </div>
                         </div>
                         <div class="mt-2">
-                    <a href="{{ url('backsite/galery') }}/${row.id}" class="btn btn-success">Details</a>
+                    <a href="" class="btn btn-success" ><i class="fas fa-paper-plane"></i>  Kirim</a>
                 </div>`;
                 return html;
                 }
@@ -515,7 +517,14 @@
             $('#btn-edit').removeClass('disabled');
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
-        });       
+        });
+        $(document).on('change', ".toggle-moderator", function(event){
+            swal({
+            title: "Yakin ?",
+            text: "Ganti Cover !",
+            buttons: true,
+            })
+        })       
 
     </script>
 @endpush
