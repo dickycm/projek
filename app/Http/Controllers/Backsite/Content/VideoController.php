@@ -14,7 +14,6 @@ use File;
 Use Str;
 use Storage;
 
-
 class VideoController extends Controller
 {
     /**
@@ -37,7 +36,7 @@ class VideoController extends Controller
                 })
                 ->addcolumn('moderator', function ($data) {
                     $moderator = $data->moderator == '1' ? 'checked' : '';
-                    $checkModerator = $data->moderator == '1' ? 'Moderator' : 'Tidak';
+                    $checkModerator = $data->moderator == '1' ? 'Moderator' : 'Not Moderator';
                     $button = '
                     <div class="custom-control custom-switch">
                         <input type="checkbox" class="moderator custom-control-input" id="moderator' . $data->id . '" ' . $moderator . ' value="' . $data->id . '">
@@ -47,7 +46,7 @@ class VideoController extends Controller
                 })
                 ->addcolumn('tayang', function ($data) {
                     $tayang = $data->tayang == '1' ? 'checked' : '';
-                    $checkTayang = $data->tayang == '1' ? 'Tayang' : 'Tidak';
+                    $checkTayang = $data->tayang == '1' ? 'Show' : 'Not Show';
                     $button = '
                     <div class="custom-control custom-switch">
                         <input type="checkbox" class="tayang custom-control-input" id="tayang' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
@@ -55,29 +54,22 @@ class VideoController extends Controller
                     </div>';
                     return $button;
                 })
-                // ->addColumn('kirim', function ($data) {
-                //     $button = '';
-                //     return $button;
-                // })
-                // ->addColumn('detail', function ($data) {
-                //     $button = '';
-                //     return $button;
-                // })
                 ->addColumn('aksi', function ($data) {
+                    $kirim = $data->status_konten >= 1 ? 'none' : '';
                     $button = ' <div class="dropdown text-center">
                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                     <ul class="dropdown-menu dropdown-menu-right">
                       <li>
-                      <button class="edit btn btn-sm mr-1 button_modal-edit" id="' . $data->id . '" name="edit" data-toggle="modal" data-target="#modal_edit" data-id="'. $data->id .'">Edit</button>
+                      <button class="edit btn btn-sm mr-1 button_modal-edit" id="' . $data->id . '" name="edit" data-toggle="modal" data-target="#modal_edit" data-id="'. $data->id .'"><i class="fas fa-edit nav-icon"></i> Edit</button>
                       </li>
                       <li>
-                      <button class="hapus btn btn-sm button_delete" id="' . $data->id . '" name="hapus" data-id="'. $data->id .'">Delete</button>
+                      <button class="hapus btn btn-sm button_delete" id="' . $data->id . '" name="hapus" data-id="'. $data->id .'"><i class="fas fa-trash nav-icon"></i> Delete</button>
                       </li>
                       <li>
-                      <button class="detail btn btn-sm" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"> Preview</button>
+                      <button class="detail btn btn-sm" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"><i class="fas fa-eye nav-icon"></i>  Preview</button>
                       </li>
                       <li>
-                      <button class="kirim btn btn-sm" id="kirim" name="kirim"  data-id="'. $data->id .'">Kirim</button>
+                      <button class="kirim btn btn-sm" id="kirim" name="kirim"  data-id="'. $data->id .'" style="display: '. $kirim .'"><i class="fas fa-paper-plane nav-icon"></i> Kirim</button>
                       </li>
                     </ul>
                 </div>';
@@ -112,22 +104,22 @@ class VideoController extends Controller
             'judul' => 'required|string',
             'video' => 'required',
             'thumbnail' => 'required',
-            'status' => 'required',
-            'tayang' => 'required',
-            'deskripsi' => 'required'
+            // 'status' => 'required',
+            'deskripsi' => 'required',
+            // 'tayang' => 'required',
         ];
 
         $message = [
             'judul.required' => 'Kolom judul tidak boleh kosong!',
             'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
-            'tayang.required' => 'Kolom jadwal tidak boleh kosong!',
-            'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
+            // 'tayang.required' => 'Kolom jadwal tidak boleh kosong!',
+            // 'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
         ];
 
-        $validasi = Validator::make($request->all(), $rules, $message);
-        if ($validasi->fails()) {
-            return response()->json(['message' => $validasi->errors()->first()], 422);
-        }
+        // $validasi = Validator::make($request->all(), $rules, $message);
+        // if ($validasi->fails()) {
+        //     return response()->json(['message' => $validasi->errors()->first()], 422);
+        // }
         // dd($validasi);
 
         $video = new KontenVideo;
@@ -148,7 +140,7 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
-        // $video->jadwal_tayang = $request->tayang;
+        $video->jadwal_tayang = $request->tayang;
         // if(  )
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
@@ -183,8 +175,8 @@ class VideoController extends Controller
     public function edit(Request $request)
     {
         $videos = KontenVideo::find($request->id);
-        $muser = MUser::orderBy('id', 'desc');
-        return response()->json(['videos' => '$video', 'muser' => '$muser']);
+        // $muser = MUser::orderBy('id', 'desc');
+        return response()->json($videos);
     }
 
     /**
@@ -286,6 +278,13 @@ class VideoController extends Controller
         return response()->json(['message' => 'Status berhasil diubah'], 200);
     }
 
+    public function preview(Request $request)
+    {
+        $videos = KontenVideo::find($request->id);
+        // dd($videos); die();
+        $muser = MUser::orderBy('id', 'desc');
+        return response()->json(['videos' => $videos, 'muser' => $muser]);
+    }
 
 
 }
