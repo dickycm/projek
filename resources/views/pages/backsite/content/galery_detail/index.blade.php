@@ -49,8 +49,8 @@
                         {{-- End Header table --}}
 
                         {{-- Table --}}
-                        <div class="table-responsive datatable-custom">
-                            <table class="table table-striped bordered " id="tb_galeri" width="100%">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hovered shadow" id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -154,7 +154,6 @@
     <script>
         //datatables
         var table_galeri = $("#tb_galeri").DataTable({
-            "scrollX"    : true,
             "serverSide" : true,
             "processing" : true,
             "ajax" : {
@@ -202,11 +201,7 @@
                 "render" : function(data, type, row, meta){
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
-                    </a>
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit btn-ubah" href="#">Edit</a>

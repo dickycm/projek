@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Backsite\Content;
 
 use App\Http\Controllers\Controller;
 use App\Models\Content\KontenBerita;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -18,6 +17,7 @@ class BeritaController extends Controller
     //Index + Datatable
     public function index(Request $request)
     {
+        $domain = DB::table('m_domain')->get();
         $data = KontenBerita::orderBy('id', 'desc')->get();
         if ($request->ajax()) {
             return datatables()->of($data)
@@ -64,16 +64,11 @@ class BeritaController extends Controller
                     $button = '<button class="detail btn btn-sm btn-secondary" id="' . $data->id . '" name="preview" ><i class="fas fa-eye"></i> Preview</button>';
                     return $button;
                 })
-                ->addColumn('kirim', function ($data) {
-                    // $kirim = $data->status_konten >= '1' ? 'disabled' : '';
-                    $button = '<button class="kirim btn btn-sm btn-secondary"  id="' . $data->id . '" name="kirim" ><i class="fas fa-paper-plane"></i> Kirim</button>';
-                    return $button;
-                })
-                ->rawColumns(['aksi', 'kirim', 'detail', 'tayang', 'moderator', 'gambar'])
+                ->rawColumns(['aksi', 'detail', 'tayang', 'moderator', 'gambar'])
                 ->make(true);
         }
 
-        return view('pages/backsite/content.news.index', compact('data'));
+        return view('pages/backsite/content.news.index', compact('data', 'domain'));
     }
 
 
@@ -103,13 +98,13 @@ class BeritaController extends Controller
         //$data->foto = $request->foto;
         $data->judul = $request->title;
         $data->deskripsi = $request->deskripsi;
-        $data->tayang = 0;
+        $data->tayang = 1;
         $data->moderator = 0;
-        $data->slug;
+        $data->slug = Str::slug($request->title);
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
         $data->jadwal_tayang = $request->jadwal_tayang;
-        $data->status_konten = 0;
+        $data->status_konten = $request->status_kontent;
         $data->save();
 
         if ($data) {
@@ -121,7 +116,7 @@ class BeritaController extends Controller
 
 
     //Ck Editor Image Upload
-    public function uploadImage(Request $request)
+    public function ckEditorUpload(Request $request)
     {
         if ($request->hasFile('upload')) {
             $originName = $request->file('upload')->getClientOriginalName();
@@ -140,7 +135,6 @@ class BeritaController extends Controller
             echo $response;
         }
     }
-
 
 
     //Get data edit
@@ -237,20 +231,5 @@ class BeritaController extends Controller
         }
 
         return response()->json(['message' => 'Status berhasil diubah'], 200);
-    }
-
-
-    //Change status Kirim
-    public function kirim(Request $request)
-    {
-        $data = KontenBerita::find($request->id);
-        if ($data->status_konten == 0) {
-            $data->tayang = 1;
-
-            $data->save();
-            return response()->json(['message' => 'Status berhasil diubah'], 200);
-        } else {
-            return response()->json(['message' => 'Terjadi kesalahan saat mengirim!'], 200);
-        }
     }
 }

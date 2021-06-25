@@ -45,8 +45,8 @@
                         {{-- End Header table --}}
 
                         {{-- Table --}}
-                        <div class="table-responsive datatable-custom">
-                            <table class="table table-striped bordered " id="tb_galeri" width="100%">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hovered shadow" id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -200,7 +200,6 @@
         });
         //datatables
         var table_galeri = $('#tb_galeri').DataTable({
-            scrollX: true,
             serverSide: true,
             processing: true,
             ajax: {
@@ -228,23 +227,19 @@
             {
                 data: 'status_konten', orderable: false, searchable: false,
                 render: function(data, type, row) {
-                var status = data == 'Terkirim'? 'disabled' : '';
+                var status = data == 'Terkirim'? 'hidden' : '';
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
-                    </a>
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit" href="#">Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#">Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item">Details</a>
+                        <a href="" class="dropdown-item " ${status}>Kirim</a>
                         </div>
                         </div>
                         <div class="mt-2">
-                    <a href="" class="btn btn-success ${status}" ><i class="fas fa-paper-plane"></i>  Kirim</a>
                 </div>`;
                 return html;
                 }
