@@ -9,6 +9,7 @@ use App\Models\content\GaleryDetail;
 use App\Models\Report\Mdomain;
 
 use DataTables;
+use Validator;
 
 class GaleryController extends Controller
 {
@@ -42,23 +43,23 @@ class GaleryController extends Controller
     public function store(Request $request)
     {
         // return $request->all();
-        // $validator = Validator::make($request->all(), [
-        //     'judul' => 'required',
-        //     'deskripsi' => 'required',
-        //     'foto.*.judul' => 'required',
-        //     'foto.*.deskripsi' => 'required',
-        //     'foto.*.file' => 'required|mimes:jpeg,jpg,gif,bmp,png',
-        //     'cover' => 'required'
-        // ],[
-        //     'required' => 'Form :attribute wajib diisi'
-        // ]);
+        $validator = Validator::make($request->all(), [
+            'judul' => 'required',
+            'deskripsi' => 'required',
+            'foto.*.judul' => 'required',
+            'foto.*.deskripsi' => 'required',
+            'foto.*.file' => 'required|mimes:jpeg,jpg,gif,bmp,png',
+            'cover' => 'required'
+        ],[
+            'required' => 'Form :attribute wajib diisi'
+        ]);
 
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'status' => FALSE,
-        //         'message' => $validator->errors()->all()
-        //     ], 200);
-        // }
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => FALSE,
+                'message' => $validator->errors()->all()
+            ], 200);
+        }
 
         $album = new Galery;
         $album->judul = $request->judul;

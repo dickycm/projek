@@ -37,7 +37,7 @@
                                 </div>
                                 <div class="box-header">
                                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
-                                        <i class="fa fa-image"></i> Add Album
+                                        <i class="far fa-images"></i> Add Album
                                     </button>
                                 </div>
                             </div>
@@ -226,8 +226,9 @@
                         </div>`;
             }},
             {
-                data: null, orderable: false, searchable: false,
+                data: 'status_konten', orderable: false, searchable: false,
                 render: function(data, type, row) {
+                var status = data == 'Terkirim'? 'disabled' : '';
                 var html = `
                 <div class="dropdown">
                     <a class="btn btn-primary dropdown-toggle" href="#"
@@ -243,7 +244,7 @@
                         </div>
                         </div>
                         <div class="mt-2">
-                    <a href="" class="btn btn-success" ><i class="fas fa-paper-plane"></i>  Kirim</a>
+                    <a href="" class="btn btn-success ${status}" ><i class="fas fa-paper-plane"></i>  Kirim</a>
                 </div>`;
                 return html;
                 }
@@ -518,10 +519,11 @@
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+        // Moderator
         $(document).on('change', ".toggle-moderator", function(event){
             swal({
             title: "Yakin ?",
-            text: "Ganti Cover !",
+            text: "Moderator !",
             buttons: true,
             })
         })       
