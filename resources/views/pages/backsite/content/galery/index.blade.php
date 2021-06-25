@@ -45,7 +45,7 @@
                         {{-- End Header table --}}
 
                         {{-- Table --}}
-                        <div class="table-responsive datatable-custom">
+                        <div class="table-responsive">
                             <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
