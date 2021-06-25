@@ -37,7 +37,7 @@
                                 </div>
                                 <div class="box-header">
                                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
-                                        <i class="fa fa-image"></i> Add Album
+                                        <i class="far fa-images"></i> Add Album
                                     </button>
                                 </div>
                             </div>
@@ -45,7 +45,7 @@
                         {{-- End Header table --}}
 
                         {{-- Table --}}
-                        <div class="table-responsive datatable-custom">
+                        <div class="table-responsive">
                             <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
@@ -200,7 +200,6 @@
         });
         //datatables
         var table_galeri = $('#tb_galeri').DataTable({
-            scrollX: true,
             serverSide: true,
             processing: true,
             ajax: {
@@ -226,24 +225,21 @@
                         </div>`;
             }},
             {
-                data: null, orderable: false, searchable: false,
+                data: 'status_konten', orderable: false, searchable: false,
                 render: function(data, type, row) {
+                var status = data == 'Terkirim'? 'hidden' : '';
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
-                    </a>
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit" href="#">Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#">Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item">Details</a>
+                        <a href="" class="dropdown-item " ${status}>Kirim</a>
                         </div>
                         </div>
                         <div class="mt-2">
-                    <a href="" class="btn btn-success" ><i class="fas fa-paper-plane"></i>  Kirim</a>
                 </div>`;
                 return html;
                 }
@@ -518,10 +514,11 @@
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+        // Moderator
         $(document).on('change', ".toggle-moderator", function(event){
             swal({
             title: "Yakin ?",
-            text: "Ganti Cover !",
+            text: "Moderator !",
             buttons: true,
             })
         })       

@@ -37,6 +37,9 @@
                                     </div>
                                 </div>
                                 <div class="box-header">
+                                    <a href="{{ route('backsite.galery.index') }}"class="btn btn-danger btn-flat btn-primary ripple-effect btn-foto pull-right">
+                                        <i class="fas fa-arrow-circle-left"></i> Back to Galery
+                                    </a>
                                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
                                         <i class="fa fa-image"></i>Add Photo
                                     </button>
@@ -46,7 +49,7 @@
                         {{-- End Header table --}}
 
                         {{-- Table --}}
-                        <div class="table-responsive datatable-custom">
+                        <div class="table-responsive">
                             <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
@@ -151,7 +154,6 @@
     <script>
         //datatables
         var table_galeri = $("#tb_galeri").DataTable({
-            "scrollX"    : true,
             "serverSide" : true,
             "processing" : true,
             "ajax" : {
@@ -184,10 +186,10 @@
             {
                 "data" : "tayang",
                 "render" : function(data, type, row){
-                var active = row.tayang == 1 ? 'checked' : '';
+                var active = data == 1 ? 'checked' : '';
                 return `
-                <div class="custom-control custom-switch toggle-tayang">
-                    <input ${active} type="checkbox" class="custom-control-input" id="customSwitch${row.id}">
+                <div class="custom-control custom-switch">
+                    <input ${active} type="checkbox" class="custom-control-input toggle-tayang" id="customSwitch${row.id}" data-id="${row.id}">
                     <label class="custom-control-label" for="customSwitch${row.id}">Show</label>
                 </div`;
                 }
@@ -199,11 +201,7 @@
                 "render" : function(data, type, row, meta){
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
-                    </a>
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit btn-ubah" href="#">Edit</a>
@@ -487,12 +485,47 @@
             })
         })
         $(document).on('change', ".toggle-tayang", function(event){
-            swal({
-            title: "Yakin ?",
-            text: "Ditayangkan !",
-            buttons: true,
-            })
-        })
+            var id = $(this).data('id');
+            var status = $(this).prop('checked');
+            $('.progress').show();
+            setTimeout(function(){
+                $.ajax({
+                    xhr: function(){
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function(evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width',percentComplete+"%");
+                                $('.progress-bar').html(percentComplete+"%");
+                                if (percentComplete === 100) {
+                            }
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    url: "{{ url('backsite/galerydetail/update-tayang')}}",
+                    type: 'PUT',
+                    data: {id:id, status: status, tipe : 'galeri_detail'}
+                })
+                .done(function(res) {
+                    if(res.status){
+                        swal('Success !', res.message,{ icon : 'success'});
+                    }else{
+                        swal('Failed !', res.message,{ icon : 'warning'});
+                    }
+                })
+                .fail(function(){
+
+                })
+                .always(function(){
+                    table_galeri.draw();
+                    $('.progress').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                });
+            }, 20);
+
+        });
 
     </script>
 @endpush

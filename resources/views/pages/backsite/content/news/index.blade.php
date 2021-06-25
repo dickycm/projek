@@ -5,6 +5,7 @@
 
 @section('content')
     <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
+
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -68,7 +69,7 @@
                                         </button>
 
                                         <div class="table-responsive">
-                                            <table class="table table-striped bordered " id="datatable" width="100%">
+                                            <table class="table table-striped table-bordered table-hovered shadow" id="datatable" width="100%">
                                                 <thead>
                                                     <tr>
                                                         <th>Image</th>
@@ -187,7 +188,7 @@
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="previewLabel">Preview</h5>
+                    <h5 class="modal-title" id="previewLabel"><i class="fas fa-eye"></i> Preview</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -212,13 +213,14 @@
                 format: 'Y-m-d H:i:s'
             });
 
-            //select2
+            //call select2 domain
             $('#domain').select2({
                 placeholder: "Select a domain",
                 allowClear: true,
                 // width: 'resolve',
             });
 
+            //Call select2 status
             $('#status_kontent').select2({
                 placeholder: "Select a status",
                 allowClear: true,
@@ -251,11 +253,6 @@
                 CKEDITOR.instances['deskripsi'].setData('');
             })
 
-            // //Draf
-            // $('#btn-draf').click(function() {
-            //     $('form').attr('action', "{{ route('backsite.berita.draf') }}")
-            //     $('form').submit()
-            // })
 
             //datatable
             $('#datatable').DataTable({
@@ -366,7 +363,7 @@
         })
 
 
-        //Detail
+        //Detail / Preview
         $(document).on('click', '.detail', function() {
             $('#preview').modal()
             $('#form').attr('action', "{{ route('backsite.berita.update') }}")
@@ -429,10 +426,6 @@
                                     icon: 'error'
                                 });
                             })
-                    } else {
-                        swal("Penghapusan dibatalkan !", {
-                            icon: 'success'
-                        });
                     }
                 });
         });
