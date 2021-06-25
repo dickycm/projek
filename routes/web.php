@@ -164,6 +164,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // Galery Detail
         Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
+        Route::get('galerydetail/domain', 'GaleryDetailController@domain');
         Route::put('galerydetail/update-tayang', 'GaleryDetailController@update_tayang');
         Route::resource('galerydetail', 'GaleryDetailController');
 
