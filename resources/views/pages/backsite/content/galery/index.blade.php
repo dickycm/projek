@@ -48,14 +48,15 @@
                         <div class="table-responsive">
                             <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
-                                    <tr>
+                                    <tr class="text-center">
                                         <th>No</th>
                                         <th>Cover Album</th>
                                         <th>Album Name</th>
                                         <th>User Created</th>
                                         <th>Created Date</th>
                                         <th>Showtimes</th>
-                                        <th>Status</th>
+                                        <th>Order Status</th>
+                                        <th>Content Status</th>
                                         <th>Moderator</th>
                                         <th>Action</th>
                                     </tr>
@@ -85,7 +86,7 @@
                                 </div>
 
                                 <div class="form-group col-md-12 padding-0">
-                                    <label>Upload Foto</label>
+                                    <label>Upload Photo</label>
                                     <div class="col-md-12" style="background-color: #f2dede;border-color: #ebcccc;border: 1px solid transparent;border-radius: 4px;padding: 15px;color: #a94442">
                                     <ol>
                                         <li>Choose one as a cover by clicking on one of the pictures</li>
@@ -103,37 +104,36 @@
                                         <button type="button" class="btn btn-sm btn-success" id="tambah-foto"><i class="fa fa-plus"></i> Tambah Foto</button>
                                     </div>
                                 </div>
-                                    <div class="form-group col-md-4 padding-0">
-                                        <label>Showtimes</label>
-                                        <div class="input-group-prepend">
-                                        <input type="text" class="form-control" name="jadwal_tayang" id="date">
-                                        <button type="button" id="toggle-date" class="input-group-text"><i class="fa fa-calendar-alt"></i>
-                                        </button>
-                                        </div>
-                                    </div>
-                                    <div class="form-group col-md-12 padding-0">
-                                        <label for="status_konten">Status Galery</label>
-                                        <select id="status_konten" class="form-control" name="status_konten">
-                                            <option value="" selected disabled>Select Status</option>
-                                            <option value="0">Draf</option>
-                                            <option value="1">Waiting</option>
-                                            <option value="2">Show</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-12 padding-0">
-                                        <label for="select2-dropdown">Forward Album</label>
-                                        <select class="form-control" id="select2-dropdown">
-                                            <option value="">Select Option</option>
-                                            @foreach($domain as $row)
-                                            <option value="">{{ $row->domain }}</option>
-                                            @endforeach
-                                        </select>
-                                        </select>
-                                    </div>
                                     <div class="form-group col-md-12 padding-0">
                                     <label for="">Album Description</label>
                                         <textarea rows="4" id="keterangan_album" cols="20" name="deskripsi" class="form-control form-tambah form-text effect-9" required></textarea>
                                         <span class="focus-border"></span>
+                                    </div>
+                                    <div class="form-group col-md-12 padding-0">
+                                        <div class="form-check date-now">
+                                            <input type="checkbox" class="form-check-input " id="sendNow" checked>
+                                            <label class="form-check-label" for="exampleCheck1">Send album now</label>
+                                        </div>
+                                        <div class="input-group-prepend date-set" hidden>
+                                            <input type="text" class="form-control" name="jadwal_tayang" id="date">
+                                            <button type="button" id="toggle-date" class="input-group-text"><i class="fa fa-calendar-alt"></i>
+                                        </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12 padding-0">
+                                        <label for="status_konten">Status Album</label>
+                                        <select id="status_konten" class="form-control" name="status_konten">
+                                            <option value="0">Urgent</option>
+                                            <option value="1">Approval</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-12 padding-0">
+                                        <label>Forward Only to</label>
+                                        <select class="domain-select" name="domain[]" multiple="multiple">
+                                            @foreach($domain as $row)
+                                            <option>{{ $row->domain }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
                                         <div class="progress-tambah" style="display:none;">
@@ -145,8 +145,9 @@
                                     </div>
                                 </div>
                                 <div class="modal-footer">
-                                <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
-                                <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i class="fa fa-paper-plane"></i> Simpan</button>
+                                <button type="submit" class="btn btn-raised btn-flat btn-success ripple-effect btn-tambah"><i class="fas fa-save"></i> Draft</button>
+                                <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i class="fa fa-paper-plane"></i> Send</button>
+                                <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect" data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
                                 </div>
                             </form>
                             </div>
@@ -154,27 +155,27 @@
                     </div>
                     <!-- modal edit galeri -->
                     <div class="modal fade" id="modal-edit" role="dialog" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                        <div class="modal-header">
-                            <h4 class="modal-title" id="">Edit</h4>
-                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                        </div>
-                        <form class="form-edit">
-                        @csrf
-                            @method('PUT')
-                            <center><span style="display: none; margin-top: 10px;" class="loading-modal"><img src="{{ asset('back-design/assets/img/sm.png') }}" style="width:256px;margin-top: 20px;"></span></center>
-                            <div class="modal-body body-edit">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                            <div class="modal-header">
+                                <h4 class="modal-title" id="">Edit</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            </div>
+                            <form class="form-edit">
+                            @csrf
+                                @method('PUT')
+                                <center><span style="display: none; margin-top: 10px;" class="loading-modal"><img src="{{ asset('back-design/assets/img/sm.png') }}" style="width:256px;margin-top: 20px;"></span></center>
+                                <div class="modal-body body-edit">
 
 
+                                </div>
+                                <div class="modal-footer">
+                                <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
+                                <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect" id="btn-edit"><i class="fa fa-paper-plane"></i> Simpan</button>
+                                </div>
+                            </form>
                             </div>
-                            <div class="modal-footer">
-                            <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
-                            <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect" id="btn-edit"><i class="fa fa-paper-plane"></i> Simpan</button>
-                            </div>
-                        </form>
                         </div>
-                    </div>
                     </div>
                 </section>
             </div>
@@ -194,7 +195,7 @@
                 minDateTime:true,
             });
             //select 2
-            $('#select2-dropdown').select2({
+            $('.domain-select').select2({
 
             });
         });
@@ -218,6 +219,7 @@
             {data: 'dibuat_tgl'},
             {data: 'jadwal_tayang'},
             {data: 'status_konten'},
+            {data: null},
             {data: 'moderator', render: function(data, type, row) {
                 var checked = data == '1' ? 'checked' : '';
                 return `<div class="custom-control custom-switch">
@@ -225,26 +227,22 @@
                             <label class="custom-control-label" for="customSwitch${row.id}">Moderator</label>
                         </div>`;
             }},
-            {
-                data: 'status_konten', orderable: false, searchable: false,
+            {data: 'status_konten', orderable: false, searchable: false,
                 render: function(data, type, row) {
-                var status = data == 'Terkirim'? 'disabled' : '';
+                var status = data == 'Draft' ? '' : 'hidden';
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                     </a>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit" href="#">Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#">Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item">Details</a>
+                        <a href="" class="dropdown-item" ${status}>Kirim</a>
                         </div>
                         </div>
                         <div class="mt-2">
-                    <a href="" class="btn btn-success ${status}" ><i class="fas fa-paper-plane"></i>  Kirim</a>
                 </div>`;
                 return html;
                 }
@@ -365,7 +363,7 @@
                 $(".btn-tambah").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
             }else{
-                swal ( "Perhatian" ,  "Pilih Salah Satu Sebagai Cover Dengan Cara Klik Salah Satu Gambar" ,  "error" )
+                swal ( "Attention" ,  "Pilih Salah Satu Sebagai Cover Dengan Cara Klik Salah Satu Gambar" ,  "error" )
             }
         });
         //Hapus
@@ -526,7 +524,18 @@
             text: "Moderator !",
             buttons: true,
             })
-        })       
+        });
+        //Showtimes
+        $(document).on('change', "#sendNow", function(event){
+            event.preventDefault()
+            var status = $(this).prop('checked');
+            if(status == false){
+                $('.date-set').attr('hidden', false);
+            }
+            if(status == true){
+                $('.date-set').attr('hidden', true);
+            }  
+        });  
 
     </script>
 @endpush

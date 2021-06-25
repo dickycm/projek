@@ -202,12 +202,7 @@
                 "render" : function(data, type, row, meta){
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
-                    </a>
-
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit btn-ubah" href="#">Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#">Delete </a>

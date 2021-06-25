@@ -14,9 +14,9 @@ class Galery extends Model
     const UPDATED_AT = 'diubah_tgl';
 
     const STATUS_KONTEN = [
-        '0' => 'Draf',
-        '1' => 'Menunggu',
-        '2' => 'Terkirim'
+        '0' => 'Draft',
+        '1' => 'Sending',
+        '2' => 'Sent'
     ];
     
     public function sluggable(): array

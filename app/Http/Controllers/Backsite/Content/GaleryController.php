@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\content\Galery;
 use App\Models\content\GaleryDetail;
 use App\Models\Report\Mdomain;
+use Carbon\Carbon;
 
 use DataTables;
 use Validator;
@@ -59,6 +60,10 @@ class GaleryController extends Controller
                 'status' => FALSE,
                 'message' => $validator->errors()->all()
             ], 200);
+        }
+
+        if ($request->jadwal_tayang == ""){
+            $request->jadwal_tayang = Carbon::now();
         }
 
         $album = new Galery;
@@ -196,6 +201,10 @@ class GaleryController extends Controller
                                             return Galery::STATUS_KONTEN[$data->status_konten];
                                         })
                                         ->make(true);
+    }
+    public function domain(Request $request)
+    {
+        
     }
 
 }
