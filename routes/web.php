@@ -30,6 +30,9 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     // ---------------------------------------------------
     
     // redirect / to /admin/dashboard
+
+
+
     Route::redirect('/', '/backsite/dashboard');
 
     // Dashboard
@@ -43,6 +46,10 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
     // Users
     Route::resource('users', 'UsersController');
+
+    Route::post('slide', 'DashboardController@slide');
+
+    Route::get('slide-domain', 'DashboardController@slide_domain');
 
     // ---------------------------------------------------
         # group in group

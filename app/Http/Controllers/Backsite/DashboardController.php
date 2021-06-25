@@ -31,6 +31,7 @@ use Excel;
 use Auth;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use App\Models\Content\Slide;
 
 class DashboardController extends Controller
 {
@@ -50,7 +51,7 @@ class DashboardController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {
+    {   
         return view('pages.backsite.dashboard.index');
     }
 
@@ -107,6 +108,20 @@ class DashboardController extends Controller
     public function update(Request $request, $id)
     {
         return abort(404);
+    }
+
+
+    public function slide(Request $request){
+        DB::table('slide')->delete();
+
+        Slide::insert(['website' =>  $request->website]);
+
+        return response()->json(true);
+    }
+
+    public function slide_domain(Request $request){
+        $data = Slide::select('*')->first();
+        return response()->json($data);
     }
 
     /**
