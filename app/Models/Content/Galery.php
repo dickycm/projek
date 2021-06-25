@@ -50,4 +50,12 @@ class Galery extends Model
     {
         return $this->hasMany('App\Models\Content\GaleryDetail', 'konten_galeri_album_id');
     }
+
+    // User
+    public function dibuat_oleh() {
+        return $this->belongsTo('App\Models\Report\MUser', 'id');
+    }
+    public function diubah_oleh() {
+        return $this->belongsTo('App\Models\Report\MUser', 'id');
+    }
 }

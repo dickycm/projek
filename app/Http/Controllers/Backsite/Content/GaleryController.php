@@ -11,6 +11,7 @@ use Carbon\Carbon;
 
 use DataTables;
 use Validator;
+use Auth;
 
 class GaleryController extends Controller
 {
@@ -69,9 +70,9 @@ class GaleryController extends Controller
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
-        $album->status_konten = $request->status_konten;
+        $album->status_konten = 0;
         $album->jadwal_tayang = $request->jadwal_tayang;
-        $album->dibuat_oleh = 1;
+        $album->dibuat_oleh = Auth::user()->id;
         $album->save();
 
         // simpan foto
@@ -110,7 +111,7 @@ class GaleryController extends Controller
 
         return response()->json([
             'status' => TRUE,
-            'message' => 'Foto berhasil disimpan'
+            'message' => 'Album successfully saved in draft'
         ], 200);
     }
 
@@ -197,7 +198,7 @@ class GaleryController extends Controller
         }])->orderBy('dibuat_tgl', 'desc')->get();
 
         return DataTables::of($galeri)  ->addIndexColumn()
-                                        ->editColumn('status_konten', function($data) {
+                                        ->editColumn('status_konten', function($data) {      
                                             return Galery::STATUS_KONTEN[$data->status_konten];
                                         })
                                         ->make(true);
