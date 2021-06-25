@@ -172,6 +172,8 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('video/edit',[VideoController::class,'edit'])->name('video.edit');
         Route::post('video/update',[VideoController::class,'update'])->name('video.update');
         Route::post('video/destroy',[VideoController::class,'destroy'])->name('video.destroy');
+        Route::post('video/tayang',[VideoController::class,'tayang'])->name('video.tayang');
+        Route::post('video/moderator',[VideoController::class,'moderator'])->name('video.moderator');
 
     });
 

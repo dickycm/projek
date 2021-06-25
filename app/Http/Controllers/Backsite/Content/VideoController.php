@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
+use App\Models\Report\MUser;
 
 use Validator;
 use Auth;
@@ -23,22 +24,47 @@ class VideoController extends Controller
      */
     public function index(Request $request)
     {
-        $data = KontenVideo::all();
+        $data = KontenVideo::orderBy('id', 'desc');
         $domains = MDomain::paginate(10);
+        $users = MUser::all();
         // $gambar = {{ asset("/storage/thumbnail/" . $data->cover) }};
 
         if ($request->ajax()) {
             return datatables()->of($data)
                 ->addColumn('cover', function ($data) {
-                    $cover = '<img src="" alt="">';
+                    $cover = '<img src="/storage/thumbnail/'. $data->cover .'" alt="" width="160" height="120" >';
                     return $cover;
                 })
-                ->addColumn('detail', function ($data) {
-                    $button = '<button class="detail btn btn-sm btn-secondary" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"><i class="fas fa-eye"></i> Preview</button>';
+                ->addcolumn('moderator', function ($data) {
+                    $moderator = $data->moderator == '1' ? 'checked' : '';
+                    $checkModerator = $data->moderator == '1' ? 'Moderator' : 'Tidak';
+                    $button = '
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="moderator custom-control-input" id="moderator' . $data->id . '" ' . $moderator . ' value="' . $data->id . '">
+                        <label class="custom-control-label" for="moderator' . $data->id . '">'.$checkModerator.'</label>
+                    </div>';
                     return $button;
                 })
+                ->addcolumn('tayang', function ($data) {
+                    $tayang = $data->tayang == '1' ? 'checked' : '';
+                    $checkTayang = $data->tayang == '1' ? 'Tayang' : 'Tidak';
+                    $button = '
+                    <div class="custom-control custom-switch">
+                        <input type="checkbox" class="tayang custom-control-input" id="tayang' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
+                        <label class="custom-control-label" for="tayang' . $data->id . '">'.$checkTayang.'</label>
+                    </div>';
+                    return $button;
+                })
+                // ->addColumn('kirim', function ($data) {
+                //     $button = '';
+                //     return $button;
+                // })
+                // ->addColumn('detail', function ($data) {
+                //     $button = '';
+                //     return $button;
+                // })
                 ->addColumn('aksi', function ($data) {
-                    $button = ' <div class="dropdown">
+                    $button = ' <div class="dropdown text-center">
                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                     <ul class="dropdown-menu dropdown-menu-right">
                       <li>
@@ -47,11 +73,17 @@ class VideoController extends Controller
                       <li>
                       <button class="hapus btn btn-sm button_delete" id="' . $data->id . '" name="hapus" data-id="'. $data->id .'">Delete</button>
                       </li>
+                      <li>
+                      <button class="detail btn btn-sm" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"> Preview</button>
+                      </li>
+                      <li>
+                      <button class="kirim btn btn-sm" id="kirim" name="kirim"  data-id="'. $data->id .'">Kirim</button>
+                      </li>
                     </ul>
                 </div>';
                     return $button;
                 })
-                ->rawColumns(['detail', 'cover', 'aksi'])
+                ->rawColumns(['cover', 'aksi', 'moderator', 'tayang'])
                 ->make(true);
         }
 
@@ -116,7 +148,8 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
-        $video->jadwal_tayang = $request->tayang;
+        // $video->jadwal_tayang = $request->tayang;
+        // if(  )
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
@@ -124,7 +157,7 @@ class VideoController extends Controller
         // dd($video); die();
         return response()->json([
             'status' => true,
-            'message' => 'Data Berhasil Diubah'
+            'message' => 'Berhasil Menambahkan Data'
         ], 200);
         
         
@@ -150,7 +183,8 @@ class VideoController extends Controller
     public function edit(Request $request)
     {
         $videos = KontenVideo::find($request->id);
-        return response()->json($videos);
+        $muser = MUser::orderBy('id', 'desc');
+        return response()->json(['videos' => '$video', 'muser' => '$muser']);
     }
 
     /**
@@ -174,7 +208,7 @@ class VideoController extends Controller
 
         return response()->json([
             'status' => true,
-            'message' => 'Data Berhasil Diubah'
+            'message' => 'Berhasil Mengubah Data'
         ], 200);
 
 
@@ -207,14 +241,51 @@ class VideoController extends Controller
             $videos->delete();
             return response()->json([
                 'status' => true,
-                'message' => 'Data Berhasil Dihapus!'
+                'message' => 'Berhasil Menghapus Data!'
             ], 200);
         }else{
             return response()->json([
                 'status' => true,
-                'message' => 'Data Gagal Dihapus!'
+                'message' => 'Gagal Menghapus Data!'
             ], 200);
         }
         
     }
+
+    //Change status moderator
+    public function moderator(Request $request)
+    {
+        $data = KontenVideo::find($request->id);
+        if ($data->moderator == 0) {
+            $data->moderator = 1;
+
+            $data->save();
+        } else {
+            $data->moderator = 0;
+
+            $data->save();
+        }
+
+        return response()->json(['message' => 'Status berhasil diubah'], 200);
+    }
+
+    //Change status tayang
+    public function tayang(Request $request)
+    {
+        $data = KontenVideo::find($request->id);
+        if ($data->tayang == 0) {
+            $data->tayang = 1;
+
+            $data->save();
+        } else {
+            $data->tayang = 0;
+
+            $data->save();
+        }
+
+        return response()->json(['message' => 'Status berhasil diubah'], 200);
+    }
+
+
+
 }

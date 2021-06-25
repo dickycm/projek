@@ -32,7 +32,7 @@ class BeritaController extends Controller
                     $tayang = $data->tayang == '1' ? 'checked' : '';
                     $button = '
                     <div class="custom-control custom-switch">
-                        <input type="checkbox" class="tayang custom-control-input" id="tayang-' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
+                        <input type="checkbox" class="tayang custom-control-input" >
                         <label class="custom-control-label" for="tayang-' . $data->id . '" ></label>
                     </div>';
                     return $button;
