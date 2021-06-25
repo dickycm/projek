@@ -99,14 +99,12 @@ class BeritaController extends Controller
         $rules = [
             'title' => 'required|string',
             'deskripsi' => 'required',
-            'jadwal_tayang' => 'required',
             'status_kontent' => 'required',
         ];
 
         $message = [
             'title.required' => 'Kolom judul tidak boleh kosong!',
             'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
-            'jadwal_tayang.required' => 'Kolom jadwal tidak boleh kosong!',
             'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
         ];
 
@@ -132,7 +130,7 @@ class BeritaController extends Controller
             $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
 
-        $data->status_konten = $request->status_kontent;
+        $data->status_konten = 1;
         $data->save();
 
         if ($data) {
@@ -149,14 +147,12 @@ class BeritaController extends Controller
         $rules = [
             'title' => 'required|string',
             'deskripsi' => 'required',
-            'jadwal_tayang' => 'required',
             'status_kontent' => 'required',
         ];
 
         $message = [
             'title.required' => 'Kolom judul tidak boleh kosong!',
             'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
-            'jadwal_tayang.required' => 'Kolom jadwal tidak boleh kosong!',
             'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
         ];
 
@@ -181,7 +177,7 @@ class BeritaController extends Controller
         }
         $data->jadwal_tayang = date('Y-m-d H:i:s');
 
-        $data->status_konten = $request->status_kontent;
+        $data->status_konten = 0;
         $data->save();
 
         if ($data) {

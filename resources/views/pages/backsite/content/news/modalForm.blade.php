@@ -94,7 +94,7 @@
                                     </button>
                                 </div>
                                 <button type="submit" class="btn btn-primary float-right mr-1" id="btn-save">
-                                    <i class="fas fa-paper-plane nav-icon"></i> Send
+                                    <i class="fas fa-paper-plane "></i> Send
                                 </button>
                             </div>
                         </form>
