@@ -143,7 +143,6 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::group(['namespace' => 'Content'], function () {
 
         // Berita
-        Route::post('upload_image','BeritaController@ckEditorUpload')->name('ckeditor.upload');
         Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
         Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
         Route::post('berita/draf',[BeritaController::class,'draf'])->name('berita.draf');
@@ -154,6 +153,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
         Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
         Route::post('berita/kirim',[BeritaController::class,'kirim'])->name('berita.kirim');
+        Route::post('berita/upload/image',[BeritaController::class,'uploadImage'])->name('ckeditor.upload');
 
 
 

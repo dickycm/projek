@@ -121,7 +121,7 @@ class BeritaController extends Controller
 
 
     //Ck Editor Image Upload
-    public function ckEditorUpload(Request $request)
+    public function uploadImage(Request $request)
     {
         if ($request->hasFile('upload')) {
             $originName = $request->file('upload')->getClientOriginalName();
@@ -140,6 +140,7 @@ class BeritaController extends Controller
             echo $response;
         }
     }
+
 
 
     //Get data edit
