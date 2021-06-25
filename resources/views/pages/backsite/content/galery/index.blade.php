@@ -46,7 +46,7 @@
 
                         {{-- Table --}}
                         <div class="table-responsive">
-                            <table class="table table-striped table-bordered table-hovered shadow" id="tb_galeri" width="100%">
+                            <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
                                         <th>No</th>
