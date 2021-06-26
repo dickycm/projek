@@ -159,12 +159,15 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
         // Galery
         Route::get('galery/data', 'GaleryController@data')->name('galery.data');
-        Route::delete('backsite/galerydetail/{galerydetail', 'GaleryController@destroy');
+        Route::put('galery/update-moderator', 'GaleryController@update_moderator');
+        Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
         Route::resource('galery', 'GaleryController');
+        
 
         // Galery Detail
         Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
         Route::get('galerydetail/domain', 'GaleryDetailController@domain');
+        Route::put('galerydetail/update-cover', 'GaleryDetailController@update_cover');
         Route::put('galerydetail/update-tayang', 'GaleryDetailController@update_tayang');
         Route::resource('galerydetail', 'GaleryDetailController');
 
