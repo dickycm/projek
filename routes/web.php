@@ -171,6 +171,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         // Video
         Route::get('video/index',[VideoController::class,'index'])->name('video.index');
         Route::post('video/store',[VideoController::class,'store'])->name('video.store');
+        Route::post('video/draf',[VideoController::class,'draf'])->name('video.draf');
         Route::post('video/edit',[VideoController::class,'edit'])->name('video.edit');
         Route::post('video/update',[VideoController::class,'update'])->name('video.update');
         Route::post('video/destroy',[VideoController::class,'destroy'])->name('video.destroy');

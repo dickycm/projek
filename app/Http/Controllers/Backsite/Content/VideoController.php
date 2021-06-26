@@ -102,24 +102,23 @@ class VideoController extends Controller
     {
         $rules = [
             'judul' => 'required|string',
+            'deskripsi' => 'required',
             'video' => 'required',
             'thumbnail' => 'required',
-            // 'status' => 'required',
-            'deskripsi' => 'required',
-            // 'tayang' => 'required',
+            // 'status_konten' => 'required',
         ];
 
         $message = [
             'judul.required' => 'Kolom judul tidak boleh kosong!',
             'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
-            // 'tayang.required' => 'Kolom jadwal tidak boleh kosong!',
-            // 'status_kontent.required' => 'Kolom status artikel tidak boleh kosong!',
+            'video.required' => 'Pilih Video Terlbih Dahulu, Lalu Pilih Thumbnail',
+            // 'status_konten.required' => 'Kolom status artikel tidak boleh kosong!',
         ];
 
-        // $validasi = Validator::make($request->all(), $rules, $message);
-        // if ($validasi->fails()) {
-        //     return response()->json(['message' => $validasi->errors()->first()], 422);
-        // }
+        $validasi = Validator::make($request->all(), $rules, $message);
+        if ($validasi->fails()) {
+            return response()->json(['message' => $validasi->errors()->first()], 422);
+        }
         // dd($validasi);
 
         $video = new KontenVideo;
@@ -140,11 +139,18 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
-        $video->jadwal_tayang = $request->tayang;
-        // if(  )
+        $jadwal = $request->pilih_tayang;
+        if ($jadwal == 1) {
+            $video->jadwal_tayang = $request->tayang;
+        } else {
+            $video->jadwal_tayang = date('Y-m-d H:i:s');
+        } 
+
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
+        $video->status_konten = 1;
+        // dd($video); die();
         $video->save();
         // dd($video); die();
         return response()->json([
@@ -153,6 +159,65 @@ class VideoController extends Controller
         ], 200);
         
         
+    }
+
+    //Draf
+    public function draf(Request $request)
+    {
+        $rules = [
+            'judul' => 'required|string',
+            'deskripsi' => 'required',
+            'video' => 'required',
+            'thumbnail' => 'required',
+            // 'status_konten' => 'required',
+        ];
+
+        $message = [
+            'judul.required' => 'Kolom judul tidak boleh kosong!',
+            'deskripsi.required' => 'Kolom deskripsi tidak boleh kosong!',
+            'video.required' => 'Pilih Video Terlbih Dahulu, Lalu Pilih Thumbnail',
+            // 'status_konten.required' => 'Kolom status artikel tidak boleh kosong!',
+        ];
+
+        $validasi = Validator::make($request->all(), $rules, $message);
+        if ($validasi->fails()) {
+            return response()->json(['message' => $validasi->errors()->first()], 422);
+        }
+
+        $video = new KontenVideo;
+        $video->judul = $request->judul;
+        $video->deskripsi = $request->deskripsi;
+
+        //upload thumbnail
+        $image_64 = $request->thumbnail;
+        $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
+        $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
+        $image = str_replace($replace, '', $image_64);
+        $image = str_replace(' ', '+', $image);
+        $imageName = 'cover_' . time() . '.' . $extension;
+        Storage::disk('thumbnail')->put($imageName, base64_decode($image));
+        $video->cover = $imageName;
+
+        // upload video
+        $upload_video = $request->video->store(session('domain') . '/video', 'public');
+        $video->video = pathinfo($upload_video)['basename'];
+
+        $jadwal = $request->pilih_tayang;
+        if ($jadwal == 1) {
+            $video->jadwal_tayang = $request->tayang;
+        } else {
+            $video->jadwal_tayang = date('Y-m-d H:i:s');
+        }         // $video->jadwal_tayang = date('Y-m-d H:i:s');
+
+        $video->slug;
+        $video->dibuat_oleh = Auth::user()->id;
+        $video->dibuat_tgl = date('d-m-Y H:i:s');
+        $video->save();
+        // dd($video); die();
+        return response()->json([
+            'status' => true,
+            'message' => 'Data Disimpan ke Draft'
+        ], 200);
     }
 
     /**

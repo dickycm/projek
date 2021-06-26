@@ -159,7 +159,7 @@
                                         <div class="form-group col-md-12 padding-0">
                                             <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
                                             <select class="form-control" style="width: 100%;" id="pilih_tayang" name="pilih_tayang" >
-                                                <option value="0">Now</option>
+                                                <option value="0" selected>Now</option>
                                                 <option value="1">Pilih Jadwal</option>
                                             </select>
                                         </div>
@@ -177,13 +177,13 @@
 
                                 <div class="form-group col-md-12 padding-0" id="tayang">
                                     <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
-                                    <input type="text" name="tayang" class="form-control" id="tambah_tayang" required autocomplete="off">
+                                    <input type="text" name="tayang" class="form-control" id="tambah_tayang" autocomplete="off">
                                 </div>
 
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="status" style="font-weight: bold; ">Status</label>
                                     <select class="form-control" style="width: 100%;" id="status" name="status" >
-                                        <option value="0" selected>Urgent</option>
+                                        <option value="0">Urgent</option>
                                         <option value="1">Approval</option>
                                     </select>
                                 </div>
@@ -299,21 +299,6 @@
                     name: 'moderator',
                     orderable: false,
                 },
-            //     {
-            //         data: 'kirim',
-            //         name: 'kirim',
-            //         orderable: false,
-            //         "data"       : null,
-            // "searchable" : false,
-            // "orderable"  : false,
-            // "render" : function(data, type, row, meta){
-            //   var disabled = row.cover == 1 ? 'disabled="disabled"' : '';
-            //   let detail = '<center><button type="button" class="btn btn-raised btn-flat btn-info ripple-effect btn-xs btn-detail" data-id="'+row.id+'" data-toggle="modal" data-target="#modal-detail"><i class="fa fa-search fa-fw"></i> Detail</button> ';
-            //   let edit = '<button type="button" class="btn btn-raised btn-flat btn-success ripple-effect btn-xs btn-ubah" data-id="'+row.id+'" data-toggle="modal" data-target="#modal-edit"><i class="fa fa-edit"></i> Ubah</button>';
-            //   let hapus = ' <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect btn-xs btn-hapus" data-id="'+row.id+'" data-src="'+row.foto+'" '+disabled+'><i class="fa fa-trash"></i> Hapus</button></center>';
-            //   return detail+edit+hapus;
-            // }
-            //     },
                 {
                     data: 'aksi',
                     name: 'aksi',
@@ -385,24 +370,45 @@
         $(".label-upload").html(baru);
     });
 
-    //Tambah Data
+    //Tambah Data ke Draft
+    $('.btn-draft').click(function() {
+        // $('#id').val('')
+        $('#form-tambah').attr('action', "{{ route('backsite.video.draf') }}")
+        if( $('#tambah_tayang').show() ){
+            $text = $('#tambah_tayang').val()
+            
+        }
+        if( $('#tambah_domain').show() ){
+            // console.log($('#tambah_domain').val())
+            $('#tambah_domain').select2({
+                data: [{
+                    id: '',
+                    text: ''
+                }]
+            });
+        }
+        // $('#form-tambah')[0].reset();
+    })
+
+
+    // Tambah Data ke Store
     $('.btn-tambah').click(function() {
-        $('#form-tambah')[0].reset()
         // $('#id').val('')
         $('#form-tambah').attr('action', "{{ route('backsite.video.store') }}")
-        // $('#tambah_tayang').select2({
-        //     data: [{
-        //         id: '',
-        //         text: ''
-        //     }]
-        // });
-        // $('#tambah_domain').select2({
-        //     data: [{
-        //         id: '',
-        //         text: ''
-        //     }]
-        // });
-
+        if( $('#tambah_tayang').show() ){
+            $text = $('#tambah_tayang').val()
+            
+        }
+        if( $('#tambah_domain').show() ){
+            // console.log($('#tambah_domain').val())
+            $('#tambah_domain').select2({
+                data: [{
+                    id: '',
+                    text: ''
+                }]
+            });
+        }
+        // $('#form-tambah')[0].reset();
     })
 
     $(document).on('submit', '#form-tambah', function(event) {
@@ -417,7 +423,7 @@
             processData: false,
             contentType: false,
             success: function(data) {
-                // console.log(data.message);
+                console.log(data);
                 $('#modal-tambah').modal('hide');
                 $('#form-tambah').trigger('reset')
                 $('#PreviewVideo video source').attr('src', '')
@@ -659,30 +665,6 @@
         }
 
     });
-
-    $(document).ready(function(){
-        // $('#datatable').DataTable().ajax.load()
-        // let kirim = $('.kirim').load();
-        // var id = $(this).data('id');
-        // console.log(id)
-
-        // $.ajax({
-        //     url: '{{ route('backsite.video.edit') }}',
-        //     dataType: 'json',
-        //     type: 'POST',
-        //     data: {
-        //         id: id
-        //     },
-        //     success: function(data) {
-        //         console.log(data.status_konten);
-        //        if( data.status_konten == 0 ){
-        //             kirim.prop("disabled", true);
-        //        }else{
-        //             kirim.prop('disabled', false);
-        //        }
-        //     }
-        // });  
-    })
 
 </script>
 @endpush
