@@ -180,7 +180,7 @@
                                             <i class="fas fa-drafting-compass"></i> Draf
                                         </button>
                                     </div>
-                                    <button type="submit" class="btn btn-primary float-right mr-1 btn-save" id="btn-save">
+                                    <button type="submit" class="btn btn-primary float-right mr-1 btn-save" id="btn-kirim">
                                         <i class="fas fa-paper-plane "></i> Send
                                     </button>
                                 </div>
@@ -292,9 +292,9 @@
             {data: 'moderator', render: function(data, type, row) {
                 var checked = data == '1' ? 'checked' : '';
                 return `<div class="custom-control custom-switch">
-                            <input type="checkbox" ${checked} class="toggle-moderator custom-control-input" id="customSwitch${row.id}">
+                            <input ${checked} type="checkbox" class="custom-control-input toggle-moderator" id="customSwitch${row.id}" data-id="${row.id}">
                             <label class="custom-control-label" for="customSwitch${row.id}">Moderator</label>
-                        </div>`;
+                        </di`;
             }},
             {data: 'status_konten', orderable: false, searchable: false,
                 render: function(data, type, row) {
@@ -317,8 +317,38 @@
                 }
             }
             ],
-            })
-        var no_foto = 0;
+        })
+        var no_foto = 0;     
+        // tambah foto
+        $('#tambah-foto').on('click', function(e) {
+            e.preventDefault()
+            $('#file_belum_dipilih').hide()
+            var form = `
+            <div class="row foto${no_foto}" style="margin-bottom: 20px">
+                <div class="col-md-4 cc-selector-2">
+                    <div class="isi_foto_${no_foto}" style="display: none">
+                        <input type="radio" name="cover" value="${no_foto}" id="foto_radio_${no_foto}">
+                        <label for="foto_radio_${no_foto}"> Cover</label>
+                        <img id="foto_${no_foto}" src="" alt="" class="img-fluid img-thumbnail">
+                    </div>
+                    <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
+                    <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label>Judul</label>
+                        <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Input title">
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan</label>
+                        <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Input description"></textarea>
+                    </div>
+                </div>
+            </div>
+            `
+            $('#temp_gambar').append(form)
+            no_foto++
+        })
         // pilih foto
         function pilih_foto(id) {
             var input = document.getElementById('input_foto_'+id)
@@ -326,47 +356,19 @@
             var reader = new FileReader();
             reader.onload = function(e) {
             var dataURL = e.target.result;
-            $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
-            // var output = document.getElementById('foto_'+id);
-            // output.src = dataURL
+            // $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
+            
+            var output = document.getElementById('foto_'+id);
+            output.src = dataURL
             }
             reader.readAsDataURL(input.files[0])
             $('.isi_foto_'+id).show()
         }
-        // tambah foto
-        $('#tambah-foto').on('click', function(e) {
-            e.preventDefault()
-            $('#file_belum_dipilih').hide()
-            var form = `
-            <div class="row foto${no_foto}" style="margin-bottom: 20px">
-            <div class="col-md-4 cc-selector-2">
-                <div class="isi_foto_${no_foto}" style="display: none">
-                <input style="position: absolute; z-index: 99; left: 21px; top: 3px" type="radio" name="cover" value="${no_foto}" id="foto_radio_${no_foto}">
-                <label class="drinkcard-cc" id="foto_${no_foto}" for="foto_radio_${no_foto}"></label>
-                </div>
-                <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
-                <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
-            </div>
-            <div class="col-md-8">
-                <div class="form-group">
-                <label>Judul</label>
-                <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Input title">
-                </div>
-                <div class="form-group">
-                <label>Keterangan</label>
-                <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Input description"></textarea>
-                </div>
-            </div>
-            </div>
-            `
-            $('#temp_gambar').append(form)
-            no_foto++
-        })
             // hapus foto (modal)
         function hapus_foto(id) {
             $('.foto'+id).remove()
         }
-        // simpan galeri
+        // simpan galeri ke draft
         $("#btn-draft").on('click', function(e){
             e.preventDefault();  
                 if ($('input:radio').is(':checked')) {
@@ -425,6 +427,72 @@
                     $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
                     $('.btn-draft').removeClass('disabled');
                     $(".btn-draft").html('<i class="fas fa-drafting-compass"></i> Draf');
+                });
+                }else{
+                    swal ( "Attention" ,  "Choose One As Cover By Clicking One Image" ,  "error" )
+                }
+            // });
+        });
+
+        // langsung kirim galery
+        $("#btn-kirim").on('click', function(e){
+            e.preventDefault();  
+                if ($('input:radio').is(':checked')) {
+                var form = document.getElementById('form-tambah');
+                var formData = new FormData(form);
+                $('.btn-kirim').addClass('disabled');
+                $('.btn-kirim').html('<i class="fa fa-spinner fa-spin"></i> Tunggu');
+                $('.progress-tambah').show();
+                $.ajax({
+                    xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width',percentComplete+"%");
+                            $('.progress-bar').html(percentComplete+"%");
+                            if (percentComplete === 100) {
+                        }
+                        }
+                    }, false);
+                    return xhr;
+                    },
+                    url: "{{ url('backsite/galery/kirim-form') }}",
+                    type: 'POST',
+                    dataType: 'json',
+                    data: formData,
+                    contentType: false,
+                    cache      : false,
+                    processData: false,
+                })
+                .done(function(res) {
+                    console.log(res)
+                    if (res.status) {
+                    swal('Berhasil !', res.message, 'success').then(function(){
+                        $("#modal-tambah").modal('hide');
+                        $('.form-tambah').val(null).trigger('change');
+                        no_foto = 0;
+                        $('#temp_gambar').empty()
+                        $('#file_belum_dipilih').show()
+                        table_galeri.draw();
+                    });
+                    } else {
+                    var errors = ''
+                    res.message.forEach(function(e) {
+                        errors += e + "\n"
+                    })
+                    swal('Failed !', errors,'warning')
+                    }
+                })
+                .fail(function(res) {
+
+                })
+                .always(function() {
+                    $('.progress-tambah').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                    $('.btn-kirim').removeClass('disabled');
+                    $(".btn-kirim").html('<i class="fas fa-drafting-compass"></i> Draf');
                 });
                 }else{
                     swal ( "Attention" ,  "Choose One As Cover By Clicking One Image" ,  "error" )
@@ -584,23 +652,48 @@
         });
         // Moderator
         $(document).on('change', ".toggle-moderator", function(event){
-            swal({
-            title: "Yakin ?",
-            text: "Moderator !",
-            buttons: true,
-            })
-        });
-        //Showtimes
-        $(document).on('change', "#sendNow", function(event){
-            event.preventDefault()
+            
+            var id = $(this).data('id');
             var status = $(this).prop('checked');
-            if(status == false){
-                $('.date-set').attr('hidden', false);
-            }
-            if(status == true){
-                $('.date-set').attr('hidden', true);
-            }  
-        });  
+            $('.progress').show();
+            setTimeout(function(){
+                $.ajax({
+                    xhr: function(){
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function(evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width',percentComplete+"%");
+                                $('.progress-bar').html(percentComplete+"%");
+                                if (percentComplete === 100) {
+                            }
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    url: "{{ url('backsite/galery/update-moderator')}}",
+                    type: 'PUT',
+                    data: {id:id, status: status, tipe : 'galery_moderator'}
+                })
+                .done(function(res) {
+                    if(res.status){
+                        swal('Success !', res.message,{ icon : 'success'});
+                    }else{
+                        swal('Failed !', res.message,{ icon : 'warning'});
+                    }
+                })
+                .fail(function(){
+
+                })
+                .always(function(){
+                    table_galeri.draw();
+                    $('.progress').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                });
+            }, 20);
+        });
+        
 
     </script>
 @endpush
