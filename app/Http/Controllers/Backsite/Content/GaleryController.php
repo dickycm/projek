@@ -8,6 +8,7 @@ use App\Models\content\Galery;
 use App\Models\content\GaleryDetail;
 use App\Models\Report\Mdomain;
 use Carbon\Carbon;
+use Ixudra\Curl\Facades\Curl;
 
 use DataTables;
 use Validator;
@@ -22,8 +23,9 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        $domain= Mdomain::select('domain')->get();
-        return view('pages.backsite.content.galery.index', compact('domain'));
+        $domains = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
+                            ->get();
+        return view('pages.backsite.content.galery.index', ['domains'=>json_decode($domains)]);
     }
 
     /**
@@ -296,6 +298,12 @@ class GaleryController extends Controller
             'status' => TRUE,
             'message' => 'Album successfully sent'
         ], 200);
+    }
+
+    //data api domain
+    public function domain(Request $request)
+    {
+        
     }
 
 }

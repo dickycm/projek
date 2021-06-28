@@ -135,10 +135,9 @@
                                         <label for="domain">Domain</label>
                                         <select id="domain-select" class="form-control" name="domain[]" multiple="multiple"
                                             style="width: 100%">
-                                            <option value="1">schoolmdeia.id</option>
-                                            <option value="2">schoolmdeia.sch</option>
-                                            <option value="3">schoolmdeia.com</option>
-                                            <option value="4">schoolmdeia.org</option>
+                                            @foreach($domains->data as $domain)
+                                            <option value="{{$domain->id}}">{{$domain->text}}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                     <div class="row">
