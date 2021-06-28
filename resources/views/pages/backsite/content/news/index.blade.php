@@ -72,13 +72,12 @@
                                                 id="datatable" width="100%">
                                                 <thead>
                                                     <tr>
-                                                        <th>Image</th>
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
-                                                        <th>Status</th>
-                                                        <th>Show</th>
-                                                        <th>Comment</th>
-                                                        <th>Actions</th>
+                                                        <th class="text-center">Status</th>
+                                                        <th class="text-center">Show</th>
+                                                        <th class="text-center">Comment</th>
+                                                        <th class="text-center">Actions</th>
                                                     </tr>
                                                 </thead>
                                             </table>
@@ -115,9 +114,23 @@
 
             //call select2 domain
             $('#domain').select2({
-                placeholder: "Select a domain",
-                allowClear: true,
-                // width: 'resolve',
+                placeholder: 'Select an domain',
+                ajax: {
+                    url: "{{ route('backsite.berita.domain') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function(data) {
+                        return {
+                            results: $.map(data.data, function(item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    },
+                    cache: true
+                }
             });
 
             //Call select2 status
@@ -128,11 +141,7 @@
             });
 
             //ck editor upload
-            CKEDITOR.replace('deskripsi', {
-                filebrowserUploadUrl: "{{ route('backsite.ckeditor.upload', ['_token' => csrf_token()]) }}",
-                filebrowserUploadMethod: 'form'
-            });
-
+            //CKEDITOR.replace('#deskripsi');
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
@@ -143,7 +152,7 @@
                 }
             })
 
-            //Event Custom pilih domain
+            //Event Custom pilih schedule
             $('#custom_schedule').on('change', function() {
                 if ($(this).val() == 1) {
                     $('#event_jadwal').show();
@@ -166,18 +175,8 @@
                 $('#form')[0].reset()
                 $('#id').val('')
                 $('form').attr('action', "{{ route('backsite.berita.store') }}")
-                $('#status_kontent').select2({
-                    data: [{
-                        id: '',
-                        text: ''
-                    }]
-                });
-                $('#domain').select2({
-                    data: [{
-                        id: '',
-                        text: ''
-                    }]
-                });
+                $('#status_kontent').val(null).trigger('change');
+                $('#domain').val(null).trigger('change');
                 CKEDITOR.instances['deskripsi'].setData('');
             })
 
@@ -193,13 +192,9 @@
                 serverSide: true,
                 processing: true,
                 ajax: {
-                    url: "{{ route('backsite.berita.index') }}"
+                    url: "{{ route('backsite.berita.data') }}"
                 },
                 columns: [{
-                        data: 'gambar',
-                        name: 'gambar'
-                    },
-                    {
                         data: 'judul',
                         name: 'judul'
                     },
