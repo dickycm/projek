@@ -8,6 +8,7 @@ use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
 use App\Models\Report\MUser;
 use Illuminate\Support\Facades\DB;
+use Ixudra\Curl\Facades\Curl;
 
 use Validator;
 use Auth;
@@ -22,10 +23,13 @@ class VideoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
     public function index(Request $request)
     {
         $data = KontenVideo::orderBy('id', 'desc');
-        $domains = MDomain::paginate(10);
+        $response = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
+                            ->get();
+        $domains = json_decode($response);
         $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
         // $gambar = {{ asset("/storage/thumbnail/" . $data->cover) }};
 
@@ -97,7 +101,7 @@ class VideoController extends Controller
                 ->make(true);
         }
 
-        return view('pages/backsite/content.video.index', compact('data', 'domains', 'admins'));
+        return view('pages/backsite/content.video.index', compact('data', 'admins'));
     }
 
     /**
@@ -396,5 +400,12 @@ class VideoController extends Controller
         return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
+    public function domain(Request $request)
+    {
+        $response = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
+                            ->get();
+        $domain = json_decode($response);
+        return response()->json($domain);
+    }
 
 }

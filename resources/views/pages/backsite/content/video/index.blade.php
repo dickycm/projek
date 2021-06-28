@@ -166,12 +166,9 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group col-md-12 padding-0" id="beberapa_domain">
+                                <div class="form-group col-md-12 padding-0" >
                                     <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
-                                    <select class="form-control select2" style="width: 100%;" id="tambah_domain" name="states[]" multiple="multiple">
-                                        @foreach( $domains as $domain )
-                                            <option value="{{ $domain->id }}">{{ $domain->domain }}</option>
-                                        @endforeach/
+                                    <select class="form-control tambah_domain" style="width: 100%;" name="domain[]" multiple="multiple">
                                     </select>
                                 </div>
 
@@ -235,7 +232,7 @@
                                     <span class="focus-border"></span>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
+                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect" id="tutup-video" data-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah" id="edit_simpan" data-resource="video"><i class="fa fa-paper-plane"></i> Simpan</button>
                                 </div>
                             </form>
@@ -256,6 +253,7 @@
 @endsection
 
 @push('after-script')
+
 <script>
     $(document).ready(function(){
 
@@ -320,10 +318,32 @@
             format: 'd-M-Y H:i:s'
         });
 
-        $('#tambah_domain').select2({
-            tags: true,
-            placeholder: 'Select Domain',
-            allowClear: true
+        $('.tambah_domain').select2({
+            placeholder: 'Select an Domain',
+            ajax: {
+                url: "{{ route('backsite.video.domain') }}",
+                dataType: 'json',
+                data: function (params) {
+                    var query = {
+                        page: params.page || 1,
+                    }
+                },
+                console.log(data);
+                processResults: function(data){
+                    return {
+                        results: $.map(data.data, function (item) {
+                            return {
+                                text: item.text,
+                                id: item.id
+                            }
+                        }),
+                        pagination: {
+                            more: true,
+                        },
+                    };
+                },  
+                cache: true           
+            }
         });
 
         $('#myTab a').on('click', function (e) {
@@ -383,15 +403,6 @@
             $text = $('#tambah_tayang').val()
             
         }
-        if( $('#tambah_domain').show() ){
-            // console.log($('#tambah_domain').val())
-            $('#tambah_domain').select2({
-                data: [{
-                    id: '',
-                    text: ''
-                }]
-            });
-        }
         // $('#form-tambah')[0].reset();
     })
 
@@ -404,22 +415,11 @@
             $text = $('#tambah_tayang').val()
             
         }
-        if( $('#tambah_domain').show() ){
-            // console.log($('#tambah_domain').val())
-            $('#tambah_domain').select2({
-                data: [{
-                    id: '',
-                    text: ''
-                }]
-            });
-        }
         // $('#form-tambah')[0].reset();
     })
 
     $(document).on('submit', '#form-tambah', function(event) {
         event.preventDefault();
-        // alert('etst')
-        // console.log()
         $.ajax({
             url: $(this).attr('action'),
             type: $(this).attr('method'),
@@ -458,7 +458,6 @@
                 id: id
             },
             success: function(data) {
-                // alert(data.judul)
                 $('#edit_id').val(data.id);
                 $('#edit_judul').val(data.judul);
                 $('#edit_tayang').val(data.jadwal_tayang);
