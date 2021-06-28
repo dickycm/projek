@@ -75,10 +75,10 @@
                                                         <th>Image</th>
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
-                                                        <th>Status</th>
-                                                        <th>Show</th>
-                                                        <th>Comment</th>
-                                                        <th>Actions</th>
+                                                        <th class="text-center">Status</th>
+                                                        <th class="text-center">Show</th>
+                                                        <th class="text-center">Comment</th>
+                                                        <th class="text-center">Actions</th>
                                                     </tr>
                                                 </thead>
                                             </table>
@@ -128,11 +128,7 @@
             });
 
             //ck editor upload
-            CKEDITOR.replace('deskripsi', {
-                filebrowserUploadUrl: "{{ route('backsite.ckeditor.upload', ['_token' => csrf_token()]) }}",
-                filebrowserUploadMethod: 'form'
-            });
-
+            CKEDITOR.replace('#deskripsi');
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
@@ -178,7 +174,7 @@
                         text: ''
                     }]
                 });
-                CKEDITOR.instances['deskripsi'].setData('');
+                deskripsi.instances['deskripsi'].setData('');
             })
 
             //Store Draf
@@ -196,8 +192,8 @@
                     url: "{{ route('backsite.berita.index') }}"
                 },
                 columns: [{
-                        data: 'gambar',
-                        name: 'gambar'
+                        data: 'foto',
+                        name: 'foto'
                     },
                     {
                         data: 'judul',

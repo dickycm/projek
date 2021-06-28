@@ -21,7 +21,7 @@ class BeritaController extends Controller
 
             return datatables()->of($data)
                 ->addcolumn('gambar', function ($data) {
-                    $gambar = '<img src="" alt="">';
+                    $gambar = '<img alt="foto" src="' . asset('storage/assets/content/photos/shares/thumbs/cat.jpg') . '" style="height:199px; width:200px" />';
                     return $gambar;
                 })->editColumn('deskripsi', function ($data) {
                     $string = str_replace(["<p>", "</p>"], " ", strip_tags($data->deskripsi, '<p>'));
@@ -96,6 +96,7 @@ class BeritaController extends Controller
     //Store
     public function store(Request $request)
     {
+        dd($request->all());
         $rules = [
             'title' => 'required|string',
             'deskripsi' => 'required',
@@ -184,28 +185,6 @@ class BeritaController extends Controller
             return response()->json(['message' => 'Data Disimpan Draf'], 200);
         } else {
             return response()->json(['message' => 'Ups! Terjadi Kesalahan'], 422);
-        }
-    }
-
-
-    //Ck Editor Image Upload
-    public function ckEditorUpload(Request $request)
-    {
-        if ($request->hasFile('upload')) {
-            $originName = $request->file('upload')->getClientOriginalName();
-            $fileName = pathinfo($originName, PATHINFO_FILENAME);
-            $extension = $request->file('upload')->getClientOriginalExtension();
-            $fileName = $fileName . '_' . time() . '.' . $extension;
-
-            $request->file('upload')->move(public_path('images'), $fileName);
-
-            $CKEditorFuncNum = $request->input('CKEditorFuncNum');
-            $url = asset('images/' . $fileName);
-            $msg = 'Image uploaded successfully';
-            $response = "<script>window.parent.CKEDITOR.tools.callFunction($CKEditorFuncNum, '$url', '$msg')</script>";
-
-            @header('Content-type: text/html; charset=utf-8');
-            echo $response;
         }
     }
 
