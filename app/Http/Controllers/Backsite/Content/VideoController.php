@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
 use App\Models\Report\MUser;
+use Illuminate\Support\Facades\DB;
 
 use Validator;
 use Auth;
@@ -25,14 +26,31 @@ class VideoController extends Controller
     {
         $data = KontenVideo::orderBy('id', 'desc');
         $domains = MDomain::paginate(10);
-        $users = MUser::all();
+        $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
         // $gambar = {{ asset("/storage/thumbnail/" . $data->cover) }};
 
         if ($request->ajax()) {
             return datatables()->of($data)
                 ->addColumn('cover', function ($data) {
-                    $cover = '<img src="/storage/thumbnail/'. $data->cover .'" alt="" width="160" height="120" >';
+                    $cover = '<img src="/storage/'.session('domain').'/cover/'. $data->cover .'" alt="" width="160" height="120" >';
                     return $cover;
+                })
+                ->addColumn('status', function ($data) {
+                    $status = '';
+                    $title = '';
+                    if ($data->status_konten == 0) {
+                        $status = 'badge-secondary';
+                        $title = 'Draf';
+                    } elseif ($data->status_konten == 1) {
+                        $status = 'badge-warning';
+                        $title = 'Progress';
+                    } else {
+                        $status = 'badge-success';
+                        $title = 'Terkirim';
+                    }
+
+                    $button = '<span class="badge ' . $status . '">' . $title . '</span>';
+                    return $button;
                 })
                 ->addcolumn('moderator', function ($data) {
                     $moderator = $data->moderator == '1' ? 'checked' : '';
@@ -75,11 +93,11 @@ class VideoController extends Controller
                 </div>';
                     return $button;
                 })
-                ->rawColumns(['cover', 'aksi', 'moderator', 'tayang'])
+                ->rawColumns(['cover', 'aksi', 'moderator', 'tayang', 'status'])
                 ->make(true);
         }
 
-        return view('pages/backsite/content.video.index', compact('data', 'domains'));
+        return view('pages/backsite/content.video.index', compact('data', 'domains', 'admins'));
     }
 
     /**
@@ -119,21 +137,40 @@ class VideoController extends Controller
         if ($validasi->fails()) {
             return response()->json(['message' => $validasi->errors()->first()], 422);
         }
-        // dd($validasi);
 
         $video = new KontenVideo;
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
 
         //upload thumbnail
-        $image_64 = $request->thumbnail;
-        $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
-        $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
-        $image = str_replace($replace, '', $image_64);
+        // $image_64 = $request->thumbnail;
+        // $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
+        // $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
+        // $image = str_replace($replace, '', $image_64);
+        // $image = str_replace(' ', '+', $image);
+        // $imageName = 'cover_' . time() . '.' . $extension;
+        // Storage::disk('thumbnail')->put($imageName, base64_decode($image));
+        // $video->cover = $imageName;
+
+        // thumbnail
+        $image = $request->thumbnail;  // your base64 encoded
+        // get ekstensi gambar
+        $ext = explode(';base64',$image);
+        $ext = explode('/',$ext[0]);
+        $ext = $ext[1];
+        // set nama untuk gambar
+        $cover = strtolower(\Str::random(5).time().'.'.$ext);
+        // ambil data gambar
+        $image = str_replace('data:image/'.$ext.';base64,', '', $image);
         $image = str_replace(' ', '+', $image);
-        $imageName = 'cover_' . time() . '.' . $extension;
-        Storage::disk('thumbnail')->put($imageName, base64_decode($image));
-        $video->cover = $imageName;
+        // simpan thumbnail ke folder video
+        $cover_path = 'storage/'.session('domain').'/cover';
+        if (!\File::isDirectory($cover_path)) {
+            \File::makeDirectory($cover_path, 0777, true, true);
+        }
+        \File::put('storage/'. session('domain') .'/cover/' . $cover, base64_decode($image));
+
+        $video->cover = $cover;
 
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
@@ -149,6 +186,8 @@ class VideoController extends Controller
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
+        $video->diubah_tgl = null;
+        $video->diubah_oleh = null;
         $video->status_konten = 1;
         // dd($video); die();
         $video->save();
@@ -188,15 +227,25 @@ class VideoController extends Controller
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
 
-        //upload thumbnail
-        $image_64 = $request->thumbnail;
-        $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
-        $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
-        $image = str_replace($replace, '', $image_64);
+        // thumbnail
+        $image = $request->thumbnail;  // your base64 encoded
+        // get ekstensi gambar
+        $ext = explode(';base64',$image);
+        $ext = explode('/',$ext[0]);
+        $ext = $ext[1];
+        // set nama untuk gambar
+        $cover = strtolower(\Str::random(5).time().'.'.$ext);
+        // ambil data gambar
+        $image = str_replace('data:image/'.$ext.';base64,', '', $image);
         $image = str_replace(' ', '+', $image);
-        $imageName = 'cover_' . time() . '.' . $extension;
-        Storage::disk('thumbnail')->put($imageName, base64_decode($image));
-        $video->cover = $imageName;
+        // simpan thumbnail ke folder video
+        $cover_path = 'storage/'.session('domain').'/cover';
+        if (!\File::isDirectory($cover_path)) {
+            \File::makeDirectory($cover_path, 0777, true, true);
+        }
+        \File::put('storage/'. session('domain') .'/cover/' . $cover, base64_decode($image));
+
+        $video->cover = $cover;
 
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
@@ -212,6 +261,8 @@ class VideoController extends Controller
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
+        $video->diubah_tgl = null;
+        $video->diubah_oleh = null;
         $video->save();
         // dd($video); die();
         return response()->json([
@@ -261,6 +312,8 @@ class VideoController extends Controller
         $videos->judul = $judul;
         $videos->deskripsi = $deskripsi;
         $video->slug;
+        $video->diubah_oleh = Auth::user()->id;
+        $video->diubah_tgl = date('Y-m-d H:i:s');
         $videos->save();
 
         return response()->json([
@@ -280,20 +333,12 @@ class VideoController extends Controller
      */
     public function destroy(Request $request)
     {
+        // $video = KontenVideo::where('domain_id', session('domain_id'))->findOrFail($request->id);
         $videos = KontenVideo::find($request->id);
-        // dd($videos);
-        // die();
 
         if($videos){
-            Storage::disk('thumbnail')->delete($videos->cover);
-            Storage::disk('public')->delete('video/'. $videos->video);
-
-            // if(Storage::exists('storage/thumbnail/' . $videos->cover)){
-            //     alert('Success Hapus');
-            //     die();
-            // }else{
-            //     dd(Storage::disk('public')->delete('video/'. $videos->video));
-            // }
+            \File::delete('storage/'.session('domain').'/cover/'.$videos->cover);
+            \File::delete('storage/'.session('domain').'/video/'.$videos->video);
 
             $videos->delete();
             return response()->json([
@@ -347,8 +392,8 @@ class VideoController extends Controller
     {
         $videos = KontenVideo::find($request->id);
         // dd($videos); die();
-        $muser = MUser::orderBy('id', 'desc');
-        return response()->json(['videos' => $videos, 'muser' => $muser]);
+        $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
+        return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
 

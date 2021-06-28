@@ -60,13 +60,13 @@
                                 <!-- <th class="text-center">No</th> -->
                                 <th class="text-center">Cover</th>
                                 <th class="text-center">Title</th>
-                                <th class="text-center">Keterangan Video</th>
+                                <th class="text-center">Video Caption</th>
                                 <th class="text-center">Time Uploaded</th>
-                                <th class="text-center">Jadwal Tayang</th>
+                                <th class="text-center">Showtimes</th>
                                 <th class="text-center">Show</th>
                                 <th class="text-center">Moderator</th>
-                                <!-- <th class="text-center">Detail</th>
-                                <th class="text-center">Kirim</th>-->
+                                 <th class="text-center">Status</th>
+                                <!-- <th class="text-center">Kirim</th> -->
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -300,6 +300,11 @@
                     orderable: false,
                 },
                 {
+                    data: 'status',
+                    name: 'status',
+                    orderable: false,
+                },
+                {
                     data: 'aksi',
                     name: 'aksi',
                     orderable: false,
@@ -414,7 +419,7 @@
     $(document).on('submit', '#form-tambah', function(event) {
         event.preventDefault();
         // alert('etst')
-        console.log()
+        // console.log()
         $.ajax({
             url: $(this).attr('action'),
             type: $(this).attr('method'),
@@ -423,7 +428,7 @@
             processData: false,
             contentType: false,
             success: function(data) {
-                console.log(data);
+                // console.log(data);
                 $('#modal-tambah').modal('hide');
                 $('#form-tambah').trigger('reset')
                 $('#PreviewVideo video source').attr('src', '')
@@ -550,7 +555,7 @@
                 _token: "{{ csrf_token() }}"
             },
             success: function(data) {
-                console.log(data.videos.video);
+                // console.log(data.videos.video);
 
                 //Menampilkan Status Konten di Detail Informasi
                 if ( data.videos.status_konten == 0 ) {
@@ -566,22 +571,24 @@
                 // console.log(text)
 
                 //Menampilkan Detail Video dan Menampilkan Detail Informasi
+                var base = "{{ asset('storage/'.session('domain').'/video') }}/";
+                var video = '<video class="mt-1 video_preview" alt="" width="100%" height="400px" controls><source src="' + base + data.videos.video +'"></video>';
+                var diubah_oleh = data.videos.diubah_oleh == null ? 'Belum diedit' : data.admins;
+                var diubah_tgl = data.videos.diubah_tgl == null ? 'Belum diedit' : data.videos.diubah_tgl;
                 let result = '';
                 result += `
                 <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                    <video class="mt-1 video_preview" alt="" width="100%" height="400px" controls>
-                        <source src="/storage/video/${data.videos.video}">
-                    </video>
+                        ${video}
                     </div>
                     <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                         <div class="table-responsive">
                             <table class="table table-hover modal_preview" id="modal_preview">
                                 <tr><td>Judul</td><td>${data.videos.judul}</td></tr>
                                 <tr><td>Keterangan</td><td>${data.videos.deskripsi}</td></tr>
-                                <tr><td>Dibuat&nbsp;oleh</td><td>${data.dibuat_oleh}</td></tr>
+                                <tr><td>Dibuat&nbsp;oleh</td><td><?php echo $admins; ?></td></tr>
                                 <tr><td>Tanggal buat</td><td>${data.videos.dibuat_tgl}</td></tr>
-                                <tr><td>Diedit&nbsp;oleh</td><td>${data.videos.diubah_oleh}</td></tr>
-                                <tr><td>Tanggal edit</td><td>${data.videos.diubah_tgl}</td></tr>
+                                <tr><td>Diedit&nbsp;oleh</td><td>${diubah_oleh}</td></tr>
+                                <tr><td>Tanggal edit</td><td>${diubah_tgl}</td></tr>
                                 <tr><td>Status Konten</td><td>${status_konten}</td></tr>  
                             </table>
                         </div>
@@ -629,12 +636,12 @@
                 _token: "{{ csrf_token() }}"
             },
             success: function(res) {
-                console.log(res);
+                // console.log(res);
                 $('#datatable').DataTable().ajax.reload()
                 swal("Success!", res.message, "success");
             },
             error: function(xhr) {
-                console.log(xhr);
+                // console.log(xhr);
                 swal('Gagal !', res.responseJSON.message, 'warning');
             }
         })
