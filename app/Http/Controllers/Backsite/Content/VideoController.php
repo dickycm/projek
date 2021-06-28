@@ -35,6 +35,23 @@ class VideoController extends Controller
                     $cover = '<img src="/storage/'.session('domain').'/cover/'. $data->cover .'" alt="" width="160" height="120" >';
                     return $cover;
                 })
+                ->addColumn('status', function ($data) {
+                    $status = '';
+                    $title = '';
+                    if ($data->status_konten == 0) {
+                        $status = 'badge-secondary';
+                        $title = 'Draf';
+                    } elseif ($data->status_konten == 1) {
+                        $status = 'badge-warning';
+                        $title = 'Progress';
+                    } else {
+                        $status = 'badge-success';
+                        $title = 'Terkirim';
+                    }
+
+                    $button = '<span class="badge ' . $status . '">' . $title . '</span>';
+                    return $button;
+                })
                 ->addcolumn('moderator', function ($data) {
                     $moderator = $data->moderator == '1' ? 'checked' : '';
                     $checkModerator = $data->moderator == '1' ? 'Moderator' : 'Not Moderator';
@@ -76,7 +93,7 @@ class VideoController extends Controller
                 </div>';
                     return $button;
                 })
-                ->rawColumns(['cover', 'aksi', 'moderator', 'tayang'])
+                ->rawColumns(['cover', 'aksi', 'moderator', 'tayang', 'status'])
                 ->make(true);
         }
 

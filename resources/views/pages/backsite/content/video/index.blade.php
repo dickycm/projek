@@ -60,13 +60,13 @@
                                 <!-- <th class="text-center">No</th> -->
                                 <th class="text-center">Cover</th>
                                 <th class="text-center">Title</th>
-                                <th class="text-center">Keterangan Video</th>
+                                <th class="text-center">Video Caption</th>
                                 <th class="text-center">Time Uploaded</th>
-                                <th class="text-center">Jadwal Tayang</th>
+                                <th class="text-center">Showtimes</th>
                                 <th class="text-center">Show</th>
                                 <th class="text-center">Moderator</th>
-                                <!-- <th class="text-center">Detail</th>
-                                <th class="text-center">Kirim</th>-->
+                                 <th class="text-center">Status</th>
+                                <!-- <th class="text-center">Kirim</th> -->
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -297,6 +297,11 @@
                 {
                     data: 'moderator',
                     name: 'moderator',
+                    orderable: false,
+                },
+                {
+                    data: 'status',
+                    name: 'status',
                     orderable: false,
                 },
                 {
