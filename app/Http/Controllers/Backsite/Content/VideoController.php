@@ -375,8 +375,8 @@ class VideoController extends Controller
     {
         $videos = KontenVideo::find($request->id);
         // dd($videos); die();
-        $muser = MUser::orderBy('id', 'desc');
-        return response()->json(['videos' => $videos, 'muser' => $muser]);
+        $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
+        return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
 

@@ -568,7 +568,7 @@
                 //Menampilkan Detail Video dan Menampilkan Detail Informasi
                 var base = "{{ asset('storage/'.session('domain').'/video') }}/";
                 var video = '<video class="mt-1 video_preview" alt="" width="100%" height="400px" controls><source src="' + base + data.videos.video +'"></video>';
-                var diubah_oleh = data.videos.diubah_oleh == null ? 'Belum diedit' : data.videos.diubah_oleh;
+                var diubah_oleh = data.videos.diubah_oleh == null ? 'Belum diedit' : data.admins;
                 var diubah_tgl = data.videos.diubah_tgl == null ? 'Belum diedit' : data.videos.diubah_tgl;
                 let result = '';
                 result += `
