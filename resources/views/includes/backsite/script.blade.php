@@ -9,6 +9,11 @@
 <script src="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/hs-go-to/dist/hs-go-to.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/select2/dist/js/select2.full.min.js') }}"></script>
+<<<<<<< HEAD
+=======
+<script src="{{ asset('/back-design/assets/vendor/slick/slick/slick.min.js') }}"></script>
+<script src="{{ asset('/back-design/assets/vendor/bootstrap-toggle/js/bootstrap-toggle.min.js') }}"></script>
+>>>>>>> 302fe81783b2644d7e2c15c6475e185a26f81fb4
 
 <!-- JS Front -->
 <script src="{{ asset('/back-design/assets/js/theme.min.js') }}"></script>
@@ -24,7 +29,18 @@
 {{-- formater --}}
 <script src="{{ asset('/back-design/assets/formatter/dist/jquery.formatter.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/formatter/dist/formatter.min.js') }}"></script>
+<<<<<<< HEAD
 <script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+=======
+
+{{-- datetimepicker --}}
+<script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}">
+</script>
+
+{{-- sweet alert --}}
+<script src="{{ asset('/back-design/assets/vendor/sweetalert/sweetalert.min.js') }}"></script>
+
+>>>>>>> 302fe81783b2644d7e2c15c6475e185a26f81fb4
 {{-- ordering datatable --}}
 <script>
     $(function () {
@@ -53,10 +69,18 @@
             }
         }).init();
     });
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
 </script>
-
 
 <!-- IE Support -->
 <script>
-    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write('<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
+    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write(
+        '<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
 </script>
+
+{{-- Ck Editor --}}
+<script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>
