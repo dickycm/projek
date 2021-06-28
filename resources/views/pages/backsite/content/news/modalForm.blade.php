@@ -46,8 +46,8 @@
                                             <label for="status_kontent">Status</label>
                                             <select id="status_kontent" class="form-control" name="status_kontent"
                                                 style="width: 100%">
-                                                <option value="0">Approvel</option>
-                                                <option value="1">Urgent</option>
+                                                <option value="0">APPROVAL</option>
+                                                <option value="1">URGENT</option>
                                             </select>
                                         </div>
                                     </div>
@@ -56,10 +56,6 @@
                                     <label for="domain">Domain</label>
                                     <select id="domain" class="form-control" name="domain[]" multiple="multiple"
                                         style="width: 100%">
-                                        <option value="1">schoolmdeia.id</option>
-                                        <option value="2">schoolmdeia.sch</option>
-                                        <option value="3">schoolmdeia.com</option>
-                                        <option value="4">schoolmdeia.org</option>
                                     </select>
                                 </div>
                                 <div class="row">
@@ -106,7 +102,7 @@
         </div>
         <!-- /.modal-dialog -->
     </div>
-    <!-- ========== END MODAL ADD?EDIT========== -->
+    <!-- ========== END MODAL ADD/EDIT========== -->
 
     <!-- ========== MODAL DETAIL ========== -->
     <div class="modal fade" id="preview" tabindex="-1" aria-labelledby="previewLabel" aria-hidden="true">

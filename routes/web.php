@@ -147,6 +147,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::group(['namespace' => 'Content'], function () {
 
         // Berita
+        Route::get('berita/data',[BeritaController::class,'data'])->name('berita.data');
         Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
         Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
         Route::post('berita/draf',[BeritaController::class,'draf'])->name('berita.draf');
@@ -154,6 +155,8 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('berita/update',[BeritaController::class,'update'])->name('berita.update');
         Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
 
+
+        Route::get('berita/domain',[BeritaController::class,'domain'])->name('berita.domain');
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
         Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
         Route::post('berita/kirim',[BeritaController::class,'kirim'])->name('berita.kirim');
@@ -165,7 +168,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::put('galery/update-moderator', 'GaleryController@update_moderator');
         Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
         Route::resource('galery', 'GaleryController');
-        
+
 
         // Galery Detail
         Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
