@@ -176,10 +176,10 @@
             {
                 "data" : "cover",
                 "render" : function(data, type, row){
-                var checked = row.cover == 1 ? 'checked' : '';
+                var checked = data == 1 ? 'checked' : '';
                 return `
                 <div style="display: flex; justify-content: center">
-                    <input type="radio" name="radio1" class="toggle-cover" checked data-toggle="toggle" data-on="Cover" data-off="Not Cover" data-onstyle="success" data-offstyle="danger">
+                    <input type="radio" name="radio1" ${checked} class="toggle-cover" data-id="${row.id}" data-on-color="primary" data-off-color="link"  class="switch-radio1">
                 </div>`
                 }
             },
@@ -224,6 +224,7 @@
             <div class="row foto${no_foto}" style="margin-bottom: 20px">
             <div class="col-md-4 cc-selector-2">
                 <div class="isi_foto_${no_foto}" style="display: none">
+                    <img id="foto_${no_foto}" src="" alt="" class="img-fluid img-thumbnail">
                 </div>
                 <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
                 <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
@@ -251,6 +252,8 @@
             reader.onload = function(e) {
             var dataURL = e.target.result;
             // $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
+            var output = document.getElementById('foto_'+id);
+            output.src = dataURL
             }
             reader.readAsDataURL(input.files[0])
             $('.isi_foto_'+id).show()
@@ -476,13 +479,6 @@
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
-        $(document).on('change', ".toggle-cover", function(event){
-            swal({
-            title: "Yakin ?",
-            text: "Ganti Cover !",
-            buttons: true,
-            })
-        })
         $(document).on('change', ".toggle-tayang", function(event){
             var id = $(this).data('id');
             var status = $(this).prop('checked');
@@ -524,6 +520,48 @@
                 });
             }, 20);
 
+        });
+        // Untuk Cover
+        $(document).on('change', '.toggle-cover', function(event) {
+            event.preventDefault();
+
+            var id = $(this).data('id');
+            var status = $(this).prop('checked');
+            $('.progress').show();
+            $.ajax({
+            xhr: function() {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener("progress", function(evt) {
+                    if (evt.lengthComputable) {
+                    var percentComplete = evt.loaded / evt.total;
+                    percentComplete = parseInt(percentComplete * 100);
+                    $('.progress-bar').css('width',percentComplete+"%");
+                    $('.progress-bar').html(percentComplete+"%");
+                    if (percentComplete === 100) {
+                    }
+                }
+                }, false);
+                return xhr;
+            },
+            url: "{{ url('backsite/galerydetail/update-cover') }}",
+            type: 'PUT',
+            data: {id: id, status:status},
+            })
+            .done(function(res) {
+            if (res.status) {
+                swal('Berhasil !', res.message,'success');
+            }else{
+                swal('Gagal !', '','warning');
+            }
+            })
+            .fail(function() {
+
+            })
+            .always(function() {
+            table_galeri.draw();
+            $('.progress').hide();
+            $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+            });
         });
 
     </script>

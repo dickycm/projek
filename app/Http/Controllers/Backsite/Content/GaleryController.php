@@ -11,6 +11,7 @@ use Carbon\Carbon;
 
 use DataTables;
 use Validator;
+use Auth;
 
 class GaleryController extends Controller
 {
@@ -69,9 +70,9 @@ class GaleryController extends Controller
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
-        $album->status_konten = $request->status_konten;
+        $album->status_konten = 0;
         $album->jadwal_tayang = $request->jadwal_tayang;
-        $album->dibuat_oleh = 1;
+        $album->dibuat_oleh = Auth::user()->id;
         $album->save();
 
         // simpan foto
@@ -110,7 +111,7 @@ class GaleryController extends Controller
 
         return response()->json([
             'status' => TRUE,
-            'message' => 'Foto berhasil disimpan'
+            'message' => 'Album successfully saved in draft'
         ], 200);
     }
 
@@ -193,18 +194,108 @@ class GaleryController extends Controller
     {
         $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl', 'moderator', 'slug'])
         ->with(['galery_detail' => function($query) {
-            $query->select('id', 'konten_galeri_album_id', 'gambar');
+            $query->select('id', 'konten_galeri_album_id', 'gambar')
+            ->where([
+                'tayang' => 1,
+                'cover' => 1
+            ]);
         }])->orderBy('dibuat_tgl', 'desc')->get();
-
         return DataTables::of($galeri)  ->addIndexColumn()
-                                        ->editColumn('status_konten', function($data) {
+                                        ->editColumn('status_konten', function($data) {      
                                             return Galery::STATUS_KONTEN[$data->status_konten];
                                         })
                                         ->make(true);
     }
-    public function domain(Request $request)
-    {
+    
+    //update Moderator
+    public function update_moderator(Request $request){
+        $galery = Galery::findOrFail($request->id);
         
+        //cek dulu
+        if ($galery->moderator == 0){
+            $galery->moderator = 1;
+        } else {
+            $galery->moderator = 0;
+        }
+        $galery->save();
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Moderator successfully updated'
+        ], 200);
+    }
+
+    //langsung kirim
+    public function kirim_form(Request $request)
+    {
+        // return $request->all();
+        $validator = Validator::make($request->all(), [
+            'judul' => 'required',
+            'deskripsi' => 'required',
+            'foto.*.judul' => 'required',
+            'foto.*.deskripsi' => 'required',
+            'foto.*.file' => 'required|mimes:jpeg,jpg,gif,bmp,png',
+            'cover' => 'required'
+        ],[
+            'required' => 'Form :attribute wajib diisi'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => FALSE,
+                'message' => $validator->errors()->all()
+            ], 200);
+        }
+
+        if ($request->jadwal_tayang == ""){
+            $request->jadwal_tayang = Carbon::now();
+        }
+
+        $album = new Galery;
+        $album->judul = $request->judul;
+        $album->deskripsi = $request->deskripsi;
+        $album->status_konten = 2;
+        $album->jadwal_tayang = $request->jadwal_tayang;
+        $album->dibuat_oleh = Auth::user()->id;
+        $album->save();
+
+        // simpan foto
+        // $simpan_foto = [];
+        // $simpan_foto['id_foreign_galeri_sekolah'] = $album->id;
+        foreach ($request->foto as $key => $value) {
+            if ($key == $request->cover) {
+                $cover = 1;
+            } else {
+                $cover = 0;
+            }
+            // $cover = !empty($value['cover']) ? 1 : 0;
+
+            $foto = new GaleryDetail;
+            $foto->judul = $value['judul'];
+            $foto->konten_galeri_album_id = $album->id;
+            $foto->deskripsi = $value['deskripsi'];
+            $gambar = $value['file']->store('/galery', 'public');
+            $foto->gambar = pathinfo($gambar)['basename'];
+            $foto->cover = 1;
+            $foto->dibuat_oleh = 1;
+            $foto->save();
+
+            // log konten
+            // event(new \App\Events\LogKonten\RecordLog($foto->id));
+
+            // // simpan news
+            // $simpan_news['id_galeri_detail_sekolah'][] = $foto->id;
+            // $simpan_news['judul'][] = $foto->judul;
+            // $simpan_news['keterangan'][] = $foto->deskripsi;
+            // $simpan_news['foto'][] = $foto->gambar;
+            // $simpan_news['cover'][] = $foto->cover;
+        }
+        // kirim ke news
+        // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Album successfully sent'
+        ], 200);
     }
 
 }
