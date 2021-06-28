@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backsite\Content\BeritaController;
 use App\Http\Controllers\Backsite\Content\VideoController;
+use App\Http\Controllers\Backsite\Content\HomeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,6 +44,9 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
     // Users
     Route::resource('users', 'UsersController');
+
+    // CKEditor
+    Route::post('ckeditor/upload-image','DashboardController@upload_image')->name('ckeditor.upload');
 
     // ---------------------------------------------------
     # group in group
@@ -153,7 +157,6 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
         Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
         Route::post('berita/kirim',[BeritaController::class,'kirim'])->name('berita.kirim');
-        Route::post('berita/upload/image',[BeritaController::class,'uploadImage'])->name('ckeditor.upload');
 
 
 
