@@ -56,7 +56,12 @@
 
 <script>
     $(document).ready(function() {
-      
+            var count = [];
+
+
+
+             
+
                 $.ajax({
                   url: "{{ url('backsite/slide-domain') }}",
                   type: 'GET',
@@ -67,7 +72,7 @@
 
                  
                   $.ajax({
-                      url: 'http://127.0.0.1:8001/api/publik/v1/cms/center/domain',
+                      url: "{{ url('backsite/slide-view') }}",
                       type: 'GET',
                       dataType: 'json',
                       data: {per_page: 60,status:'paginate', website:data.website},
@@ -106,6 +111,12 @@
                   console.log("complete");
                 });
 
+             
+
+
+
+               
+                console.log(localStorage.getItem('page'));
 
                 var slider = $('.carouselccc');
           
@@ -116,9 +127,9 @@
                   }
                   var i = (currentSlide ? currentSlide: 0) + 1;
 
-                  // console.log(slick.$slides[i].dataset.website);
+                  console.log(slick.$slides[i].dataset.website);
                   
-                  // console.log(i);
+                  console.log(i);
 
                   window.clear
 
@@ -155,6 +166,12 @@
 
                   }
           });
+
+               
+
+           
+           
+
 
             slider.slick({
                       dots: true,
@@ -198,7 +215,22 @@
                       ]
                     });
 
+      
+
+   
+
+   
+
+
+
+    
+
         function data(dataccc){
+
+         
+
+          
+
             $.ajax({
                 url: 'http://127.0.0.1:8001/api/publik/v1/cms/center/domain',
                 type: 'GET',

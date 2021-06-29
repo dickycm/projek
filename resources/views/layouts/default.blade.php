@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html class="loading" lang="en" data-textdirection="ltr">
+
     <head>
         @include('includes.backsite.meta')
 
@@ -39,3 +40,4 @@
 
    
 </html>
+

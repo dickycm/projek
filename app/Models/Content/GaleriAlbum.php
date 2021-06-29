@@ -52,4 +52,8 @@ class GaleriAlbum extends Model
     {
         return $this->belongsTo('App\Models\Report\MDomain', 'domain_id', 'id');
     }
+    public function galeridetail()
+    {
+        return $this->hasOne('App\Models\Content\GaleriDetail','galeri_album_id');
+    }
 }

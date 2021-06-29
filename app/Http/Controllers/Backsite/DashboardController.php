@@ -124,6 +124,10 @@ class DashboardController extends Controller
         return response()->json($data);
     }
 
+    public function slide_view(Request $request){
+        return file_get_contents('http://127.0.0.1:8001/api/publik/v1/cms/center/domain?per_page=60&status='.$request->status.'&website='.$request->website.'');
+    }
+
     /**
      * Remove the specified resource from storage.
      *
