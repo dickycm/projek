@@ -4,7 +4,6 @@
 @section('title', ' News')
 
 @section('content')
-    <link href="//cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
 
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
@@ -69,17 +68,16 @@
                                         </button>
 
                                         <div class="table-responsive">
-                                            <table class="table table-striped table-bordered table-hovered shadow" id="datatable" width="100%">
+                                            <table class="table table-striped table-bordered table-hovered shadow"
+                                                id="datatable" width="100%">
                                                 <thead>
                                                     <tr>
-                                                        <th>Image</th>
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
-                                                        <th>Show</th>
-                                                        <th>Comment</th>
-                                                        <th>Detail</th>
-                                                        <th>Kirim</th>
-                                                        <th>Actions</th>
+                                                        <th class="text-center">Status</th>
+                                                        <th class="text-center">Show</th>
+                                                        <th class="text-center">Comment</th>
+                                                        <th class="text-center">Actions</th>
                                                     </tr>
                                                 </thead>
                                             </table>
@@ -97,127 +95,42 @@
     </main>
     <!-- ========== END MAIN CONTENT ========== -->
 
-    <!-- ========== MODAL  ========== -->
-    {{-- Modal Add/Edit --}}
-    <div class="modal fade" id="modal-lg">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">Add</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <!-- general form elements -->
-                    <div class="card card-success">
-                        <div class="card-header">
-                            <h3 class="card-title">Form Article</h3>
-                        </div>
-                        <!-- /.card-header -->
-                        <!-- form start -->
-                        <form action="" method="POST" id="form">
-                            <input type="hidden" name="id" id="id" value="">
-                            @csrf
-                            <div class="card-body">
-                                <div class="form-group">
-                                    <label for="title">Title</label>
-                                    <input id="title" class="form-control" type="text" name="title" autocomplete="off"
-                                        placeholder="Enter Title">
-                                </div>
-                                <div class="form-group">
-                                    <label for="deskripsi">Paragraf</label>
-                                    <textarea id="deskripsi" class="form-control ckeditor" name="deskripsi"
-                                        rows="3"></textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label for="domain">Domain</label>
-                                    <select id="domain" class="form-control" name="domain[]" multiple="multiple"
-                                        style="width: 75%">
-                                        <option value="1">schoolmdeia.id</option>
-                                        <option value="2">schoolmdeia.sch</option>
-                                        <option value="3">schoolmdeia.com</option>
-                                        <option value="4">schoolmdeia.org</option>
-                                    </select>
-                                </div>
-                                <div class="row">
-                                    <div class="col">
-                                        <div class="form-group">
-                                            <label for="jadwal_tayang">Jadwal Tayang</label>
-                                            <input id="jadwal_tayang" class="form-control" type="text" name="jadwal_tayang"
-                                                autocomplete="off" placeholder="YY-mm-dd" value="">
-                                        </div>
-                                    </div>
-                                    <div class="col">
-                                        <div class="form-group">
-                                            <label for="status_kontent">Status</label>
-                                            <select id="status_kontent" class="form-control" name="status_kontent"
-                                                style="width: 100%">
-                                                <option value="0">Approvel</option>
-                                                <option value="1">Urgent</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- /.card-body -->
+    @include('pages.backsite.content.news.modalForm')
 
-                            <div class="card-footer">
-                                <button type="button" class="btn btn-sm btn-secondary float-left" data-dismiss="modal"
-                                    aria-label="Close" id="btn-close">
-                                    Close
-                                </button>
-                                <button type="reset" class="btn btn-danger float-right">Reset</button>
-                                <button type="submit" class="btn btn-success float-right mr-1">
-                                    <i class="fas fa-save"></i> Save
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                    <!-- /.card -->
-                </div>
-            </div>
-            <!-- /.modal-content -->
-        </div>
-        <!-- /.modal-dialog -->
-    </div>
-    <!-- /End Modal Add/Edit -->
-
-    <!-- Modal Detail-->
-    <div class="modal fade" id="preview" tabindex="-1" aria-labelledby="previewLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="previewLabel"><i class="fas fa-eye"></i> Preview</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body" id="modal-content">
-
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End Modal Detail-->
-    <!-- ========== END MODAL ========== -->
 @endsection
 @push('after-script')
     <script type="text/javascript">
         $(document).ready(function() {
+            //Hide select2 domain
+            $('#pilih-domain').hide();
+
             //datetime picker
             $('#jadwal_tayang').datetimepicker({
                 format: 'Y-m-d H:i:s'
             });
 
+            //hide jadwal tayang
+            $('#event_jadwal').hide()
+
             //call select2 domain
             $('#domain').select2({
-                placeholder: "Select a domain",
-                allowClear: true,
-                // width: 'resolve',
+                placeholder: 'Select an domain',
+                ajax: {
+                    url: "{{ route('backsite.berita.domain') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function(data) {
+                        return {
+                            results: $.map(data.data, function(item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    },
+                    cache: true
+                }
             });
 
             //Call select2 status
@@ -228,29 +141,49 @@
             });
 
             //ck editor upload
-            CKEDITOR.replace('deskripsi', {
-                filebrowserUploadUrl: "{{ route('backsite.ckeditor.upload', ['_token' => csrf_token()]) }}",
-                filebrowserUploadMethod: 'form'
-            });
+            //CKEDITOR.replace('#deskripsi');
+
+            //Event Custom pilih domain
+            $('#custom_domain').on('change', function() {
+                if ($(this).val() == 1) {
+                    $('#pilih-domain').show();
+                } else {
+                    $('#pilih-domain').hide();
+                }
+            })
+
+            //Event Custom pilih schedule
+            $('#custom_schedule').on('change', function() {
+                if ($(this).val() == 1) {
+                    $('#event_jadwal').show();
+                } else {
+                    $('#event_jadwal').hide();
+                    $('#jadwal_tayang').val('')
+                }
+            })
+
+            $('.kirim').hide()
+            //Validasi btn-kirim
+            let kirim = $('.kirim').attr('data');
+            if (kirim >= 1) {
+                $('.kirim').hide()
+            }
+
 
             //Reset form tambah
             $('#btn-tambah').click(function() {
                 $('#form')[0].reset()
                 $('#id').val('')
                 $('form').attr('action', "{{ route('backsite.berita.store') }}")
-                $('#status_kontent').select2({
-                    data: [{
-                        id: '',
-                        text: ''
-                    }]
-                });
-                $('#domain').select2({
-                    data: [{
-                        id: '',
-                        text: ''
-                    }]
-                });
+                $('#status_kontent').val(null).trigger('change');
+                $('#domain').val(null).trigger('change');
                 CKEDITOR.instances['deskripsi'].setData('');
+            })
+
+            //Store Draf
+            $('#btn-draf').click(function() {
+                $('form').attr('action', "{{ route('backsite.berita.draf') }}")
+                $('#btn-save').click()
             })
 
 
@@ -259,13 +192,9 @@
                 serverSide: true,
                 processing: true,
                 ajax: {
-                    url: "{{ route('backsite.berita.index') }}"
+                    url: "{{ route('backsite.berita.data') }}"
                 },
                 columns: [{
-                        data: 'gambar',
-                        name: 'gambar'
-                    },
-                    {
                         data: 'judul',
                         name: 'judul'
                     },
@@ -274,22 +203,16 @@
                         name: 'deskripsi'
                     },
                     {
+                        data: 'status',
+                        name: 'status'
+                    },
+                    {
                         data: 'tayang',
                         name: 'tayang'
                     },
                     {
                         data: 'moderator',
                         name: 'moderator'
-                    },
-                    {
-                        data: 'detail',
-                        name: 'detail',
-                        orderable: false,
-                    },
-                    {
-                        data: 'kirim',
-                        name: 'kirim',
-                        orderable: false,
                     },
                     {
                         data: 'aksi',

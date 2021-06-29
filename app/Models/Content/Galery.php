@@ -14,9 +14,9 @@ class Galery extends Model
     const UPDATED_AT = 'diubah_tgl';
 
     const STATUS_KONTEN = [
-        '0' => 'Draf',
-        '1' => 'Menunggu',
-        '2' => 'Terkirim'
+        '0' => 'Draft',
+        '1' => 'Sending',
+        '2' => 'Sent'
     ];
     
     public function sluggable(): array
@@ -49,5 +49,13 @@ class Galery extends Model
     public function galery_detail()
     {
         return $this->hasMany('App\Models\Content\GaleryDetail', 'konten_galeri_album_id');
+    }
+
+    // User
+    public function dibuat_oleh() {
+        return $this->belongsTo('App\Models\Report\MUser', 'id');
+    }
+    public function diubah_oleh() {
+        return $this->belongsTo('App\Models\Report\MUser', 'id');
     }
 }

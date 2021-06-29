@@ -36,13 +36,13 @@ CKEDITOR.editorConfig = function( config ) {
 	config.extraPlugins = 'embed,embedbase';
 	config.embed_provider = '//ckeditor.iframe.ly/api/oembed?url={url}&callback={callback}'
 
-	config.filebrowserUploadUrl = "/dashboard/upload-image?_token="+token;
+	config.filebrowserUploadUrl = "/backsite/ckeditor/upload-image?_token="+token;
 	config.filebrowserUploadMethod = 'form';
 
 	// config.filebrowserImageBrowseUrl = '/filemanager?type=Images',
-	// config.filebrowserImageUploadUrl = '/filemanager/upload?type=Images&_token=',
+	// config.filebrowserImageUploadUrl = '/filemanager/upload?type=Images&_token='+token,
 	// config.filebrowserBrowseUrl = '/filemanager?type=Files',
-	// config.filebrowserUploadUrl = '/filemanager/upload?type=Files&_token='
+	// config.filebrowserUploadUrl = '/filemanager/upload?type=Files&_token='+token
 	config.height = '350px';
 };
 

@@ -4,6 +4,7 @@ namespace App\Models\Content;
 
 use Illuminate\Database\Eloquent\Model;
 use Cviebrock\EloquentSluggable\Sluggable;
+use DateTimeInterface;
 
 class KontenVideo extends Model
 {
@@ -23,5 +24,18 @@ class KontenVideo extends Model
 			]
 		];
 	}
+
+	//Mengubah Format Tanggal
+	protected function serializeDate(DateTimeInterface $date) {
+		return $date->format('d-M-Y H:i:s');
+    }
+
+	// User
+    public function dibuat_oleh() {
+        return $this->belongsTo('App\Models\Report\MUser', 'dibuat_oleh', 'id');
+    }
+    public function diubah_oleh() {
+        return $this->belongsTo('App\Models\Report\MUser', 'diubah_oleh', 'id');
+    }
 
 }

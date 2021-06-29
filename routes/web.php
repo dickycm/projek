@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Backsite\Content\BeritaController;
 use App\Http\Controllers\Backsite\Content\VideoController;
+use App\Http\Controllers\Backsite\Content\HomeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,6 +44,9 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
     // Users
     Route::resource('users', 'UsersController');
+
+    // CKEditor
+    Route::post('ckeditor/upload-image','DashboardController@upload_image')->name('ckeditor.upload');
 
     // ---------------------------------------------------
     # group in group
@@ -143,6 +147,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     Route::group(['namespace' => 'Content'], function () {
 
         // Berita
+        Route::get('berita/data',[BeritaController::class,'data'])->name('berita.data');
         Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
         Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
         Route::post('berita/draf',[BeritaController::class,'draf'])->name('berita.draf');
@@ -150,29 +155,39 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('berita/update',[BeritaController::class,'update'])->name('berita.update');
         Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
 
+
+        Route::get('berita/domain',[BeritaController::class,'domain'])->name('berita.domain');
         Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
         Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
         Route::post('berita/kirim',[BeritaController::class,'kirim'])->name('berita.kirim');
-        Route::post('berita/upload/image',[BeritaController::class,'uploadImage'])->name('ckeditor.upload');
 
 
 
         // Galery
         Route::get('galery/data', 'GaleryController@data')->name('galery.data');
-        Route::delete('backsite/galerydetail/{galerydetail', 'GaleryController@destroy');
+        Route::put('galery/update-moderator', 'GaleryController@update_moderator');
+        Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
         Route::resource('galery', 'GaleryController');
+
 
         // Galery Detail
         Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
+        Route::get('galerydetail/domain', 'GaleryDetailController@domain');
+        Route::put('galerydetail/update-cover', 'GaleryDetailController@update_cover');
+        Route::put('galerydetail/update-tayang', 'GaleryDetailController@update_tayang');
         Route::resource('galerydetail', 'GaleryDetailController');
 
         // Video
         Route::get('video/index',[VideoController::class,'index'])->name('video.index');
         Route::post('video/store',[VideoController::class,'store'])->name('video.store');
+        Route::post('video/draf',[VideoController::class,'draf'])->name('video.draf');
         Route::post('video/edit',[VideoController::class,'edit'])->name('video.edit');
         Route::post('video/update',[VideoController::class,'update'])->name('video.update');
         Route::post('video/destroy',[VideoController::class,'destroy'])->name('video.destroy');
-
+        Route::post('video/tayang',[VideoController::class,'tayang'])->name('video.tayang');
+        Route::post('video/moderator',[VideoController::class,'moderator'])->name('video.moderator');
+        Route::post('video/preview',[VideoController::class,'preview'])->name('video.preview');
+        Route::get('video/domain',[VideoController::class,'domain'])->name('video.domain');
     });
 
 });

@@ -39,6 +39,22 @@ class GaleryDetailController extends Controller
      */
     public function store(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'album' => 'required|exists:konten_galeri_album,slug',
+            'foto.*.judul' => 'required',
+            'foto.*.deskripsi' => 'required',
+            'foto.*.file' => 'required|mimes:jpeg,jpg,gif,bmp,png'
+        ],[
+            'required' => 'Form :attribute wajib diisi'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => FALSE,
+                'message' => $validator->errors()->all()
+            ], 200);
+        }
+        
         // cek album
         $album = Galery::where(['slug'=>$request->album])->first();
 
@@ -96,19 +112,19 @@ class GaleryDetailController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // $validator = Validator::make($request->all(), [
-        //     'judul' => 'required',
-        //     'deskripsi' => 'required'
-        // ],[
-        //     'required' => 'Form :attribute wajib diisi'
-        // ]);
+        $validator = Validator::make($request->all(), [
+            'judul' => 'required',
+            'deskripsi' => 'required'
+        ],[
+            'required' => 'Form :attribute wajib diisi'
+        ]);
 
-        // if ($validator->fails()) {
-        //     return response()->json([
-        //         'status' => FALSE,
-        //         'message' => $validator->errors()->all()
-        //     ], 200);
-        // }
+        if ($validator->fails()) {
+            return response()->json([
+                'status' => FALSE,
+                'message' => $validator->errors()->all()
+            ], 200);
+        }
 
         $data = GaleryDetail::find($id);
 
@@ -154,5 +170,49 @@ class GaleryDetailController extends Controller
         return DataTables::of($data)
                          ->addIndexColumn()
                          ->make(true);
+    }
+    //update tayang
+    public function update_tayang(Request $request){
+        $foto = GaleryDetail::findOrFail($request->id);
+        
+        //cek dulu
+        if ($foto->tayang == 0){
+            $foto->tayang = 1;
+        } else {
+            //cek cover
+            if($foto->cover == 1){
+                return response()->json([
+                    'status' => FALSE,
+                    'message' => 'Foto active as Cover Album'
+                ], 200 ); 
+            }
+            $foto->tayang = 0;
+        }
+        $foto->save();
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Show successfully updated'
+        ], 200);
+
+
+    }
+    // Update Cover
+    public function update_cover(Request $request) {
+        $foto = GaleryDetail::findOrFail($request->id);
+
+        $all_foto = GaleryDetail::where(['konten_galeri_album_id' => $foto->konten_galeri_album_id])->get();
+
+        foreach ($all_foto as $key => $value) {
+            if ($value['id'] == $request->id) {
+                GaleryDetail::where('id', $request->id)->update(['cover' => 1]);
+            } else {
+                GaleryDetail::where('id', $value['id'])->update(['cover' => 0]);
+            }
+        }
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Cover successfully updated'
+        ], 200);
     }
 }

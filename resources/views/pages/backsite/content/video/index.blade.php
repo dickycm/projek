@@ -51,20 +51,22 @@
                 {{-- End Header table --}}
 
                 {{-- Table --}}
-                <div class="table-responsive ">
+                <div class="table-responsive mt-3">
                     <table id="datatable" class="table table-bordered table-striped" width="100%">
 
                         <thead class="thead-light">
                             {{-- header table --}}
                             <tr>
+                                <!-- <th class="text-center">No</th> -->
                                 <th class="text-center">Cover</th>
-                                <th class="text-center">Judul</th>
-                                <th class="text-center">Keterangan Video</th>
-                                <th class="text-center">Waktu Upload</th>
-                                <th class="text-center">Tayang</th>
+                                <th class="text-center">Title</th>
+                                <th class="text-center">Video Caption</th>
+                                <th class="text-center">Time Uploaded</th>
+                                <th class="text-center">Showtimes</th>
+                                <th class="text-center">Show</th>
                                 <th class="text-center">Moderator</th>
-                                <th class="text-center">Status</th>
-                                <th class="text-center">Detail</th>
+                                 <th class="text-center">Status</th>
+                                <!-- <th class="text-center">Kirim</th> -->
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -98,24 +100,7 @@
                           </li>
                         </ul>
                         <div class="tab-content" id="myTabContent">
-                          <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                              <video class="mt-1" alt="" width="100%" height="400px" controls>
-                                  <source src="">
-                              </video>
-                          </div>
-                          <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <tr><td>Judul</td><td>Judul Video</td></tr>
-                                    <tr><td>Keterangan</td><td>Keterangan</td></tr>
-                                    <tr><td>Tayang</td><td>tayang</td></tr>
-                                    <tr><td>Dibuat&nbsp;oleh</td><td>Dibuat Oleh</td></tr>
-                                    <tr><td>Tanggal buat</td><td>tanggal oleh</td></tr>
-                                    <tr><td>Diedit&nbsp;oleh</td><td>diubah oleh</td></tr>
-                                    <tr><td>Tanggal edit</td><td>Tanggal edit</td></tr>
-                                </table>
-                            </div>
-                          </div>
+                          
                         </div>
                     </div>
                   </div>
@@ -142,7 +127,6 @@
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="judul" style="font-weight: bold; ">Judul Video</label>
                                     <input type="text" id="judul" name="judul" class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
-                                    <span class="focus-border"></span>
                                 </div>
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="fileupload" style="font-weight: bold;">Upload Video</label>
@@ -160,31 +144,44 @@
                                 </div>
                                 
                                 <div class="row">
+
+                                    <div class="col-md">
+                                        <div class="form-group col-md-12 padding-0">
+                                            <label for="status" style="font-weight: bold; ">Domain</label>
+                                            <select class="form-control" style="width: 100%;" id="pilih_domain" name="pilih_domain" >
+                                                <option value="0">All Domain</option>
+                                                <option value="1">Beberapa Domain</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
                                     <div class="col-md">
                                         <div class="form-group col-md-12 padding-0">
                                             <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
-                                            <input type="text" name="tayang" class="form-control" id="tayang" required autocomplete="off">
-                                        </div>
-                                    </div>
-                                
-                                    <div class="col-md">
-                                        <div class="form-group col-md-12 padding-0">
-                                            <label for="status" style="font-weight: bold; ">Status Konten</label>
-                                            <select class="form-control" id="status" name="status" >
-                                                <option value="0" selected>Draf</option>
-                                                <option value="1">Menunggu</option>
-                                                <option value="2">Tayang</option>
+                                            <select class="form-control" style="width: 100%;" id="pilih_tayang" name="pilih_tayang" >
+                                                <option value="0" selected>Now</option>
+                                                <option value="1">Pilih Jadwal</option>
                                             </select>
                                         </div>
                                     </div>
                                 </div>
 
+                                <div class="form-group col-md-12 padding-0" >
+                                    <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
+                                    <select class="form-control tambah_domain" style="width: 100%;" name="domain[]" multiple="multiple">
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-md-12 padding-0" id="tayang">
+                                    <label for="tayang" style="font-weight: bold; ">Jadwal Tayang</label>
+                                    <input type="text" name="tayang" class="form-control" id="tambah_tayang" autocomplete="off">
+                                </div>
+
                                 <div class="form-group col-md-12 padding-0">
-                                    <label for="domain" style="font-weight: bold;">Domain</label>
-                                    <select class="form-control select2" style="width: 100%;" id="domain" name="states[]" multiple="multiple">
-                                        @foreach( $domains as $domain )
-                                            <option value="{{ $domain->id }}">{{ $domain->domain }}</option>
-                                        @endforeach/
+                                    <label for="status" style="font-weight: bold; ">Status</label>
+                                    <select class="form-control" style="width: 100%;" id="status" name="status" >
+                                        <option value="0">Urgent</option>
+                                        <option value="1">Approval</option>
                                     </select>
                                 </div>
 
@@ -195,8 +192,10 @@
                                 </div>
 
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
-                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect">Tambah</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
+                                    Draft</button>
+                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect btn-close" id="close-video" data-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Tambah</button>
                                 </div>
                             </form>
                         </div>
@@ -225,8 +224,7 @@
                                 </div>
                                 <!-- <div class="form-group col-md-12 padding-0">
                                     <label for="tayang">Tayang</label>
-                                    <input type="datetime-local" name="edit_tayang" id="edit_tayang" class="effect-2 form-control" placeholder="Y-mm-dd H:i:s" required>
-                                    <span class="focus-border"></span>
+                                    <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
                                 </div> -->
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="keterangan">Keterangan</label>
@@ -234,7 +232,7 @@
                                     <span class="focus-border"></span>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
+                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect" id="tutup-video" data-dismiss="modal">Tutup</button>
                                     <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah" id="edit_simpan" data-resource="video"><i class="fa fa-paper-plane"></i> Simpan</button>
                                 </div>
                             </form>
@@ -255,6 +253,7 @@
 @endsection
 
 @push('after-script')
+
 <script>
     $(document).ready(function(){
 
@@ -262,6 +261,8 @@
         $('#datatable').DataTable({
             serverSide: true,
             processing: true,
+            scrollX: false,
+
             ajax: {
                 url: "{{ route('backsite.video.index') }}"
             },
@@ -287,16 +288,18 @@
                     name: 'jadwal tayang',
                 },
                 {
+                    data: 'tayang',
+                    name: 'tayang',
+                    orderable: false,
+                },
+                {
                     data: 'moderator',
-                    name: 'moderator'
+                    name: 'moderator',
+                    orderable: false,
                 },
                 {
-                    data: 'status_konten',
-                    name: 'status konten',
-                },
-                {
-                    data: 'detail',
-                    name: 'detail',
+                    data: 'status',
+                    name: 'status',
                     orderable: false,
                 },
                 {
@@ -304,23 +307,50 @@
                     name: 'aksi',
                     orderable: false,
                 }
-            ]
+            ],
         })
 
-        $('#tayang').datetimepicker({
-            format: 'Y-m-d H:i:s'
+        $('#tambah_tayang').datetimepicker({
+            format: 'd-M-Y H:i:s'
         });
 
-        $('#domain').select2({
-            tags: true,
-            placeholder: 'Select Domain',
-            allowClear: true
+        $('#edit_tayang').datetimepicker({
+            format: 'd-M-Y H:i:s'
+        });
+
+        $('.tambah_domain').select2({
+            placeholder: 'Select an Domain',
+            ajax: {
+                url: "{{ route('backsite.video.domain') }}",
+                dataType: 'json',
+                data: function (params) {
+                    var query = {
+                        page: params.page || 1,
+                    }
+                },
+                console.log(data);
+                processResults: function(data){
+                    return {
+                        results: $.map(data.data, function (item) {
+                            return {
+                                text: item.text,
+                                id: item.id
+                            }
+                        }),
+                        pagination: {
+                            more: true,
+                        },
+                    };
+                },  
+                cache: true           
+            }
         });
 
         $('#myTab a').on('click', function (e) {
           e.preventDefault()
           $(this).tab('show')
-        })
+        });
+
     });
 
     // Preview Video
@@ -365,22 +395,27 @@
         $(".label-upload").html(baru);
     });
 
+    //Tambah Data ke Draft
+    $('.btn-draft').click(function() {
+        // $('#id').val('')
+        $('#form-tambah').attr('action', "{{ route('backsite.video.draf') }}")
+        if( $('#tambah_tayang').show() ){
+            $text = $('#tambah_tayang').val()
+            
+        }
+        // $('#form-tambah')[0].reset();
+    })
+
+
+    // Tambah Data ke Store
     $('.btn-tambah').click(function() {
-        $('#form-tambah')[0].reset()
-            // $('#id').val('')
-            $('#form-tambah').attr('action', "{{ route('backsite.video.store') }}")
-            $('#status').select2({
-                data: [{
-                    id: '',
-                    text: ''
-                }]
-            });
-            $('#domain').select2({
-                data: [{
-                    id: '',
-                    text: ''
-                }]
-            });
+        // $('#id').val('')
+        $('#form-tambah').attr('action', "{{ route('backsite.video.store') }}")
+        if( $('#tambah_tayang').show() ){
+            $text = $('#tambah_tayang').val()
+            
+        }
+        // $('#form-tambah')[0].reset();
     })
 
     $(document).on('submit', '#form-tambah', function(event) {
@@ -393,18 +428,18 @@
             processData: false,
             contentType: false,
             success: function(data) {
-                // console.log(data.message);
+                // console.log(data);
+                $('#modal-tambah').modal('hide');
                 $('#form-tambah').trigger('reset')
                 $('#PreviewVideo video source').attr('src', '')
                 $('#PreviewVideo video')[0].load()
                 $('#thumbnail-src').attr('src', '')
-                // $('#btn-close').click();
+                $('#btn-close').click();
                 $('#datatable').DataTable().ajax.reload()
-                $('#form-tambah').modal('hide');
                 swal('Success !', data.message, 'success');
             },
             error: function(xhr) {
-                console.log(xhr);
+                // console.log(xhr);
                 swal('Success !', data.responseJSON.message, 'success');
             }
         })
@@ -414,7 +449,6 @@
     const modalEdit = $('#modal_edit')
     $('body').on('click', '.button_modal-edit', function() {
         var id = $(this).data('id');
-        var resource = $(this).data("resource");
 
         $.ajax({
             url: '{{ route('backsite.video.edit') }}',
@@ -424,12 +458,11 @@
                 id: id
             },
             success: function(data) {
-                // alert(data.id)
                 $('#edit_id').val(data.id);
                 $('#edit_judul').val(data.judul);
-                // $('#edit_tayang').val(dateTime);
+                $('#edit_tayang').val(data.jadwal_tayang);
                 $('#edit_keterangan').val(data.deskripsi);
-                modalEdit.modal('show')
+                modalEdit.modal('show');
             }
         });
     });
@@ -450,7 +483,7 @@
             contentType: false,
             data: data,
             success: function(data) {
-                console.log(data)
+                // console.log(data)
                 if (data.status) {
                     swal('Success !', data.message, 'success');
                     // alert('Your data updated');
@@ -484,8 +517,8 @@
                         _token: "{{ csrf_token() }}"
                     }
                 })
-                .done(function(res) {
-                    if (res.message) {
+                .done(function(data) {
+                    if (data.message) {
                         swal("Data Berhasil dihapus !", {
                             icon: "success",
                         });
@@ -506,7 +539,138 @@
             }
         });
     });
-    
+
+    //Detail Informasi Video
+    const modalDetail = $('#modal_detail');
+    $('body').on('click', '.detail', function() {
+        var id = $(this).data('id');
+
+        $.ajax({
+            url: '{{ route('backsite.video.preview') }}',
+            // dataType: 'json',
+            type: 'POST',
+            data: {
+                id: id,
+                _token: "{{ csrf_token() }}"
+            },
+            success: function(data) {
+                // console.log(data.videos.video);
+
+                //Menampilkan Status Konten di Detail Informasi
+                if ( data.videos.status_konten == 0 ) {
+                    // console.log($(data.status_konten))
+                    status_konten = 'Draft';
+                    // return text;
+                } else if ( data.videos.status_konten == 1 ) {
+                    status_konten = 'Wait';
+                } else {
+                    status_konten = 'Show';
+                }
+
+                // console.log(text)
+
+                //Menampilkan Detail Video dan Menampilkan Detail Informasi
+                var base = "{{ asset('storage/'.session('domain').'/video') }}/";
+                var video = '<video class="mt-1 video_preview" alt="" width="100%" height="400px" controls><source src="' + base + data.videos.video +'"></video>';
+                var diubah_oleh = data.videos.diubah_oleh == null ? 'Belum diedit' : data.admins;
+                var diubah_tgl = data.videos.diubah_tgl == null ? 'Belum diedit' : data.videos.diubah_tgl;
+                let result = '';
+                result += `
+                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                        ${video}
+                    </div>
+                    <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                        <div class="table-responsive">
+                            <table class="table table-hover modal_preview" id="modal_preview">
+                                <tr><td>Judul</td><td>${data.videos.judul}</td></tr>
+                                <tr><td>Keterangan</td><td>${data.videos.deskripsi}</td></tr>
+                                <tr><td>Dibuat&nbsp;oleh</td><td><?php echo $admins; ?></td></tr>
+                                <tr><td>Tanggal buat</td><td>${data.videos.dibuat_tgl}</td></tr>
+                                <tr><td>Diedit&nbsp;oleh</td><td>${diubah_oleh}</td></tr>
+                                <tr><td>Tanggal edit</td><td>${diubah_tgl}</td></tr>
+                                <tr><td>Status Konten</td><td>${status_konten}</td></tr>  
+                            </table>
+                        </div>
+                    </div>
+                `;
+
+                $('#myTabContent').html(result);
+
+                modalDetail.modal('show')
+
+            }
+        });
+    });
+
+    //Button Moderator
+    $(document).on('change', '.moderator', function() {
+        let id = $(this).attr('value')
+        $.ajax({
+            url: "{{ route('backsite.video.moderator') }}",
+            type: 'POST',
+            data: {
+                id: id,
+                _token: "{{ csrf_token() }}"
+            },
+            success: function(res) {
+                // console.log(res);
+                $('#datatable').DataTable().ajax.reload()
+                swal("Success!", res.message, "success");
+            },
+            error: function(xhr) {
+                // console.log(xhr);
+                swal('Gagal !', xhr.responseJSON.message, 'warning');
+            }
+        })
+    });
+
+    //Button Tayang
+    $(document).on('change', '.tayang', function() {
+        let id = $(this).attr('value')
+        $.ajax({
+            url: "{{ route('backsite.video.tayang') }}",
+            type: 'POST',
+            data: {
+                id: id,
+                _token: "{{ csrf_token() }}"
+            },
+            success: function(res) {
+                // console.log(res);
+                $('#datatable').DataTable().ajax.reload()
+                swal("Success!", res.message, "success");
+            },
+            error: function(xhr) {
+                // console.log(xhr);
+                swal('Gagal !', res.responseJSON.message, 'warning');
+            }
+        })
+    });
+
+    $('#beberapa_domain').hide();
+    $(document).on('change', '#pilih_domain', function(event) {
+        event.preventDefault();
+        
+        if( $('#pilih_domain').val() == 0 ){
+            $('#beberapa_domain').hide();
+
+        }else{
+            $('#beberapa_domain').show();
+        }
+
+    });
+
+    $('#tayang').hide();
+    $(document).on('change', '#pilih_tayang', function(event) {
+        event.preventDefault();
+        
+        if( $('#pilih_tayang').val() == 0 ){
+            $('#tayang').hide();
+
+        }else{
+            $('#tayang').show();
+        }
+
+    });
 
 </script>
 @endpush

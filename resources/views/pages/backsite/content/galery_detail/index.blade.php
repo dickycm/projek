@@ -37,6 +37,9 @@
                                     </div>
                                 </div>
                                 <div class="box-header">
+                                    <a href="{{ route('backsite.galery.index') }}"class="btn btn-danger btn-flat btn-primary ripple-effect btn-foto pull-right">
+                                        <i class="fas fa-arrow-circle-left"></i> Back to Galery
+                                    </a>
                                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
                                         <i class="fa fa-image"></i>Add Photo
                                     </button>
@@ -46,7 +49,7 @@
                         {{-- End Header table --}}
 
                         {{-- Table --}}
-                        <div class="table-responsive datatable-custom">
+                        <div class="table-responsive">
                             <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr>
@@ -151,7 +154,6 @@
     <script>
         //datatables
         var table_galeri = $("#tb_galeri").DataTable({
-            "scrollX"    : true,
             "serverSide" : true,
             "processing" : true,
             "ajax" : {
@@ -174,20 +176,20 @@
             {
                 "data" : "cover",
                 "render" : function(data, type, row){
-                var checked = row.cover == 1 ? 'checked' : '';
+                var checked = data == 1 ? 'checked' : '';
                 return `
                 <div style="display: flex; justify-content: center">
-                    <input type="radio" name="radio1" class="toggle-cover" checked data-toggle="toggle" data-on="Cover" data-off="Not Cover" data-onstyle="success" data-offstyle="danger">
+                    <input type="radio" name="radio1" ${checked} class="toggle-cover" data-id="${row.id}" data-on-color="primary" data-off-color="link"  class="switch-radio1">
                 </div>`
                 }
             },
             {
                 "data" : "tayang",
                 "render" : function(data, type, row){
-                var active = row.tayang == 1 ? 'checked' : '';
+                var active = data == 1 ? 'checked' : '';
                 return `
-                <div class="custom-control custom-switch toggle-tayang">
-                    <input ${active} type="checkbox" class="custom-control-input" id="customSwitch${row.id}">
+                <div class="custom-control custom-switch">
+                    <input ${active} type="checkbox" class="custom-control-input toggle-tayang" id="customSwitch${row.id}" data-id="${row.id}">
                     <label class="custom-control-label" for="customSwitch${row.id}">Show</label>
                 </div`;
                 }
@@ -199,12 +201,7 @@
                 "render" : function(data, type, row, meta){
                 var html = `
                 <div class="dropdown">
-                    <a class="btn btn-primary dropdown-toggle" href="#"
-                        role="button" id="dropdownMenuLink" data-toggle="dropdown"
-                        aria-haspopup="true" aria-expanded="false">
-                        Action
-                    </a>
-
+                <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit btn-ubah" href="#">Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#">Delete </a>
@@ -227,6 +224,7 @@
             <div class="row foto${no_foto}" style="margin-bottom: 20px">
             <div class="col-md-4 cc-selector-2">
                 <div class="isi_foto_${no_foto}" style="display: none">
+                    <img id="foto_${no_foto}" src="" alt="" class="img-fluid img-thumbnail">
                 </div>
                 <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
                 <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
@@ -254,6 +252,8 @@
             reader.onload = function(e) {
             var dataURL = e.target.result;
             // $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
+            var output = document.getElementById('foto_'+id);
+            output.src = dataURL
             }
             reader.readAsDataURL(input.files[0])
             $('.isi_foto_'+id).show()
@@ -479,20 +479,90 @@
             $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
-        $(document).on('change', ".toggle-cover", function(event){
-            swal({
-            title: "Yakin ?",
-            text: "Ganti Cover !",
-            buttons: true,
-            })
-        })
         $(document).on('change', ".toggle-tayang", function(event){
-            swal({
-            title: "Yakin ?",
-            text: "Ditayangkan !",
-            buttons: true,
+            var id = $(this).data('id');
+            var status = $(this).prop('checked');
+            $('.progress').show();
+            setTimeout(function(){
+                $.ajax({
+                    xhr: function(){
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function(evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width',percentComplete+"%");
+                                $('.progress-bar').html(percentComplete+"%");
+                                if (percentComplete === 100) {
+                            }
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    url: "{{ url('backsite/galerydetail/update-tayang')}}",
+                    type: 'PUT',
+                    data: {id:id, status: status, tipe : 'galeri_detail'}
+                })
+                .done(function(res) {
+                    if(res.status){
+                        swal('Success !', res.message,{ icon : 'success'});
+                    }else{
+                        swal('Failed !', res.message,{ icon : 'warning'});
+                    }
+                })
+                .fail(function(){
+
+                })
+                .always(function(){
+                    table_galeri.draw();
+                    $('.progress').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                });
+            }, 20);
+
+        });
+        // Untuk Cover
+        $(document).on('change', '.toggle-cover', function(event) {
+            event.preventDefault();
+
+            var id = $(this).data('id');
+            var status = $(this).prop('checked');
+            $('.progress').show();
+            $.ajax({
+            xhr: function() {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener("progress", function(evt) {
+                    if (evt.lengthComputable) {
+                    var percentComplete = evt.loaded / evt.total;
+                    percentComplete = parseInt(percentComplete * 100);
+                    $('.progress-bar').css('width',percentComplete+"%");
+                    $('.progress-bar').html(percentComplete+"%");
+                    if (percentComplete === 100) {
+                    }
+                }
+                }, false);
+                return xhr;
+            },
+            url: "{{ url('backsite/galerydetail/update-cover') }}",
+            type: 'PUT',
+            data: {id: id, status:status},
             })
-        })
+            .done(function(res) {
+            if (res.status) {
+                swal('Berhasil !', res.message,'success');
+            }else{
+                swal('Gagal !', '','warning');
+            }
+            })
+            .fail(function() {
+
+            })
+            .always(function() {
+            table_galeri.draw();
+            $('.progress').hide();
+            $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+            });
+        });
 
     </script>
 @endpush
