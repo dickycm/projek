@@ -132,6 +132,14 @@ class BeritaController extends Controller
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
 
+        $cekDomain = $data->custom_domain;
+        if ($cekDomain == 0) {
+            $data->status = 1;
+        } else {
+            $data->status = 0;
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
         $jadwal = $request->custom_schedule;
         if ($jadwal == 1) {
             $data->jadwal_tayang = $request->jadwal_tayang;
@@ -139,13 +147,8 @@ class BeritaController extends Controller
             $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
 
-        $data->status_konten = 1;
+        $data->status_konten = 2;
         $data->save();
-
-        if ($request->domain) {
-
-            Helper::blas($request->domain, $data->id, 0);
-        }
 
 
         if ($data) {
@@ -182,23 +185,29 @@ class BeritaController extends Controller
         $data->deskripsi = $request->deskripsi;
         $data->tayang = 0;
         $data->moderator = 0;
-        $data->slug = Str::slug($request->title);
+        $data->slug;
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
 
+        //cek domain
+        $cekDomain = $data->custom_domain;
+        if ($cekDomain == 0) {
+            $data->status = 1;
+        } else {
+            $data->status = 0;
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
+        //cek jadwal
         $jadwal = $request->custom_schedule;
         if ($jadwal == 1) {
             $data->jadwal_tayang = $request->jadwal_tayang;
+        } else {
+            $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
-        $data->jadwal_tayang = date('Y-m-d H:i:s');
 
         $data->status_konten = 0;
         $data->save();
-
-        if ($request->domain) {
-
-            Helper::blas($request->domain, $data->id, 0);
-        }
 
         if ($data) {
             return response()->json(['message' => 'Data Disimpan Draf'], 200);
@@ -245,13 +254,24 @@ class BeritaController extends Controller
         $data->slug = Str::slug($request->title);
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
-        $data->jadwal_tayang = $request->jadwal_tayang;
-        $data->status_konten = $request->status_kontent;
-        $data->update();
 
-        if ($request->domain) {
+        $cekDomain = $data->custom_domain;
+        if ($cekDomain == 0) {
+            $data->status = 1;
+        } else {
+            $data->status = 0;
             Helper::blas($request->domain, $data->id, 0);
         }
+
+        $jadwal = $request->custom_schedule;
+        if ($jadwal == 1) {
+            $data->jadwal_tayang = $request->jadwal_tayang;
+        } else {
+            $data->jadwal_tayang = date('Y-m-d H:i:s');
+        }
+
+        $data->status_konten = 2;
+        $data->update();
 
         if ($data) {
             return response()->json(['message' => 'Data Berhasil Diupdate'], 200);
@@ -332,6 +352,8 @@ class BeritaController extends Controller
         $data = KontenBerita::find($request->id);
         //dd($request->id);
         $data->status_konten = 2;
+        $data->tayang = 1;
+        $data->moderator = 1;
         $data->diubah_oleh = Auth::user()->id;
         $data->diubah_tgl = date('Y-m-d H:i:s');
         $data->save();
