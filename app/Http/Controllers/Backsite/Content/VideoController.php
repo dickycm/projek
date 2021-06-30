@@ -100,7 +100,7 @@ class VideoController extends Controller
         }
 
 
-        return view('pages/backsite/content.video.index', compact('data', 'admins'));
+        return view('pages/backsite/content.video.index', compact('data', 'domains', 'admins'));
 
     }
 
