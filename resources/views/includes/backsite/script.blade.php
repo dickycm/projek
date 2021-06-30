@@ -10,6 +10,9 @@
 <script src="{{ asset('/back-design/assets/vendor/hs-go-to/dist/hs-go-to.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/select2/dist/js/select2.full.min.js') }}"></script>
 
+<script src="{{ asset('/back-design/assets/vendor/slick/slick/slick.min.js') }}"></script>
+<script src="{{ asset('/back-design/assets/vendor/bootstrap-toggle/js/bootstrap-toggle.min.js') }}"></script>
+
 <!-- JS Front -->
 <script src="{{ asset('/back-design/assets/js/theme.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/datatables/media/js/jquery.dataTables.min.js') }}"></script>
@@ -25,23 +28,30 @@
 <script src="{{ asset('/back-design/assets/formatter/dist/jquery.formatter.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/formatter/dist/formatter.min.js') }}"></script>
 
+{{-- datetimepicker --}}
+<script src="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.full.js') }}">
+</script>
+
+{{-- sweet alert --}}
+<script src="{{ asset('/back-design/assets/vendor/sweetalert/sweetalert.min.js') }}"></script>
+
 {{-- ordering datatable --}}
 <script>
-    $(function () {
+    $(function() {
         $(":input").inputmask();
     });
 </script>
 
 <!-- JS Plugins Init. -->
 <script>
-    $(document).on('ready', function () {
+    $(document).on('ready', function() {
         // initialization of unfold
-        $('.js-hs-unfold-invoker').each(function () {
+        $('.js-hs-unfold-invoker').each(function() {
             var unfold = new HSUnfold($(this)).init();
         });
 
         // initialization of go to
-        $('.js-go-to').each(function () {
+        $('.js-go-to').each(function() {
             var goTo = new HSGoTo($(this)).init();
         });
 
@@ -53,10 +63,18 @@
             }
         }).init();
     });
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
 </script>
-
 
 <!-- IE Support -->
 <script>
-    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write('<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
+    if (/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) document.write(
+        '<script src="../assets/vendor/babel-polyfill/polyfill.min.js"><\/script>');
 </script>
+
+{{-- Ck Editor --}}
+<script src="{{ asset('plugins/ckeditor/ckeditor.js') }}"></script>

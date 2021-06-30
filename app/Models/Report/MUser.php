@@ -53,4 +53,11 @@ class MUser extends Model
     {
         return $this->hasMany('App\Models\Report\LogLikeDislike', 'dibuat_oleh');
     }
+    // User
+    public function galeri_detail_dibuat() {
+        return $this->hasMany('App\Models\Content\Galery', 'dibuat_oleh');
+    }
+    public function galeri_detail_diubah() {
+        return $this->hasMany('App\Models\Report\Galery', 'diubah_oleh');
+    }
 }

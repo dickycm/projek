@@ -1,37 +1,40 @@
 <!DOCTYPE html>
 <html class="loading" lang="en" data-textdirection="ltr">
-    <head>
-        @include('includes.backsite.meta')
 
-        <title>@yield('title') | Schoolmedia - CMS Center</title>
+<head>
+    @include('includes.backsite.meta')
 
-        <!-- Favicon -->
-        <link rel="apple-touch-icon" href="{{ asset('/back-design/assets/img/client/apple-touch-icon.png') }}">
-        <link rel="shortcut icon" type="image/x-icon" href="{{ asset('/back-design/assets/img/client/favicon.ico') }}">
+    <title>@yield('title') | Schoolmedia - CMS Center</title>
 
-        <!-- Font -->
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" href="{{ asset('/back-design/assets/img/client/apple-touch-icon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('/back-design/assets/img/client/favicon.ico') }}">
 
-        @stack('before-style')
-        <!-- style -->
-        @include('includes.backsite.style')
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 
-        @stack('after-style')
+    @stack('before-style')
+    <!-- style -->
+    @include('includes.backsite.style')
 
-    </head>
-    <body class="bg-light">
-        
-        @include('sweetalert::alert')
-        @include('includes.backsite.header')
-            @yield('content')
-        @include('includes.backsite.footer')
-        
-        @stack('before-script')
-        
-        <!-- script -->
-        @include('includes.backsite.script')
-        
-        @stack('after-script')
+    @stack('after-style')
 
-    </body>
+</head>
+
+<body class="bg-light">
+
+    @include('sweetalert::alert')
+    @include('includes.backsite.header')
+    @yield('content')
+    @include('includes.backsite.footer')
+
+    @stack('before-script')
+
+    <!-- script -->
+    @include('includes.backsite.script')
+
+    @stack('after-script')
+
+</body>
+
 </html>
