@@ -187,6 +187,9 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('video/tayang',[VideoController::class,'tayang'])->name('video.tayang');
         Route::post('video/moderator',[VideoController::class,'moderator'])->name('video.moderator');
         Route::post('video/preview',[VideoController::class,'preview'])->name('video.preview');
+
+        Route::get('video/domain',[VideoController::class,'domain'])->name('video.domain');
+
     });
 
 });

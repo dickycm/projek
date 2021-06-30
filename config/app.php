@@ -182,7 +182,9 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         Yajra\DataTables\DataTablesServiceProvider::class,
+
         App\Providers\BlashServiceProvider::class,
+
 
     ],
 
@@ -241,7 +243,9 @@ return [
         'PDF' => Barryvdh\DomPDF\Facade::class,
         'DataTables' => Yajra\DataTables\Facades\DataTables::class,
         'Curl' => Ixudra\Curl\Facades\Curl::class,
+
         'Helper' => App\Helper\Helper::class,
+
         
 
     ],
