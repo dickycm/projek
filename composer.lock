@@ -1516,8 +1516,6 @@
         },
         {
             "name": "league/commonmark",
-<<<<<<< HEAD
-<<<<<<< HEAD
             "version": "1.6.5",
             "source": {
                 "type": "git",
@@ -1528,30 +1526,6 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/44ffd8d3c4a9133e4bd0548622b09c55af39db5f",
                 "reference": "44ffd8d3c4a9133e4bd0548622b09c55af39db5f",
-=======
-            "version": "1.6.4",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "c3c8b7217c52572fb42aaf84211abccf75a151b2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/c3c8b7217c52572fb42aaf84211abccf75a151b2",
-                "reference": "c3c8b7217c52572fb42aaf84211abccf75a151b2",
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
-=======
-            "version": "1.6.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "44ffd8d3c4a9133e4bd0548622b09c55af39db5f"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/44ffd8d3c4a9133e4bd0548622b09c55af39db5f",
-                "reference": "44ffd8d3c4a9133e4bd0548622b09c55af39db5f",
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
                 "shasum": ""
             },
             "require": {
@@ -1639,15 +1613,7 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
-<<<<<<< HEAD
             "time": "2021-06-26T11:57:13+00:00"
-=======
-            "time": "2021-06-19T20:08:14+00:00"
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
-=======
-            "time": "2021-06-26T11:57:13+00:00"
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
         },
         {
             "name": "league/flysystem",
@@ -2215,23 +2181,7 @@
         },
         {
             "name": "myclabs/php-enum",
-<<<<<<< HEAD
-            "version": "1.8.1",
-=======
-<<<<<<< HEAD
-            "version": "1.8.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/myclabs/php-enum.git",
-                "reference": "55555d31a622b4bc9662664132a0533ae6ef47b1"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/myclabs/php-enum/zipball/55555d31a622b4bc9662664132a0533ae6ef47b1",
-                "reference": "55555d31a622b4bc9662664132a0533ae6ef47b1",
-=======
             "version": "1.8.0",
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
             "source": {
                 "type": "git",
                 "url": "https://github.com/myclabs/php-enum.git",
@@ -2239,14 +2189,8 @@
             },
             "dist": {
                 "type": "zip",
-<<<<<<< HEAD
-                "url": "https://api.github.com/repos/myclabs/php-enum/zipball/55555d31a622b4bc9662664132a0533ae6ef47b1",
-                "reference": "55555d31a622b4bc9662664132a0533ae6ef47b1",
-=======
                 "url": "https://api.github.com/repos/myclabs/php-enum/zipball/46cf3d8498b095bd33727b13fd5707263af99421",
                 "reference": "46cf3d8498b095bd33727b13fd5707263af99421",
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
                 "shasum": ""
             },
             "require": {
@@ -2256,15 +2200,7 @@
             "require-dev": {
                 "phpunit/phpunit": "^9.5",
                 "squizlabs/php_codesniffer": "1.*",
-<<<<<<< HEAD
-                "vimeo/psalm": "^4.6.2"
-=======
-<<<<<<< HEAD
-                "vimeo/psalm": "^4.6.2"
-=======
                 "vimeo/psalm": "^4.5.1"
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
             },
             "type": "library",
             "autoload": {
@@ -2289,19 +2225,7 @@
             ],
             "support": {
                 "issues": "https://github.com/myclabs/php-enum/issues",
-<<<<<<< HEAD
-                "source": "https://github.com/myclabs/php-enum/tree/1.8.1"
-=======
-<<<<<<< HEAD
-<<<<<<< HEAD
-                "source": "https://github.com/myclabs/php-enum/tree/1.8.1"
-=======
                 "source": "https://github.com/myclabs/php-enum/tree/1.8.0"
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
-=======
-                "source": "https://github.com/myclabs/php-enum/tree/1.8.0"
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
             },
             "funding": [
                 {
@@ -2313,27 +2237,10 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
-            "time": "2021-06-29T09:20:05+00:00"
-=======
-<<<<<<< HEAD
             "time": "2021-06-29T09:20:05+00:00"
         },
         {
-            "name": "nesbot/carbon",
-            "version": "2.50.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/briannesbitt/Carbon.git",
-                "reference": "f47f17d17602b2243414a44ad53d9f8b9ada5fdb"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/f47f17d17602b2243414a44ad53d9f8b9ada5fdb",
-                "reference": "f47f17d17602b2243414a44ad53d9f8b9ada5fdb",
-=======
             "time": "2021-02-15T16:11:48+00:00"
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
         },
         {
             "name": "nesbot/carbon",
@@ -2345,14 +2252,8 @@
             },
             "dist": {
                 "type": "zip",
-<<<<<<< HEAD
-                "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/f47f17d17602b2243414a44ad53d9f8b9ada5fdb",
-                "reference": "f47f17d17602b2243414a44ad53d9f8b9ada5fdb",
-=======
                 "url": "https://api.github.com/repos/briannesbitt/Carbon/zipball/93d9db91c0235c486875d22f1e08b50bdf3e6eee",
                 "reference": "93d9db91c0235c486875d22f1e08b50bdf3e6eee",
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
                 "shasum": ""
             },
             "require": {
@@ -2432,15 +2333,7 @@
                     "type": "tidelift"
                 }
             ],
-<<<<<<< HEAD
-            "time": "2021-06-28T22:38:45+00:00"
-=======
-<<<<<<< HEAD
-            "time": "2021-06-28T22:38:45+00:00"
-=======
             "time": "2021-06-02T07:31:40+00:00"
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
->>>>>>> 430f7920dc4e2327f3a42a77e421ae522680de96
         },
         {
             "name": "nikic/php-parser",
@@ -6142,10 +6035,6 @@
         },
         {
             "name": "yajra/laravel-datatables-oracle",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
             "version": "v9.18.1",
             "source": {
                 "type": "git",
@@ -6156,21 +6045,6 @@
                 "type": "zip",
                 "url": "https://api.github.com/repos/yajra/laravel-datatables/zipball/7148225d52bcdfdd77c24e8d456058f1150b84e7",
                 "reference": "7148225d52bcdfdd77c24e8d456058f1150b84e7",
-<<<<<<< HEAD
-=======
-            "version": "v9.18.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/yajra/laravel-datatables.git",
-                "reference": "b00f25b1941879b34e05f270835235a32b46567c"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/yajra/laravel-datatables/zipball/b00f25b1941879b34e05f270835235a32b46567c",
-                "reference": "b00f25b1941879b34e05f270835235a32b46567c",
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
-=======
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
                 "shasum": ""
             },
             "require": {
@@ -6230,15 +6104,7 @@
             ],
             "support": {
                 "issues": "https://github.com/yajra/laravel-datatables/issues",
-<<<<<<< HEAD
-<<<<<<< HEAD
                 "source": "https://github.com/yajra/laravel-datatables/tree/v9.18.1"
-=======
-                "source": "https://github.com/yajra/laravel-datatables/tree/v9.18.0"
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
-=======
-                "source": "https://github.com/yajra/laravel-datatables/tree/v9.18.1"
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
             },
             "funding": [
                 {
@@ -6250,15 +6116,7 @@
                     "type": "patreon"
                 }
             ],
-<<<<<<< HEAD
-<<<<<<< HEAD
             "time": "2021-06-28T01:24:17+00:00"
-=======
-            "time": "2021-04-16T12:08:33+00:00"
->>>>>>> b2057616b3e7f04bcbea1706ded327d4c2d75a94
-=======
-            "time": "2021-06-28T01:24:17+00:00"
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
         }
     ],
     "packages-dev": [
