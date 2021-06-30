@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Ixudra\Curl\Facades\Curl;
 
+use Helper;
+use App\Models\Report\MDomain;
+
+
 
 class BeritaController extends Controller
 {
@@ -100,6 +104,7 @@ class BeritaController extends Controller
     //Store
     public function store(Request $request)
     {
+
         $rules = [
             'title' => 'required|string',
             'deskripsi' => 'required',
@@ -136,6 +141,13 @@ class BeritaController extends Controller
 
         $data->status_konten = 1;
         $data->save();
+
+        if ($request->domain) {
+          
+            Helper::blas($request->domain,$data->id,0);
+
+        }
+
 
         if ($data) {
             return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
@@ -293,7 +305,10 @@ class BeritaController extends Controller
     //Get domain select2
     public function domain(Request $request)
     {
-        $domains = file_get_contents('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center');
-        return $domains;
+
+        $domains = MDomain::select('id AS id', 'domain AS text')->get();
+        
+        return response()->json(['data' => $domains]);
+
     }
 }

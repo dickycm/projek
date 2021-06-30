@@ -8,7 +8,9 @@ use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
 use App\Models\Report\MUser;
 use Illuminate\Support\Facades\DB;
+
 use Ixudra\Curl\Facades\Curl;
+
 
 use Validator;
 use Auth;
@@ -27,11 +29,7 @@ class VideoController extends Controller
     public function index(Request $request)
     {
         $data = KontenVideo::orderBy('id', 'desc');
-        $response = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
-                            ->get();
-        $domains = json_decode($response);
         $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
-        // $gambar = {{ asset("/storage/thumbnail/" . $data->cover) }};
 
         if ($request->ajax()) {
             return datatables()->of($data)
@@ -101,7 +99,9 @@ class VideoController extends Controller
                 ->make(true);
         }
 
-        return view('pages/backsite/content.video.index', compact('data', 'admins'));
+
+        return view('pages/backsite/content.video.index', compact('data', 'domains', 'admins'));
+
     }
 
     /**
@@ -315,9 +315,8 @@ class VideoController extends Controller
         $videos = KontenVideo::find($editid);
         $videos->judul = $judul;
         $videos->deskripsi = $deskripsi;
-        $video->slug;
-        $video->diubah_oleh = Auth::user()->id;
-        $video->diubah_tgl = date('Y-m-d H:i:s');
+        $videos->diubah_oleh = Auth::user()->id;
+        $videos->diubah_tgl = date('Y-m-d H:i:s');
         $videos->save();
 
         return response()->json([
@@ -400,6 +399,7 @@ class VideoController extends Controller
         return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
+
     public function domain(Request $request)
     {
         $response = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
@@ -407,5 +407,6 @@ class VideoController extends Controller
         $domain = json_decode($response);
         return response()->json($domain);
     }
+
 
 }
