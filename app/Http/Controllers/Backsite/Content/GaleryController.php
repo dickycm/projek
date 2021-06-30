@@ -23,9 +23,7 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        $domains = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
-                            ->get();
-        return view('pages.backsite.content.galery.index', ['domains'=>json_decode($domains)]);
+        return view('pages.backsite.content.galery.index');
     }
 
     /**
@@ -73,6 +71,7 @@ class GaleryController extends Controller
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 0;
+        $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
         $album->save();
@@ -194,7 +193,7 @@ class GaleryController extends Controller
     }
     public function data() 
     {
-        $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl', 'moderator', 'slug'])
+        $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl', 'moderator', 'slug', 'type'])
         ->with(['galery_detail' => function($query) {
             $query->select('id', 'konten_galeri_album_id', 'gambar')
             ->where([
@@ -303,7 +302,33 @@ class GaleryController extends Controller
     //data api domain
     public function domain(Request $request)
     {
+        $term = trim($request->q);
+
+        if (empty($term)) {
+            return \Response::json([]);
+        }
+
+        $domains = json_decode(Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')->get());
+
+        $formatted_domains = [];
+
+        foreach ($domains->data as $data) {
+            $formatted_domains[] = ['id' => $data->id, 'text' => $data->text];
+        }
         
+        return \Response::json($formatted_domains);
+    }
+
+    //kirim pada option send
+    public function kirim_langsung(Request $request) {
+        $album = Galery::findOrFail($request->id);
+        $album->status_konten = 2;
+        $album->save();
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Album successfully send'
+        ], 200);
     }
 
 }

@@ -8,7 +8,9 @@ use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
 use App\Models\Report\MUser;
 use Illuminate\Support\Facades\DB;
+
 use Ixudra\Curl\Facades\Curl;
+
 
 use Validator;
 use Auth;
@@ -97,7 +99,9 @@ class VideoController extends Controller
                 ->make(true);
         }
 
-        return view('pages/backsite/content.video.index', compact('data', 'admins'));
+
+        return view('pages/backsite/content.video.index', compact('data', 'domains', 'admins'));
+
     }
 
     /**
@@ -395,6 +399,7 @@ class VideoController extends Controller
         return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
+
     public function domain(Request $request)
     {
         $response = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
@@ -402,5 +407,6 @@ class VideoController extends Controller
         $domain = json_decode($response);
         return response()->json($domain);
     }
+
 
 }
