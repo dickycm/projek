@@ -191,6 +191,7 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('video/preview',[VideoController::class,'preview'])->name('video.preview');
 
         Route::get('video/domain',[VideoController::class,'domain'])->name('video.domain');
+        Route::post('video/kirim',[VideoController::class,'kirim'])->name('video.kirim');
 
     });
 
