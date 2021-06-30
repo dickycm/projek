@@ -161,6 +161,8 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('galery/data', 'GaleryController@data')->name('galery.data');
         Route::put('galery/update-moderator', 'GaleryController@update_moderator');
         Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
+        Route::put('galery/kirim-langsung', 'GaleryController@kirim_langsung' );
+        Route::get('galery/domain', 'GaleryController@domain');
         Route::resource('galery', 'GaleryController');
         
 
