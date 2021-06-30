@@ -10,10 +10,12 @@
     "require": {
         "php": "^7.0.0",
         "barryvdh/laravel-dompdf": "^0.8.7",
+        "cviebrock/eloquent-sluggable": "^7.0",
         "fideloper/proxy": "^4.2",
         "cviebrock/eloquent-sluggable": "^7.0",
         "fruitcake/laravel-cors": "^1.0",
         "guzzlehttp/guzzle": "^6.3",
+        "ixudra/curl": "^6.21",
         "laravel/framework": "^7.0",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^2.0",
@@ -21,8 +23,9 @@
         "phpoffice/phpspreadsheet": "^1.13",
         "realrashid/sweet-alert": "^3.1",
         "unisharp/laravel-filemanager": "^2.1",
-        "yajra/laravel-datatables-oracle": "^9.10",
-        "ixudra/curl": "^6.21"
+
+        "yajra/laravel-datatables-oracle": "^9.18"
+
     },
     "require-dev": {
         "facade/ignition": "^2.0",
@@ -69,4 +72,5 @@
             "@php artisan key:generate --ansi"
         ]
     }
+    
 }
