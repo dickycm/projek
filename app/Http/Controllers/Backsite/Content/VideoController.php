@@ -111,7 +111,7 @@ class VideoController extends Controller
      */
     public function create()
     {
-        
+
     }
 
     /**
@@ -185,7 +185,7 @@ class VideoController extends Controller
             $video->jadwal_tayang = $request->tayang;
         } else {
             $video->jadwal_tayang = date('Y-m-d H:i:s');
-        } 
+        }
 
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
@@ -196,12 +196,18 @@ class VideoController extends Controller
         // dd($video); die();
         $video->save();
         // dd($video); die();
+
+        if ($request->domain) {
+
+            Helper::blas($request->domain,$data->id,0);
+
+        }
         return response()->json([
             'status' => true,
             'message' => 'Berhasil Menambahkan Data'
         ], 200);
-        
-        
+
+
     }
 
     //Draf
@@ -354,7 +360,7 @@ class VideoController extends Controller
                 'message' => 'Gagal Menghapus Data!'
             ], 200);
         }
-        
+
     }
 
     //Change status moderator
