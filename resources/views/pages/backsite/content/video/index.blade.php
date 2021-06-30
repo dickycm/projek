@@ -166,18 +166,10 @@
                                     </div>
                                 </div>
 
-<<<<<<< HEAD
+
                                 <div class="form-group col-md-12 padding-0" id="beberapa_domain">
                                     <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
-                                    <select class="form-control select2" style="width: 100%;" id="tambah_domain" name="states[]" multiple="multiple">
-                                        @foreach( $domains as $domain )
-                                            <option value="{{ $domain->id }}">{{ $domain->domain }}</option>
-                                        @endforeach/
-=======
-                                <div class="form-group col-md-12 padding-0" >
-                                    <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
-                                    <select class="form-control tambah_domain" style="width: 100%;" name="domain[]" multiple="multiple">
->>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
+                                    <select class="form-control select2 tambah_domain" style="width: 100%;" id="tambah_domain" name="domain[]" multiple="multiple">
                                     </select>
                                 </div>
 
@@ -336,16 +328,12 @@
             ajax: {
                 url: "{{ route('backsite.video.domain') }}",
                 dataType: 'json',
-                data: function (params) {
-                    var query = {
-                        page: params.page || 1,
-                    }
-                },
-                console.log(data);
                 processResults: function(data){
+                    // alert('test')
                     return {
                         results: $.map(data.data, function (item) {
                             return {
+                                current_page: item.current_page,
                                 text: item.text,
                                 id: item.id
                             }
@@ -584,9 +572,9 @@
                     status_konten = 'Draft';
                     // return text;
                 } else if ( data.videos.status_konten == 1 ) {
-                    status_konten = 'Wait';
+                    status_konten = 'Progress';
                 } else {
-                    status_konten = 'Show';
+                    status_konten = 'Terkirim';
                 }
 
                 // console.log(text)
@@ -693,6 +681,51 @@
         }
 
     });
+
+    $(document).on('click', "#kirim", function(event) {
+        event.preventDefault();
+        var id = $(this).data('id');
+        // console.log(id);
+        swal({
+            text: "Data Akan Dikirim !",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+        .then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: "{{ route('backsite.video.kirim') }}",
+                    type: 'post',
+                    data: {
+                        id: id,
+                        _token: "{{ csrf_token() }}"
+                    }
+                })
+                .done(function(data) {
+                    if (data.message) {
+                        swal("Data Berhasil dikirim !", {
+                            icon: "success",
+                        });
+                        $('#datatable').DataTable().ajax.reload()
+                    } else {
+                        swal("Data gagal dikirim !", {
+                            icon: 'warning'
+                        });
+                    }
+                })
+                .fail(function() {
+
+                })
+            } else {
+                swal("Pengiriman dibatalkan !", {
+                    icon: 'success'
+                });
+            }
+        });
+    });
+
+
 
 </script>
 @endpush

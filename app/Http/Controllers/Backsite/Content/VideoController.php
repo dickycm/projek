@@ -7,16 +7,16 @@ use Illuminate\Http\Request;
 use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
 use App\Models\Report\MUser;
-use Illuminate\Support\Facades\DB;
-
 use Ixudra\Curl\Facades\Curl;
 
 
 use Validator;
+use DB;
 use Auth;
 use File;
 Use Str;
 use Storage;
+use Helper;
 
 class VideoController extends Controller
 {
@@ -29,10 +29,7 @@ class VideoController extends Controller
     public function index(Request $request)
     {
         $data = KontenVideo::orderBy('id', 'desc');
-        $domains = MDomain::paginate(10);
-
         $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
-        // $gambar = {{ asset("/storage/thumbnail/" . $data->cover) }};
 
         if ($request->ajax()) {
             return datatables()->of($data)
@@ -114,7 +111,7 @@ class VideoController extends Controller
      */
     public function create()
     {
-        
+
     }
 
     /**
@@ -149,16 +146,6 @@ class VideoController extends Controller
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
 
-        //upload thumbnail
-        // $image_64 = $request->thumbnail;
-        // $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
-        // $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
-        // $image = str_replace($replace, '', $image_64);
-        // $image = str_replace(' ', '+', $image);
-        // $imageName = 'cover_' . time() . '.' . $extension;
-        // Storage::disk('thumbnail')->put($imageName, base64_decode($image));
-        // $video->cover = $imageName;
-
         // thumbnail
         $image = $request->thumbnail;  // your base64 encoded
         // get ekstensi gambar
@@ -183,28 +170,36 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
+        //Set Jadwal Tayang
         $jadwal = $request->pilih_tayang;
         if ($jadwal == 1) {
             $video->jadwal_tayang = $request->tayang;
         } else {
             $video->jadwal_tayang = date('Y-m-d H:i:s');
-        } 
+        }
+
+        //Set Domain
+        $domain = $request->pilih_domain;
+        if( $domain == 0 ){
+            $video->status = 1;
+        }else{
+            $video->status = 0;
+            Helper::blas($request->domain, $video->id, 2);
+        }
 
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
-        $video->status_konten = 1;
-        // dd($video); die();
         $video->save();
-        // dd($video); die();
+
         return response()->json([
             'status' => true,
             'message' => 'Berhasil Menambahkan Data'
         ], 200);
-        
-        
+
+
     }
 
     //Draf
@@ -258,12 +253,22 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
+        //Set Jadwal Tayang
         $jadwal = $request->pilih_tayang;
         if ($jadwal == 1) {
             $video->jadwal_tayang = $request->tayang;
         } else {
             $video->jadwal_tayang = date('Y-m-d H:i:s');
-        }         // $video->jadwal_tayang = date('Y-m-d H:i:s');
+        }
+
+        //Set Domain
+        $domain = $request->pilih_domain;
+        if( $domain == 0 ){
+            $video->status = 1;
+        }else{
+            $video->status = 0;
+            Helper::blas($request->domain, $video->id, 2);
+        }
 
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
@@ -318,9 +323,8 @@ class VideoController extends Controller
         $videos = KontenVideo::find($editid);
         $videos->judul = $judul;
         $videos->deskripsi = $deskripsi;
-        $video->slug;
-        $video->diubah_oleh = Auth::user()->id;
-        $video->diubah_tgl = date('Y-m-d H:i:s');
+        $videos->diubah_oleh = Auth::user()->id;
+        $videos->diubah_tgl = date('Y-m-d H:i:s');
         $videos->save();
 
         return response()->json([
@@ -358,7 +362,7 @@ class VideoController extends Controller
                 'message' => 'Gagal Menghapus Data!'
             ], 200);
         }
-        
+
     }
 
     //Change status moderator
@@ -410,6 +414,20 @@ class VideoController extends Controller
                             ->get();
         $domain = json_decode($response);
         return response()->json($domain);
+    }
+
+    public function kirim(Request $req){
+        // dd($req->id); die();
+        $video = KontenVideo::findOrFail($req->id);
+        $video->status_konten = 2;
+        $video->diubah_oleh = Auth::user()->id;
+        $video->diubah_tgl = date('Y-m-d H:i:s');
+        $video->save();
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Data Berhasil Dikirim'
+        ], 200);
     }
 
 
