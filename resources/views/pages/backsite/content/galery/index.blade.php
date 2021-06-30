@@ -130,7 +130,7 @@
                                                 <label for="status_kontent">Status</label>
                                                 <select id="status_kontent" class="form-control" name="type"
                                                     style="width: 100%">
-                                                    <option value="0">Approvel</option>
+                                                    <option value="0">Approval</option>
                                                     <option value="1">Urgent</option>
                                                 </select>
                                             </div>
@@ -229,25 +229,24 @@
             });
             //select 2
             $('#domain-select').select2({
-                placeholder: "Choose tags...",
-                minimumInputLength: 2,
+                placeholder: 'Select an domain',
                 ajax: {
-                    url: "{{url ('/backsite/galery/domain')}}",
-                    type: 'get',
+                    url: "{{ route('backsite.berita.domain') }}",
                     dataType: 'json',
-                    data: function (params) {
+                    delay: 250,
+                    processResults: function(data) {
                         return {
-                            q: $.trim(params.term)
-                        };
-                    },
-                    processResults: function (data) {
-                        return {
-                            results: data
+                            results: $.map(data.data, function(item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
                         };
                     },
                     cache: true
                 }
-                        });
+            });
 
             //hide jadwal tayang
             $('#event_jadwal').hide()

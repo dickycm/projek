@@ -13,6 +13,7 @@ use Ixudra\Curl\Facades\Curl;
 use DataTables;
 use Validator;
 use Auth;
+use Helper;
 
 class GaleryController extends Controller
 {
@@ -42,6 +43,7 @@ class GaleryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+    // kirim ke draft
     public function store(Request $request)
     {
         // return $request->all();
@@ -71,7 +73,7 @@ class GaleryController extends Controller
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 0;
-        $album->type = $request->type;
+        $album->type_blast = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
         $album->save();
@@ -106,6 +108,11 @@ class GaleryController extends Controller
             // $simpan_news['keterangan'][] = $foto->deskripsi;
             // $simpan_news['foto'][] = $foto->gambar;
             // $simpan_news['cover'][] = $foto->cover;
+        }
+        if ($request->domain) {
+          
+            dd(Helper::blas($request->domain,$album->id,1));
+
         }
         // kirim ke news
         // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));
@@ -251,10 +258,12 @@ class GaleryController extends Controller
             $request->jadwal_tayang = Carbon::now();
         }
 
+
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 2;
+        $album->type_blast = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
         $album->save();
@@ -290,6 +299,12 @@ class GaleryController extends Controller
             // $simpan_news['foto'][] = $foto->gambar;
             // $simpan_news['cover'][] = $foto->cover;
         }
+
+        if ($request->domain) {
+          
+            dd(Helper::blas($request->domain,$album->id,1));
+
+        }
         // kirim ke news
         // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));
 
@@ -302,21 +317,9 @@ class GaleryController extends Controller
     //data api domain
     public function domain(Request $request)
     {
-        $term = trim($request->q);
-
-        if (empty($term)) {
-            return \Response::json([]);
-        }
-
-        $domains = json_decode(Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')->get());
-
-        $formatted_domains = [];
-
-        foreach ($domains->data as $data) {
-            $formatted_domains[] = ['id' => $data->id, 'text' => $data->text];
-        }
+        $domains = MDomain::select('id AS id', 'domain AS text')->get();
         
-        return \Response::json($formatted_domains);
+        return response()->json(['data' => $domains]);
     }
 
     //kirim pada option send
