@@ -145,10 +145,10 @@
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
-                if ($(this).val() == 1) {
-                    $('#pilih-domain').show();
-                } else {
+                if ($(this).val() == 0) {
                     $('#pilih-domain').hide();
+                } else {
+                    $('#pilih-domain').show();
                 }
             })
 
@@ -169,13 +169,13 @@
                 $('.kirim').hide()
             }
 
-
             //Reset form tambah
             $('#btn-tambah').click(function() {
                 $('#form')[0].reset()
                 $('#id').val('')
                 $('form').attr('action', "{{ route('backsite.berita.store') }}")
                 $('#status_kontent').val(null).trigger('change');
+                $('#pilih-domain').hide();
                 $('#domain').val(null).trigger('change');
                 CKEDITOR.instances['deskripsi'].setData('');
             })
@@ -395,6 +395,29 @@
                 error: function(xhr) {
                     console.log(xhr);
                     swal('Gagal !', xhr.responseJSON.message, 'warning');
+                }
+            })
+        })
+
+
+        //Button Kirim
+        $(document).on('click', '.kirim', function() {
+            let id = $(this).attr('id')
+            $.ajax({
+                url: "{{ route('backsite.berita.kirim') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    $('#datatable').DataTable().ajax.reload()
+                    swal("Success!", res.message, "success");
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    swal('Gagal !', res.responseJSON.message, 'warning');
                 }
             })
         })

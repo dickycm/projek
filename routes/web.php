@@ -167,6 +167,8 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('galery/data', 'GaleryController@data')->name('galery.data');
         Route::put('galery/update-moderator', 'GaleryController@update_moderator');
         Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
+        Route::put('galery/kirim-langsung', 'GaleryController@kirim_langsung' );
+        Route::get('galery/domain', 'GaleryController@domain');
         Route::resource('galery', 'GaleryController');
 
 
@@ -187,7 +189,10 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::post('video/tayang',[VideoController::class,'tayang'])->name('video.tayang');
         Route::post('video/moderator',[VideoController::class,'moderator'])->name('video.moderator');
         Route::post('video/preview',[VideoController::class,'preview'])->name('video.preview');
+
         Route::get('video/domain',[VideoController::class,'domain'])->name('video.domain');
+        Route::post('video/kirim',[VideoController::class,'kirim'])->name('video.kirim');
+
     });
 
 });

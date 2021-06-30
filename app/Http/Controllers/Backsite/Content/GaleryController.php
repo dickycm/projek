@@ -13,6 +13,7 @@ use Ixudra\Curl\Facades\Curl;
 use DataTables;
 use Validator;
 use Auth;
+use Helper;
 
 class GaleryController extends Controller
 {
@@ -23,9 +24,7 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        $domains = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
-                            ->get();
-        return view('pages.backsite.content.galery.index', ['domains'=>json_decode($domains)]);
+        return view('pages.backsite.content.galery.index');
     }
 
     /**
@@ -44,6 +43,7 @@ class GaleryController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+    // kirim ke draft
     public function store(Request $request)
     {
         // return $request->all();
@@ -68,13 +68,24 @@ class GaleryController extends Controller
         if ($request->jadwal_tayang == ""){
             $request->jadwal_tayang = Carbon::now();
         }
+        if ($request->domain == ""){
+            $request->status = 1;
+        }else{
+            $request->status = 0;
+        }
 
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 0;
+        $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
+        if ($request->domain == ""){
+            $album->status = 1;
+        }else{
+            $album->status = 0;
+        }
         $album->save();
 
         // simpan foto
@@ -107,6 +118,13 @@ class GaleryController extends Controller
             // $simpan_news['keterangan'][] = $foto->deskripsi;
             // $simpan_news['foto'][] = $foto->gambar;
             // $simpan_news['cover'][] = $foto->cover;
+        }
+
+
+        if ($request->domain) {
+          
+            Helper::blas($request->domain,$album->id,1);
+
         }
         // kirim ke news
         // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));
@@ -194,7 +212,7 @@ class GaleryController extends Controller
     }
     public function data() 
     {
-        $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl', 'moderator', 'slug'])
+        $galeri = Galery::select(['id', 'judul', 'deskripsi', 'status_konten', 'jadwal_tayang', 'dibuat_oleh', 'dibuat_tgl', 'diubah_oleh', 'diubah_tgl', 'moderator', 'slug', 'type'])
         ->with(['galery_detail' => function($query) {
             $query->select('id', 'konten_galeri_album_id', 'gambar')
             ->where([
@@ -252,12 +270,19 @@ class GaleryController extends Controller
             $request->jadwal_tayang = Carbon::now();
         }
 
+
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 2;
+        $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
+        if ($request->domain == ""){
+            $album->status = 1;
+        }else{
+            $album->status = 0;
+        }
         $album->save();
 
         // simpan foto
@@ -291,6 +316,12 @@ class GaleryController extends Controller
             // $simpan_news['foto'][] = $foto->gambar;
             // $simpan_news['cover'][] = $foto->cover;
         }
+
+        if ($request->domain) {
+          
+            dd(Helper::blas($request->domain,$album->id,1));
+
+        }
         // kirim ke news
         // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));
 
@@ -303,7 +334,21 @@ class GaleryController extends Controller
     //data api domain
     public function domain(Request $request)
     {
+        $domains = MDomain::select('id AS id', 'domain AS text')->get();
         
+        return response()->json(['data' => $domains]);
+    }
+
+    //kirim pada option send
+    public function kirim_langsung(Request $request) {
+        $album = Galery::findOrFail($request->id);
+        $album->status_konten = 2;
+        $album->save();
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Album successfully send'
+        ], 200);
     }
 
 }

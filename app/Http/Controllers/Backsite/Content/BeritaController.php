@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Ixudra\Curl\Facades\Curl;
 
+use Helper;
+use App\Models\Report\MDomain;
+
+
 
 class BeritaController extends Controller
 {
@@ -29,49 +33,49 @@ class BeritaController extends Controller
             $data = KontenBerita::orderBy('id', 'desc');
 
             return datatables()->of($data)
-            ->editColumn('deskripsi', function ($data) {
-                $string = str_replace(["<p>", "</p>"], " ", strip_tags($data->deskripsi, '<p>'));
-                $str = substr($string, 0, 200) . '...';
-                return $str;
-            })
-            ->addColumn('status', function ($data) {
-                $status = '';
-                $title = '';
-                if ($data->status_konten == 0) {
-                    $status = 'badge-secondary';
-                    $title = 'Draf';
-                } elseif ($data->status_konten == 1) {
-                    $status = 'badge-warning';
-                    $title = 'Progres';
-                } else {
-                    $status = 'badge-success';
-                    $title = 'Terkirim';
-                }
+                ->editColumn('deskripsi', function ($data) {
+                    $string = str_replace(["<p>", "</p>"], " ", strip_tags($data->deskripsi, '<p>'));
+                    $str = substr($string, 0, 200) . '...';
+                    return $str;
+                })
+                ->addColumn('status', function ($data) {
+                    $status = '';
+                    $title = '';
+                    if ($data->status_konten == 0) {
+                        $status = 'badge-secondary';
+                        $title = 'Draf';
+                    } elseif ($data->status_konten == 1) {
+                        $status = 'badge-warning';
+                        $title = 'Progres';
+                    } else {
+                        $status = 'badge-success';
+                        $title = 'Terkirim';
+                    }
 
-                $button = '<span class="badge ' . $status . '">' . $title . '</span>';
-                return $button;
-            })
-            ->addcolumn('tayang', function ($data) {
-                $tayang = $data->tayang == '1' ? 'checked' : '';
-                $button = '
+                    $button = '<span class="badge ' . $status . '">' . $title . '</span>';
+                    return $button;
+                })
+                ->addcolumn('tayang', function ($data) {
+                    $tayang = $data->tayang == '1' ? 'checked' : '';
+                    $button = '
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="tayang custom-control-input" id="tayang' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
                     <label class="custom-control-label" for="tayang' . $data->id . '"></label>
                 </div>';
-                return $button;
-            })
-            ->addcolumn('moderator', function ($data) {
-                $moderator = $data->moderator == '1' ? 'checked' : '';
-                $button = '
+                    return $button;
+                })
+                ->addcolumn('moderator', function ($data) {
+                    $moderator = $data->moderator == '1' ? 'checked' : '';
+                    $button = '
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="moderator custom-control-input" id="moderator' . $data->id . '" ' . $moderator . ' value="' . $data->id . '">
                     <label class="custom-control-label" for="moderator' . $data->id . '"></label>
                 </div>';
-                return $button;
-            })
-            ->addColumn('aksi', function ($data) {
-                $kirim = $data->status_konten >= 1 ? 'none' : '';
-                $button = ' <div class="dropdown">
+                    return $button;
+                })
+                ->addColumn('aksi', function ($data) {
+                    $kirim = $data->status_konten >= 1 ? 'none' : '';
+                    $button = ' <div class="dropdown">
                 <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li>
@@ -88,11 +92,11 @@ class BeritaController extends Controller
                     </li>
                 </ul>
             </div>';
-                return $button;
-            })
+                    return $button;
+                })
 
-            ->rawColumns(['status', 'tayang', 'moderator', 'aksi'])
-            ->make(true);
+                ->rawColumns(['status', 'tayang', 'moderator', 'aksi'])
+                ->make(true);
         }
     }
 
@@ -100,6 +104,7 @@ class BeritaController extends Controller
     //Store
     public function store(Request $request)
     {
+
         $rules = [
             'title' => 'required|string',
             'deskripsi' => 'required',
@@ -127,6 +132,14 @@ class BeritaController extends Controller
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
 
+        $cekDomain = $data->custom_domain;
+        if ($cekDomain == 0) {
+            $data->status = 1;
+        } else {
+            $data->status = 0;
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
         $jadwal = $request->custom_schedule;
         if ($jadwal == 1) {
             $data->jadwal_tayang = $request->jadwal_tayang;
@@ -134,8 +147,9 @@ class BeritaController extends Controller
             $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
 
-        $data->status_konten = 1;
+        $data->status_konten = 2;
         $data->save();
+
 
         if ($data) {
             return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
@@ -171,15 +185,26 @@ class BeritaController extends Controller
         $data->deskripsi = $request->deskripsi;
         $data->tayang = 0;
         $data->moderator = 0;
-        $data->slug = Str::slug($request->title);
+        $data->slug;
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
 
+        //cek domain
+        $cekDomain = $data->custom_domain;
+        if ($cekDomain == 0) {
+            $data->status = 1;
+        } else {
+            $data->status = 0;
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
+        //cek jadwal
         $jadwal = $request->custom_schedule;
         if ($jadwal == 1) {
             $data->jadwal_tayang = $request->jadwal_tayang;
+        } else {
+            $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
-        $data->jadwal_tayang = date('Y-m-d H:i:s');
 
         $data->status_konten = 0;
         $data->save();
@@ -229,8 +254,23 @@ class BeritaController extends Controller
         $data->slug = Str::slug($request->title);
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
-        $data->jadwal_tayang = $request->jadwal_tayang;
-        $data->status_konten = $request->status_kontent;
+
+        $cekDomain = $data->custom_domain;
+        if ($cekDomain == 0) {
+            $data->status = 1;
+        } else {
+            $data->status = 0;
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
+        $jadwal = $request->custom_schedule;
+        if ($jadwal == 1) {
+            $data->jadwal_tayang = $request->jadwal_tayang;
+        } else {
+            $data->jadwal_tayang = date('Y-m-d H:i:s');
+        }
+
+        $data->status_konten = 2;
         $data->update();
 
         if ($data) {
@@ -269,7 +309,11 @@ class BeritaController extends Controller
         $data->diubah_tgl = date('Y-m-d H:i:s');
         $data->save();
 
-        return response()->json(['message' => 'Status berhasil diubah'], 200);
+        if ($data) {
+            return response()->json(['message' => 'Status berhasil diubah'], 200);
+        } else {
+            return response()->json(['message' => 'Ups! terjadi kesalahan!'], 422);
+        }
     }
 
     //Change status tayang
@@ -287,13 +331,37 @@ class BeritaController extends Controller
         $data->diubah_tgl = date('Y-m-d H:i:s');
         $data->save();
 
-        return response()->json(['message' => 'Status berhasil diubah'], 200);
+        if ($data) {
+            return response()->json(['message' => 'Status berhasil diubah'], 200);
+        } else {
+            return response()->json(['message' => 'Ups! terjadi kesalahan!'], 422);
+        }
     }
 
     //Get domain select2
     public function domain(Request $request)
     {
-        $domains = file_get_contents('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center');
-        return $domains;
+        $domains = MDomain::select('id AS id', 'domain AS text')->get();
+
+        return response()->json(['data' => $domains]);
+    }
+
+    //Change status kirim
+    public function kirim(Request $request)
+    {
+        $data = KontenBerita::find($request->id);
+        //dd($request->id);
+        $data->status_konten = 2;
+        $data->tayang = 1;
+        $data->moderator = 1;
+        $data->diubah_oleh = Auth::user()->id;
+        $data->diubah_tgl = date('Y-m-d H:i:s');
+        $data->save();
+
+        if ($data) {
+            return response()->json(['message' => 'Data berhasil dikirim'], 200);
+        } else {
+            return response()->json(['message' => 'Ups! terjadi kesalahan saat mengirim!'], 422);
+        }
     }
 }

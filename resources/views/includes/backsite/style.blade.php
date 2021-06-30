@@ -9,6 +9,8 @@
 <link rel="stylesheet" type="text/css"
     href="{{ asset('/back-design/assets/vendor/bootstrap-toggle/css/bootstrap2-toggle.min.css') }}">
 
+
+
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/slick/slick/slick.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('/back-design/assets/vendor/slick/slick/slick-theme.css') }}">
 

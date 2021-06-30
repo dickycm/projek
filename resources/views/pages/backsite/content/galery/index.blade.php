@@ -31,6 +31,11 @@
                             <div class="row justify-content-between align-items-center flex-grow-1">
                                 <div class="col-12 col-md">
                                     {{-- title table --}}
+                                    <div class="progress" style="margin-bottom: 0px;display: none;">
+                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+
+                                        </div>
+                                    </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h3 class="card-header-title">Galery List</h3>
                                     </div>
@@ -56,7 +61,7 @@
                                         <th>Created Date</th>
                                         <th>Showtimes</th>
                                         <th>Order Status</th>
-                                        <th>Content Status</th>
+                                        <th>Type Blast</th>
                                         <th>Moderator</th>
                                         <th>Action</th>
                                     </tr>
@@ -123,9 +128,9 @@
                                         <div class="col">
                                             <div class="form-group">
                                                 <label for="status_kontent">Status</label>
-                                                <select id="status_kontent" class="form-control" name="status_kontent"
+                                                <select id="status_kontent" class="form-control" name="type"
                                                     style="width: 100%">
-                                                    <option value="0">Approvel</option>
+                                                    <option value="0">Approval</option>
                                                     <option value="1">Urgent</option>
                                                 </select>
                                             </div>
@@ -135,9 +140,6 @@
                                         <label for="domain">Domain</label>
                                         <select id="domain-select" class="form-control" name="domain[]" multiple="multiple"
                                             style="width: 100%">
-                                            @foreach($domains->data as $domain)
-                                            <option value="{{$domain->id}}">{{$domain->text}}</option>
-                                            @endforeach
                                         </select>
                                     </div>
                                     <div class="row">
@@ -161,15 +163,12 @@
                                 </div>
                                 <div class="form-group col-md-12 padding-0">
                                     <div class="progress-tambah" style="display:none;">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
-                                    </div>
+                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+                                        </div>
                                     </div>
                                     <div id="result"></div>
                                 </div>
                                 <div class="card-footer">
-                                    <!-- <button type="submit" class="btn btn-raised btn-flat btn-success ripple-effect btn-tambah"><i class="fas fa-save"></i> Draft</button>
-                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i class="fa fa-paper-plane"></i> Send</button>
-                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect" data-dismiss="modal"><i class="fas fa-times"></i> Close</button> -->
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-sm btn-danger float-left" data-dismiss="modal"
                                             aria-label="Close" id="btn-close">
@@ -179,34 +178,35 @@
                                             <i class="fas fa-drafting-compass"></i> Draf
                                         </button>
                                     </div>
-                                    <button type="submit" class="btn btn-primary float-right mr-1 btn-save" id="btn-kirim">
+                                        <button type="submit" class="btn btn-primary float-right mr-1 btn-save" id="btn-kirim">
                                         <i class="fas fa-paper-plane "></i> Send
-                                    </button>
+                                        </button>
                                 </div>
                             </form>
                             </div>
                         </div>
                     </div>
+                    </div>
                     <!-- modal edit galeri -->
                     <div class="modal fade" id="modal-edit" role="dialog" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
-                            <div class="modal-header">
-                                <h4 class="modal-title" id="">Edit</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                            </div>
-                            <form class="form-edit">
-                            @csrf
-                                @method('PUT')
-                                <center><span style="display: none; margin-top: 10px;" class="loading-modal"><img src="{{ asset('back-design/assets/img/sm.png') }}" style="width:256px;margin-top: 20px;"></span></center>
-                                <div class="modal-body body-edit">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="">Edit</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                </div>
+                                <form class="form-edit">
+                                @csrf
+                                    @method('PUT')
+                                    <center><span style="display: none; margin-top: 10px;" class="loading-modal"><img src="{{ asset('back-design/assets/img/sm.png') }}" style="width:256px;margin-top: 20px;"></span></center>
+                                    <div class="body-edit modal-body">
 
-                                </div>
-                                <div class="modal-footer">
-                                <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
-                                <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect" id="btn-edit"><i class="fa fa-paper-plane"></i> Simpan</button>
-                                </div>
-                            </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect" id="btn-edit"><i class="fa fa-paper-plane"></i> Simpan</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -229,6 +229,23 @@
             });
             //select 2
             $('#domain-select').select2({
+                placeholder: 'Select an domain',
+                ajax: {
+                    url: "{{ route('backsite.berita.domain') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function(data) {
+                        return {
+                            results: $.map(data.data, function(item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    },
+                    cache: true
+                }
             });
 
             //hide jadwal tayang
@@ -287,7 +304,16 @@
                     }
                 return `<span class="badge ${badge}">${data}</span>`;
             }},
-            {data: null},
+            {data: 'type', render: function(data, type, row){
+                var type ='';
+                if (data == 0){
+                    type = 'Approval'
+                }
+                if (data == 1){
+                    type = 'Urgent'
+                }
+                return type;
+            }},
             {data: 'moderator', render: function(data, type, row) {
                 var checked = data == '1' ? 'checked' : '';
                 return `<div class="custom-control custom-switch">
@@ -304,10 +330,10 @@
                     </a>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit" href="#"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
+                        <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#"><i class="fas fa-trash nav-icon mr-2"></i> Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item"><i class="fas fa-eye nav-icon mr-1"></i> Details</a>
-                        <a href="" class="dropdown-item" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</a>
+                        <a href="#" data-id="${row.id}" class="dropdown-item kirim-langsung" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Send</a>
                         </div>
                         </div>
                         <div class="mt-2">
@@ -316,7 +342,7 @@
                 }
             }
             ],
-        })
+        });
         var no_foto = 0;     
         // tambah foto
         $('#tambah-foto').on('click', function(e) {
@@ -347,7 +373,7 @@
             `
             $('#temp_gambar').append(form)
             no_foto++
-        })
+        });
         // pilih foto
         function pilih_foto(id) {
             var input = document.getElementById('input_foto_'+id)
@@ -504,8 +530,8 @@
 
             $('.progress').show();
             swal({
-            title: "Yakin ? Album Akan dihapus !",
-            text: "Menghapus Album akan menghapus foto-foto didalamnya",
+            title: "Are you sure? Album Will be deleted !",
+            text: "Deleting an Album will delete the photos in it",
             icon: "warning",
             buttons: true,
             dangerMode: true,
@@ -536,9 +562,9 @@
                 })
                 .done(function(xData) {
                 if (xData == 0) {
-                    swal("Data gagal dihapus !",{ icon : 'warning'});
+                    swal("Album failed deleted !",{ icon : 'warning'});
                 }else {
-                    swal("Data Berhasil dihapus !", {
+                    swal("Album succesfully deleted !", {
                     icon: "success",
                     });
                 }
@@ -552,7 +578,7 @@
                 $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
                 });
             } else {
-                swal("Data Tidak Jadi dihapus !",{ icon : 'success'});
+                swal("Album Not deleted !",{ icon : 'success'});
             }
             });
         });
@@ -692,6 +718,36 @@
                 });
             }, 20);
         });
+        //langsung kirim
+        $(document).on('click', ".kirim-langsung", function(event){
+            swal({
+                title: "Are you sure send the album?",
+                buttons: true,
+            })
+            .then((willSend)=> {
+                if(willSend){
+                    var id = $(this).data('id')
+                    $.ajax({
+                        url: "{{ url('backsite/galery/kirim-langsung')}}",
+                        type: 'PUT',
+                        data: {id:id},
+                    })
+                    .done(function(res){
+                        if(res.status){
+                            swal('Success !', res.message, { icon: 'success'});
+                        }else{
+                            swal('Failed !', res.message, { icon: 'warning'});
+                        }
+                    })
+                    .fail(function(){
+
+                    })
+                    .always(function(){
+                        table_galeri.draw();
+                    })
+                }
+            })
+        })
         
 
     </script>
