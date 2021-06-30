@@ -34,6 +34,8 @@ class Galery extends Model
         'deskripsi',
         'moderator',
         'slug',
+        'type_blast',
+        'status',
         'status_konten',
         'jadwal_tayang',
         'dibuat_oleh',

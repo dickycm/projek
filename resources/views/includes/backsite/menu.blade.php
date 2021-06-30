@@ -238,7 +238,7 @@
                     <!-- Content -->
                     <li class="hs-has-sub-menu navbar-nav-item">
                         <a id="documentationSetting"
-                            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/content_points') || request()->is('backsite/content_points/*') || request()->is('backsite/*/content_points') || request()->is('backsite/*/content_points/*') || request()->is('backsite/activity_points') || request()->is('backsite/activity_points/*') || request()->is('backsite/*/activity_points') || request()->is('backsite/*/activity_points/*') ? 'active' : '' }}"
+                            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/video') || request()->is('backsite/video/*') || request()->is('backsite/*/video') || request()->is('backsite/*/video/*') || request()->is('backsite/berita') || request()->is('backsite/berita/*') || request()->is('backsite/*/berita') || request()->is('backsite/*/berita/*') || request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}"
                             href="javascript:;" aria-haspopup="true" aria-expanded="false"
                             aria-labelledby="navLinkSetting">
                             <i class="tio-tune-vertical nav-icon"></i> Content
@@ -252,10 +252,10 @@
                                     class="dropdown-item {{ request()->is('backsite/berita') || request()->is('backsite/berita/*') || request()->is('backsite/*/berita') || request()->is('backsite/*/berita/*') ? 'active' : '' }}">News</a>
                             </li>
                             <li>
-                                <a href="{{ route('backsite.galery.index') }}" class="dropdown-item">Galery</a>
+                                <a href="{{ route('backsite.galery.index') }}" class="dropdown-item {{ request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}">Galery</a>
                             </li>
                             <li>
-                                <a href="{{ route('backsite.video.index') }}" class="dropdown-item">Video</a>
+                                <a href="{{ route('backsite.video.index') }}" class="dropdown-item {{ request()->is('backsite/video') || request()->is('backsite/video/*') || request()->is('backsite/*/video') || request()->is('backsite/*/video/*') ? 'active' : '' }}">Video</a>
                             </li>
                         </ul>
                         <!-- End Dropdown -->
