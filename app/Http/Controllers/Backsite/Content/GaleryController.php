@@ -68,14 +68,24 @@ class GaleryController extends Controller
         if ($request->jadwal_tayang == ""){
             $request->jadwal_tayang = Carbon::now();
         }
+        if ($request->domain == ""){
+            $request->status = 1;
+        }else{
+            $request->status = 0;
+        }
 
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 0;
-        $album->type_blast = $request->type;
+        $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
+        if ($request->domain == ""){
+            $album->status = 1;
+        }else{
+            $album->status = 0;
+        }
         $album->save();
 
         // simpan foto
@@ -109,9 +119,11 @@ class GaleryController extends Controller
             // $simpan_news['foto'][] = $foto->gambar;
             // $simpan_news['cover'][] = $foto->cover;
         }
+
+
         if ($request->domain) {
           
-            dd(Helper::blas($request->domain,$album->id,1));
+            Helper::blas($request->domain,$album->id,1);
 
         }
         // kirim ke news
@@ -263,9 +275,14 @@ class GaleryController extends Controller
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
         $album->status_konten = 2;
-        $album->type_blast = $request->type;
+        $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
+        if ($request->domain == ""){
+            $album->status = 1;
+        }else{
+            $album->status = 0;
+        }
         $album->save();
 
         // simpan foto
