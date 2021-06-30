@@ -145,10 +145,10 @@
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
-                if ($(this).val() == 1) {
-                    $('#pilih-domain').show();
-                } else {
+                if ($(this).val() == 0) {
                     $('#pilih-domain').hide();
+                } else {
+                    $('#pilih-domain').show();
                 }
             })
 
@@ -169,13 +169,13 @@
                 $('.kirim').hide()
             }
 
-
             //Reset form tambah
             $('#btn-tambah').click(function() {
                 $('#form')[0].reset()
                 $('#id').val('')
                 $('form').attr('action', "{{ route('backsite.berita.store') }}")
                 $('#status_kontent').val(null).trigger('change');
+                $('#pilih-domain').hide();
                 $('#domain').val(null).trigger('change');
                 CKEDITOR.instances['deskripsi'].setData('');
             })
@@ -421,7 +421,5 @@
                 }
             })
         })
-
-
     </script>
 @endpush
