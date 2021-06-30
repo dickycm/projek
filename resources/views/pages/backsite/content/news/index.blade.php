@@ -398,5 +398,30 @@
                 }
             })
         })
+
+
+        //Button Kirim
+        $(document).on('click', '.kirim', function() {
+            let id = $(this).attr('id')
+            $.ajax({
+                url: "{{ route('backsite.berita.kirim') }}",
+                type: 'POST',
+                data: {
+                    id: id,
+                    _token: "{{ csrf_token() }}"
+                },
+                success: function(res) {
+                    console.log(res);
+                    $('#datatable').DataTable().ajax.reload()
+                    swal("Success!", res.message, "success");
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    swal('Gagal !', res.responseJSON.message, 'warning');
+                }
+            })
+        })
+
+
     </script>
 @endpush
