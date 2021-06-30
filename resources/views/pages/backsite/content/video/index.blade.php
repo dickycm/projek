@@ -169,12 +169,7 @@
 
                                 <div class="form-group col-md-12 padding-0" id="beberapa_domain">
                                     <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
-                                    <select class="form-control select2" style="width: 100%;" id="tambah_domain" name="states[]" multiple="multiple">
-                                        @foreach( $domains as $domain )
-                                            <option value="{{ $domain->id }}">{{ $domain->domain }}</option>
-                                        @endforeach
-                                <div class="form-group col-md-12 padding-0" >
-
+                                    <select class="form-control select2 tambah_domain" style="width: 100%;" id="tambah_domain" name="states[]" multiple="multiple">
                                     </select>
                                 </div>
 
@@ -334,6 +329,7 @@
                 url: "{{ route('backsite.video.domain') }}",
                 dataType: 'json',
                 processResults: function(data){
+                    // alert('test')
                     return {
                         results: $.map(data.data, function (item) {
                             return {
