@@ -33,49 +33,49 @@ class BeritaController extends Controller
             $data = KontenBerita::orderBy('id', 'desc');
 
             return datatables()->of($data)
-            ->editColumn('deskripsi', function ($data) {
-                $string = str_replace(["<p>", "</p>"], " ", strip_tags($data->deskripsi, '<p>'));
-                $str = substr($string, 0, 200) . '...';
-                return $str;
-            })
-            ->addColumn('status', function ($data) {
-                $status = '';
-                $title = '';
-                if ($data->status_konten == 0) {
-                    $status = 'badge-secondary';
-                    $title = 'Draf';
-                } elseif ($data->status_konten == 1) {
-                    $status = 'badge-warning';
-                    $title = 'Progres';
-                } else {
-                    $status = 'badge-success';
-                    $title = 'Terkirim';
-                }
+                ->editColumn('deskripsi', function ($data) {
+                    $string = str_replace(["<p>", "</p>"], " ", strip_tags($data->deskripsi, '<p>'));
+                    $str = substr($string, 0, 200) . '...';
+                    return $str;
+                })
+                ->addColumn('status', function ($data) {
+                    $status = '';
+                    $title = '';
+                    if ($data->status_konten == 0) {
+                        $status = 'badge-secondary';
+                        $title = 'Draf';
+                    } elseif ($data->status_konten == 1) {
+                        $status = 'badge-warning';
+                        $title = 'Progres';
+                    } else {
+                        $status = 'badge-success';
+                        $title = 'Terkirim';
+                    }
 
-                $button = '<span class="badge ' . $status . '">' . $title . '</span>';
-                return $button;
-            })
-            ->addcolumn('tayang', function ($data) {
-                $tayang = $data->tayang == '1' ? 'checked' : '';
-                $button = '
+                    $button = '<span class="badge ' . $status . '">' . $title . '</span>';
+                    return $button;
+                })
+                ->addcolumn('tayang', function ($data) {
+                    $tayang = $data->tayang == '1' ? 'checked' : '';
+                    $button = '
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="tayang custom-control-input" id="tayang' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
                     <label class="custom-control-label" for="tayang' . $data->id . '"></label>
                 </div>';
-                return $button;
-            })
-            ->addcolumn('moderator', function ($data) {
-                $moderator = $data->moderator == '1' ? 'checked' : '';
-                $button = '
+                    return $button;
+                })
+                ->addcolumn('moderator', function ($data) {
+                    $moderator = $data->moderator == '1' ? 'checked' : '';
+                    $button = '
                 <div class="custom-control custom-switch">
                     <input type="checkbox" class="moderator custom-control-input" id="moderator' . $data->id . '" ' . $moderator . ' value="' . $data->id . '">
                     <label class="custom-control-label" for="moderator' . $data->id . '"></label>
                 </div>';
-                return $button;
-            })
-            ->addColumn('aksi', function ($data) {
-                $kirim = $data->status_konten >= 1 ? 'none' : '';
-                $button = ' <div class="dropdown">
+                    return $button;
+                })
+                ->addColumn('aksi', function ($data) {
+                    $kirim = $data->status_konten >= 1 ? 'none' : '';
+                    $button = ' <div class="dropdown">
                 <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li>
@@ -92,11 +92,11 @@ class BeritaController extends Controller
                     </li>
                 </ul>
             </div>';
-                return $button;
-            })
+                    return $button;
+                })
 
-            ->rawColumns(['status', 'tayang', 'moderator', 'aksi'])
-            ->make(true);
+                ->rawColumns(['status', 'tayang', 'moderator', 'aksi'])
+                ->make(true);
         }
     }
 
@@ -143,9 +143,8 @@ class BeritaController extends Controller
         $data->save();
 
         if ($request->domain) {
-          
-            Helper::blas($request->domain,$data->id,0);
 
+            Helper::blas($request->domain, $data->id, 0);
         }
 
 
@@ -196,6 +195,11 @@ class BeritaController extends Controller
         $data->status_konten = 0;
         $data->save();
 
+        if ($request->domain) {
+
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
         if ($data) {
             return response()->json(['message' => 'Data Disimpan Draf'], 200);
         } else {
@@ -245,6 +249,10 @@ class BeritaController extends Controller
         $data->status_konten = $request->status_kontent;
         $data->update();
 
+        if ($request->domain) {
+            Helper::blas($request->domain, $data->id, 0);
+        }
+
         if ($data) {
             return response()->json(['message' => 'Data Berhasil Diupdate'], 200);
         } else {
@@ -281,7 +289,11 @@ class BeritaController extends Controller
         $data->diubah_tgl = date('Y-m-d H:i:s');
         $data->save();
 
-        return response()->json(['message' => 'Status berhasil diubah'], 200);
+        if ($data) {
+            return response()->json(['message' => 'Status berhasil diubah'], 200);
+        } else {
+            return response()->json(['message' => 'Ups! terjadi kesalahan!'], 422);
+        }
     }
 
     //Change status tayang
@@ -299,16 +311,35 @@ class BeritaController extends Controller
         $data->diubah_tgl = date('Y-m-d H:i:s');
         $data->save();
 
-        return response()->json(['message' => 'Status berhasil diubah'], 200);
+        if ($data) {
+            return response()->json(['message' => 'Status berhasil diubah'], 200);
+        } else {
+            return response()->json(['message' => 'Ups! terjadi kesalahan!'], 422);
+        }
     }
 
     //Get domain select2
     public function domain(Request $request)
     {
-
         $domains = MDomain::select('id AS id', 'domain AS text')->get();
-        
-        return response()->json(['data' => $domains]);
 
+        return response()->json(['data' => $domains]);
+    }
+
+    //Change status tayang
+    public function kirim(Request $request)
+    {
+        $data = KontenBerita::find($request->id);
+        //dd($request->id);
+        $data->status_konten = 2;
+        $data->diubah_oleh = Auth::user()->id;
+        $data->diubah_tgl = date('Y-m-d H:i:s');
+        $data->save();
+
+        if ($data) {
+            return response()->json(['message' => 'Data berhasil dikirim'], 200);
+        } else {
+            return response()->json(['message' => 'Ups! terjadi kesalahan saat mengirim!'], 422);
+        }
     }
 }
