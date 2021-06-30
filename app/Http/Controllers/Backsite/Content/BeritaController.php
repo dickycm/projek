@@ -326,7 +326,7 @@ class BeritaController extends Controller
         return response()->json(['data' => $domains]);
     }
 
-    //Change status tayang
+    //Change status kirim
     public function kirim(Request $request)
     {
         $data = KontenBerita::find($request->id);

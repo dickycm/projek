@@ -100,7 +100,7 @@ class VideoController extends Controller
         }
 
 
-        return view('pages/backsite/content.video.index', compact('data', 'admins'));
+        return view('pages/backsite/content.video.index', compact('data', 'domains', 'admins'));
 
     }
 
@@ -196,12 +196,6 @@ class VideoController extends Controller
         // dd($video); die();
         $video->save();
         // dd($video); die();
-
-        if ($request->domain) {
-
-            Helper::blas($request->domain,$data->id,0);
-
-        }
         return response()->json([
             'status' => true,
             'message' => 'Berhasil Menambahkan Data'
