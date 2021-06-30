@@ -169,7 +169,7 @@
 
                                 <div class="form-group col-md-12 padding-0" id="beberapa_domain">
                                     <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
-                                    <select class="form-control select2 tambah_domain" style="width: 100%;" id="tambah_domain" name="states[]" multiple="multiple">
+                                    <select class="form-control select2 tambah_domain" style="width: 100%;" id="tambah_domain" name="domain[]" multiple="multiple">
                                     </select>
                                 </div>
 
@@ -681,6 +681,51 @@
         }
 
     });
+
+    $(document).on('click', "#kirim", function(event) {
+        event.preventDefault();
+        var id = $(this).data('id');
+        // console.log(id);
+        swal({
+            text: "Data Akan Dikirim !",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+        .then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: "{{ route('backsite.video.kirim') }}",
+                    type: 'post',
+                    data: {
+                        id: id,
+                        _token: "{{ csrf_token() }}"
+                    }
+                })
+                .done(function(data) {
+                    if (data.message) {
+                        swal("Data Berhasil dikirim !", {
+                            icon: "success",
+                        });
+                        $('#datatable').DataTable().ajax.reload()
+                    } else {
+                        swal("Data gagal dikirim !", {
+                            icon: 'warning'
+                        });
+                    }
+                })
+                .fail(function() {
+
+                })
+            } else {
+                swal("Pengiriman dibatalkan !", {
+                    icon: 'success'
+                });
+            }
+        });
+    });
+
+
 
 </script>
 @endpush

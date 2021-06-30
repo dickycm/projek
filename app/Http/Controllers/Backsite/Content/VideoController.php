@@ -408,5 +408,19 @@ class VideoController extends Controller
         return response()->json($domain);
     }
 
+    public function kirim(Request $req){
+        // dd($req->id); die();
+        $video = KontenVideo::findOrFail($req->id);
+        $video->status_konten = 2;
+        $video->diubah_oleh = Auth::user()->id;
+        $video->diubah_tgl = date('Y-m-d H:i:s');
+        $video->save();
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Data Berhasil Dikirim'
+        ], 200);
+    }
+
 
 }
