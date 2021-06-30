@@ -7,16 +7,16 @@ use Illuminate\Http\Request;
 use App\Models\Content\KontenVideo;
 use App\Models\Report\MDomain;
 use App\Models\Report\MUser;
-use Illuminate\Support\Facades\DB;
-
 use Ixudra\Curl\Facades\Curl;
 
 
 use Validator;
+use DB;
 use Auth;
 use File;
 Use Str;
 use Storage;
+use Helper;
 
 class VideoController extends Controller
 {
@@ -146,16 +146,6 @@ class VideoController extends Controller
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
 
-        //upload thumbnail
-        // $image_64 = $request->thumbnail;
-        // $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
-        // $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
-        // $image = str_replace($replace, '', $image_64);
-        // $image = str_replace(' ', '+', $image);
-        // $imageName = 'cover_' . time() . '.' . $extension;
-        // Storage::disk('thumbnail')->put($imageName, base64_decode($image));
-        // $video->cover = $imageName;
-
         // thumbnail
         $image = $request->thumbnail;  // your base64 encoded
         // get ekstensi gambar
@@ -180,6 +170,7 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
+        //Set Jadwal Tayang
         $jadwal = $request->pilih_tayang;
         if ($jadwal == 1) {
             $video->jadwal_tayang = $request->tayang;
@@ -187,21 +178,22 @@ class VideoController extends Controller
             $video->jadwal_tayang = date('Y-m-d H:i:s');
         }
 
+        //Set Domain
+        $domain = $request->pilih_domain;
+        if( $domain == 0 ){
+            $video->status = 1;
+        }else{
+            $video->status = 0;
+            Helper::blas($request->domain, $video->id, 2);
+        }
+
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
-        $video->status_konten = 1;
-        // dd($video); die();
         $video->save();
-        // dd($video); die();
 
-        if ($request->domain) {
-
-            Helper::blas($request->domain,$data->id,0);
-
-        }
         return response()->json([
             'status' => true,
             'message' => 'Berhasil Menambahkan Data'
@@ -261,12 +253,22 @@ class VideoController extends Controller
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
 
+        //Set Jadwal Tayang
         $jadwal = $request->pilih_tayang;
         if ($jadwal == 1) {
             $video->jadwal_tayang = $request->tayang;
         } else {
             $video->jadwal_tayang = date('Y-m-d H:i:s');
-        }         // $video->jadwal_tayang = date('Y-m-d H:i:s');
+        }
+
+        //Set Domain
+        $domain = $request->pilih_domain;
+        if( $domain == 0 ){
+            $video->status = 1;
+        }else{
+            $video->status = 0;
+            Helper::blas($request->domain, $video->id, 2);
+        }
 
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
