@@ -12,6 +12,7 @@
         "barryvdh/laravel-dompdf": "^0.8.7",
         "cviebrock/eloquent-sluggable": "^7.0",
         "fideloper/proxy": "^4.2",
+        "cviebrock/eloquent-sluggable": "^7.0",
         "fruitcake/laravel-cors": "^1.0",
         "guzzlehttp/guzzle": "^6.3",
         "ixudra/curl": "^6.21",
@@ -22,7 +23,13 @@
         "phpoffice/phpspreadsheet": "^1.13",
         "realrashid/sweet-alert": "^3.1",
         "unisharp/laravel-filemanager": "^2.1",
+<<<<<<< HEAD
+
         "yajra/laravel-datatables-oracle": "^9.18"
+
+=======
+        "yajra/laravel-datatables-oracle": "^9.18"
+>>>>>>> c0d207bc1460ebe1a9916bb8a3a48083b32cb977
     },
     "require-dev": {
         "facade/ignition": "^2.0",
