@@ -128,6 +128,7 @@ class BeritaController extends Controller
         $data->deskripsi = $request->deskripsi;
         $data->tayang = 1;
         $data->moderator = 1;
+        $data->type = $request->status_kontent;
         $data->slug;
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
@@ -185,6 +186,7 @@ class BeritaController extends Controller
         $data->deskripsi = $request->deskripsi;
         $data->tayang = 0;
         $data->moderator = 0;
+        $data->type = $request->status_kontent;
         $data->slug;
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
