@@ -78,7 +78,7 @@
 
 
         $.ajax({
-            url: 'https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain',
+            url: "{{ url('backsite/domain') }}",
             type: 'GET',
             dataType: 'json',
             data: {
