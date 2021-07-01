@@ -31,6 +31,11 @@
                             <div class="row justify-content-between align-items-center flex-grow-1">
                                 <div class="col-12 col-md">
                                     {{-- title table --}}
+                                    <div class="progress" style="margin-bottom: 0px;display: none;">
+                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+
+                                        </div>
+                                    </div>
                                     <div class="d-flex justify-content-between align-items-center">
                                         <h3 class="card-header-title">Galery List</h3>
                                     </div>
@@ -56,7 +61,7 @@
                                         <th>Created Date</th>
                                         <th>Showtimes</th>
                                         <th>Order Status</th>
-                                        <th>Content Status</th>
+                                        <th>Type Blast</th>
                                         <th>Moderator</th>
                                         <th>Action</th>
                                     </tr>
@@ -123,9 +128,9 @@
                                         <div class="col">
                                             <div class="form-group">
                                                 <label for="status_kontent">Status</label>
-                                                <select id="status_kontent" class="form-control" name="status_kontent"
+                                                <select id="status_kontent" class="form-control" name="type"
                                                     style="width: 100%">
-                                                    <option value="0">Approvel</option>
+                                                    <option value="0">Approval</option>
                                                     <option value="1">Urgent</option>
                                                 </select>
                                             </div>
@@ -135,10 +140,6 @@
                                         <label for="domain">Domain</label>
                                         <select id="domain-select" class="form-control" name="domain[]" multiple="multiple"
                                             style="width: 100%">
-                                            <option value="1">schoolmdeia.id</option>
-                                            <option value="2">schoolmdeia.sch</option>
-                                            <option value="3">schoolmdeia.com</option>
-                                            <option value="4">schoolmdeia.org</option>
                                         </select>
                                     </div>
                                     <div class="row">
@@ -162,15 +163,12 @@
                                 </div>
                                 <div class="form-group col-md-12 padding-0">
                                     <div class="progress-tambah" style="display:none;">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
-                                    </div>
+                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+                                        </div>
                                     </div>
                                     <div id="result"></div>
                                 </div>
                                 <div class="card-footer">
-                                    <!-- <button type="submit" class="btn btn-raised btn-flat btn-success ripple-effect btn-tambah"><i class="fas fa-save"></i> Draft</button>
-                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i class="fa fa-paper-plane"></i> Send</button>
-                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect" data-dismiss="modal"><i class="fas fa-times"></i> Close</button> -->
                                     <div class="btn-group">
                                         <button type="button" class="btn btn-sm btn-danger float-left" data-dismiss="modal"
                                             aria-label="Close" id="btn-close">
@@ -180,34 +178,35 @@
                                             <i class="fas fa-drafting-compass"></i> Draf
                                         </button>
                                     </div>
-                                    <button type="submit" class="btn btn-primary float-right mr-1 btn-save" id="btn-save">
+                                        <button type="submit" class="btn btn-primary float-right mr-1 btn-save" id="btn-kirim">
                                         <i class="fas fa-paper-plane "></i> Send
-                                    </button>
+                                        </button>
                                 </div>
                             </form>
                             </div>
                         </div>
                     </div>
+                    </div>
                     <!-- modal edit galeri -->
                     <div class="modal fade" id="modal-edit" role="dialog" aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
-                            <div class="modal-header">
-                                <h4 class="modal-title" id="">Edit</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                            </div>
-                            <form class="form-edit">
-                            @csrf
-                                @method('PUT')
-                                <center><span style="display: none; margin-top: 10px;" class="loading-modal"><img src="{{ asset('back-design/assets/img/sm.png') }}" style="width:256px;margin-top: 20px;"></span></center>
-                                <div class="modal-body body-edit">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="">Edit</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                </div>
+                                <form class="form-edit">
+                                @csrf
+                                    @method('PUT')
+                                    <center><span style="display: none; margin-top: 10px;" class="loading-modal"><img src="{{ asset('back-design/assets/img/sm.png') }}" style="width:256px;margin-top: 20px;"></span></center>
+                                    <div class="body-edit modal-body">
 
-                                </div>
-                                <div class="modal-footer">
-                                <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
-                                <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect" id="btn-edit"><i class="fa fa-paper-plane"></i> Simpan</button>
-                                </div>
-                            </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" data-dismiss="modal">Tutup</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect" id="btn-edit"><i class="fa fa-paper-plane"></i> Simpan</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -230,6 +229,23 @@
             });
             //select 2
             $('#domain-select').select2({
+                placeholder: 'Select an domain',
+                ajax: {
+                    url: "{{ route('backsite.berita.domain') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function(data) {
+                        return {
+                            results: $.map(data.data, function(item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    },
+                    cache: true
+                }
             });
 
             //hide jadwal tayang
@@ -288,13 +304,22 @@
                     }
                 return `<span class="badge ${badge}">${data}</span>`;
             }},
-            {data: null},
+            {data: 'type', render: function(data, type, row){
+                var type ='';
+                if (data == 0){
+                    type = 'Approval'
+                }
+                if (data == 1){
+                    type = 'Urgent'
+                }
+                return type;
+            }},
             {data: 'moderator', render: function(data, type, row) {
                 var checked = data == '1' ? 'checked' : '';
                 return `<div class="custom-control custom-switch">
-                            <input type="checkbox" ${checked} class="toggle-moderator custom-control-input" id="customSwitch${row.id}">
+                            <input ${checked} type="checkbox" class="custom-control-input toggle-moderator" id="customSwitch${row.id}" data-id="${row.id}">
                             <label class="custom-control-label" for="customSwitch${row.id}">Moderator</label>
-                        </div>`;
+                        </di`;
             }},
             {data: 'status_konten', orderable: false, searchable: false,
                 render: function(data, type, row) {
@@ -305,10 +330,10 @@
                     </a>
 
                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                        <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit" href="#"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
+                        <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#"><i class="fas fa-trash nav-icon mr-2"></i> Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item"><i class="fas fa-eye nav-icon mr-1"></i> Details</a>
-                        <a href="" class="dropdown-item" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</a>
+                        <a href="#" data-id="${row.id}" class="dropdown-item kirim-langsung" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Send</a>
                         </div>
                         </div>
                         <div class="mt-2">
@@ -317,8 +342,38 @@
                 }
             }
             ],
-            })
-        var no_foto = 0;
+        });
+        var no_foto = 0;     
+        // tambah foto
+        $('#tambah-foto').on('click', function(e) {
+            e.preventDefault()
+            $('#file_belum_dipilih').hide()
+            var form = `
+            <div class="row foto${no_foto}" style="margin-bottom: 20px">
+                <div class="col-md-4 cc-selector-2">
+                    <div class="isi_foto_${no_foto}" style="display: none">
+                        <input type="radio" name="cover" value="${no_foto}" id="foto_radio_${no_foto}">
+                        <label for="foto_radio_${no_foto}"> Cover</label>
+                        <img id="foto_${no_foto}" src="" alt="" class="img-fluid img-thumbnail">
+                    </div>
+                    <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
+                    <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
+                </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label>Judul</label>
+                        <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Input title">
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan</label>
+                        <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Input description"></textarea>
+                    </div>
+                </div>
+            </div>
+            `
+            $('#temp_gambar').append(form)
+            no_foto++
+        });
         // pilih foto
         function pilih_foto(id) {
             var input = document.getElementById('input_foto_'+id)
@@ -326,47 +381,19 @@
             var reader = new FileReader();
             reader.onload = function(e) {
             var dataURL = e.target.result;
-            $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
-            // var output = document.getElementById('foto_'+id);
-            // output.src = dataURL
+            // $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
+            
+            var output = document.getElementById('foto_'+id);
+            output.src = dataURL
             }
             reader.readAsDataURL(input.files[0])
             $('.isi_foto_'+id).show()
         }
-        // tambah foto
-        $('#tambah-foto').on('click', function(e) {
-            e.preventDefault()
-            $('#file_belum_dipilih').hide()
-            var form = `
-            <div class="row foto${no_foto}" style="margin-bottom: 20px">
-            <div class="col-md-4 cc-selector-2">
-                <div class="isi_foto_${no_foto}" style="display: none">
-                <input style="position: absolute; z-index: 99; left: 21px; top: 3px" type="radio" name="cover" value="${no_foto}" id="foto_radio_${no_foto}">
-                <label class="drinkcard-cc" id="foto_${no_foto}" for="foto_radio_${no_foto}"></label>
-                </div>
-                <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
-                <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
-            </div>
-            <div class="col-md-8">
-                <div class="form-group">
-                <label>Judul</label>
-                <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Input title">
-                </div>
-                <div class="form-group">
-                <label>Keterangan</label>
-                <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Input description"></textarea>
-                </div>
-            </div>
-            </div>
-            `
-            $('#temp_gambar').append(form)
-            no_foto++
-        })
             // hapus foto (modal)
         function hapus_foto(id) {
             $('.foto'+id).remove()
         }
-        // simpan galeri
+        // simpan galeri ke draft
         $("#btn-draft").on('click', function(e){
             e.preventDefault();  
                 if ($('input:radio').is(':checked')) {
@@ -431,14 +458,80 @@
                 }
             // });
         });
+
+        // langsung kirim galery
+        $("#btn-kirim").on('click', function(e){
+            e.preventDefault();  
+                if ($('input:radio').is(':checked')) {
+                var form = document.getElementById('form-tambah');
+                var formData = new FormData(form);
+                $('.btn-kirim').addClass('disabled');
+                $('.btn-kirim').html('<i class="fa fa-spinner fa-spin"></i> Tunggu');
+                $('.progress-tambah').show();
+                $.ajax({
+                    xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width',percentComplete+"%");
+                            $('.progress-bar').html(percentComplete+"%");
+                            if (percentComplete === 100) {
+                        }
+                        }
+                    }, false);
+                    return xhr;
+                    },
+                    url: "{{ url('backsite/galery/kirim-form') }}",
+                    type: 'POST',
+                    dataType: 'json',
+                    data: formData,
+                    contentType: false,
+                    cache      : false,
+                    processData: false,
+                })
+                .done(function(res) {
+                    console.log(res)
+                    if (res.status) {
+                    swal('Berhasil !', res.message, 'success').then(function(){
+                        $("#modal-tambah").modal('hide');
+                        $('.form-tambah').val(null).trigger('change');
+                        no_foto = 0;
+                        $('#temp_gambar').empty()
+                        $('#file_belum_dipilih').show()
+                        table_galeri.draw();
+                    });
+                    } else {
+                    var errors = ''
+                    res.message.forEach(function(e) {
+                        errors += e + "\n"
+                    })
+                    swal('Failed !', errors,'warning')
+                    }
+                })
+                .fail(function(res) {
+
+                })
+                .always(function() {
+                    $('.progress-tambah').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                    $('.btn-kirim').removeClass('disabled');
+                    $(".btn-kirim").html('<i class="fas fa-drafting-compass"></i> Draf');
+                });
+                }else{
+                    swal ( "Attention" ,  "Choose One As Cover By Clicking One Image" ,  "error" )
+                }
+            // });
+        });
         //Hapus
         $(document).on('click', ".btn-hapus", function(event) {
             event.preventDefault();
 
             $('.progress').show();
             swal({
-            title: "Yakin ? Album Akan dihapus !",
-            text: "Menghapus Album akan menghapus foto-foto didalamnya",
+            title: "Are you sure? Album Will be deleted !",
+            text: "Deleting an Album will delete the photos in it",
             icon: "warning",
             buttons: true,
             dangerMode: true,
@@ -469,9 +562,9 @@
                 })
                 .done(function(xData) {
                 if (xData == 0) {
-                    swal("Data gagal dihapus !",{ icon : 'warning'});
+                    swal("Album failed deleted !",{ icon : 'warning'});
                 }else {
-                    swal("Data Berhasil dihapus !", {
+                    swal("Album succesfully deleted !", {
                     icon: "success",
                     });
                 }
@@ -485,7 +578,7 @@
                 $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
                 });
             } else {
-                swal("Data Tidak Jadi dihapus !",{ icon : 'success'});
+                swal("Album Not deleted !",{ icon : 'success'});
             }
             });
         });
@@ -584,23 +677,78 @@
         });
         // Moderator
         $(document).on('change', ".toggle-moderator", function(event){
-            swal({
-            title: "Yakin ?",
-            text: "Moderator !",
-            buttons: true,
-            })
-        });
-        //Showtimes
-        $(document).on('change', "#sendNow", function(event){
-            event.preventDefault()
+            
+            var id = $(this).data('id');
             var status = $(this).prop('checked');
-            if(status == false){
-                $('.date-set').attr('hidden', false);
-            }
-            if(status == true){
-                $('.date-set').attr('hidden', true);
-            }  
-        });  
+            $('.progress').show();
+            setTimeout(function(){
+                $.ajax({
+                    xhr: function(){
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function(evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width',percentComplete+"%");
+                                $('.progress-bar').html(percentComplete+"%");
+                                if (percentComplete === 100) {
+                            }
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    url: "{{ url('backsite/galery/update-moderator')}}",
+                    type: 'PUT',
+                    data: {id:id, status: status, tipe : 'galery_moderator'}
+                })
+                .done(function(res) {
+                    if(res.status){
+                        swal('Success !', res.message,{ icon : 'success'});
+                    }else{
+                        swal('Failed !', res.message,{ icon : 'warning'});
+                    }
+                })
+                .fail(function(){
+
+                })
+                .always(function(){
+                    table_galeri.draw();
+                    $('.progress').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                });
+            }, 20);
+        });
+        //langsung kirim
+        $(document).on('click', ".kirim-langsung", function(event){
+            swal({
+                title: "Are you sure send the album?",
+                buttons: true,
+            })
+            .then((willSend)=> {
+                if(willSend){
+                    var id = $(this).data('id')
+                    $.ajax({
+                        url: "{{ url('backsite/galery/kirim-langsung')}}",
+                        type: 'PUT',
+                        data: {id:id},
+                    })
+                    .done(function(res){
+                        if(res.status){
+                            swal('Success !', res.message, { icon: 'success'});
+                        }else{
+                            swal('Failed !', res.message, { icon: 'warning'});
+                        }
+                    })
+                    .fail(function(){
+
+                    })
+                    .always(function(){
+                        table_galeri.draw();
+                    })
+                }
+            })
+        })
+        
 
     </script>
 @endpush

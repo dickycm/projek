@@ -60,13 +60,13 @@
                                 <!-- <th class="text-center">No</th> -->
                                 <th class="text-center">Cover</th>
                                 <th class="text-center">Title</th>
-                                <th class="text-center">Keterangan Video</th>
+                                <th class="text-center">Video Caption</th>
                                 <th class="text-center">Time Uploaded</th>
-                                <th class="text-center">Jadwal Tayang</th>
+                                <th class="text-center">Showtimes</th>
                                 <th class="text-center">Show</th>
                                 <th class="text-center">Moderator</th>
-                                <!-- <th class="text-center">Detail</th>
-                                <th class="text-center">Kirim</th>-->
+                                 <th class="text-center">Status</th>
+                                <!-- <th class="text-center">Kirim</th> -->
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -166,12 +166,10 @@
                                     </div>
                                 </div>
 
+
                                 <div class="form-group col-md-12 padding-0" id="beberapa_domain">
                                     <label for="tambah_domain" style="font-weight: bold; ">Domain</label>
-                                    <select class="form-control select2" style="width: 100%;" id="tambah_domain" name="states[]" multiple="multiple">
-                                        @foreach( $domains as $domain )
-                                            <option value="{{ $domain->id }}">{{ $domain->domain }}</option>
-                                        @endforeach/
+                                    <select class="form-control select2 tambah_domain" style="width: 100%;" id="tambah_domain" name="domain[]" multiple="multiple">
                                     </select>
                                 </div>
 
@@ -182,7 +180,7 @@
 
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="status" style="font-weight: bold; ">Status</label>
-                                    <select class="form-control" style="width: 100%;" id="status" name="status" >
+                                    <select class="form-control" style="width: 100%;" id="status" name="type" >
                                         <option value="0">Urgent</option>
                                         <option value="1">Approval</option>
                                     </select>
@@ -235,7 +233,9 @@
                                     <span class="focus-border"></span>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect" id="close-video" data-dismiss="modal">Tutup</button>
+
+                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect" id="tutup-video" data-dismiss="modal">Tutup</button>
+
                                     <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah" id="edit_simpan" data-resource="video"><i class="fa fa-paper-plane"></i> Simpan</button>
                                 </div>
                             </form>
@@ -256,6 +256,8 @@
 @endsection
 
 @push('after-script')
+
+
 <script>
     $(document).ready(function(){
 
@@ -300,6 +302,11 @@
                     orderable: false,
                 },
                 {
+                    data: 'status',
+                    name: 'status',
+                    orderable: false,
+                },
+                {
                     data: 'aksi',
                     name: 'aksi',
                     orderable: false,
@@ -315,10 +322,30 @@
             format: 'd-M-Y H:i:s'
         });
 
-        $('#tambah_domain').select2({
-            tags: true,
-            placeholder: 'Select Domain',
-            allowClear: true
+
+        $('.tambah_domain').select2({
+            placeholder: 'Select an Domain',
+            ajax: {
+                url: "{{ route('backsite.video.domain') }}",
+                dataType: 'json',
+                processResults: function(data){
+                    // alert('test')
+                    return {
+                        results: $.map(data.data, function (item) {
+                            return {
+                                current_page: item.current_page,
+                                text: item.text,
+                                id: item.id
+                            }
+                        }),
+                        pagination: {
+                            more: true,
+                        },
+                    };
+                },  
+                cache: true           
+            }
+
         });
 
         $('#myTab a').on('click', function (e) {
@@ -378,15 +405,8 @@
             $text = $('#tambah_tayang').val()
             
         }
-        if( $('#tambah_domain').show() ){
-            // console.log($('#tambah_domain').val())
-            $('#tambah_domain').select2({
-                data: [{
-                    id: '',
-                    text: ''
-                }]
-            });
-        }
+
+
         // $('#form-tambah')[0].reset();
     })
 
@@ -399,22 +419,15 @@
             $text = $('#tambah_tayang').val()
             
         }
-        if( $('#tambah_domain').show() ){
-            // console.log($('#tambah_domain').val())
-            $('#tambah_domain').select2({
-                data: [{
-                    id: '',
-                    text: ''
-                }]
-            });
-        }
+
+
         // $('#form-tambah')[0].reset();
     })
 
     $(document).on('submit', '#form-tambah', function(event) {
         event.preventDefault();
-        // alert('etst')
-        console.log()
+
+
         $.ajax({
             url: $(this).attr('action'),
             type: $(this).attr('method'),
@@ -423,7 +436,7 @@
             processData: false,
             contentType: false,
             success: function(data) {
-                console.log(data);
+                // console.log(data);
                 $('#modal-tambah').modal('hide');
                 $('#form-tambah').trigger('reset')
                 $('#PreviewVideo video source').attr('src', '')
@@ -453,7 +466,8 @@
                 id: id
             },
             success: function(data) {
-                // alert(data.judul)
+
+
                 $('#edit_id').val(data.id);
                 $('#edit_judul').val(data.judul);
                 $('#edit_tayang').val(data.jadwal_tayang);
@@ -550,7 +564,7 @@
                 _token: "{{ csrf_token() }}"
             },
             success: function(data) {
-                console.log(data.videos.video);
+                // console.log(data.videos.video);
 
                 //Menampilkan Status Konten di Detail Informasi
                 if ( data.videos.status_konten == 0 ) {
@@ -558,30 +572,32 @@
                     status_konten = 'Draft';
                     // return text;
                 } else if ( data.videos.status_konten == 1 ) {
-                    status_konten = 'Wait';
+                    status_konten = 'Progress';
                 } else {
-                    status_konten = 'Show';
+                    status_konten = 'Terkirim';
                 }
 
                 // console.log(text)
 
                 //Menampilkan Detail Video dan Menampilkan Detail Informasi
+                var base = "{{ asset('storage/'.session('domain').'/video') }}/";
+                var video = '<video class="mt-1 video_preview" alt="" width="100%" height="400px" controls><source src="' + base + data.videos.video +'"></video>';
+                var diubah_oleh = data.videos.diubah_oleh == null ? 'Belum diedit' : data.admins;
+                var diubah_tgl = data.videos.diubah_tgl == null ? 'Belum diedit' : data.videos.diubah_tgl;
                 let result = '';
                 result += `
                 <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                    <video class="mt-1 video_preview" alt="" width="100%" height="400px" controls>
-                        <source src="/storage/video/${data.videos.video}">
-                    </video>
+                        ${video}
                     </div>
                     <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
                         <div class="table-responsive">
                             <table class="table table-hover modal_preview" id="modal_preview">
                                 <tr><td>Judul</td><td>${data.videos.judul}</td></tr>
                                 <tr><td>Keterangan</td><td>${data.videos.deskripsi}</td></tr>
-                                <tr><td>Dibuat&nbsp;oleh</td><td>${data.dibuat_oleh}</td></tr>
+                                <tr><td>Dibuat&nbsp;oleh</td><td><?php echo $admins; ?></td></tr>
                                 <tr><td>Tanggal buat</td><td>${data.videos.dibuat_tgl}</td></tr>
-                                <tr><td>Diedit&nbsp;oleh</td><td>${data.videos.diubah_oleh}</td></tr>
-                                <tr><td>Tanggal edit</td><td>${data.videos.diubah_tgl}</td></tr>
+                                <tr><td>Diedit&nbsp;oleh</td><td>${diubah_oleh}</td></tr>
+                                <tr><td>Tanggal edit</td><td>${diubah_tgl}</td></tr>
                                 <tr><td>Status Konten</td><td>${status_konten}</td></tr>  
                             </table>
                         </div>
@@ -629,12 +645,12 @@
                 _token: "{{ csrf_token() }}"
             },
             success: function(res) {
-                console.log(res);
+                // console.log(res);
                 $('#datatable').DataTable().ajax.reload()
                 swal("Success!", res.message, "success");
             },
             error: function(xhr) {
-                console.log(xhr);
+                // console.log(xhr);
                 swal('Gagal !', res.responseJSON.message, 'warning');
             }
         })
@@ -665,6 +681,51 @@
         }
 
     });
+
+    $(document).on('click', "#kirim", function(event) {
+        event.preventDefault();
+        var id = $(this).data('id');
+        // console.log(id);
+        swal({
+            text: "Data Akan Dikirim !",
+            icon: "warning",
+            buttons: true,
+            dangerMode: true,
+        })
+        .then((willDelete) => {
+            if (willDelete) {
+                $.ajax({
+                    url: "{{ route('backsite.video.kirim') }}",
+                    type: 'post',
+                    data: {
+                        id: id,
+                        _token: "{{ csrf_token() }}"
+                    }
+                })
+                .done(function(data) {
+                    if (data.message) {
+                        swal("Data Berhasil dikirim !", {
+                            icon: "success",
+                        });
+                        $('#datatable').DataTable().ajax.reload()
+                    } else {
+                        swal("Data gagal dikirim !", {
+                            icon: 'warning'
+                        });
+                    }
+                })
+                .fail(function() {
+
+                })
+            } else {
+                swal("Pengiriman dibatalkan !", {
+                    icon: 'success'
+                });
+            }
+        });
+    });
+
+
 
 </script>
 @endpush

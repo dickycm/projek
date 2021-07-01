@@ -36,21 +36,21 @@
 
 {{-- ordering datatable --}}
 <script>
-    $(function () {
+    $(function() {
         $(":input").inputmask();
     });
 </script>
 
 <!-- JS Plugins Init. -->
 <script>
-    $(document).on('ready', function () {
+    $(document).on('ready', function() {
         // initialization of unfold
-        $('.js-hs-unfold-invoker').each(function () {
+        $('.js-hs-unfold-invoker').each(function() {
             var unfold = new HSUnfold($(this)).init();
         });
 
         // initialization of go to
-        $('.js-go-to').each(function () {
+        $('.js-go-to').each(function() {
             var goTo = new HSGoTo($(this)).init();
         });
 

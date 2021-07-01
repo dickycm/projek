@@ -31,7 +31,6 @@ use Excel;
 use Auth;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
-use App\Models\Content\Slide;
 
 class DashboardController extends Controller
 {
@@ -51,7 +50,7 @@ class DashboardController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
-    {   
+    {
         return view('pages.backsite.dashboard.index');
     }
 
@@ -110,20 +109,6 @@ class DashboardController extends Controller
         return abort(404);
     }
 
-
-    public function slide(Request $request){
-        DB::table('slide')->delete();
-
-        Slide::insert(['website' =>  $request->website]);
-
-        return response()->json(true);
-    }
-
-    public function slide_domain(Request $request){
-        $data = Slide::select('*')->first();
-        return response()->json($data);
-    }
-
     /**
      * Remove the specified resource from storage.
      *
@@ -133,5 +118,40 @@ class DashboardController extends Controller
     public function destroy($id)
     {
         return abort(404);
+    }
+
+
+    // upload gambar ckeditor
+    public function upload_image(Request $request) {
+
+        if ($request->hasFile('upload')) {
+            // ekstensi yang diizinkan
+            $allowed_types = ['jpeg', 'jpg', 'png', 'gif', 'bmp'];
+
+            $file = $request->file('upload');
+            $ext = $file->getClientOriginalExtension();
+            if (in_array($ext, $allowed_types)) {
+                // simpan di server
+                $upload = $file->store('/editor', 'public');
+                \Session::push('images_ckeditor', $upload);
+
+                // ambil nama file
+                $filename = pathinfo($upload)['basename'];
+                // $filename.'_'.time().'.'.$ext;
+
+                // response
+                $ckeditor = $request->CKEditorFuncNum;
+                $url = asset('storage/editor/'.$filename);
+                $msg = 'Berhasil diupload';
+                // response url
+                $response = "<script>window.parent.CKEDITOR.tools.callFunction($ckeditor, '$url', '$msg')</script>";
+
+                // set header
+                @header('Content-type: text/html; charset=utf-8');
+                return $response;
+            } else {
+                return 'Jenis file tidak diizinkan!';
+            }
+        }
     }
 }
