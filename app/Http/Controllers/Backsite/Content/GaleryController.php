@@ -106,6 +106,7 @@ class GaleryController extends Controller
             $gambar = $value['file']->store('/galery', 'public');
             $foto->gambar = pathinfo($gambar)['basename'];
             $foto->cover = 1;
+            $foto->tayang = 0;
             $foto->dibuat_oleh = 1;
             $foto->save();
 
@@ -183,7 +184,7 @@ class GaleryController extends Controller
 
         return response()->json([
             'status' => TRUE,
-            'message' => 'Galeri berhasil diubah'
+            'message' => 'Album successfully updated'
         ], 200);
     }
 
@@ -302,6 +303,7 @@ class GaleryController extends Controller
             $foto->deskripsi = $value['deskripsi'];
             $gambar = $value['file']->store('/galery', 'public');
             $foto->gambar = pathinfo($gambar)['basename'];
+            $foto->tayang = 1;
             $foto->cover = 1;
             $foto->dibuat_oleh = 1;
             $foto->save();
@@ -345,6 +347,11 @@ class GaleryController extends Controller
         $album->status_konten = 2;
         $album->save();
 
+        foreach ($album->foto as $key => $value){
+            $foto = GaleryDetail::findOrFail($value['id']);
+            $foto->tayang = 1;
+            $foto->save();
+        }
         return response()->json([
             'status' => TRUE,
             'message' => 'Album successfully send'

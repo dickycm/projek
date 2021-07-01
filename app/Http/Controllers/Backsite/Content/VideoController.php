@@ -192,6 +192,7 @@ class VideoController extends Controller
         $video->dibuat_tgl = date('d-m-Y H:i:s');
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
+        $video->tayang = 1;
         $video->save();
 
         return response()->json([
@@ -422,6 +423,7 @@ class VideoController extends Controller
         $video->status_konten = 2;
         $video->diubah_oleh = Auth::user()->id;
         $video->diubah_tgl = date('Y-m-d H:i:s');
+        $video->tayang = 1;
         $video->save();
 
         return response()->json([
