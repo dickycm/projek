@@ -66,7 +66,7 @@ class VideoController extends Controller
                 })
                 ->addcolumn('tayang', function ($data) {
                     $tayang = $data->tayang == '1' ? 'checked' : '';
-                    $checkTayang = $data->tayang == '1' ? 'Show' : 'Not Show';
+                    $checkTayang = $data->tayang == '1' ? 'Show' : 'Unshow';
                     $button = '
                     <div class="custom-control custom-switch">
                         <input type="checkbox" class="tayang custom-control-input" id="tayang' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
@@ -192,7 +192,7 @@ class VideoController extends Controller
         $video->dibuat_tgl = date('d-m-Y H:i:s');
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
-        $video->tayang = 1;
+        $video->tayang = 0;
         $video->save();
 
         return response()->json([
