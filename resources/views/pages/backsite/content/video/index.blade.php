@@ -179,8 +179,8 @@
                                 </div>
 
                                 <div class="form-group col-md-12 padding-0">
-                                    <label for="type" style="font-weight: bold; ">Status</label>
-                                    <select class="form-control" style="width: 100%;" id="type" name="type" >
+                                    <label for="status" style="font-weight: bold; ">Status</label>
+                                    <select class="form-control" style="width: 100%;" id="status" name="type" >
                                         <option value="0">Urgent</option>
                                         <option value="1">Approval</option>
                                     </select>
