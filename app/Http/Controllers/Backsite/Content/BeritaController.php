@@ -332,6 +332,7 @@ class BeritaController extends Controller
         $data = KontenBerita::find($request->id);
         //dd($request->id);
         $data->status_konten = 2;
+        $data->tayang = 1;
         $data->diubah_oleh = Auth::user()->id;
         $data->diubah_tgl = date('Y-m-d H:i:s');
         $data->save();
