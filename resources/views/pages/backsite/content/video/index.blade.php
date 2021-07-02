@@ -181,8 +181,8 @@
                                 <div class="form-group col-md-12 padding-0">
                                     <label for="status" style="font-weight: bold; ">Status</label>
                                     <select class="form-control" style="width: 100%;" id="status" name="type" >
-                                        <option value="0">Urgent</option>
-                                        <option value="1">Approval</option>
+                                        <option value="0">Approval</option>
+                                        <option value="1">Urgent</option>
                                     </select>
                                 </div>
 
@@ -196,7 +196,7 @@
                                     <button type="submit" class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
                                     Draft</button>
                                     <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect btn-close" id="close-video" data-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Tambah</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Send</button>
                                 </div>
                             </form>
                         </div>
@@ -402,12 +402,8 @@
         // $('#id').val('')
         $('#form-tambah').attr('action', "{{ route('backsite.video.draf') }}")
         if( $('#tambah_tayang').show() ){
-            $text = $('#tambah_tayang').val()
-            
+            $text = $('#tambah_tayang').val() 
         }
-
-
-        // $('#form-tambah')[0].reset();
     })
 
 
@@ -416,12 +412,8 @@
         // $('#id').val('')
         $('#form-tambah').attr('action', "{{ route('backsite.video.store') }}")
         if( $('#tambah_tayang').show() ){
-            $text = $('#tambah_tayang').val()
-            
+            $text = $('#tambah_tayang').val()   
         }
-
-
-        // $('#form-tambah')[0].reset();
     })
 
     $(document).on('submit', '#form-tambah', function(event) {

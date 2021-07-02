@@ -145,6 +145,7 @@ class VideoController extends Controller
         $video = new KontenVideo;
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
+        $video->status_konten = 2;
 
         // thumbnail
         $image = $request->thumbnail;  // your base64 encoded
@@ -230,6 +231,7 @@ class VideoController extends Controller
         $video = new KontenVideo;
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
+        $video->status_konten = 0;
 
         // thumbnail
         $image = $request->thumbnail;  // your base64 encoded
