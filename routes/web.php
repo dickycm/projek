@@ -48,6 +48,10 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
     // CKEditor
     Route::post('ckeditor/upload-image','DashboardController@upload_image')->name('ckeditor.upload');
 
+    Route::get('slide-domain', 'DashboardController@slide_domain');
+
+    Route::get('domain', 'DashboardController@domain');
+
     // ---------------------------------------------------
     # group in group
     // ---------------------------------------------------

@@ -9,7 +9,6 @@
 <script src="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/hs-go-to/dist/hs-go-to.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/select2/dist/js/select2.full.min.js') }}"></script>
-
 <script src="{{ asset('/back-design/assets/vendor/slick/slick/slick.min.js') }}"></script>
 <script src="{{ asset('/back-design/assets/vendor/bootstrap-toggle/js/bootstrap-toggle.min.js') }}"></script>
 

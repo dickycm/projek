@@ -32,6 +32,8 @@ use Auth;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
+use App\Models\Content\Slide;
+
 class DashboardController extends Controller
 {
     /**
@@ -118,6 +120,23 @@ class DashboardController extends Controller
     public function destroy($id)
     {
         return abort(404);
+    }
+
+    public function slide(Request $request){
+        DB::table('slide')->delete();
+
+        Slide::insert(['website' =>  $request->website]);
+
+        return response()->json(true);
+    }
+
+    public function slide_domain(Request $request){
+        $data = Slide::select('*')->first();
+        return response()->json($data);
+    }
+
+    public function domain(Request $request){
+        return file_get_contents("https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain?status=".$request->status."&per_page=".$request->per_page."&website=".$request->website."");
     }
 
 
