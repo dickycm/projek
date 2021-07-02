@@ -57,7 +57,7 @@ return [
 
         'thumbnail' => [
             'driver' => 'local',
-            'root' => storage_path('app/public/thumbnail'),
+            'root' => storage_path('app/public/cover'),
             'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
         ],

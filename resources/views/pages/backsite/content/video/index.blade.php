@@ -328,12 +328,12 @@
             ajax: {
                 url: "{{ route('backsite.video.domain') }}",
                 dataType: 'json',
+                delay: 250,
                 processResults: function(data){
                     // alert('test')
                     return {
                         results: $.map(data.data, function (item) {
                             return {
-                                current_page: item.current_page,
                                 text: item.text,
                                 id: item.id
                             }
