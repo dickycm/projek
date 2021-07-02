@@ -194,7 +194,7 @@ class VideoController extends Controller
         $video->type = $request->type;
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
-        $video->tayang = 0;
+        $video->tayang = 1;
         $video->save();
 
         return response()->json([
