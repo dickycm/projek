@@ -250,7 +250,7 @@ class VideoController extends Controller
         \File::put('storage/'. session('domain') .'/cover/' . $cover, base64_decode($image));
 
         $video->cover = $cover;
-
+        
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
