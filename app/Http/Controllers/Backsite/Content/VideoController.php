@@ -143,9 +143,6 @@ class VideoController extends Controller
         }
 
         $video = new KontenVideo;
-        $video->judul = $request->judul;
-        $video->deskripsi = $request->deskripsi;
-        $video->status_konten = 2;
 
         // thumbnail
         $image = $request->thumbnail;  // your base64 encoded
@@ -181,13 +178,18 @@ class VideoController extends Controller
 
         //Set Domain
         $domain = $request->pilih_domain;
+        // dd($domain); die();
         if( $domain == 0 ){
             $video->status = 1;
         }else{
             $video->status = 0;
-            Helper::blas($request->domain, $video->id, 2);
         }
 
+        // dd($video->id); die();
+
+        $video->judul = $request->judul;
+        $video->deskripsi = $request->deskripsi;
+        $video->status_konten = 2;
         $video->slug;
         $video->dibuat_oleh = Auth::user()->id;
         $video->dibuat_tgl = date('d-m-Y H:i:s');
@@ -196,6 +198,8 @@ class VideoController extends Controller
         $video->diubah_oleh = null;
         $video->tayang = 1;
         $video->save();
+        // dd($video->id); die();
+        Helper::blas($request->domain, $video->id, 2);
 
         return response()->json([
             'status' => true,
@@ -413,13 +417,12 @@ class VideoController extends Controller
         return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
-
+    //Get domain select2
     public function domain(Request $request)
     {
-        $response = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
-                            ->get();
-        $domain = json_decode($response);
-        return response()->json($domain);
+        $domains = MDomain::select('id AS id', 'domain AS text')->get();
+
+        return response()->json(['data' => $domains]);
     }
 
     public function kirim(Request $req){
