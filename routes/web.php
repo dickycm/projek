@@ -52,6 +52,8 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
     Route::get('domain', 'DashboardController@domain');
 
+    Route::get('log', 'DashboardController@log');
+
     // ---------------------------------------------------
     # group in group
     // ---------------------------------------------------

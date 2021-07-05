@@ -147,25 +147,16 @@ class VideoController extends Controller
         $video->deskripsi = $request->deskripsi;
         $video->status_konten = 2;
 
-        // thumbnail
-        $image = $request->thumbnail;  // your base64 encoded
-        // get ekstensi gambar
-        $ext = explode(';base64',$image);
-        $ext = explode('/',$ext[0]);
-        $ext = $ext[1];
-        // set nama untuk gambar
-        $cover = strtolower(\Str::random(5).time().'.'.$ext);
-        // ambil data gambar
-        $image = str_replace('data:image/'.$ext.';base64,', '', $image);
+        //upload thumbnail
+        $image_64 = $request->thumbnail;
+        $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
+        $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
+        $image = str_replace($replace, '', $image_64);
         $image = str_replace(' ', '+', $image);
-        // simpan thumbnail ke folder video
-        $cover_path = 'storage/'.session('domain').'/cover';
-        if (!\File::isDirectory($cover_path)) {
-            \File::makeDirectory($cover_path, 0777, true, true);
-        }
-        \File::put('storage/'. session('domain') .'/cover/' . $cover, base64_decode($image));
+        $imageName = 'cover_' . time() . '.' . $extension;
+        Storage::disk('thumbnail')->put($imageName, base64_decode($image));
+        $video->cover = $imageName;
 
-        $video->cover = $cover;
 
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
@@ -233,25 +224,16 @@ class VideoController extends Controller
         $video->deskripsi = $request->deskripsi;
         $video->status_konten = 0;
 
-        // thumbnail
-        $image = $request->thumbnail;  // your base64 encoded
-        // get ekstensi gambar
-        $ext = explode(';base64',$image);
-        $ext = explode('/',$ext[0]);
-        $ext = $ext[1];
-        // set nama untuk gambar
-        $cover = strtolower(\Str::random(5).time().'.'.$ext);
-        // ambil data gambar
-        $image = str_replace('data:image/'.$ext.';base64,', '', $image);
+        //upload thumbnail
+        $image_64 = $request->thumbnail;
+        $extension = explode('/', explode(':', substr($image_64, 0, strpos($image_64, ';')))[1])[1];   // .jpg .png .pdf
+        $replace = substr($image_64, 0, strpos($image_64, ',') + 1);
+        $image = str_replace($replace, '', $image_64);
         $image = str_replace(' ', '+', $image);
-        // simpan thumbnail ke folder video
-        $cover_path = 'storage/'.session('domain').'/cover';
-        if (!\File::isDirectory($cover_path)) {
-            \File::makeDirectory($cover_path, 0777, true, true);
-        }
-        \File::put('storage/'. session('domain') .'/cover/' . $cover, base64_decode($image));
+        $imageName = 'cover_' . time() . '.' . $extension;
+        Storage::disk('thumbnail')->put($imageName, base64_decode($image));
+        $video->cover = $imageName;
 
-        $video->cover = $cover;
         
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');

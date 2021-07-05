@@ -33,6 +33,10 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use App\Models\Content\Slide;
+use App\Models\Content\KontenBerita;
+use DataTables;
+
+
 
 class DashboardController extends Controller
 {
@@ -172,5 +176,25 @@ class DashboardController extends Controller
                 return 'Jenis file tidak diizinkan!';
             }
         }
+    }
+
+    public function log(Request $request){
+        if ($request->status == 'berita') {
+
+                $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
+        
+
+        if ($data->status == 0) {
+         $data_domain =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain');
+        }else{
+            $data_domain = DB::table('m_domain')->select('domain');
+        }
+        
+        }
+
+        return DataTables::of($data_domain)->make(true);
+                
+
+
     }
 }

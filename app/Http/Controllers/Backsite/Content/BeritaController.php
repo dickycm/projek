@@ -85,6 +85,9 @@ class BeritaController extends Controller
                     <button class="hapus btn btn-sm " id="' . $data->id . '" name="hapus"><i class="fas fa-trash nav-icon mr-2"></i> Delete</button>
                     </li>
                     <li>
+                    <button class="log btn btn-sm " data-id='.$data->id.' id="' . $data->id . '" name="log"><i class="fas fa-trash nav-icon mr-2"></i>log</button>
+                    </li>
+                    <li>
                     <button class="detail btn btn-sm" id="' . $data->id . '" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
                     </li>
                     <li>
@@ -343,8 +346,14 @@ class BeritaController extends Controller
     //Get domain select2
     public function domain(Request $request)
     {
-        $domains = MDomain::select('id AS id', 'domain AS text')->get();
+        if ($request->term) {
+        
+        
+            $domains = MDomain::select('id AS id', 'domain AS text')->where('domain', 'Like', "%".$request->term."%")->get();
 
+        }else{
+            $domains = MDomain::select('id AS id', 'domain AS text')->get();
+        }
         return response()->json(['data' => $domains]);
     }
 
