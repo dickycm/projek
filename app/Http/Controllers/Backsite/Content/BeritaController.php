@@ -141,7 +141,6 @@ class BeritaController extends Controller
             $data->status = 1;
         } else {
             $data->status = 0;
-            Helper::blas($request->domain, $data->id, 0);
         }
 
         $jadwal = $request->custom_schedule;
@@ -153,6 +152,7 @@ class BeritaController extends Controller
 
         $data->status_konten = 2;
         $data->save();
+        Helper::blas($request->domain, $data->id, 0);
 
 
         if ($data) {
