@@ -152,8 +152,14 @@ class BeritaController extends Controller
 
         $data->status_konten = 2;
         $data->save();
-        Helper::blas($request->domain, $data->id, 0);
 
+        if ($request->domain) {
+            
+        
+
+        Helper::blas($request->domain, $data->id, 0);
+        
+        }
 
         if ($data) {
             return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
