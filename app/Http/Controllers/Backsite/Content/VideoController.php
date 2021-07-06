@@ -190,13 +190,15 @@ class VideoController extends Controller
         $video->tayang = 1;
         $video->save();
         // dd($video->id); die();
-        Helper::blas($request->domain, $video->id, 2);
+        if ($request->domain) {
+            Helper::blas($request->domain, $video->id, 2);
+        }
+        // Helper::blas($request->domain, $video->id, 2);
 
         return response()->json([
             'status' => true,
             'message' => 'Berhasil Menambahkan Data'
         ], 200);
-
 
     }
 
