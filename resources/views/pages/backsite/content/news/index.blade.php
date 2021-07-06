@@ -78,7 +78,7 @@
                                                 <thead>
                                                     <tr>
                                                         <th>Domain</th>
-                                                       
+                                                        <th>Status</th>
                                                     </tr>
                                                 </thead>
                                             </table>
@@ -304,6 +304,10 @@
                 columns: [{
                         data: 'domain',
                         name: 'domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
                     },
                     
                 ]
