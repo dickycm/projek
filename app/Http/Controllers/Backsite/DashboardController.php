@@ -34,6 +34,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use App\Models\Content\Slide;
 use App\Models\Content\KontenBerita;
+use App\Models\Content\KontenVideo;
 use DataTables;
 
 
@@ -178,11 +179,12 @@ class DashboardController extends Controller
         }
     }
 
+
     public function log(Request $request){
         if ($request->status == 'berita') {
 
                 $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
-        
+
 
         if ($data->status == 0) {
          $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
@@ -199,19 +201,19 @@ class DashboardController extends Controller
         }else{
             $data_domain = DB::table('m_domain')->select('domain',DB::raw("'terkirim' AS terkirim"));
         }
-        
-        
+
+
 
         return DataTables::of($data_domain)->make(true);
-                
+
 
 
             }
-        }
+
         if ($request->status == 'galery') {
 
                 $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
-        
+
 
         if ($data->status == 0) {
          $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
@@ -228,19 +230,19 @@ class DashboardController extends Controller
         }else{
             $data_domain = DB::table('m_domain')->select('domain',DB::raw("'terkirim' AS terkirim"));
         }
-        
-        
+
+
 
         return DataTables::of($data_domain)->make(true);
-                
+
 
 
             }
-        }
+
         if ($request->status == 'video') {
 
-                $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
-        
+                $data =     KontenVideo::where('id', $request->id)->select('id', 'status')->first();
+
 
         if ($data->status == 0) {
          $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
@@ -257,13 +259,16 @@ class DashboardController extends Controller
         }else{
             $data_domain = DB::table('m_domain')->select('domain',DB::raw("'terkirim' AS terkirim"));
         }
-        
-        
+
+
 
         return DataTables::of($data_domain)->make(true);
-                
 
 
-            }
+
+
         }
+
+    }
+
 }
