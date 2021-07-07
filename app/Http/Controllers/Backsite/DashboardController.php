@@ -34,6 +34,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use App\Models\Content\Slide;
 use App\Models\Content\KontenBerita;
+use App\Models\Content\Galery;
 use App\Models\Content\KontenVideo;
 use DataTables;
 
@@ -213,7 +214,7 @@ class DashboardController extends Controller
 
         if ($request->status == 'galery') {
 
-                $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
+                $data =     Galery::where('id', $request->id)->select('id', 'status')->first();
 
 
         if ($data->status == 0) {
@@ -264,10 +265,6 @@ class DashboardController extends Controller
 
 
         return DataTables::of($data_domain)->make(true);
-
-
-
-
 
         }
 

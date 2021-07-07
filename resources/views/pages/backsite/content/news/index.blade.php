@@ -110,7 +110,7 @@
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
                                                         <th class="text-center">Status</th>
-                                                        <th class="text-center" >Status Prov</th>
+                                                        <th class="text-center" >Type Blast</th>
                                                         <th class="text-center">Show</th>
                                                         <th class="text-center">Comment</th>
                                                         <th class="text-center">Actions</th>
