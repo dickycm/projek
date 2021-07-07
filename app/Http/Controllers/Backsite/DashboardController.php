@@ -207,7 +207,7 @@ class DashboardController extends Controller
 
 
             }
-        }
+        
         if ($request->status == 'galery') {
 
                 $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
@@ -236,7 +236,7 @@ class DashboardController extends Controller
 
 
             }
-        }
+        
         if ($request->status == 'video') {
 
                 $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
@@ -264,6 +264,7 @@ class DashboardController extends Controller
                 
 
 
-            }
         }
+    }
+        
 }

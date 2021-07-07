@@ -113,6 +113,7 @@
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
                                                         <th class="text-center">Status</th>
+                                                        <th class="text-center" >Status Prov</th>
                                                         <th class="text-center">Show</th>
                                                         <th class="text-center">Comment</th>
                                                         <th class="text-center">Actions</th>
@@ -243,6 +244,16 @@
                     {
                         data: 'status',
                         name: 'status'
+                    },
+                    {
+                        data: 'type',
+                        render:function(data, row, type){
+                            if (data == '1') {
+                                return 'Urgend';
+                            }else{
+                                return 'Upproved';
+                            }
+                        }
                     },
                     {
                         data: 'tayang',
