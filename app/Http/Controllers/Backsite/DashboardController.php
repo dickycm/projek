@@ -34,13 +34,9 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use App\Models\Content\Slide;
 use App\Models\Content\KontenBerita;
-<<<<<<< HEAD
 use App\Models\Content\Galery;
-=======
 use App\Models\Content\KontenVideo;
->>>>>>> 1d8115564a28414f22a3c8aced920a9860cf05a4
 use DataTables;
-
 
 
 class DashboardController extends Controller
@@ -214,19 +210,11 @@ class DashboardController extends Controller
 
 
             }
-<<<<<<< HEAD
-
-        if ($request->status == 'galery') {
-
-                $data =     Galery::where('id', $request->id)->select('id', 'status')->first();
-
-=======
 
         if ($request->status == 'galery') {
 
                 $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
 
->>>>>>> 1d8115564a28414f22a3c8aced920a9860cf05a4
 
         if ($data->status == 0) {
          $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 1)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
@@ -277,18 +265,10 @@ class DashboardController extends Controller
         return DataTables::of($data_domain)->make(true);
 
 
-<<<<<<< HEAD
-
-        }
-
-    }
-
-=======
 
 
         }
 
     }
 
->>>>>>> 1d8115564a28414f22a3c8aced920a9860cf05a4
 }
