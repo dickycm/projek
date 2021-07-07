@@ -60,42 +60,39 @@
                                     {{-- End Header table --}}
 
 
-                                        <!-- ========== MODAL ADD/EDIT ========== -->
-                            <div class="modal fade" id="modal">
-                                <div class="modal-dialog modal-lg">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h4 class="modal-title">Log</h4>
-                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
-                                                <span aria-hidden="true">&times;</span>
-                                            </button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <!-- general form elements -->
-                                            <div class="card card-success">
-                                               <table class="table table-striped table-bordered table-hovered shadow"
-                                                id="datatablec" width="100%">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Domain</th>
-                                                        <th>Status</th>
-                                                    </tr>
-                                                </thead>
-                                            </table>
+                                    <!-- ========== MODAL LOG ========== -->
+                                    <div class="modal fade" id="modal">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title">Log</h4>
+                                                    <button type="button" class="close" data-dismiss="modal"
+                                                        aria-label="Close" id="btn-close">
+                                                        <span aria-hidden="true">&times;</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <!-- general form elements -->
+                                                    <div class="card card-success">
+                                                        <table
+                                                            class="table table-striped table-bordered table-hovered shadow"
+                                                            id="datatablec" width="100%">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Domain</th>
+                                                                    <th>Status</th>
+                                                                </tr>
+                                                            </thead>
+                                                        </table>
+                                                    </div>
+                                                    <!-- /.card -->
+                                                </div>
                                             </div>
-                                            <!-- /.card -->
+                                            <!-- /.modal-content -->
                                         </div>
+                                        <!-- /.modal-dialog -->
                                     </div>
-                                    <!-- /.modal-content -->
-                                </div>
-                                <!-- /.modal-dialog -->
-                            </div>
-                            <!-- ========== END MODAL ADD/EDIT========== -->
-
-                            
-
-
-
+                                    <!-- ========== END MODAL LOG========== -->
 
                                     {{-- Table --}}
                                     <div class="card-body">
@@ -302,15 +299,18 @@
             event.preventDefault();
             /* Act on the event */
 
-              
-                
-            
-               $('#datatablec').DataTable({
+
+
+
+            $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
                 ajax: {
                     url: "{{ url('backsite/log') }}",
-                    data:{id: $(this).data('id'), status:'berita'}
+                    data: {
+                        id: $(this).data('id'),
+                        status: 'berita'
+                    }
                 },
                 columns: [{
                         data: 'domain',
@@ -320,13 +320,13 @@
                         data: 'terkirim',
                         name: 'terkirim'
                     },
-                    
+
                 ]
             });
 
             $('#modal').modal('show');
-       
-                
+
+
         });
 
 

@@ -210,6 +210,37 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- modal log galeri -->
+                    <div class="modal fade" id="modal">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title">Log</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <!-- general form elements -->
+                                    <div class="card card-success">
+                                        <table class="table table-striped table-bordered table-hovered shadow"
+                                        id="datatablec" width="100%">
+                                        <thead>
+                                            <tr>
+                                                <th>Domain</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                    </div>
+                                    <!-- /.card -->
+                                </div>
+                            </div>
+                            <!-- /.modal-content -->
+                        </div>
+                        <!-- /.modal-dialog -->
+                    </div>
                 </section>
             </div>
         </div>
@@ -333,6 +364,7 @@
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#"><i class="fas fa-trash nav-icon mr-2"></i> Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item"><i class="fas fa-eye nav-icon mr-1"></i> Details</a>
+                        <a class="dropdown-item log btn btn-sm" data-id="${row.id}" id="${row.id}" name="log"><i class="fas fa-trash nav-icon mr-2"></i>log</a>
                         <a href="#" data-id="${row.id}" class="dropdown-item kirim-langsung" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Send</a>
                         </div>
                         </div>
@@ -748,6 +780,32 @@
                 }
             })
         })
+
+        $(document).on('click', '.log', function(event) {
+            event.preventDefault();
+               $('#datatablec').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data:{id: $(this).data('id'), status:'galery'}
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    },
+                    
+                ]
+            });
+
+            $('#modal').modal('show');
+       
+                
+        });
         
 
     </script>
