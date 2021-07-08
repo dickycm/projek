@@ -100,6 +100,7 @@
                                     <th class="text-center">Time Uploaded</th>
                                     <th class="text-center">Showtimes</th>
                                     <th class="text-center">Show</th>
+                                    <th class="text-center">Type Blast</th>
                                     <th class="text-center">Moderator</th>
                                     <th class="text-center">Status</th>
                                     <!-- <th class="text-center">Kirim</th> -->
@@ -358,6 +359,16 @@
                         data: 'tayang',
                         name: 'tayang',
                         orderable: false,
+                    },
+                    {
+                        data: 'type',
+                        render:function(data, row, type){
+                            if (data == '1') {
+                                return 'Urgend';
+                            }else{
+                                return 'Upproved';
+                            }
+                        }
                     },
                     {
                         data: 'moderator',

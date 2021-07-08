@@ -213,7 +213,7 @@ class DashboardController extends Controller
 
         if ($request->status == 'galery') {
 
-                $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
+                $data =     Galery::where('id', $request->id)->select('id', 'status')->first();
 
 
         if ($data->status == 0) {
@@ -239,6 +239,7 @@ class DashboardController extends Controller
 
 
             }
+
         if ($request->status == 'video') {
 
                 $data =     KontenVideo::where('id', $request->id)->select('id', 'status')->first();
@@ -263,9 +264,6 @@ class DashboardController extends Controller
 
 
         return DataTables::of($data_domain)->make(true);
-
-
-
 
         }
 
