@@ -110,7 +110,7 @@
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
                                                         <th class="text-center">Status</th>
-                                                        <th class="text-center" >Type Blast</th>
+                                                        <th class="text-center">Type Blast</th>
                                                         <th class="text-center">Show</th>
                                                         <th class="text-center">Comment</th>
                                                         <th class="text-center">Actions</th>
@@ -242,10 +242,10 @@
                     },
                     {
                         data: 'type',
-                        render:function(data, row, type){
+                        render: function(data, row, type) {
                             if (data == '1') {
                                 return 'Urgend';
-                            }else{
+                            } else {
                                 return 'Upproved';
                             }
                         }
@@ -322,7 +322,6 @@
 
             $('#modal').modal('show');
 
-
         });
 
 
@@ -395,7 +394,6 @@
         })
 
 
-
         // Hapus
         $(document).on('click', ".hapus", function(event) {
             event.preventDefault();
@@ -428,9 +426,9 @@
                                     icon: 'error'
                                 });
                             })
-                    }
-                });
-        });
+                        }
+                    });
+            });
 
 
         //Button Tayang
