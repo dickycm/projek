@@ -192,6 +192,14 @@
                                     <span class="focus-border"></span>
                                 </div>
 
+                                <div class="form-group col-md-12 padding-0">
+                                    <div class="progress-tambah" style="display:none;">
+                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+                                        </div>
+                                    </div>
+                                    <div id="result"></div>
+                                </div>
+
                                 <div class="modal-footer">
                                     <button type="submit" class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
                                     Draft</button>
@@ -411,6 +419,7 @@
     $('.btn-tambah').click(function() {
         // $('#id').val('')
         $('#form-tambah').attr('action', "{{ route('backsite.video.store') }}")
+        $('.progress-tambah').show();
         if( $('#tambah_tayang').show() ){
             $text = $('#tambah_tayang').val()   
         }
@@ -421,12 +430,28 @@
 
 
         $.ajax({
+            xhr: function() {
+                var xhr = new window.XMLHttpRequest();
+                xhr.upload.addEventListener("progress", function(evt) {
+                    if (evt.lengthComputable) {
+                        var percentComplete = evt.loaded / evt.total;
+                        percentComplete = parseInt(percentComplete * 100);
+                        $('.progress-bar').css('width',percentComplete+"%");
+                        $('.progress-bar').html(percentComplete+"%");
+                        if (percentComplete === 100) {
+
+                        }
+                    }
+                }, false);
+            return xhr;
+            },
             url: $(this).attr('action'),
             type: $(this).attr('method'),
             typeData: "JSON",
             data: new FormData(this),
             processData: false,
             contentType: false,
+
             success: function(data) {
                 // console.log(data);
                 $('#modal-tambah').modal('hide');
@@ -442,7 +467,10 @@
                 // console.log(xhr);
                 swal('Success !', data.responseJSON.message, 'success');
             }
-        })
+        }).always(function() {
+            $('.progress-tambah').hide();
+            $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+        });
     })
 
     // Modal Edit Data
