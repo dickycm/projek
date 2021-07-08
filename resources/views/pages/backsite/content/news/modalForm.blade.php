@@ -114,9 +114,8 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body" style="height:80vh;overflow:scroll">
-                    <div  id="modal-content">
-
+                <div class="modal-body">
+                    <div id="modal-content">
                     </div>
                 </div>
                 <div class="modal-footer">

@@ -110,7 +110,7 @@
                                                         <th>Title</th>
                                                         <th>Paragraf</th>
                                                         <th class="text-center">Status</th>
-                                                        <th class="text-center" >Type Blast</th>
+                                                        <th class="text-center">Type Blast</th>
                                                         <th class="text-center">Show</th>
                                                         <th class="text-center">Comment</th>
                                                         <th class="text-center">Actions</th>
@@ -176,8 +176,6 @@
                 // width: 'resolve',
             });
 
-            //ck editor upload
-            //CKEDITOR.replace('#deskripsi');
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
@@ -244,10 +242,10 @@
                     },
                     {
                         data: 'type',
-                        render:function(data, row, type){
+                        render: function(data, row, type) {
                             if (data == '1') {
                                 return 'Urgend';
-                            }else{
+                            } else {
                                 return 'Upproved';
                             }
                         }
@@ -300,9 +298,6 @@
             event.preventDefault();
             /* Act on the event */
 
-
-
-
             $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
@@ -326,7 +321,6 @@
             });
 
             $('#modal').modal('show');
-
 
         });
 
@@ -372,6 +366,7 @@
         $(document).on('click', '.detail', function() {
             $('#preview').modal()
             $('#form').attr('action', "{{ route('backsite.berita.update') }}")
+
             let id = $(this).attr('id')
             $.ajax({
                 url: "{{ route('backsite.berita.edit') }}",
@@ -381,12 +376,12 @@
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(res) {
-                    console.log(res);
                     let result = '';
                     result += `
                     <h2>${res.judul}</h2>
                     <p>${res.deskripsi}</p>`;
                     $('#modal-content').html(result)
+                    $('#modal-content img').css('width', '100%')
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -431,9 +426,9 @@
                                     icon: 'error'
                                 });
                             })
-                    }
-                });
-        });
+                        }
+                    });
+            });
 
 
         //Button Tayang
