@@ -270,7 +270,8 @@
                 processData: false,
                 contentType: false,
                 success: function(res) {
-                    console.log(res)
+                    //console.log(res)
+                    $('#modal-lg').modal('hide');
                     CKEDITOR.instances['deskripsi'].setData('');
                     $('#form')[0].reset()
                     $('#btn-close').click()

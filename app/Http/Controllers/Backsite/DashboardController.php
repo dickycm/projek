@@ -34,9 +34,9 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use App\Models\Content\Slide;
 use App\Models\Content\KontenBerita;
+use App\Models\Content\Galery;
 use App\Models\Content\KontenVideo;
 use DataTables;
-
 
 
 class DashboardController extends Controller
@@ -150,7 +150,7 @@ class DashboardController extends Controller
 
         if ($request->hasFile('upload')) {
             // ekstensi yang diizinkan
-            $allowed_types = ['jpeg', 'jpg', 'png', 'gif', 'bmp'];
+            $allowed_types = ['jpeg', 'jpg', 'png', 'gif', 'bmp','jfif'];
 
             $file = $request->file('upload');
             $ext = $file->getClientOriginalExtension();

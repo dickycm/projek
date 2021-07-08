@@ -106,7 +106,7 @@
 
     <!-- ========== MODAL DETAIL ========== -->
     <div class="modal fade" id="preview" tabindex="-1" aria-labelledby="previewLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-xl">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="previewLabel"><i class="fas fa-eye"></i> Preview</h5>
@@ -114,8 +114,10 @@
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body" id="modal-content">
+                <div class="modal-body" style="height:80vh;overflow:scroll">
+                    <div  id="modal-content">
 
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>

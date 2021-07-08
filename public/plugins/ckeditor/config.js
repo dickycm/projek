@@ -32,6 +32,10 @@ CKEDITOR.editorConfig = function( config ) {
 		{ name: 'about', groups: [ 'about' ] }
 	];
 
+    config.imageResize.maxWidth = 800;
+    config.imageResize.maxHeight = 800;
+
+
 	config.removeButtons = 'Flash,About,NewPage,Save,Form,Checkbox,Radio,TextField,Textarea,Select,Button,ImageButton,HiddenField,CopyFormatting,RemoveFormat,CreateDiv';
 	config.extraPlugins = 'embed,embedbase';
 	config.embed_provider = '//ckeditor.iframe.ly/api/oembed?url={url}&callback={callback}'
@@ -56,3 +60,4 @@ CKEDITOR.on('dialogDefinition', function(ev){
 			dialogDefinition.removeContents('advanced');
 	}
 });
+
