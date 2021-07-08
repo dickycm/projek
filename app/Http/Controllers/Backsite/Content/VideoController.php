@@ -407,7 +407,12 @@ class VideoController extends Controller
     //Get domain select2
     public function domain(Request $request)
     {
-        $domains = MDomain::select('id AS id', 'domain AS text')->get();
+
+        if( $request->term ){
+            $domains = MDomain::select('id AS id', 'domain AS text')->where('domain', 'LIKE', '%'. $request->term . '%')->get();
+        }else{
+            $domains = MDomain::select('id AS id', 'domain AS text')->get();
+        }
 
         return response()->json(['data' => $domains]);
     }

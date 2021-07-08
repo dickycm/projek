@@ -246,6 +246,23 @@
                                         <span class="focus-border"></span>
                                     </div>
 
+<<<<<<< HEAD
+                                <div class="form-group col-md-12 padding-0">
+                                    <div class="progress-tambah" style="display:none;">
+                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+                                        </div>
+                                    </div>
+                                    <div id="result"></div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
+                                    Draft</button>
+                                    <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect btn-close" id="close-video" data-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Send</button>
+                                </div>
+                            </form>
+=======
                                     <div class="modal-footer">
                                         <button type="submit"
                                             class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
@@ -258,6 +275,7 @@
                                     </div>
                                 </form>
                             </div>
+>>>>>>> c745f9f452f3f3ee0c24887a2602148c48301d4c
                         </div>
                     </div>
                 </div>
