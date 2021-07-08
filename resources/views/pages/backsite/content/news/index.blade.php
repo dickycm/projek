@@ -175,8 +175,6 @@
                 // width: 'resolve',
             });
 
-            //ck editor upload
-            //CKEDITOR.replace('#deskripsi');
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
@@ -270,7 +268,8 @@
                 processData: false,
                 contentType: false,
                 success: function(res) {
-                    console.log(res)
+                    //console.log(res)
+                    $('#modal-lg').modal('hide');
                     CKEDITOR.instances['deskripsi'].setData('');
                     $('#form')[0].reset()
                     $('#btn-close').click()
@@ -287,9 +286,6 @@
         $(document).on('click', '.log', function(event) {
             event.preventDefault();
             /* Act on the event */
-
-
-
 
             $('#datatablec').DataTable({
                 serverSide: true,
@@ -360,6 +356,7 @@
         $(document).on('click', '.detail', function() {
             $('#preview').modal()
             $('#form').attr('action', "{{ route('backsite.berita.update') }}")
+
             let id = $(this).attr('id')
             $.ajax({
                 url: "{{ route('backsite.berita.edit') }}",
@@ -369,12 +366,12 @@
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(res) {
-                    console.log(res);
                     let result = '';
                     result += `
                     <h2>${res.judul}</h2>
                     <p>${res.deskripsi}</p>`;
                     $('#modal-content').html(result)
+                    $('#modal-content img').css('width', '100%')
                 },
                 error: function(xhr) {
                     console.log(xhr);
@@ -385,6 +382,7 @@
                 }
             })
         })
+
 
 
         // Hapus
