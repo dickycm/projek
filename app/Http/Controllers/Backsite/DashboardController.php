@@ -34,8 +34,9 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 use App\Models\Content\Slide;
 use App\Models\Content\KontenBerita;
+use App\Models\Content\Galery;
+use App\Models\Content\KontenVideo;
 use DataTables;
-
 
 
 class DashboardController extends Controller
@@ -149,7 +150,7 @@ class DashboardController extends Controller
 
         if ($request->hasFile('upload')) {
             // ekstensi yang diizinkan
-            $allowed_types = ['jpeg', 'jpg', 'png', 'gif', 'bmp'];
+            $allowed_types = ['jpeg', 'jpg', 'png', 'gif', 'bmp','jfif'];
 
             $file = $request->file('upload');
             $ext = $file->getClientOriginalExtension();
@@ -178,23 +179,94 @@ class DashboardController extends Controller
         }
     }
 
+
+
     public function log(Request $request){
         if ($request->status == 'berita') {
 
                 $data =     KontenBerita::where('id', $request->id)->select('id', 'status')->first();
-        
+
 
         if ($data->status == 0) {
-         $data_domain =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain');
+         $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
+
+          $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain_id')->get();
+
+          foreach ($data_domainccc as $key => $value) {
+              $datac[] = $value->domain_id;
+          }
+
+          $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id','domain', DB::raw("'tidakterkirim' AS terkirim"));
+
+
         }else{
-            $data_domain = DB::table('m_domain')->select('domain');
+            $data_domain = DB::table('m_domain')->select('domain',DB::raw("'terkirim' AS terkirim"));
         }
-        
-        }
+
+
 
         return DataTables::of($data_domain)->make(true);
-                
 
+
+
+            }
+
+        if ($request->status == 'galery') {
+
+                $data =     Galery::where('id', $request->id)->select('id', 'status')->first();
+
+
+        if ($data->status == 0) {
+         $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 1)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
+
+          $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 1)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain_id')->get();
+
+          foreach ($data_domainccc as $key => $value) {
+              $datac[] = $value->domain_id;
+          }
+
+          $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id','domain', DB::raw("'tidakterkirim' AS terkirim"));
+
+
+        }else{
+            $data_domain = DB::table('m_domain')->select('domain',DB::raw("'terkirim' AS terkirim"));
+        }
+
+
+
+        return DataTables::of($data_domain)->make(true);
+
+
+
+            }
+
+        if ($request->status == 'video') {
+
+                $data =     KontenVideo::where('id', $request->id)->select('id', 'status')->first();
+
+
+        if ($data->status == 0) {
+         $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id','domain', DB::raw("'terkirim' AS terkirim"));
+
+          $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain_id')->get();
+
+          foreach ($data_domainccc as $key => $value) {
+              $datac[] = $value->domain_id;
+          }
+
+          $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id','domain', DB::raw("'tidakterkirim' AS terkirim"));
+
+
+        }else{
+            $data_domain = DB::table('m_domain')->select('domain',DB::raw("'terkirim' AS terkirim"));
+        }
+
+
+
+        return DataTables::of($data_domain)->make(true);
+
+        }
 
     }
+
 }

@@ -85,7 +85,7 @@ class BeritaController extends Controller
                     <button class="hapus btn btn-sm " id="' . $data->id . '" name="hapus"><i class="fas fa-trash nav-icon mr-2"></i> Delete</button>
                     </li>
                     <li>
-                    <button class="log btn btn-sm " data-id='.$data->id.' id="' . $data->id . '" name="log"><i class="fas fa-trash nav-icon mr-2"></i>log</button>
+                    <button class="log btn btn-sm " data-id=' . $data->id . ' id="' . $data->id . '" name="log"><i class="fas fa-history nav-icon"></i> Log</button>
                     </li>
                     <li>
                     <button class="detail btn btn-sm" id="' . $data->id . '" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
@@ -154,11 +154,10 @@ class BeritaController extends Controller
         $data->save();
 
         if ($request->domain) {
-            
-        
 
-        Helper::blas($request->domain, $data->id, 0);
-        
+
+
+            Helper::blas($request->domain, $data->id, 0);
         }
 
         if ($data) {
@@ -353,11 +352,10 @@ class BeritaController extends Controller
     public function domain(Request $request)
     {
         if ($request->term) {
-        
-        
-            $domains = MDomain::select('id AS id', 'domain AS text')->where('domain', 'Like', "%".$request->term."%")->get();
 
-        }else{
+
+            $domains = MDomain::select('id AS id', 'domain AS text')->where('domain', 'Like', "%" . $request->term . "%")->get();
+        } else {
             $domains = MDomain::select('id AS id', 'domain AS text')->get();
         }
         return response()->json(['data' => $domains]);

@@ -89,6 +89,9 @@ class VideoController extends Controller
                       <button class="detail btn btn-sm" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"><i class="fas fa-eye nav-icon"></i>  Preview</button>
                       </li>
                       <li>
+                        <button class="log btn btn-sm " data-id='.$data->id.' id="' . $data->id . '" name="log"><i class="fas fa-history nav-icon"></i> Log</button>
+                      </li>
+                      <li>
                       <button class="kirim btn btn-sm" id="kirim" name="kirim"  data-id="'. $data->id .'" style="display: '. $kirim .'"><i class="fas fa-paper-plane nav-icon"></i> Kirim</button>
                       </li>
                     </ul>
@@ -240,7 +243,7 @@ class VideoController extends Controller
         Storage::disk('thumbnail')->put($imageName, base64_decode($image));
         $video->cover = $imageName;
 
-        
+
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
