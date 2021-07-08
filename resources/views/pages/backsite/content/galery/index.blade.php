@@ -394,7 +394,7 @@
                 <div class="col-md-8">
                     <div class="form-group">
                         <label>Judul</label>
-                        <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Input title">
+                        <input name="foto[${no_foto}][judul]" type="text" class="effect-3 form-control" placeholder="Input title">
                     </div>
                     <div class="form-group">
                         <label>Keterangan</label>
