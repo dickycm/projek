@@ -246,7 +246,6 @@
                                         <span class="focus-border"></span>
                                     </div>
 
-<<<<<<< HEAD
                                 <div class="form-group col-md-12 padding-0">
                                     <div class="progress-tambah" style="display:none;">
                                         <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
@@ -262,20 +261,6 @@
                                     <button type="submit" class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Send</button>
                                 </div>
                             </form>
-=======
-                                    <div class="modal-footer">
-                                        <button type="submit"
-                                            class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
-                                            Draft</button>
-                                        <button type="button"
-                                            class="btn btn-raised btn-flat btn-danger ripple-effect btn-close"
-                                            id="close-video" data-dismiss="modal">Close</button>
-                                        <button type="submit"
-                                            class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah">Send</button>
-                                    </div>
-                                </form>
-                            </div>
->>>>>>> c745f9f452f3f3ee0c24887a2602148c48301d4c
                         </div>
                     </div>
                 </div>
@@ -496,6 +481,7 @@
             if ($('#tambah_tayang').show()) {
                 $text = $('#tambah_tayang').val()
             }
+            $('.progress-tambah').show();
         })
 
 
@@ -506,6 +492,7 @@
             if ($('#tambah_tayang').show()) {
                 $text = $('#tambah_tayang').val()
             }
+            $('.progress-tambah').show();
         })
 
         $(document).on('submit', '#form-tambah', function(event) {
@@ -513,6 +500,20 @@
 
 
             $.ajax({
+                xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width',percentComplete+"%");
+                            $('.progress-bar').html(percentComplete+"%");
+                            if (percentComplete === 100) {
+                            }
+                        }
+                    }, false);
+                    return xhr;
+                },
                 url: $(this).attr('action'),
                 type: $(this).attr('method'),
                 typeData: "JSON",

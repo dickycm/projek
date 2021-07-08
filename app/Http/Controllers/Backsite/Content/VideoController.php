@@ -34,7 +34,9 @@ class VideoController extends Controller
         if ($request->ajax()) {
             return datatables()->of($data)
                 ->addColumn('cover', function ($data) {
-                    $cover = '<img src="/storage/'.session('domain').'/cover/'. $data->cover .'" alt="" width="160" height="120" >';
+                    $domain = env('DOMAIN_ID');
+                    // {{ $domain }};
+                    $cover ="<img src='$domain/storage/cover/$data->cover' alt='cover_album' width='160' height='120' >";
                     return $cover;
                 })
                 ->addColumn('status', function ($data) {
