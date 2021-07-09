@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Backsite\Content;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\content\Galery;
-use App\Models\content\GaleryDetail;
+use App\Models\Content\Galery;
+use App\Models\Content\GaleryDetail;
 use App\Models\Report\Mdomain;
 use Carbon\Carbon;
 use Ixudra\Curl\Facades\Curl;
