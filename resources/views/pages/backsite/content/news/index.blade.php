@@ -5,6 +5,8 @@
 
 @section('content')
 
+
+
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -33,7 +35,7 @@
                 {{-- Content --}}
                 <div class="container">
                     <div class="col-lg-12 col-md-12">
-
+                        
                         @if ($errors->any())
                             <div class="alert alert-danger">
                                 <ul>
@@ -74,16 +76,58 @@
                                                 <div class="modal-body">
                                                     <!-- general form elements -->
                                                     <div class="card card-success">
-                                                        <table
-                                                            class="table table-striped table-bordered table-hovered shadow"
-                                                            id="datatablec" width="100%">
-                                                            <thead>
-                                                                <tr>
-                                                                    <th>Domain</th>
-                                                                    <th>Status</th>
-                                                                </tr>
-                                                            </thead>
-                                                        </table>
+                                                        <input type="hidden" id="idc" value="">
+                                                        <ul class="nav nav-tabs">
+                                                          <li><a data-toggle="tab" id="pendingc" href="#pending">Pending</a></li>
+                                                          <li><a data-toggle="tab" id="terkirim" href="#menu1">Proved</a></li>
+                                                          <li><a data-toggle="tab" id="ditolak" href="#menu2">Reject</a></li>
+                                                        </ul>
+
+                                                        <div class="tab-content">
+                                                          <div id="pending" class="tab-pane fade in active">
+                                                            <h3>Pending</h3>
+                                                            <table class="table" id="datatablec">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Domain</th>
+                                                                        <th>Status</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    
+                                                                </tbody>
+                                                            </table>
+                                                          </div>
+                                                          <div id="menu1" class="tab-pane fade">
+                                                            <h3>Tekirim</h3>
+                                                            <table class="table" id="datatablecc">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Domain</th>
+                                                                        <th>Status</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    
+                                                                </tbody>
+                                                            </table>
+                                                          </div>
+                                                          <div id="menu2" class="tab-pane fade">
+                                                            <h3>Di Tolak</h3>
+                                                            <table class="table" id="datatableccc">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Domain</th>
+                                                                        <th>Status</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    
+                                                                </tbody>
+                                                            </table>
+                                                          </div>
+                                                      </div>
+                                                        
                                                     </div>
                                                     <!-- /.card -->
                                                 </div>
@@ -137,7 +181,13 @@
 @push('after-script')
     <script type="text/javascript">
         $(document).ready(function() {
+            CKEDITOR.timestamp = 'something_random';
             //Hide select2 domain
+
+             var idc = '';
+
+           
+
             $('#pilih-domain').hide();
 
             //datetime picker
@@ -150,6 +200,26 @@
 
             //call select2 domain
             $('#domain').select2({
+                placeholder: 'Select an domain',
+                ajax: {
+                    url: "{{ route('backsite.berita.domain') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    processResults: function(data) {
+                        return {
+                            results: $.map(data.data, function(item) {
+                                return {
+                                    text: item.text,
+                                    id: item.id
+                                }
+                            })
+                        };
+                    },
+                    cache: true
+                }
+            });
+
+            $('#domainc').select2({
                 placeholder: 'Select an domain',
                 ajax: {
                     url: "{{ route('backsite.berita.domain') }}",
@@ -294,36 +364,129 @@
             })
         })
 
+       
         $(document).on('click', '.log', function(event) {
             event.preventDefault();
-            /* Act on the event */
-
-            $('#datatablec').DataTable({
-                serverSide: true,
-                processing: true,
-                ajax: {
-                    url: "{{ url('backsite/log') }}",
-                    data: {
-                        id: $(this).data('id'),
-                        status: 'berita'
-                    }
-                },
-                columns: [{
-                        data: 'domain',
-                        name: 'domain'
-                    },
-                    {
-                        data: 'terkirim',
-                        name: 'terkirim'
-                    },
-
-                ]
-            });
+            $('#idc').val($(this).data('id'));
 
             $('#modal').modal('show');
 
         });
 
+      
+
+        $(document).on('click', '#pendingc', function(event) {
+            event.preventDefault();
+            /* Act on the event */
+
+            var dataccc =   $('#datatablec').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'berita',
+                        prov:'prov'
+                    }
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+                    
+
+                ]
+            });
+            dataccc.draw();
+            
+
+            
+
+           
+        });
+
+
+         $(document).on('click', '#terkirim', function(event) {
+            event.preventDefault();
+            /* Act on the event */
+
+           
+
+            var ccc =  $('#datatablecc').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'berita',
+                        prov:'terkirim'
+                    }
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+                    
+
+                ]
+            });
+
+            ccc.draw();
+
+            
+
+           
+        });
+
+          $(document).on('click', '#ditolak', function(event) {
+            event.preventDefault();
+            /* Act on the event */
+
+           
+
+             var ccc = $('#datatableccc').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'berita',
+                        prov:'tolak'
+                    }
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+                    
+
+                ]
+            });
+
+            ccc.draw();
+
+            
+
+           
+        });
+
+       
+       
 
 
         //Edit
