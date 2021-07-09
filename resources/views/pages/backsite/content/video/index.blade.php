@@ -58,7 +58,7 @@
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h4 class="modal-title">Log</h4>
+                                    <h3 class="modal-title"><i class="fas fa-history nav-icon"></i> Log</h3>
                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close"
                                         id="btn-close">
                                         <span aria-hidden="true">&times;</span>
@@ -66,16 +66,64 @@
                                 </div>
                                 <div class="modal-body">
                                     <!-- general form elements -->
-                                    <div class="card card-success">
-                                        <table class="table table-striped table-bordered table-hovered shadow"
-                                            id="datatablec" width="100%">
-                                            <thead>
-                                                <tr>
-                                                    <th>Domain</th>
-                                                    <th>Status</th>
-                                                </tr>
-                                            </thead>
-                                        </table>
+                                    <div class="card-header">
+                                        <ul class="nav nav-tabs">
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="pendingc"
+                                                    href="#pending">Pending</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="terkirim"
+                                                    href="#menu1">Approved</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="ditolak"
+                                                    href="#menu2">Rejected</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="card card-body">
+                                        <input type="hidden" id="idc" value="">
+
+                                        <div class="tab-content">
+                                            <div id="pending" class="tab-pane fade in active">
+                                                <h1><span class="badge badge-secondary">Pending...</span></h1>
+                                                <table class="table" id="datatablec">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Domain</th>
+                                                            <th>Status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div id="menu1" class="tab-pane fade">
+                                                <h1><span class="badge badge-success">Approved</span></h1>
+                                                <table class="table" id="datatablecc">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Domain</th>
+                                                            <th>Status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <div id="menu2" class="tab-pane fade">
+                                                <h1><span class="badge badge-danger">Rejected</span></h1>
+                                                <table class="table" id="datatableccc">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Domain</th>
+                                                            <th>Status</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
                                     </div>
                                     <!-- /.card -->
                                 </div>
@@ -246,6 +294,16 @@
                                         <span class="focus-border"></span>
                                     </div>
 
+                                    <div class="form-group col-md-12 padding-0">
+                                        <div class="progress-tambah" style="display:none;">
+                                            <div class="progress-bar progress-bar-primary progress-bar-striped active"
+                                                role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+                                                style="width:0%;">
+                                            </div>
+                                        </div>
+                                        <div id="result"></div>
+                                    </div>
+
                                     <div class="modal-footer">
                                         <button type="submit"
                                             class="btn btn-raised btn-flat btn-secondary ripple-effect btn-draft">
@@ -260,58 +318,58 @@
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- End Modal Tambah -->
+                    <!-- End Modal Tambah -->
 
-                <!-- Start Modal Edit -->
-                <div class="modal fade" id="modal_edit" role="dialog" aria-labelledby="" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h4 class="modal-title" id="">Edit</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                            </div>
-                            <div class="modal-body">
-                                <form id="form-edit" enctype="multipart/form-data" accept-charset="utf-8">
-                                    @csrf
-                                    <input type="hidden" name="edit_id" id="edit_id">
-                                    <div class="form-group col-md-12 padding-0">
-                                        <label for="">Judul Video</label>
-                                        <input type="text" name="edit_judul" id="edit_judul" class="effect-2 form-control"
-                                            placeholder="Masukkan Judul Video" required>
-                                        <span class="focus-border"></span>
-                                    </div>
-                                    <!-- <div class="form-group col-md-12 padding-0">
-                                        <label for="tayang">Tayang</label>
-                                        <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
-                                    </div> -->
-                                    <div class="form-group col-md-12 padding-0">
-                                        <label for="keterangan">Keterangan</label>
-                                        <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan"
-                                            rows="4" cols="20" class="form-control effect-9 form-text" id="edit_keterangan"
-                                            required></textarea>
-                                        <span class="focus-border"></span>
-                                    </div>
-                                    <div class="modal-footer">
+                    <!-- Start Modal Edit -->
+                    <div class="modal fade" id="modal_edit" role="dialog" aria-labelledby="" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 class="modal-title" id="">Edit</h4>
+                                    <button type="button" class="close" data-dismiss="modal"
+                                        aria-hidden="true">&times;</button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="form-edit" enctype="multipart/form-data" accept-charset="utf-8">
+                                        @csrf
+                                        <input type="hidden" name="edit_id" id="edit_id">
+                                        <div class="form-group col-md-12 padding-0">
+                                            <label for="">Judul Video</label>
+                                            <input type="text" name="edit_judul" id="edit_judul"
+                                                class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
+                                            <span class="focus-border"></span>
+                                        </div>
+                                        <!-- <div class="form-group col-md-12 padding-0">
+                                            <label for="tayang">Tayang</label>
+                                            <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
+                                        </div> -->
+                                        <div class="form-group col-md-12 padding-0">
+                                            <label for="keterangan">Keterangan</label>
+                                            <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan"
+                                                rows="4" cols="20" class="form-control effect-9 form-text"
+                                                id="edit_keterangan" required></textarea>
+                                            <span class="focus-border"></span>
+                                        </div>
+                                        <div class="modal-footer">
 
-                                        <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect"
-                                            id="tutup-video" data-dismiss="modal">Tutup</button>
+                                            <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect"
+                                                id="tutup-video" data-dismiss="modal">Tutup</button>
 
-                                        <button type="submit"
-                                            class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"
-                                            id="edit_simpan" data-resource="video"><i class="fa fa-paper-plane"></i>
-                                            Simpan</button>
-                                    </div>
-                                </form>
+                                            <button type="submit"
+                                                class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"
+                                                id="edit_simpan" data-resource="video"><i class="fa fa-paper-plane"></i>
+                                                Simpan</button>
+                                        </div>
+                                    </form>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <!-- End Modal Edit -->
+                    <!-- End Modal Edit -->
 
-        </div>
-        </section>
+                </div>
+            </section>
         </div>
         {{-- End content --}}
 
@@ -362,10 +420,10 @@
                     },
                     {
                         data: 'type',
-                        render:function(data, row, type){
+                        render: function(data, row, type) {
                             if (data == '1') {
                                 return 'Urgend';
-                            }else{
+                            } else {
                                 return 'Upproved';
                             }
                         }
@@ -478,6 +536,7 @@
             if ($('#tambah_tayang').show()) {
                 $text = $('#tambah_tayang').val()
             }
+            $('.progress-tambah').show();
         })
 
 
@@ -488,6 +547,7 @@
             if ($('#tambah_tayang').show()) {
                 $text = $('#tambah_tayang').val()
             }
+            $('.progress-tambah').show();
         })
 
         $(document).on('submit', '#form-tambah', function(event) {
@@ -495,6 +555,19 @@
 
 
             $.ajax({
+                xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width', percentComplete + "%");
+                            $('.progress-bar').html(percentComplete + "%");
+                            if (percentComplete === 100) {}
+                        }
+                    }, false);
+                    return xhr;
+                },
                 url: $(this).attr('action'),
                 type: $(this).attr('method'),
                 typeData: "JSON",
@@ -794,34 +867,111 @@
                 });
         });
 
-        //Log
+
+
         $(document).on('click', '.log', function(event) {
+            event.preventDefault();
+            $('#idc').val($(this).data('id'));
+
+            $('#modal').modal('show');
+
+        });
+
+
+
+        $(document).on('click', '#pendingc', function(event) {
             event.preventDefault();
             /* Act on the event */
 
-            $('#datatablec').DataTable({
+            var dataccc = $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
                 ajax: {
                     url: "{{ url('backsite/log') }}",
                     data: {
-                        id: $(this).data('id'),
-                        status: 'video'
+                        id: $('#idc').val(),
+                        status: 'video',
+                        prov: 'prov'
                     }
                 },
                 columns: [{
                         data: 'domain',
-                        name: 'domain'
+                        name: 'm_domain.domain'
                     },
                     {
                         data: 'terkirim',
                         name: 'terkirim'
+                    }
+
+
+                ]
+            });
+            dataccc.draw();
+
+        });
+
+
+        $(document).on('click', '#terkirim', function(event) {
+            event.preventDefault();
+            /* Act on the event */
+
+            var ccc = $('#datatablecc').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'video',
+                        prov: 'terkirim'
+                    }
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
                     },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+
+
+                ]
+            });
+            ccc.draw();
+
+        });
+
+        $(document).on('click', '#ditolak', function(event) {
+            event.preventDefault();
+            /* Act on the event */
+
+            var ccc = $('#datatableccc').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'video',
+                        prov: 'tolak'
+                    }
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+
 
                 ]
             });
 
-            $('#modal').modal('show');
+            ccc.draw();
+
         });
     </script>
 @endpush
