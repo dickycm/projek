@@ -67,7 +67,7 @@
                                         <div class="modal-dialog modal-lg">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h4 class="modal-title">Log</h4>
+                                                    <h3 class="modal-title"><i class="fas fa-history nav-icon"></i> Log</h3>
                                                     <button type="button" class="close" data-dismiss="modal"
                                                         aria-label="Close" id="btn-close">
                                                         <span aria-hidden="true">&times;</span>
@@ -75,17 +75,19 @@
                                                 </div>
                                                 <div class="modal-body">
                                                     <!-- general form elements -->
-                                                    <div class="card card-success">
-                                                        <input type="hidden" id="idc" value="">
+                                                    <div class="card-header">
                                                         <ul class="nav nav-tabs">
-                                                          <li><a data-toggle="tab" id="pendingc" href="#pending">Pending</a></li>
-                                                          <li><a data-toggle="tab" id="terkirim" href="#menu1">Proved</a></li>
-                                                          <li><a data-toggle="tab" id="ditolak" href="#menu2">Reject</a></li>
+                                                          <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="pendingc" href="#pending">Pending</a></li>
+                                                          <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="terkirim" href="#menu1">Approved</a></li>
+                                                          <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="ditolak" href="#menu2">Rejected</a></li>
                                                         </ul>
+                                                    </div>
+                                                    <div class="card card-body">
+                                                        <input type="hidden" id="idc" value="">
 
                                                         <div class="tab-content">
                                                           <div id="pending" class="tab-pane fade in active">
-                                                            <h3>Pending</h3>
+                                                            <h1><span class="badge badge-secondary">Pending...</span></h1>
                                                             <table class="table" id="datatablec">
                                                                 <thead>
                                                                     <tr>
@@ -99,7 +101,7 @@
                                                             </table>
                                                           </div>
                                                           <div id="menu1" class="tab-pane fade">
-                                                            <h3>Tekirim</h3>
+                                                            <h1><span class="badge badge-success">Approved</span></h1>
                                                             <table class="table" id="datatablecc">
                                                                 <thead>
                                                                     <tr>
@@ -113,7 +115,7 @@
                                                             </table>
                                                           </div>
                                                           <div id="menu2" class="tab-pane fade">
-                                                            <h3>Di Tolak</h3>
+                                                            <h1><span class="badge badge-danger">Rejected</span></h1>
                                                             <table class="table" id="datatableccc">
                                                                 <thead>
                                                                     <tr>
@@ -126,7 +128,7 @@
                                                                 </tbody>
                                                             </table>
                                                           </div>
-                                                      </div>
+                                                        </div>
                                                         
                                                     </div>
                                                     <!-- /.card -->

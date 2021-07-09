@@ -211,28 +211,74 @@
                         </div>
                     </div>
 
-                    <!-- modal log galeri -->
+                    <!-- ========== MODAL LOG ========== -->
                     <div class="modal fade" id="modal">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <h4 class="modal-title">Log</h4>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
+                                    <h3 class="modal-title"><i class="fas fa-history nav-icon"></i> Log</h3>
+                                    <button type="button" class="close" data-dismiss="modal"
+                                        aria-label="Close" id="btn-close">
                                         <span aria-hidden="true">&times;</span>
                                     </button>
                                 </div>
                                 <div class="modal-body">
                                     <!-- general form elements -->
-                                    <div class="card card-success">
-                                        <table class="table table-striped table-bordered table-hovered shadow"
-                                        id="datatablec" width="100%">
-                                        <thead>
-                                            <tr>
-                                                <th>Domain</th>
-                                                <th>Status</th>
-                                            </tr>
-                                        </thead>
-                                    </table>
+                                    <div class="card-header">
+                                        <ul class="nav nav-tabs">
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="pendingc" href="#pending">Pending</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="terkirim" href="#menu1">Approved</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="ditolak" href="#menu2">Rejected</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="card card-body">
+                                        <input type="hidden" id="idc" value="">
+
+                                        <div class="tab-content">
+                                            <div id="pending" class="tab-pane fade in active">
+                                            <h1><span class="badge badge-secondary">Pending...</span></h1>
+                                            <table class="table" id="datatablec">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Domain</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    
+                                                </tbody>
+                                            </table>
+                                            </div>
+                                            <div id="menu1" class="tab-pane fade">
+                                            <h1><span class="badge badge-success">Approved</span></h1>
+                                            <table class="table" id="datatablecc">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Domain</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    
+                                                </tbody>
+                                            </table>
+                                            </div>
+                                            <div id="menu2" class="tab-pane fade">
+                                            <h1><span class="badge badge-danger">Rejected</span></h1>
+                                            <table class="table" id="datatableccc">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Domain</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    
+                                                </tbody>
+                                            </table>
+                                            </div>
+                                        </div>
+                                        
                                     </div>
                                     <!-- /.card -->
                                 </div>
@@ -241,6 +287,7 @@
                         </div>
                         <!-- /.modal-dialog -->
                     </div>
+                    <!-- ========== END MODAL LOG========== -->
                 </section>
             </div>
         </div>
@@ -364,7 +411,7 @@
                         <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
                         <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#"><i class="fas fa-trash nav-icon mr-2"></i> Delete </a>
                         <a href="{{ url('backsite/galery') }}/${row.slug}" class="dropdown-item"><i class="fas fa-eye nav-icon mr-1"></i> Details</a>
-                        <a class="dropdown-item log btn btn-sm" data-id="${row.id}" id="${row.id}" name="log"><i class="fas fa-trash nav-icon mr-2"></i>log</a>
+                        <a class="dropdown-item log btn btn-sm" data-id="${row.id}" id="${row.id}" name="log"><i class="fas fa-history nav-icon mr-2"></i>log</a>
                         <a href="#" data-id="${row.id}" class="dropdown-item kirim-langsung" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Send</a>
                         </div>
                         </div>
@@ -783,29 +830,90 @@
 
         $(document).on('click', '.log', function(event) {
             event.preventDefault();
-               $('#datatablec').DataTable({
-                serverSide: true,
-                processing: true,
-                ajax: {
-                    url: "{{ url('backsite/log') }}",
-                    data:{id: $(this).data('id'), status:'galery'}
-                },
-                columns: [{
-                        data: 'domain',
-                        name: 'domain'
-                    },
-                    {
-                        data: 'terkirim',
-                        name: 'terkirim'
-                    },
-                    
-                ]
-            });
+            $('#idc').val($(this).data('id'));
 
             $('#modal').modal('show');
-       
-                
+
         });
+
+        $(document).on('click', '#pendingc', function(event) {
+        event.preventDefault();
+        var dataccc =   $('#datatablec').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ url('backsite/log') }}",
+                data: {
+                    id: $('#idc').val(),
+                    status: 'galery',
+                    prov:'prov'
+                }
+            },
+            columns: [{
+                    data: 'domain',
+                    name: 'm_domain.domain'
+                },
+                {
+                    data: 'terkirim',
+                    name: 'terkirim'
+                }
+            ]
+        });
+        dataccc.draw();
+    
+    });
+        $(document).on('click', '#terkirim', function(event) {
+        event.preventDefault();
+
+        var ccc =  $('#datatablecc').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ url('backsite/log') }}",
+                data: {
+                    id: $('#idc').val(),
+                    status: 'galery',
+                    prov:'terkirim'
+                }
+            },
+            columns: [{
+                    data: 'domain',
+                    name: 'm_domain.domain'
+                },
+                {
+                    data: 'terkirim',
+                    name: 'terkirim'
+                }
+            ]
+        });
+        ccc.draw();  
+    });
+
+        $(document).on('click', '#ditolak', function(event) {
+        event.preventDefault();
+            var ccc = $('#datatableccc').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ url('backsite/log') }}",
+                data: {
+                    id: $('#idc').val(),
+                    status: 'galery',
+                    prov:'tolak'
+                }
+            },
+            columns: [{
+                    data: 'domain',
+                    name: 'm_domain.domain'
+                },
+                {
+                    data: 'terkirim',
+                    name: 'terkirim'
+                }
+            ]
+        });
+        ccc.draw();
+    });
         
 
     </script>
