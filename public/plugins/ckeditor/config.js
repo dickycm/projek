@@ -29,12 +29,8 @@ CKEDITOR.editorConfig = function( config ) {
 		{ name: 'colors', groups: [ 'colors' ] },
 		{ name: 'tools', groups: [ 'tools' ] },
 		{ name: 'others', groups: [ 'others' ] },
-		{ name: 'about', groups: [ 'about' ] }
+		{ name: 'about', groups: [ 'about' ] },
 	];
-
-    config.imageResize.maxWidth = 800;
-    config.imageResize.maxHeight = 800;
-
 
 	config.removeButtons = 'Flash,About,NewPage,Save,Form,Checkbox,Radio,TextField,Textarea,Select,Button,ImageButton,HiddenField,CopyFormatting,RemoveFormat,CreateDiv';
 	config.extraPlugins = 'embed,embedbase';
