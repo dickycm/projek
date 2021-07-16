@@ -320,8 +320,9 @@ class GaleryController extends Controller
         }
 
         if ($request->domain) {
+          
+            Helper::blas($request->domain,$album->id,1);
 
-            dd(Helper::blas($request->domain, $album->id, 1));
         }
         // kirim ke news
         // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));

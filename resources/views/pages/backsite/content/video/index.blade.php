@@ -455,29 +455,25 @@
             });
 
 
-            $('.tambah_domain').select2({
-                placeholder: 'Select an Domain',
+            //call select2 domain
+            $('#tambah_domain').select2({
+                placeholder: 'Select an domain',
                 ajax: {
                     url: "{{ route('backsite.video.domain') }}",
                     dataType: 'json',
                     delay: 250,
                     processResults: function(data) {
-                        // alert('test')
                         return {
                             results: $.map(data.data, function(item) {
                                 return {
                                     text: item.text,
                                     id: item.id
                                 }
-                            }),
-                            pagination: {
-                                more: true,
-                            },
+                            })
                         };
                     },
                     cache: true
                 }
-
             });
 
             $('#myTab a').on('click', function(e) {
