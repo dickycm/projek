@@ -159,7 +159,6 @@ class VideoController extends Controller
         Storage::disk('thumbnail')->put($imageName, base64_decode($image));
         $video->cover = $imageName;
 
-
         // upload video
         $upload_video = $request->video->store(session('domain') . '/video', 'public');
         $video->video = pathinfo($upload_video)['basename'];
@@ -409,13 +408,11 @@ class VideoController extends Controller
     //Get domain select2
     public function domain(Request $request)
     {
-
-        if( $request->term ){
-            $domains = MDomain::select('id AS id', 'domain AS text')->where('domain', 'LIKE', '%'. $request->term . '%')->get();
-        }else{
+        if ($request->term) {
+            $domains = MDomain::select('id AS id', 'domain AS text')->where('domain', 'Like', "%" . $request->term . "%")->get();
+        } else {
             $domains = MDomain::select('id AS id', 'domain AS text')->get();
         }
-
         return response()->json(['data' => $domains]);
     }
 

@@ -321,7 +321,7 @@ class GaleryController extends Controller
 
         if ($request->domain) {
           
-            dd(Helper::blas($request->domain,$album->id,1));
+            Helper::blas($request->domain,$album->id,1);
 
         }
         // kirim ke news
