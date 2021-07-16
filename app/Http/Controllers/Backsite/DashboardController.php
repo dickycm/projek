@@ -372,13 +372,12 @@ class DashboardController extends Controller
 
         if ($request->status == 'video') {
 
-            $data =     KontenVideo::where('id', $request->id)->select('id', 'status')->first();
-
+            $data =  KontenVideo::where('id', $request->id)->select('id', 'status', 'type')->first();
 
             if ($data->status == 0) {
-                $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id', 'domain', DB::raw("'terkirim' AS terkirim"));
+                $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 2)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('id', 'domain', DB::raw("'terkirim' AS terkirim"));
 
-                $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain_id')->get();
+                $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 2)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.m_domain_id')->select('domain_id')->get();
 
                 foreach ($data_domainccc as $key => $value) {
                     $datac[] = $value->domain_id;
@@ -386,12 +385,86 @@ class DashboardController extends Controller
 
                 $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id', 'domain', DB::raw("'tidakterkirim' AS terkirim"));
             } else {
-                $data_domain = DB::table('m_domain')->select('domain', DB::raw("'terkirim' AS terkirim"));
+
+                if ($data->type == 0) {
+
+                    $dataProv = DB::table('konten_tayang')
+                        ->where('konten_id', $request->id)
+                        ->where('jenis_konten', 2)
+                        ->select('domain_id', 'status')->get();
+
+                    foreach ($dataProv as $key => $value) {
+                        if ($value->status == '1') {
+                            $dataIdProv[] = $value->domain_id;
+                        }
+                        if ($value->status == '0') {
+
+                            $dataIdReject[] = $value->domain_id;
+                        }
+                    }
+
+                    if (empty($dataIdProv)) {
+                        $dataIdProv[] = 0;
+                    }
+
+                    if (empty($dataIdReject)) {
+                        $dataIdReject[] = 0;
+                    }
+
+                    $dataProvRej = array_merge($dataIdProv, $dataIdReject);
+
+                    $domainProv = DB::table('m_domain')
+                        ->whereOr('domain', 'LIKE', '%' . $request->domain . '%')
+                        ->whereIn('id', $dataIdProv)
+                        ->select('domain');
+
+                    if ($request->prov == 'prov') {
+
+                        $data_domain = DB::table('m_domain')
+                            ->whereNotIn('id', $dataProvRej)
+                            ->select('domain', DB::raw("'pending' AS terkirim"));
+
+                        return DataTables::of($data_domain)->make(true);
+                    }
+
+                    if ($request->prov == 'terkirim') {
+                        $data_domain = DB::table('m_domain')
+                            ->whereIn('id', $dataIdProv)
+                            ->select('domain', DB::raw("'terkirim' AS terkirim"));
+
+                        return DataTables::of($data_domain)->make(true);
+                    }
+
+                    if ($request->prov == 'tolak') {
+                        $data_domain = DB::table('m_domain')
+                            ->whereIn('id', $dataIdReject)
+                            ->select('domain', DB::raw("'ditolak' AS terkirim"));
+                        return DataTables::of($data_domain)->make(true);
+                    }
+                } else {
+                    $dataPending[] = 0;
+                    $dataReject[] = 0;
+                    if ($request->prov == 'prov') {
+                        $data_domain = DB::table('m_domain')
+                            ->where('id', $dataPending)
+                            ->select('domain', DB::raw("'pending' AS terkirim"));
+                        return DataTables::of($data_domain)->make(true);
+                    }
+
+                    if ($request->prov == 'terkirim') {
+                        $data_domain = DB::table('m_domain')
+                            ->select('domain', DB::raw("'terkirim' AS terkirim"));
+                        return DataTables::of($data_domain)->make(true);
+                    }
+
+                    if ($request->prov == 'tolak') {
+                        $data_domain = DB::table('m_domain')
+                            ->where('id', $dataReject)
+                            ->select('domain', DB::raw("'ditolak' AS terkirim"));
+                        return DataTables::of($data_domain)->make(true);
+                    }
+                }
             }
-
-
-
-            return DataTables::of($data_domain)->make(true);
         }
     }
 }
