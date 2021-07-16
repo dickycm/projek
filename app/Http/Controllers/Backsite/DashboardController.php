@@ -232,7 +232,7 @@ class DashboardController extends Controller
                     $dataProvRej = array_merge($dataIdProv, $dataIdReject);
 
                     $domainProv = DB::table('m_domain')
-                        ->whereOr('domain', 'LIKE', '%' . $request->domain . '%')
+                        
                         ->whereIn('id', $dataIdProv)
                         ->select('domain');
 

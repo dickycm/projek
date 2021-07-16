@@ -906,6 +906,7 @@
 
                 ]
             });
+            dataccc.destroy();
             dataccc.draw();
 
         });
@@ -938,6 +939,7 @@
 
                 ]
             });
+            ccc.destroy();
             ccc.draw();
 
         });
@@ -969,7 +971,7 @@
 
                 ]
             });
-
+            ccc.destroy();
             ccc.draw();
 
         });

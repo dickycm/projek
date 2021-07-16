@@ -387,9 +387,12 @@
             event.preventDefault();
             /* Act on the event */
 
+            
             var dataccc = $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
+                paging: false,
+                searching: false,
                 ajax: {
                     url: "{{ url('backsite/log') }}",
                     data: {
@@ -410,6 +413,7 @@
 
                 ]
             });
+            dataccc.destroy();
             dataccc.draw();
         });
 
@@ -439,6 +443,7 @@
                     }
                 ]
             });
+            ccc.destroy();
             ccc.draw();
         });
 
@@ -469,6 +474,7 @@
 
                 ]
             });
+            ccc.destroy();
             ccc.draw();
         });
 
