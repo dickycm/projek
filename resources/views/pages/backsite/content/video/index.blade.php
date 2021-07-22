@@ -879,14 +879,17 @@
             event.preventDefault();
             /* Act on the event */
 
+            
             var dataccc = $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
+                paging: false,
+                searching: false,
                 ajax: {
                     url: "{{ url('backsite/log') }}",
                     data: {
                         id: $('#idc').val(),
-                        status: 'video',
+                        status: 'berita',
                         prov: 'prov'
                     }
                 },
@@ -904,7 +907,6 @@
             });
             dataccc.destroy();
             dataccc.draw();
-
         });
 
 
@@ -919,7 +921,7 @@
                     url: "{{ url('backsite/log') }}",
                     data: {
                         id: $('#idc').val(),
-                        status: 'video',
+                        status: 'berita',
                         prov: 'terkirim'
                     }
                 },
@@ -931,13 +933,10 @@
                         data: 'terkirim',
                         name: 'terkirim'
                     }
-
-
                 ]
             });
             ccc.destroy();
             ccc.draw();
-
         });
 
         $(document).on('click', '#ditolak', function(event) {
@@ -951,7 +950,7 @@
                     url: "{{ url('backsite/log') }}",
                     data: {
                         id: $('#idc').val(),
-                        status: 'video',
+                        status: 'berita',
                         prov: 'tolak'
                     }
                 },
@@ -969,7 +968,6 @@
             });
             ccc.destroy();
             ccc.draw();
-
         });
     </script>
 @endpush
