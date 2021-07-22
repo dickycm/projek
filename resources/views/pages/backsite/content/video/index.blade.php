@@ -873,101 +873,86 @@
 
         });
 
-
-
         $(document).on('click', '#pendingc', function(event) {
-            event.preventDefault();
-            /* Act on the event */
-
-            
-            var dataccc = $('#datatablec').DataTable({
-                serverSide: true,
-                processing: true,
-                paging: false,
-                searching: false,
-                ajax: {
-                    url: "{{ url('backsite/log') }}",
-                    data: {
-                        id: $('#idc').val(),
-                        status: 'berita',
-                        prov: 'prov'
-                    }
+        event.preventDefault();
+        var dataccc =   $('#datatablec').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ url('backsite/log') }}",
+                data: {
+                    id: $('#idc').val(),
+                    status: 'video',
+                    prov:'prov'
+                }
+            },
+            columns: [{
+                    data: 'domain',
+                    name: 'm_domain.domain'
                 },
-                columns: [{
-                        data: 'domain',
-                        name: 'm_domain.domain'
-                    },
-                    {
-                        data: 'terkirim',
-                        name: 'terkirim'
-                    }
-
-
-                ]
-            });
-            dataccc.destroy();
-            dataccc.draw();
+                {
+                    data: 'terkirim',
+                    name: 'terkirim'
+                }
+            ]
         });
-
-
+        dataccc.destroy();
+        dataccc.draw();
+    
+    });
         $(document).on('click', '#terkirim', function(event) {
-            event.preventDefault();
-            /* Act on the event */
+        event.preventDefault();
 
-            var ccc = $('#datatablecc').DataTable({
-                serverSide: true,
-                processing: true,
-                ajax: {
-                    url: "{{ url('backsite/log') }}",
-                    data: {
-                        id: $('#idc').val(),
-                        status: 'berita',
-                        prov: 'terkirim'
-                    }
+        var ccc =  $('#datatablecc').DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ url('backsite/log') }}",
+                data: {
+                    id: $('#idc').val(),
+                    status: 'video',
+                    prov:'terkirim'
+                }
+            },
+            columns: [{
+                    data: 'domain',
+                    name: 'm_domain.domain'
                 },
-                columns: [{
-                        data: 'domain',
-                        name: 'm_domain.domain'
-                    },
-                    {
-                        data: 'terkirim',
-                        name: 'terkirim'
-                    }
-                ]
-            });
-            ccc.destroy();
-            ccc.draw();
+                {
+                    data: 'terkirim',
+                    name: 'terkirim'
+                }
+            ]
         });
+        ccc.destroy();
+        ccc.draw();  
+    });
 
         $(document).on('click', '#ditolak', function(event) {
-            event.preventDefault();
-            /* Act on the event */
-
+        event.preventDefault();
             var ccc = $('#datatableccc').DataTable({
-                serverSide: true,
-                processing: true,
-                ajax: {
-                    url: "{{ url('backsite/log') }}",
-                    data: {
-                        id: $('#idc').val(),
-                        status: 'berita',
-                        prov: 'tolak'
-                    }
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: "{{ url('backsite/log') }}",
+                data: {
+                    id: $('#idc').val(),
+                    status: 'video',
+                    prov:'tolak'
+                }
+            },
+            columns: [{
+                    data: 'domain',
+                    name: 'm_domain.domain'
                 },
-                columns: [{
-                        data: 'domain',
-                        name: 'm_domain.domain'
-                    },
-                    {
-                        data: 'terkirim',
-                        name: 'terkirim'
-                    }
-
-
-                ]
-            });
-            ccc.destroy();
-            ccc.draw();
+                {
+                    data: 'terkirim',
+                    name: 'terkirim'
+                }
+            ]
         });
+        ccc.destroy();
+        ccc.draw();
+    });
     </script>
 @endpush
