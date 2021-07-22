@@ -258,7 +258,7 @@
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
-                if ($(this).val() == 0) {
+                if ($(this).val() == 1) {
                     $('#pilih-domain').hide();
                 } else {
                     $('#pilih-domain').show();

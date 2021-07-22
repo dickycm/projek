@@ -136,11 +136,12 @@ class BeritaController extends Controller
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
 
-        $cekDomain = $data->custom_domain;
+        $cekDomain = $request->custom_domain;
+
         if ($cekDomain == 0) {
-            $data->status = 1;
-        } else {
             $data->status = 0;
+        } else {
+            $data->status = 1;
         }
 
         $jadwal = $request->custom_schedule;
