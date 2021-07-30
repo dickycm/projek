@@ -36,8 +36,8 @@
                                         <div class="form-group">
                                             <label for="custom_domain">Select Domain</label>
                                             <select id="custom_domain" class="form-control" name="custom_domain">
-                                                <option value="0">All Domain</option>
-                                                <option value="1">Custom Domain</option>
+                                                <option value="1">All Domain</option>
+                                                <option value="0">Custom Domain</option>
                                             </select>
                                         </div>
                                     </div>

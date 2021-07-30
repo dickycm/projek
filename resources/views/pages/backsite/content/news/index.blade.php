@@ -258,7 +258,7 @@
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
-                if ($(this).val() == 0) {
+                if ($(this).val() == 1) {
                     $('#pilih-domain').hide();
                 } else {
                     $('#pilih-domain').show();
@@ -391,7 +391,7 @@
             var dataccc = $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
-                paging: false,
+                
                 searching: false,
                 ajax: {
                     url: "{{ url('backsite/log') }}",
@@ -425,6 +425,7 @@
             var ccc = $('#datatablecc').DataTable({
                 serverSide: true,
                 processing: true,
+                paging: true,
                 ajax: {
                     url: "{{ url('backsite/log') }}",
                     data: {

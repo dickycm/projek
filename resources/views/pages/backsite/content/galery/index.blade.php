@@ -859,6 +859,7 @@
         var ccc =  $('#datatablecc').DataTable({
             serverSide: true,
             processing: true,
+            paging: true,
             ajax: {
                 url: "{{ url('backsite/log') }}",
                 data: {
