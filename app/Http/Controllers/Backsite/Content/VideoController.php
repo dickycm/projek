@@ -192,6 +192,7 @@ class VideoController extends Controller
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
         $video->tayang = 1;
+        $video->moderator = 1;
         $video->save();
         // dd($video->id); die();
         if ($request->domain) {
@@ -232,7 +233,7 @@ class VideoController extends Controller
         $video = new KontenVideo;
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
-        $video->status_konten = 2;
+        $video->status_konten = 0;
 
         //upload thumbnail
         $image_64 = $request->thumbnail;
@@ -272,7 +273,7 @@ class VideoController extends Controller
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
         $video->type = $request->type;
-        $video->tayang = 1;
+        $video->tayang = 0;
         $video->save();
         // dd($video); die();
         return response()->json([
