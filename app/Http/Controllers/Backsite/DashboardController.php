@@ -518,7 +518,7 @@ class DashboardController extends Controller
                 if ($data->type == 0) {
                     $dataProv = DB::table('konten_tayang')
                         ->where('konten_id', $request->id)
-                        ->where('jenis_konten', 2)
+                        ->where('jenis_konten',2)
                         ->select('domain_id', 'status')->get();
                     foreach ($dataProv as $key => $value) {
                         if ($value->status == '1') {
@@ -585,6 +585,7 @@ class DashboardController extends Controller
                     }
                 }
             }
+            
         }
     }
 }
