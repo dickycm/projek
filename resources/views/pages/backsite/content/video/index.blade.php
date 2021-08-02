@@ -229,8 +229,7 @@
                                             <input type="file"
                                                 class="input-upload file_multi_video custom-file-input btn btn-primary"
                                                 id="fileupload" name="video" accept="video/*, video/x-matroska">
-                                            <label class="custom-file-label text-center" for="fileupload"><i
-                                                    class="fa fa-video-camera"></i> Pilih Video</label>
+                                            <label class="custom-file-label text-center" for="fileupload"><i class="fas fa-video"></i> Pilih Video</label>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
@@ -246,8 +245,8 @@
                                                 <label for="status" style="font-weight: bold; ">Domain</label>
                                                 <select class="form-control" style="width: 100%;" id="pilih_domain"
                                                     name="pilih_domain">
-                                                    <option value="0">All Domain</option>
-                                                    <option value="1">Beberapa Domain</option>
+                                                    <option value="1">All Domain</option>
+                                                    <option value="0">Custom Domain</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -283,6 +282,7 @@
                                         <select class="form-control" style="width: 100%;" id="status" name="type">
                                             <option value="0">Approval</option>
                                             <option value="1">Urgent</option>
+
                                         </select>
                                     </div>
 
@@ -798,7 +798,7 @@
         $(document).on('change', '#pilih_domain', function(event) {
             event.preventDefault();
 
-            if ($('#pilih_domain').val() == 0) {
+            if ($('#pilih_domain').val() == 1) {
                 $('#beberapa_domain').hide();
 
             } else {
@@ -864,6 +864,14 @@
         });
 
 
+
+        $(document).on('click', '.log', function(event) {
+            event.preventDefault();
+            $('#idc').val($(this).data('id'));
+
+            $('#modal').modal('show');
+
+        });
 
         $(document).on('click', '.log', function(event) {
             event.preventDefault();
@@ -954,5 +962,7 @@
         ccc.destroy();
         ccc.draw();
     });
+
+        
     </script>
 @endpush
