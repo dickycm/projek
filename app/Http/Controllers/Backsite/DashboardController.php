@@ -201,6 +201,10 @@ class DashboardController extends Controller
                     $datac[] = $value->domain_id;
                 }
 
+                if (empty($datac)) {
+                    $datac[] = 0;
+                }
+
                 $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id', 'domain', DB::raw("'tidakterkirim' AS terkirim"));
             } else {
 
