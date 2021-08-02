@@ -192,6 +192,7 @@ class VideoController extends Controller
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
         $video->tayang = 1;
+        $video->moderator = 1;
         $video->save();
         // dd($video->id); die();
         if ($request->domain) {
@@ -272,7 +273,7 @@ class VideoController extends Controller
         $video->diubah_tgl = null;
         $video->diubah_oleh = null;
         $video->type = $request->type;
-        $video->tayang = 1;
+        $video->tayang = 0;
         $video->save();
         // dd($video); die();
         return response()->json([
