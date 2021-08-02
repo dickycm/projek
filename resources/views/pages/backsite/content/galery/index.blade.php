@@ -450,6 +450,7 @@
                 </div>
             </div>
             `
+            
             $('#temp_gambar').append(form)
             no_foto++
         });
