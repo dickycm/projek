@@ -198,16 +198,15 @@ class GaleryDetailController extends Controller
     }
     // Update Cover
     public function update_cover(Request $request) {
-        $foto = Images::findOrFail($request->id);
+        $foto = GaleryDetail::findOrFail($request->id);
 
-        $all_foto = Images::where(['konten_galeri_album_id' => $foto->konten_galeri_album_id])->get();
-
+        $all_foto = GaleryDetail::where(['konten_galeri_album_id' => $foto->konten_galeri_album_id])->get();
 
         foreach ($all_foto as $key => $value) {
             if ($value['id'] == $request->id) {
-                Images::where('id', $request->id)->update(['cover' => 1]);
+                GaleryDetail::where('id', $request->id)->update(['cover' => 1]);
             } else {
-                Images::where('id', $value['id'])->update(['cover' => 0]);
+                GaleryDetail::where('id', $value['id'])->update(['cover' => 0]);
             }
         }
 
