@@ -216,4 +216,5 @@ class GaleryDetailController extends Controller
             'message' => 'Cover successfully updated'
         ], 200);
     }
+    
 }
