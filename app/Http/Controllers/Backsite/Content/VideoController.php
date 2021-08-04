@@ -174,7 +174,7 @@ class VideoController extends Controller
         //Set Domain
         $domain = $request->pilih_domain;
         // dd($domain); die();
-        if( $domain == 0 ){
+        if( $domain == 1 ){
             $video->status = 1;
         }else{
             $video->status = 0;
@@ -260,7 +260,7 @@ class VideoController extends Controller
 
         //Set Domain
         $domain = $request->pilih_domain;
-        if( $domain == 0 ){
+        if( $domain == 1 ){
             $video->status = 1;
         }else{
             $video->status = 0;
