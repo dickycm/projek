@@ -99,14 +99,14 @@
             },
             columns: [
             {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
-            {data: 'negara', searchable: false},
+            {data: 'negara', name: 'negara'},
             {data: 'provinsi', name: 'provinsi'},
-            {data: 'kab_kota', searchable: false},
-            {data: 'kecamatan', searchable: false},
-            {data: 'desa_kel', searchable: false},
-            {data: 'jenjang', searchable: false},
-            {data: 'npsn', searchable: false},
-            {data: 'domain', searchable: false},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'domain', name: 'domain'},
             {data: 'menu_count', searchable: false},
             {data: 'template.m_template.nama', searchable: false},
             {data: 'template.m_template.main_color', searchable: false, render(data){
@@ -116,10 +116,10 @@
             {data: 'slide_view_count', searchable: false},
             {data: 'user_admin_count', searchable: false},
             {data: 'user_operator_count', searchable: false},
-            {data: null, render: function(data, type, row){
+            {data: null, searchable: false, render: function(data, type, row){
                 return row.slide_count + row.user_admin_count + row.user_operator_count;
             }},
-            {data: null, render: function(data, type, row){
+            {data: null, searchable: false, render: function(data, type, row){
                 return row.slide_view_count;
             }}
             ],
