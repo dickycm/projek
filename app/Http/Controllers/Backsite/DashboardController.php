@@ -193,9 +193,9 @@ class DashboardController extends Controller
             $data =  KontenBerita::where('id', $request->id)->select('id', 'status', 'type')->first();
 
             if ($data->status == 0) {
-                $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')->select('id', 'domain', DB::raw("'terkirim' AS terkirim"));
+                $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')->select('id', 'domain', DB::raw("'terkirim' AS terkirim"));
 
-                $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('jenis_konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')->select('domain_id')->get();
+                $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')->select('domain_id')->get();
 
                 foreach ($data_domainccc as $key => $value) {
                     $datac[] = $value->domain_id;

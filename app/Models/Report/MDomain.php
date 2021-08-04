@@ -104,6 +104,14 @@ class MDomain extends Model
         return $this->hasMany('App\Models\Report\Menu', 'domain_id');
     }
 
+    public function template() {
+        return $this->hasOne('App\Models\Report\Template', 'domain_id');
+    }
+
+    public function users() {
+        return $this->hasMany('App\Models\Report\MUser', 'domain_id');
+    }
+
 
     // jenis content relations
     public function agenda()
