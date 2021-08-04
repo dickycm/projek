@@ -201,4 +201,14 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
 
     });
 
+    /*
+     * CMS Sekolah
+     */
+    Route::group(['prefix' => 'cms-sekolah', 'namespace' => 'CmsSekolah'], function () {
+        Route::get('/', function () {
+            dd('OK!');
+        });
+        // tulis route disini...
+    });
+
 });
