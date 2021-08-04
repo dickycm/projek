@@ -26,6 +26,10 @@ class CmsSekolahService
             'kab_kota',
             'kecamatan',
             'desa_kel',
+        ])->with([
+            'm_user' => function ($q) {
+                $q->select(['id', 'domain_id', 'nama'])->where('group_code', 'NI');
+            }
         ]);
     }
 
