@@ -14,6 +14,7 @@ class KiKdController extends Controller
     private $api;
     private $client;
     private $limit;
+
     /**
      * Create a new controller instance.
      *
@@ -21,7 +22,7 @@ class KiKdController extends Controller
      */
     public function __construct()
     {
-        $this->api = env('UM_API');
+        $this->api = env('MAU_API');
         $this->client = new Client([
             'verify' => false
         ]);
@@ -35,22 +36,23 @@ class KiKdController extends Controller
      */
     public function index()
     {
-        return view('pages.backsite-mkks.referensi.ki-kd.index');
+        $response = $this->client->request('GET', $this->api.'referensi/filter/jenjang');
+        $data['jenjang'] =  json_decode($response->getBody()->getContents());
+        
+        return view('pages.backsite-mkks.referensi.ki-kd.index', $data);
     }
 
-    public function datatable() {
-        $query = ['page' => $request->page ?? 1, 'per-page' => 10];
+    public function datatable(Request $request) {
+        $query = ['m_struktur_ki_terapan_id' => $request->m_struktur_ki_terapan_id ?? 1, 'page' => $request->page ?? 1, 'per-page' => 10];
         if (!empty($request->search)) {
             $query['q'] = $request->search;
         }
-        $response = $this->client->request('GET', $this->api.'referensi/kd/?jenjang_id=4'.http_build_query($query), [
+        $response = $this->client->request('GET', $this->api.'referensi/ki-kd/datatable?'.http_build_query($query), [
             'headers' => [
-                'Authorization' => 'Bearer ' . env('TOKEN_API')
+                // 'Authorization' => 'Bearer ' . env('TOKEN_API')
             ],
             'exceptions' => false
         ]);
-
-        // $this->data = json_decode($response->getBody()->getContents());
         
         return $response->getBody()->getContents();
     }
