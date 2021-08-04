@@ -235,7 +235,7 @@
                     </li>
                     {{-- End Score --}}
 
-                    <!-- Content -->
+                    {{-- Content --}}
                     <li class="hs-has-sub-menu navbar-nav-item">
                         <a id="documentationSetting"
                             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/video') || request()->is('backsite/video/*') || request()->is('backsite/*/video') || request()->is('backsite/*/video/*') || request()->is('backsite/berita') || request()->is('backsite/berita/*') || request()->is('backsite/*/berita') || request()->is('backsite/*/berita/*') || request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}"
@@ -260,7 +260,51 @@
                         </ul>
                         <!-- End Dropdown -->
                     </li>
-                    <!-- End Content -->
+                    {{-- End Content --}}
+
+                    {{-- CMS --}}
+                    <li class="hs-has-sub-menu navbar-nav-item">
+                        <a id="documentationSetting"
+                            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle"
+                            href="" aria-haspopup="true" aria-expanded="false"
+                            aria-labelledby="navLinkSetting" width="100%">
+                            <i class="tio-steam nav-icon"></i> CMSSekolah
+                        </a>
+                        <!-- Dropdown -->
+                        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+                            aria-labelledby="documentationSetting" style="min-width: 16rem;">
+                            <li>
+                                <a href="{{ route('backsite.pengaturan.index') }}" class="dropdown-item">Pengaturan</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.beranda.index') }}" class="dropdown-item">Beranda</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.profil.index') }}" class="dropdown-item">Profil</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.data.index') }}" class="dropdown-item">Data</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.informasi.index') }}" class="dropdown-item">Informasi</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.osis.index') }}" class="dropdown-item">Osis</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.opini.index') }}" class="dropdown-item">Opini</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.aplikasi.index') }}" class="dropdown-item">Aplikasi</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.link.index') }}" class="dropdown-item">Link Tefa</a>
+                            </li>
+                            <li>
+                                <a href="{{ route('backsite.totalTrafik.index') }}" class="dropdown-item">Total Trafik</a>
+                            </li>
+                        </ul>
+                    </li>
                 </ul>
             </div>
         </div>
