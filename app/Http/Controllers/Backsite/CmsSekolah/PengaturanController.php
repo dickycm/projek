@@ -37,6 +37,6 @@ class PengaturanController extends Controller
                 'template.mTemplate:id,nama,main_color,second_color'
             ]);
 
-        return DataTables::of($data)->make(true);
+        return DataTables::of($data)->addIndexColumn()->make(true);
     }
 }
