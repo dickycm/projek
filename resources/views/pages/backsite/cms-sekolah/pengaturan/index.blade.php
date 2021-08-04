@@ -45,8 +45,8 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped bordered " id="table" width="100%">
+{{--                            <div class="table-responsive">--}}
+                                <table class="table table-striped display nowrap w-100" id="table">
                                 <thead class="text-center">
                                     <tr>
                                         <th class="align-middle" rowspan="2">No</th>
@@ -74,9 +74,9 @@
                                         <th class="align-middle">Jumlah</th>
                                         <th class="align-middle">View</th>
                                     </tr>
-                                </thead>  
+                                </thead>
                                 </table>
-                            </div>
+{{--                            </div>--}}
                         </div>
                         {{-- End Table --}}
 
@@ -94,6 +94,7 @@
         var table =$('#table').DataTable({
             serverSide: true,
             processing: true,
+            scrollX: true,
             ajax: {
             url: "{{ route('backsite.pengaturan.datatable') }}"
             },
