@@ -27,7 +27,7 @@ Route::group(['namespace' => 'SM'], function () {
     Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         // ---------------------------------------------------
-            # root backsite
+        # root backsite
         // ---------------------------------------------------
 
         // redirect / to /admin/dashboard
@@ -46,7 +46,7 @@ Route::group(['namespace' => 'SM'], function () {
         Route::resource('users', 'UsersController');
 
         // CKEditor
-        Route::post('ckeditor/upload-image','DashboardController@upload_image')->name('ckeditor.upload');
+        Route::post('ckeditor/upload-image', 'DashboardController@upload_image')->name('ckeditor.upload');
 
         Route::get('slide-domain', 'DashboardController@slide_domain');
 
@@ -153,27 +153,26 @@ Route::group(['namespace' => 'SM'], function () {
         Route::group(['namespace' => 'Content'], function () {
 
             // Berita
-            Route::get('berita/data',[BeritaController::class,'data'])->name('berita.data');
-            Route::get('berita/index',[BeritaController::class,'index'])->name('berita.index');
-            Route::post('berita/store',[BeritaController::class,'store'])->name('berita.store');
-            Route::post('berita/draf',[BeritaController::class,'draf'])->name('berita.draf');
-            Route::post('berita/edit',[BeritaController::class,'edit'])->name('berita.edit');
-            Route::post('berita/update',[BeritaController::class,'update'])->name('berita.update');
-            Route::post('berita/destroy',[BeritaController::class,'destroy'])->name('berita.destroy');
+            Route::get('berita/data', [BeritaController::class, 'data'])->name('berita.data');
+            Route::get('berita/index', [BeritaController::class, 'index'])->name('berita.index');
+            Route::post('berita/store', [BeritaController::class, 'store'])->name('berita.store');
+            Route::post('berita/draf', [BeritaController::class, 'draf'])->name('berita.draf');
+            Route::post('berita/edit', [BeritaController::class, 'edit'])->name('berita.edit');
+            Route::post('berita/update', [BeritaController::class, 'update'])->name('berita.update');
+            Route::post('berita/destroy', [BeritaController::class, 'destroy'])->name('berita.destroy');
 
 
-            Route::get('berita/domain',[BeritaController::class,'domain'])->name('berita.domain');
-            Route::post('berita/tayang',[BeritaController::class,'tayang'])->name('berita.tayang');
-            Route::post('berita/moderator',[BeritaController::class,'moderator'])->name('berita.moderator');
-            Route::post('berita/kirim',[BeritaController::class,'kirim'])->name('berita.kirim');
-
+            Route::get('berita/domain', [BeritaController::class, 'domain'])->name('berita.domain');
+            Route::post('berita/tayang', [BeritaController::class, 'tayang'])->name('berita.tayang');
+            Route::post('berita/moderator', [BeritaController::class, 'moderator'])->name('berita.moderator');
+            Route::post('berita/kirim', [BeritaController::class, 'kirim'])->name('berita.kirim');
 
 
             // Galery
             Route::get('galery/data', 'GaleryController@data')->name('galery.data');
             Route::put('galery/update-moderator', 'GaleryController@update_moderator');
-            Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
-            Route::put('galery/kirim-langsung', 'GaleryController@kirim_langsung' );
+            Route::post('galery/kirim-form', 'GaleryController@kirim_form');
+            Route::put('galery/kirim-langsung', 'GaleryController@kirim_langsung');
             Route::get('galery/domain', 'GaleryController@domain');
             Route::resource('galery', 'GaleryController');
 
@@ -186,18 +185,18 @@ Route::group(['namespace' => 'SM'], function () {
             Route::resource('galerydetail', 'GaleryDetailController');
 
             // Video
-            Route::get('video/index',[VideoController::class,'index'])->name('video.index');
-            Route::post('video/store',[VideoController::class,'store'])->name('video.store');
-            Route::post('video/draf',[VideoController::class,'draf'])->name('video.draf');
-            Route::post('video/edit',[VideoController::class,'edit'])->name('video.edit');
-            Route::post('video/update',[VideoController::class,'update'])->name('video.update');
-            Route::post('video/destroy',[VideoController::class,'destroy'])->name('video.destroy');
-            Route::post('video/tayang',[VideoController::class,'tayang'])->name('video.tayang');
-            Route::post('video/moderator',[VideoController::class,'moderator'])->name('video.moderator');
-            Route::post('video/preview',[VideoController::class,'preview'])->name('video.preview');
+            Route::get('video/index', [VideoController::class, 'index'])->name('video.index');
+            Route::post('video/store', [VideoController::class, 'store'])->name('video.store');
+            Route::post('video/draf', [VideoController::class, 'draf'])->name('video.draf');
+            Route::post('video/edit', [VideoController::class, 'edit'])->name('video.edit');
+            Route::post('video/update', [VideoController::class, 'update'])->name('video.update');
+            Route::post('video/destroy', [VideoController::class, 'destroy'])->name('video.destroy');
+            Route::post('video/tayang', [VideoController::class, 'tayang'])->name('video.tayang');
+            Route::post('video/moderator', [VideoController::class, 'moderator'])->name('video.moderator');
+            Route::post('video/preview', [VideoController::class, 'preview'])->name('video.preview');
 
-            Route::get('video/domain',[VideoController::class,'domain'])->name('video.domain');
-            Route::post('video/kirim',[VideoController::class,'kirim'])->name('video.kirim');
+            Route::get('video/domain', [VideoController::class, 'domain'])->name('video.domain');
+            Route::post('video/kirim', [VideoController::class, 'kirim'])->name('video.kirim');
 
         });
 
@@ -208,21 +207,36 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('/', function () {
                 dd('OK!');
             });
+            
             Route::get('pengaturan', 'PengaturanController@index')->name('pengaturan.index');
             Route::get('pengaturan/data-table', 'PengaturanController@datatable')->name('pengaturan.datatable');
+
             Route::get('beranda', 'BerandaController@index')->name('beranda.index');
+            Route::get('beranda/data-table', 'BerandaController@datatable')->name('beranda.datatable');
+
             Route::get('profil', 'ProfilController@index')->name('profil.index');
+            Route::get('profil/data-table', 'ProfilController@datatable')->name('profil.datatable');
+
             Route::get('data', 'DataController@index')->name('data.index');
+            Route::get('data/data-table', 'DataController@datatable')->name('data.datatable');
+
             Route::get('informasi', 'InformasiController@index')->name('informasi.index');
+            Route::get('informasi/data-table', 'InformasiController@datatable')->name('informasi.datatable');
+
             Route::get('osis', 'OsisController@index')->name('osis.index');
+            Route::get('osis/data-table', 'OsisController@datatable')->name('osis.datatable');
+
             Route::get('opini', 'OpiniController@index')->name('opini.index');
+            Route::get('opini/data-table', 'OpiniController@datatable')->name('opini.datatable');
+
             Route::get('aplikasi', 'AplikasiController@index')->name('aplikasi.index');
+            Route::get('aplikasi/data-table', 'AplikasiController@datatable')->name('aplikasi.datatable');
+
             Route::get('link', 'LinkController@index')->name('link.index');
+            Route::get('link/data-table', 'LinkController@datatable')->name('link.datatable');
+
             Route::get('total-trafik', 'TotalTrafikController@index')->name('totalTrafik.index');
-
-
-
+            Route::get('total-trafik', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
         });
-
     });
 });
