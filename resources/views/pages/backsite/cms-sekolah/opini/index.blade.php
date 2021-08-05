@@ -45,7 +45,7 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-                            <table class="table table-striped bordered " id="tb_galeri" width="100%">
+                            <table class="table table-striped table-bordered display nowrap w-100" id="table">
                             <thead class="text-center">
                             <tr>
                                 <th class="align-middle" rowspan="2">No</th>
@@ -88,7 +88,40 @@
 @push('after-script')
 <script>
     $(document).on('ready', function(e){
-        
-    })
+        var table =$('#table').DataTable({
+            serverSide: true,
+            processing: true,
+            scrollX: true,
+            ajax: {
+            url: "{{ route('backsite.opini.datatable') }}"
+            },
+            columns: [
+            {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
+            {data: 'negara', name: 'negara'},
+            {data: 'provinsi', name: 'provinsi'},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
+            {data: 'opini_guru_count', searchable: false},
+            {data: 'opini_guru_komentar_count', searchable: false},
+            {data: 'opini_guru_view_count', searchable: false},
+            {data: 'opini_siswa_count', searchable: false},
+            {data: 'opini_siswa_komentar_count', searchable: false},
+            {data: 'opini_siswa_view_count', searchable: false},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.opini_guru_count + row.opini_siswa_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.opini_guru_komentar_count + row.opini_siswa_komentar_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.opini_guru_view_count + row.opini_siswa_view_count;
+            }}
+            ],
+        });
+    });
 </script>
 @endpush

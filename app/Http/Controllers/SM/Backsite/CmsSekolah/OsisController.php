@@ -41,7 +41,7 @@ class OsisController extends Controller
                     });
                     $q->where('konten_id', '!=', 0);
                 },
-                'log komentar as osis_kegiatan_komentar_count' => function ($q) {
+                'log_komentar as osis_kegiatan_komentar_count' => function ($q) {
                     $q->whereHas('menu', function ($qq) {
                         $qq->where('nama_menu', 'Bidang Kegiatan');
                     });

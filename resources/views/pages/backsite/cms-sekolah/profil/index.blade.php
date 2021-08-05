@@ -97,7 +97,7 @@
 @push('after-script')
 <script>
     $(document).on('ready', function(e){
-        $('#table').DataTable({
+        var table = $('#table').DataTable({
             serverSide: true,
             processing: true,
             scrollX: true,
