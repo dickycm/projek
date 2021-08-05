@@ -70,7 +70,11 @@ class InformasiController extends Controller
                 },
 
                 'unduhan',
-
+                'log_viewer as unduhan_view_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Unduhan');
+                    });
+                }
             ]);
 
         return DataTables::of($data)->addIndexColumn()->make(true);
