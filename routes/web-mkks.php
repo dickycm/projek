@@ -13,24 +13,24 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::group(['namespace' => 'MKKS'], function () {
-    Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
+    Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
 
             Route::resource('ki-kd', 'KiKdController', [
-                'as' => 'backsite.referensi.ki-kd',
+                'as' => 'referensi.ki-kd',
             ]);
             Route::get('dtable-ki-kd', [
                 'uses' => 'KiKdController@datatable',
-                'as' => 'backsite.referensi.ki-kd.datatable'
+                'as' => 'referensi.ki-kd.datatable'
             ]);
 
             Route::resource('struktur-kurikulum', 'StrukturKurikulumController', [
-                'as' => 'backsite.referensi.struktur-kurikulum',
+                'as' => 'referensi.struktur-kurikulum',
             ]);
             Route::get('dtable-struktur-kurikulum', [
                 'uses' => 'StrukturKurikulumController@datatable',
-                'as' => 'backsite.referensi.struktur-kurikulum.datatable'
+                'as' => 'referensi.struktur-kurikulum.datatable'
             ]);
 
         });

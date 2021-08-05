@@ -63,8 +63,8 @@
         $(document).ready(function() {
             $('#users-table').DataTable({
                 processing: true,
-                serverSide: true,
-                ajax: '{{ url("backsite-mkks/referensi/dtable-struktur-kurikulum") }}',
+                serverSide: false,
+                ajax: '{{ route("backsite-mkks.referensi.struktur-kurikulum.datatable") }}',
                 columns: [
                     // { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, bSearchable: false },
                     { data: 'nama_spektrum', name: 'nama_spektrum' },

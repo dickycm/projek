@@ -39,11 +39,11 @@ class StrukturKurikulumController extends Controller
     }
 
     public function datatable(Request $request) {
-        $query = ['page' => $request->page ?? 1, 'per-page' => 10];
+        $query = ['page' => $request->page ?? 1, 'per_page' => 10];
         if (!empty($request->search)) {
             $query['q'] = $request->search;
         }
-        $response = $this->client->request('GET', $this->api.'referensi/struktur-kurikulum?jenjang_id=4/'.http_build_query($query), [
+        $response = $this->client->request('GET', $this->api.'/referensi/struktur-kurikulum?jenjang_id=4&'.http_build_query($query), [
             'headers' => [
                 'Authorization' => 'Bearer ' . env('TOKEN_API')
             ],
