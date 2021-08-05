@@ -49,6 +49,21 @@ Route::group(['namespace' => 'MKKS'], function () {
         'as' => 'global.select2.select-kd'
     ]);
 
+    Route::get('select2/select-bidang-keahlian', [
+        'uses' => 'SelectController@selectJurusan',
+        'as' => 'global.select2.select-jurusan'
+    ]);
+
+    Route::get('select2/select-program-keahlian', [
+        'uses' => 'SelectController@selectProgramKeahlian',
+        'as' => 'global.select2.select-program-keahlian'
+    ]);
+
+    Route::get('select2/select-kompetensi-keahlian', [
+        'uses' => 'SelectController@selectKompetensiKeahlian',
+        'as' => 'global.select2.select-kompetensi-keahlian'
+    ]);
+
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {

@@ -46,7 +46,16 @@ class StrukturKurikulumController extends Controller
         if (!empty($request->search)) {
             $query['q'] = $request->search;
         }
-        // dd($query);
+        if (!empty($request->bidang_id)) {
+            $query['bidang_id'] = $request->bidang_id;
+        }
+        if (!empty($request->program_id)) {
+            $query['program_id'] = $request->program_id;
+        }
+        if (!empty($request->kompetensi_id)) {
+            $query['kompetensi_id'] = $request->kompetensi_id;
+        }
+
         $jenjang = $this->jenjang[$request->jenjang-1] ?? 4;
 
         $res = [];
@@ -109,10 +118,10 @@ class StrukturKurikulumController extends Controller
     public function show(Request $request)
     {
         $kelas = $request->kelas;
-        $kodeMapel = $request->kode;
+        $idSpektrum = $request->id_spektrum;
         $res = [];
         try {
-            $response = $this->client->request('GET', $this->api."referensi/struktur-kurikulum/$kodeMapel/detail?kode_mapel=$kodeMapel&kelas=$kelas", [
+            $response = $this->client->request('GET', $this->api."/referensi/struktur-kurikulum/$idSpektrum/detail?kode_mapel=null&kelas=$kelas", [
                 'headers' => [
                     'Authorization' => 'Bearer ' . env('TOKEN_API')
                 ],
