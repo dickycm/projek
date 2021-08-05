@@ -45,46 +45,44 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped bordered " id="tb_galeri" width="100%">
-                                <thead class="text-center">
-                                <tr>
-                                    <th class="align-middle" rowspan="2">No</th>
-                                    <th class="align-middle" rowspan="2">Negara</th>
-                                    <th class="align-middle" rowspan="2">Prov</th>
-                                    <th class="align-middle" rowspan="2">Kab/kota</th>
-                                    <th class="align-middle" rowspan="2">Kec</th>
-                                    <th class="align-middle" rowspan="2">Kel</th>
-                                    <th class="align-middle" rowspan="2">Jenjang</th>
-                                    <th class="align-middle" rowspan="2">NPSN</th>
-                                    <th class="align-middle" rowspan="2">Nama Sekolah</th>
-                                    <th class="align-middle" colspan="2">Tentang</th>
-                                    <th class="align-middle" colspan="2">Visi Misi</th>
-                                    <th class="align-middle" colspan="2">Kepsek</th>
-                                    <th class="align-middle" colspan="3">Prestasi Sekolah</th>
-                                    <th class="align-middle" colspan="3">Peminatan</th>
-                                    <th class="align-middle" colspan="3">Total</th>
-                                </tr>
-                                <tr>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                </tr>
-                                </thead>  
-                                </table>
-                            </div>
+                            <table class="table table-striped table-bordered display nowrap w-100" id="table">
+                            <thead class="text-center">
+                            <tr>
+                                <th class="align-middle" rowspan="2">No</th>
+                                <th class="align-middle" rowspan="2">Negara</th>
+                                <th class="align-middle" rowspan="2">Prov</th>
+                                <th class="align-middle" rowspan="2">Kab/kota</th>
+                                <th class="align-middle" rowspan="2">Kec</th>
+                                <th class="align-middle" rowspan="2">Kel</th>
+                                <th class="align-middle" rowspan="2">Jenjang</th>
+                                <th class="align-middle" rowspan="2">NPSN</th>
+                                <th class="align-middle" rowspan="2">Nama Sekolah</th>
+                                <th class="align-middle" colspan="2">Tentang</th>
+                                <th class="align-middle" colspan="2">Visi Misi</th>
+                                <th class="align-middle" colspan="2">Kepsek</th>
+                                <th class="align-middle" colspan="3">Prestasi Sekolah</th>
+                                <th class="align-middle" colspan="3">Peminatan</th>
+                                <th class="align-middle" colspan="3">Total</th>
+                            </tr>
+                            <tr>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                            </tr>
+                            </thead>  
+                            </table>
                         </div>
                         {{-- End Table --}}
 
@@ -97,4 +95,48 @@
 @endsection
 
 @push('after-script')
+<script>
+    $(document).on('ready', function(e){
+        $('#table').DataTable({
+            serverSide: true,
+            processing: true,
+            scrollX: true,
+            ajax: {
+                url: "{{ route('backsite.profil.datatable') }}"
+            },
+            columns: [
+            {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
+            {data: 'negara', name: 'negara'},
+            {data: 'provinsi', name: 'provinsi'},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
+            {data: 'tentang_sekolah_count', searchable: false},
+            {data: 'tentang_sekolah_view_count', searchable: false},
+            {data: 'visi_misi_count', searchable: false},
+            {data: 'visi_misi_view_count', searchable: false},
+            {data: 'kepsek_count', searchable: false},
+            {data: 'kepsek_view_count', searchable: false},
+            {data: 'prestasi_count', searchable: false},
+            {data: 'prestasi_komentar_count', searchable: false},
+            {data: 'prestasi_view_count', searchable: false},
+            {data: 'peminatan_count', searchable: false},
+            {data: 'peminatan_komentar_count', searchable: false},
+            {data: 'peminatan_view_count', searchable: false},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.tentang_sekolah_count + row.visi_misi_count + row.kepsek_count + row.prestasi_count + row.peminatan_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.prestasi_komentar_count + row.peminatan_komentar_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.tentang_sekolah_view_count + row.visi_misi_view_count + row.kepsek_view_count + row.prestasi_view_count + row.peminatan_view_count;
+            }}
+            ],
+        })
+    })
+</script>    
 @endpush
