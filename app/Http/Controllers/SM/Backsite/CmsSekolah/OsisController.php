@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\SM\Backsite\CmsSekolah;
 
 use App\Http\Controllers\Controller;
+use App\Services\CmsSekolahService;
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
 
 class OsisController extends Controller
 {
@@ -14,6 +16,38 @@ class OsisController extends Controller
 
     public function datatable()
     {
-        //
+        $data = CmsSekolahService::getDomains()
+            ->withCount([
+                'osis_tentang',
+                'log_viewer as osis_tentang_view_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Tentang OSIS');
+                        $qq->orWhere('nama_menu', 'Tentang IPM');
+                    });
+                },
+
+                'osis_pengurus',
+                'log_viewer as osis_pengurus_view_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Pengurus OSIS');
+                        $qq->orWhere('nama_menu', 'Pengurus IPM');
+                    });
+                },
+
+                'osis_kegiatan',
+                'log_viewer as osis_kegiatan_view_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Bidang Kegiatan');
+                    });
+                    $q->where('konten_id', '!=', 0);
+                },
+                'log komentar as osis_kegiatan_komentar_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Bidang Kegiatan');
+                    });
+                }
+            ]);
+
+        return DataTables::of($data)->addIndexColumn()->make(true);
     }
 }
