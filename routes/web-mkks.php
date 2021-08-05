@@ -32,7 +32,10 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'uses' => 'StrukturKurikulumController@datatable',
                 'as' => 'referensi.struktur-kurikulum.datatable'
             ]);
-
+            Route::post('get-detail', [
+                'uses' => 'StrukturKurikulumController@show',
+                'as' => 'referensi.struktur-kurikulum.show',
+            ]);
         });
 
     });
