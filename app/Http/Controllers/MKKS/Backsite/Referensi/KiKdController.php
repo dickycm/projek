@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MKKS\BacksiteMkks\Referensi;
+namespace App\Http\Controllers\MKKS\Backsite\Referensi;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

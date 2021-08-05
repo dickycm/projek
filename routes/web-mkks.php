@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::group(['namespace' => 'MKKS'], function () {
-    Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks', 'namespace' => 'BacksiteMkks', 'middleware' => ['auth']], function () {
+    Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
 
