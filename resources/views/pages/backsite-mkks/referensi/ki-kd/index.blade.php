@@ -29,29 +29,62 @@
 
                 <div class="content">
                     <div class="row">
-                        <div class="col-lg-12">
-                            <div class="card">
-                                <div class="card-header">
-                                    <h3>Kompetensi Dasar</h3>
+                        <div class="col-lg-12 mb-5">
+                            <!-- Card -->
+                            <div class="card h-100">
+                                <!-- Card Header -->
+                                <header class="card-header card-header-with-tabs">
+                                    <h2 class="h4 card-header-title">Jenjang</h2>
+                                    <ul id="panelTabs1" class="nav nav-tabs card-header-tabs" role="tablist">
+                                        @forelse ($jenjang->data as $key => $item)
+                                            <li class="nav-item p-2">
+                                                <a id="jenjang-empty" class="nav-link {{ $key == 0 ? 'active show' : '' }}" data-id={{ $item->id }} href="#panelTab-{{ $item->id }}" role="tab" aria-selected="false" data-toggle="pill">{{ $item->text }}</a>
+                                            </li>
+                                        @empty
+                                            <li class="nav-item p-2">
+                                                <a id="jenjang-empty" class="nav-link active show" href="#panelTab-empty" role="tab" aria-selected="false" data-toggle="pill">Tidak ada jenjang</a>
+                                            </li>
+                                        @endforelse
+                                    </ul>
+              
+                                    <!-- Card Tabs -->
+                                    <!-- End Card Tabs -->
+                                </header>
+                                <!-- End Card Header -->
+              
+                                <!-- Card Body -->
+                                <div class="card-body">
+                                    <div class="tab-content">
+                                        @forelse ($jenjang->data as $key => $item)
+                                            <div id="panelTab-{{ $item->id }}" class="tab-pane fade {{ $key == 0 ? 'active show' : '' }} data-table" role="tabpanel" aria-labelledby="jenjang-{{ $item->id }}">
+                                                <div class="table-responsive p-2">
+                                                    <table class="table table-bordered table-stripped table-hover" id="users-table-{{ $item->id }}">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>J</th>
+                                                                <th>KMP</th>
+                                                                <th>JKMP</th>
+                                                                <th>MP</th>
+                                                                <th>KLS</th>
+                                                                <th>KI</th>
+                                                                <th>KD</th>
+                                                                <th>Rincian Kompetisi Dasar</th>
+                                                                <th>Indeks KD</th>
+                                                            </tr>
+                                                        </thead>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        @empty
+                                            <div id="panelTab-empty" class="tab-pane fade active show" role="tabpanel" aria-labelledby="jenjang-empty">
+                                                <p>Jenjang Kosong</p>
+                                            </div>
+                                        @endforelse
+                                    </div>
                                 </div>
-                                <div class="card-body table-responsive">
-                                    <table class="table table-bordered table-stripped table-hover" id="users-table">
-                                        <thead>
-                                            <tr>
-                                                <th>J</th>
-                                                <th>KMP</th>
-                                                <th>JKMP</th>
-                                                <th>MP</th>
-                                                <th>KLS</th>
-                                                <th>KI</th>
-                                                <th>KD</th>
-                                                <th>Rincian Kompetisi Dasar</th>
-                                                <th>Indeks KD</th>
-                                            </tr>
-                                        </thead>
-                                    </table>
-                                </div>
+                                <!-- End Card Body -->
                             </div>
+                            <!-- End Card -->
                         </div>
                     </div>
                 </div>
@@ -65,10 +98,40 @@
     {{-- JS Implementing Plugins --}}
     <script>
         $(document).ready(function() {
-            $('#users-table').DataTable({
+            $('a[data-toggle="pill"]').on('click', function (e) {
+                var id = $(this).data('id');
+                var el = $('#users-table-1').DataTable().destroy();
+                $('#users-table-'+id).DataTable({
+                    processing: true,
+					"scrollX": true,
+					"bAutoWidth": false,
+					"ajax": {
+						url: '{{ url("backsite-mkks/referensi/dtable-ki-kd") }}',
+						data: { m_struktur_ki_terapan_id: id }
+					},
+                    columns: [
+                        { data: 'id', name: 'id', orderable: false, bSearchable: false },
+                        { data: 'kmp', name: 'kmp' },
+                        { data: 'jkmp', name: 'jkmp' },
+                        { data: 'mp', name: 'mp' },
+                        { data: 'jenjang', name: 'jenjang' },
+                        { data: 'kode_ki', name: 'kode_ki' },
+                        { data: 'kode_kd', name: 'kode_kd' },
+                        { data: 'kd', name: 'kd' },
+                        { data: 'indeks_kd', name: 'indeks_kd' },
+                    ]
+                });
+            });
+        
+            // Apply a search to the second table for the demo
+            $('#users-table-1').DataTable({
                 processing: true,
-                serverSide: true,
-                ajax: '{{ url("backsite-mkks/referensi/dtable-ki-kd") }}',
+                "scrollX": true,
+                "bAutoWidth": false,
+                "ajax": {
+                    url: '{{ url("backsite-mkks/referensi/dtable-ki-kd") }}',
+                    data: { m_struktur_ki_terapan_id: 1 }
+                },
                 columns: [
                     { data: 'id', name: 'id', orderable: false, bSearchable: false },
                     { data: 'kmp', name: 'kmp' },
