@@ -38,7 +38,7 @@ class StrukturKurikulumController extends Controller
         return view('pages.backsite-mkks.referensi.struktur-kurikulum.index');
     }
 
-    public function datatable() {
+    public function datatable(Request $request) {
         $query = ['page' => $request->page ?? 1, 'per-page' => 10];
         if (!empty($request->search)) {
             $query['q'] = $request->search;
