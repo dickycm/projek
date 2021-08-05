@@ -25,4 +25,5 @@
 <link rel="stylesheet"
     href="{{ asset('/back-design/assets/vendor/datetimepicker-master/build/jquery.datetimepicker.min.css') }}">
 <link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/fontawesome/css/all.min.css') }}">
-<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/datatables/media/css/jquery.dataTables.min.css') }}">
+{{--<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/datatables/media/css/jquery.dataTables.min.css') }}">--}}
+<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/datatables.net-bs4/css/dataTables.bootstrap4.min.css') }}">
