@@ -11,4 +11,9 @@ class AplikasiController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.aplikasi.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }

@@ -11,4 +11,9 @@ class LinkController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.link.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }

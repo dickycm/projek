@@ -11,4 +11,9 @@ class InformasiController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.informasi.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }

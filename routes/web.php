@@ -208,19 +208,36 @@ Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backs
         Route::get('/', function () {
             dd('OK!');
         });
+
         Route::get('pengaturan', 'PengaturanController@index')->name('pengaturan.index');
         Route::get('pengaturan/data-table', 'PengaturanController@datatable')->name('pengaturan.datatable');
+
         Route::get('beranda', 'BerandaController@index')->name('beranda.index');
+        Route::get('beranda/data-table', 'BerandaController@datatable')->name('beranda.datatable');
+
         Route::get('profil', 'ProfilController@index')->name('profil.index');
+        Route::get('profil/data-table', 'ProfilController@datatable')->name('profil.datatable');
+
         Route::get('data', 'DataController@index')->name('data.index');
+        Route::get('data/data-table', 'DataController@datatable')->name('data.datatable');
+
         Route::get('informasi', 'InformasiController@index')->name('informasi.index');
+        Route::get('informasi/data-table', 'InformasiController@datatable')->name('informasi.datatable');
+
         Route::get('osis', 'OsisController@index')->name('osis.index');
+        Route::get('osis/data-table', 'OsisController@datatable')->name('osis.datatable');
+
         Route::get('opini', 'OpiniController@index')->name('opini.index');
+        Route::get('opini/data-table', 'OpiniController@datatable')->name('opini.datatable');
+
         Route::get('aplikasi', 'AplikasiController@index')->name('aplikasi.index');
+        Route::get('aplikasi/data-table', 'AplikasiController@datatable')->name('aplikasi.datatable');
+
         Route::get('link', 'LinkController@index')->name('link.index');
+        Route::get('link/data-table', 'LinkController@datatable')->name('link.datatable');
+
         Route::get('total-trafik', 'TotalTrafikController@index')->name('totalTrafik.index');
-
-
+        Route::get('total-trafik', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
 
     });
 

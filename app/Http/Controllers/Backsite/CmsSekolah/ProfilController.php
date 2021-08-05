@@ -11,4 +11,9 @@ class ProfilController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.profil.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }
