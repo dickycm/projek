@@ -207,7 +207,7 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('/', function () {
                 dd('OK!');
             });
-            
+
             Route::get('pengaturan', 'PengaturanController@index')->name('pengaturan.index');
             Route::get('pengaturan/data-table', 'PengaturanController@datatable')->name('pengaturan.datatable');
 
@@ -236,7 +236,7 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('link/data-table', 'LinkController@datatable')->name('link.datatable');
 
             Route::get('total-trafik', 'TotalTrafikController@index')->name('totalTrafik.index');
-            Route::get('total-trafik', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
+            Route::get('total-trafik/data-table', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
         });
     });
 });
