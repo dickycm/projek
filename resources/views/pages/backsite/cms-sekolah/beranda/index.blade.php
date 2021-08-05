@@ -45,41 +45,39 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped bordered " id="tb_galeri" width="100%">
-                                <thead class="text-center">
-                                <tr>
-                                    <th class="align-middle" rowspan="2">No</th>
-                                    <th class="align-middle" rowspan="2">Negara</th>
-                                    <th class="align-middle" rowspan="2">Prov</th>
-                                    <th class="align-middle" rowspan="2">Kab/kota</th>
-                                    <th class="align-middle" rowspan="2">Kec</th>
-                                    <th class="align-middle" rowspan="2">Kel</th>
-                                    <th class="align-middle" rowspan="2">Jenjang</th>
-                                    <th class="align-middle" rowspan="2">NPSN</th>
-                                    <th class="align-middle" rowspan="2">Nama Sekolah</th>
-                                    <th class="align-middle" colspan="3">Berita</th>
-                                    <th class="align-middle" colspan="3">Galeri</th>
-                                    <th class="align-middle" colspan="3">Video</th>
-                                    <th class="align-middle" colspan="3">Total</th>
-                                </tr>
-                                <tr>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                </tr>
-                                </thead>  
-                                </table>
-                            </div>
+                            <table class="table table-striped table-bordered display nowrap w-100" id="table">
+                            <thead class="text-center">
+                            <tr>
+                                <th class="align-middle" rowspan="2">No</th>
+                                <th class="align-middle" rowspan="2">Negara</th>
+                                <th class="align-middle" rowspan="2">Prov</th>
+                                <th class="align-middle" rowspan="2">Kab/kota</th>
+                                <th class="align-middle" rowspan="2">Kec</th>
+                                <th class="align-middle" rowspan="2">Kel</th>
+                                <th class="align-middle" rowspan="2">Jenjang</th>
+                                <th class="align-middle" rowspan="2">NPSN</th>
+                                <th class="align-middle" rowspan="2">Nama Sekolah</th>
+                                <th class="align-middle" colspan="3">Berita</th>
+                                <th class="align-middle" colspan="3">Galeri</th>
+                                <th class="align-middle" colspan="3">Video</th>
+                                <th class="align-middle" colspan="3">Total</th>
+                            </tr>
+                            <tr>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                            </tr>
+                            </thead>  
+                            </table>
                         </div>
                         {{-- End Table --}}
 
@@ -92,4 +90,45 @@
 @endsection
 
 @push('after-script')
+<script>
+    $(document).on('ready', function(e){
+        var table =$('#table').DataTable({
+            serverSide: true,
+            processing: true,
+            scrollX: true,
+            ajax: {
+            url: "{{ route('backsite.beranda.datatable') }}"
+            },
+            columns: [
+            {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
+            {data: 'negara', name: 'negara'},
+            {data: 'provinsi', name: 'provinsi'},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
+            {data: 'berita_count', searchable: false},
+            {data: 'berita_komentar_count', searchable: false},
+            {data: 'berita_view_count', searchable: false},
+            {data: 'galeri_count', searchable: false},
+            {data: 'galeri_komentar_count', searchable: false},
+            {data: 'galeri_view_count', searchable: false},
+            {data: 'video_count', searchable: false},
+            {data: 'video_komentar_count', searchable: false},
+            {data: 'video_view_count', searchable: false},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.berita_count + row.galeri_count + row.video_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.berita_komentar_count + row.galeri_komentar_count + row.video_komentar_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.berita_view_count + row.galeri_view_count + row.video_view_count;
+            }}
+            ],
+        });
+    });
+</script>
 @endpush

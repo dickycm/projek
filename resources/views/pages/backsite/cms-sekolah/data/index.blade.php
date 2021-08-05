@@ -45,47 +45,44 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped bordered " id="tb_galeri" width="100%">
-                                <thead class="text-center">
-                                <tr>
-                                    <th class="align-middle" rowspan="2">No</th>
-                                    <th class="align-middle" rowspan="2">Negara</th>
-                                    <th class="align-middle" rowspan="2">Prov</th>
-                                    <th class="align-middle" rowspan="2">Kab/kota</th>
-                                    <th class="align-middle" rowspan="2">Kec</th>
-                                    <th class="align-middle" rowspan="2">Kel</th>
-                                    <th class="align-middle" rowspan="2">Jenjang</th>
-                                    <th class="align-middle" rowspan="2">NPSN</th>
-                                    <th class="align-middle" rowspan="2">Nama Sekolah</th>
-                                    <th class="align-middle" colspan="3">Sarpras</th>
-                                    <th class="align-middle" colspan="3">Guru</th>
-                                    <th class="align-middle" colspan="3">Siswa</th>
-                                    <th class="align-middle" colspan="2">Lainnya</th>
-                                    <th class="align-middle" colspan="3">Total</th>
-                                </tr>
-                                <tr>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View S</td>
-                                    <td class="align-middle">View Pr</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Klik</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Klik</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Klik</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Klik</td>
-                                </tr>
-                                </thead>  
-                                </table>
-                            </div>
+                            <table class="table table-striped table-bordered display nowrap w-100" id="table">
+                            <thead class="text-center">
+                            <tr>
+                                <th class="align-middle" rowspan="2">No</th>
+                                <th class="align-middle" rowspan="2">Negara</th>
+                                <th class="align-middle" rowspan="2">Prov</th>
+                                <th class="align-middle" rowspan="2">Kab/kota</th>
+                                <th class="align-middle" rowspan="2">Kec</th>
+                                <th class="align-middle" rowspan="2">Kel</th>
+                                <th class="align-middle" rowspan="2">Jenjang</th>
+                                <th class="align-middle" rowspan="2">NPSN</th>
+                                <th class="align-middle" rowspan="2">Nama Sekolah</th>
+                                <th class="align-middle" colspan="3">Sarpras</th>
+                                <th class="align-middle" colspan="3">Guru</th>
+                                <th class="align-middle" colspan="3">Siswa</th>
+                                <th class="align-middle" colspan="2">Lainnya</th>
+                                <th class="align-middle" colspan="3">Total</th>
+                            </tr>
+                            <tr>
+                                <th tdclass="align-middle">Jumlah</th>
+                                <th class="align-middle">View S</th>
+                                <th class="align-middle">View Pr</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Klik</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Klik</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Klik</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Klik</th>
+                            </tr>
+                            </thead>  
+                            </table>
                         </div>
                         {{-- End Table --}}
-
                     </div>
             </div>
         </div>
@@ -95,4 +92,16 @@
 @endsection
 
 @push('after-script')
+<script>
+    $(document).on('ready', function(e){
+        var table =$('#table').DataTable({
+            serverSide: true,
+            processing: true,
+            scrollX: true,
+            ajax: {
+            url: "{{ route('backsite.data.datatable') }}"
+            }
+        });
+    });
+</script>
 @endpush
