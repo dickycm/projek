@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\SM\Backsite\CmsSekolah;
 
 use App\Http\Controllers\Controller;
+use App\Services\CmsSekolahService;
 use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
 
 class TotalTrafikController extends Controller
 {
@@ -14,6 +16,12 @@ class TotalTrafikController extends Controller
 
     public function datatable()
     {
-        //
+        $data = CmsSekolahService::getDomains()
+            ->withCount([
+                'log_komentar as komentar_count',
+                'log_viewer as viewer_count',
+            ]);
+
+        return DataTables::of($data)->addIndexColumn()->make(true);
     }
 }
