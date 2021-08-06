@@ -101,7 +101,53 @@
 @push('after-script')
 <script>
     $(document).on('ready', function(e){
-        var table =$('#table').DataTable();
+        var table =$('#table').DataTable({
+            serverSide: true,
+            processing: true,
+            scrollX: true,
+            ajax: {
+            url: "{{ route('backsite.informasi.datatable') }}"
+            },
+            columns: [
+            {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
+            {data: 'negara', name: 'negara'},
+            {data: 'provinsi', name: 'provinsi'},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
+            {data: 'pengumuman_count', searchable: false},
+            {data: 'pengumuman_komentar_count', searchable: false},
+            {data: 'pengumuman_view_count', searchable: false},
+            {data: 'agenda_count', searchable: false},
+            {data: 'agenda_komentar_count', searchable: false},
+            {data: 'agenda_view_count', searchable: false},
+            {data: 'jadwal_pelajaran_view_count', searchable: false},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: 'jadwal_ujian_view_count', searchable: false},
+            {data: 'ekstrakurikuler_count', searchable: false},
+            {data: 'ekstrakurikuler_komentar_count', searchable: false},
+            {data: 'ekstrakurikuler_view_count', searchable: false},
+            {data: 'unduhan_count', searchable: false},
+            {data: 'unduhan_view_count', searchable: false},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.pengumuman_count + row.agenda_count + row.ekstrakurikuler_count + row.unduhan_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.pengumuman_komentar_count + row.agenda_komentar_count + row.ekstrakurikuler_komentar_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.pengumuman_view_count + row.agenda_count + row.jadwal_pelajaran_view_count+ row.ekstrakurikuler_view_count;
+            }},
+            {data: null, searchable: false, render: function(data, type, row){
+                return row.unduhan_view_count;
+            }}
+            ],
+        });
     });
 </script>
 @endpush

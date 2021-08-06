@@ -43,6 +43,95 @@
                         </div>
                         {{-- End Header table --}}
 
+                        {{-- Filter Data --}}
+
+                        <div class="card-body">
+                            <div class="tab-pane fade show" id="view-sumber" role="tabpanel"
+                             aria-labelledby="view-list-tab">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="form-group row">
+                                        <label for="" class="col-sm-4 col-form-label input-label">Dari</label>
+                                        <div class="col-sm-8">
+                                            <input id="startdate" type="text" class="form-control date">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="" class="col-sm-4 col-form-label input-label">Sampai</label>
+                                        <div class="col-sm-8">
+                                            <input id="enddate" type="text" class="form-control date">
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="bulan" class="col-sm-4 col-form-label input-label">Bulan</label>
+                                        <div class="col-sm-8">
+                                            <select name="bulan" id="bulan" class="form-control select2">
+                                                <option value="">Pilih Bulan</option>
+                                                <option value="">Januari</option>
+                                                <option value="">Februari</option>
+                                                <option value="">Maret</option>
+                                                <option value="">April</option>
+                                                <option value="">Mei</option>
+                                                <option value="">Juni</option>
+                                                <option value="">Juli</option>
+                                                <option value="">Agustus</option>
+                                                <option value="">September</option>
+                                                <option value="">Oktober</option>
+                                                <option value="">November</option>
+                                                <option value="">Desember</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 col-sm-12">
+                                    <div class="form-group row">
+                                        <label for="" class="col-sm-4 col-form-label input-label">Provinsi</label>
+                                        <div class="col-sm-8">
+                                            <select name="provinsi" id="provinsi" class="form-control select2">
+                                                <option value="">Pilih Provinsi</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="" class="col-sm-4 col-form-label input-label">Kab/Kota</label>
+                                        <div class="col-sm-8">
+                                            <select name="kab_kota" id="kab-kota" class="form-control select2">
+                                                <option value="">Pilih Kab/Kota</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="" class="col-sm-4 col-form-label input-label">Kecamatan</label>
+                                        <div class="col-sm-8">
+                                            <select name="kecamatan" id="kecamatan" class="form-control select2">
+                                                <option value="">Pilih Kecamatan</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <label for="" class="col-sm-4 col-form-label input-label">Jenjang</label>
+                                        <div class="col-sm-8">
+                                            <select name="jenjang" id="jenjang" class="form-control select2">
+                                                <option value="">Pilih Jenjang</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="float-right">
+                                        <button type="button" class="btn btn-sm btn-outline-success mr-1"
+                                                id="btn-filter"><i
+                                                    class="tio-search"></i> Filter
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-danger"
+                                                id="btn-filter-reset"><i
+                                                    class="tio-refresh"></i> Reset
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- End Filter Data --}}
+
                         {{-- Table --}}
                         <div class="card-body">
                             <table class="table table-striped table-bordered display nowrap w-100" id="table">
@@ -91,7 +180,20 @@
 
 @push('after-script')
 <script>
+
     $(document).on('ready', function(e){
+
+        // select2 bulan
+        $('.select2').select2();
+
+        //datetimepicker
+        $('.date').datetimepicker({
+        locale:'id',
+        timepicker:false,
+        format:'d/m/Y'
+        });
+
+        //datatable
         var table =$('#table').DataTable({
             serverSide: true,
             processing: true,
