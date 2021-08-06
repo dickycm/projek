@@ -46,7 +46,7 @@
                         {{-- Table --}}
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-striped bordered " id="tb_galeri" width="100%">
+                                <table class="table table-striped table-bordered display nowrap w-100" id="table">
                                 <thead class="text-center">
                                 <tr>
                                     <th class="align-middle" rowspan="2">No</th>
@@ -67,30 +67,29 @@
                                     <th class="align-middle" colspan="4">Total</th>
                                 </tr>
                                 <tr>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Siswa</td>
-                                    <td class="align-middle">Guru</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Download</td>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Download</td>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">Komen</th>
+                                    <th class="align-middle">View</th>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">Komen</th>
+                                    <th class="align-middle">View</th>
+                                    <th class="align-middle">Siswa</th>
+                                    <th class="align-middle">Guru</th>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">Komen</th>
+                                    <th class="align-middle">View</th>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">Download</th>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">Komen</th>
+                                    <th class="align-middle">View</th>
+                                    <th class="align-middle">Download</th>
                                 </tr>
                                 </thead>  
                                 </table>
                             </div>
                         </div>
                         {{-- End Table --}}
-
                     </div>
             </div>
         </div>
@@ -100,4 +99,9 @@
 @endsection
 
 @push('after-script')
+<script>
+    $(document).on('ready', function(e){
+        var table =$('#table').DataTable();
+    });
+</script>
 @endpush

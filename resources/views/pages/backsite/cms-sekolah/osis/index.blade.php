@@ -112,7 +112,7 @@
             {data: 'osis_tentang_view_count', searchable: false},
             {data: 'osis_pengurus_count', searchable: false},
             {data: 'osis_pengurus_view_count', searchable: false},
-            {data: null, searchable: false},
+            {data: 'osis_pengurus_klik_count', searchable: false},
             {data: 'osis_kegiatan_count', searchable: false},
             {data: 'osis_kegiatan_komentar_count', searchable: false},
             {data: 'osis_kegiatan_view_count', searchable: false},
