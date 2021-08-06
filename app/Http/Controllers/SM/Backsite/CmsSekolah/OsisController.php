@@ -33,6 +33,13 @@ class OsisController extends Controller
                         $qq->orWhere('nama_menu', 'Pengurus IPM');
                     });
                 },
+                'log_viewer as osis_pengurus_klik_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Pengurus OSIS');
+                        $qq->orWhere('nama_menu', 'Pengurus IPM');
+                    });
+                    $q->where('konten_id', '!=', 0);
+                },
 
                 'osis_kegiatan',
                 'log_viewer as osis_kegiatan_view_count' => function ($q) {
