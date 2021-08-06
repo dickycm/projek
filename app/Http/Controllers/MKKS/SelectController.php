@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
 use App\Traits\AjaxTrait;
-
+use App\Models\CMSMkks\MDomain as DomainCms;
 class SelectController extends Controller
 {
     use AjaxTrait;
@@ -220,6 +220,19 @@ class SelectController extends Controller
             $this->data = $err;
         }
         // dd($this->umApi."/referensi/struktur-kurikulum?jenjang_id=$jenjang&parent_id=$parent_id");
+        return $this->json();
+    }
+
+    public function selectDomain(Request $request)
+    {
+        $domain = DomainCms::select('id AS id', 'domain AS text');
+        if ($request->term)
+            $domain = $domain->where('domain', 'ilike', "%" . $request->term . "%");
+
+        $this->code = \Illuminate\Http\Response::HTTP_OK;
+        $this->success = true;
+        $this->data = $domain->get();
+
         return $this->json();
     }
 

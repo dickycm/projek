@@ -13,7 +13,7 @@ class BeritaRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,8 +23,24 @@ class BeritaRequest extends FormRequest
      */
     public function rules()
     {
-        return [
-            //
-        ];
+        $rules = [];
+        $uri = $this->route()->uri;
+        switch (true) {
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.store":
+                $rules['title'] = 'required|max:500';
+                $rules['deskripsi'] = 'required';
+                $rules['type_domain'] = 'required|in:0,1';
+                $rules['type'] = 'required|in:0,1,2';
+                $rules['type_schedule'] = 'required|in:0,1';
+                $rules['status_konten'] = 'sometimes|in:0,1,2';
+            break;
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.moderator":
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.tayang":
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.show":
+                $rules['id'] = 'required';
+            break;
+        }
+
+        return $rules;
     }
 }

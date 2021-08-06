@@ -64,11 +64,52 @@ Route::group(['namespace' => 'MKKS'], function () {
         'as' => 'global.select2.select-kompetensi-keahlian'
     ]);
 
+    Route::get('select2/select-domain', [
+        'uses' => 'SelectController@selectDomain',
+        'as' => 'global.select2.select-domain'
+    ]);
+
+    Route::post('ckeditor/store-image', [
+        'uses' => 'GlobalController@ckeditorImage',
+        'as' => 'global.ckeditor.store-image'
+    ]);
+
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
+            Route::get('dtable-struktur-kurikulum', [
+                'uses' => 'BeritaController@datatable',
+                'as' => 'konten.berita.datatable'
+            ]);
+
+            Route::post('berita/set-moderator', [
+                'uses' => 'BeritaController@moderator',
+                'as' => 'konten.berita.moderator'
+            ]);
+
+            Route::post('berita/set-tayang', [
+                'uses' => 'BeritaController@tayang',
+                'as' => 'konten.berita.tayang'
+            ]);
+
+            Route::post('berita/set-tayang', [
+                'uses' => 'BeritaController@tayang',
+                'as' => 'konten.berita.tayang'
+            ]);
+
+            Route::post('berita/update', [
+                'uses' => 'BeritaController@update',
+                'as' => 'konten.berita.update'
+            ]);
+
+            Route::post('berita/show', [
+                'uses' => 'BeritaController@show',
+                'as' => 'konten.berita.show'
+            ]);
+
             Route::resource('berita', 'BeritaController', [
                 'as' => 'konten',
+                'except' => ['update', 'show']
             ]);
         });
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {

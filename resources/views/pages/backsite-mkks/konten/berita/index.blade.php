@@ -1,7 +1,7 @@
 @extends('layouts.default')
 
 {{-- set title --}}
-@section('title', 'Profile')
+@section('title', 'Berita')
 
 @section('content')
     <main id="content" role="main" class="main">
@@ -16,7 +16,7 @@
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb breadcrumb-no-gutter">
                                 <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('backsite.dashboard.index') }}" onclick="return confirm('Are you sure close this page ? , any changes you make will not be saved.')">Referensi</a></li>
-                                <li class="breadcrumb-item active" aria-current="page">Struktur Kurikulum</li>
+                                <li class="breadcrumb-item active" aria-current="page">Berita</li>
                             </ol>
                         </nav>
 
@@ -62,8 +62,13 @@
                                         </div>
                                     </div>
                                 </div> --}}
-                                <div class="card-body table-responsive">
-                                    <div id="canvas-table">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-sm btn-primary float-right mb-3"
+                                        data-toggle="modal" data-target="#modal-lg" id="btn-tambah">
+                                        <i class="fas fa-plus-circle"></i>
+                                        Tambah Berita
+                                    </button>
+                                    <div id="canvas-table" class="table-responsive">
                                         <table class="table table-bordered table-stripped table-hover" id="berita-table">
                                             <thead>
                                                 <tr>
@@ -88,8 +93,284 @@
         </div>
     </main>
 @endsection
+@include('pages.backsite-mkks.konten.berita.modal-form')
 
 @push('after-script')
     <script>
+        let el = $('#berita-table')
+
+        $('#txt-jadwal-tayang').datetimepicker({
+            format: 'Y-m-d H:i:s'
+        });
+        
+        $('#sel-type-domain').change(function() {
+            let v = $(this).val()
+
+            if (v == 0) {
+                $('#canvas-domain').show()
+            } else {
+                $('#canvas-domain').hide()
+            }
+        })
+
+        $('#sel-type-schedule').change(function() {
+            let v = $(this).val()
+            
+            if (v == 1) {
+                $('#canvas-jadwal').show()
+            } else {
+                $('#canvas-jadwal').hide()
+            }
+        })
+
+        $('#sel-domain').select2({
+            placeholder: 'Pilih Domain',
+            ajax: {
+                url: "{{ route('global.select2.select-domain') }}",
+                dataType: 'json',
+                delay: 250,
+                processResults: function(data) {
+                    return {
+                        results: $.map(data.data, function(item) {
+                            return {
+                                text: item.text,
+                                id: item.id
+                            }
+                        })
+                    };
+                },
+                cache: true
+            }
+        })
+
+        $('#btn-draf').click(function(e) {
+            e.preventDefault();
+            let idBerita = $('#id-berita').val()
+            let url = '{{ route("backsite-mkks.konten.berita.store") }}'
+
+            if (idBerita != "") {
+                //update   
+            }
+            let data = new FormData($('#form-berita')[0]);
+            data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
+            data.append('status_konten', 0);
+
+            postData(url, data)
+        })
+
+        $('#form-berita').submit(function(e) {
+            e.preventDefault()
+            let idBerita = $('#id-berita').val()
+            let url = '{{ route("backsite-mkks.konten.berita.store") }}'
+
+            if (idBerita != "") {
+                //update   
+                url = '{{ route("backsite-mkks.konten.berita.update") }}'
+            }
+            let data = new FormData(this);
+            data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
+            data.append('status_konten', 1);
+            postData(url, data)
+        })
+
+        $(document).ready(function(e) {
+            var instance = CKEDITOR.instances['deskripsi'];
+            if (instance) 
+                instance.destroy(true);
+            
+            CKEDITOR.replace( $('#deskripsi')[0], {
+                filebrowserUploadUrl : '/ckeditor/store-image?_token='+"{{ csrf_token() }}",
+                filebrowserUploadMethod : 'form'
+            });
+
+            $('#modal-lg').on('hidden.bs.modal', function () {
+                $('#id-berita').val("")
+                $('#form-berita')[0].reset()
+            })
+
+            $(document).on('click', '.btn-edit', function() {
+                let id = $(this).attr('id')
+                let url = "{{ route('backsite-mkks.konten.berita.show') }}"
+                $('#id-berita').val(id)
+
+                let res = getData(url, id)
+                $('#txt-title').val(res.data.judul)
+                
+                $('#canvas-jadwal').hide()
+
+                let type = 0
+                if (res.data.type == "urgent")
+                    type = 1
+                $('#sel-type').val(type)
+                $("#sel-type-schedule").val(0);
+
+                let typeDomain = 0
+                $('#canvas-domain').show()
+                if (res.data.is_all_domain) {
+                    typeDomain = 1
+                    $('#canvas-domain').hide()
+                }
+                $('#sel-type-domain').val(typeDomain)
+
+                if (res.data.jadwal_tayang != null) {
+                    $('#canvas-jadwal').show()
+                    $("#sel-type-schedule").val(1);
+                }
+                $('#txt-jadwal-tayang').val(res.data.jadwal_tayang)
+                $("#sel-domain").html('').trigger('change');
+                $.each(res.data.blast, function(i, v) {
+                    var $option = $("<option selected></option>").val(v.domain_id).text(v.domain.domain);
+                    $("#sel-domain").append($option).trigger('change');
+                })
+                
+                CKEDITOR.instances['deskripsi'].setData(res.data.deskripsi);
+                $('#modal-lg').modal('show')
+            })
+
+            $(document).on('change', '.cbx-moderator, .cbx-tayang', function() {
+                let id = $(this).val()
+                let $class = $(this).attr('class').split(' ')[0]
+
+                let url = "{{ route('backsite-mkks.konten.berita.moderator') }}"
+                if ($class == "cbx-tayang")
+                    url = "{{ route('backsite-mkks.konten.berita.tayang') }}"
+                
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {
+                        id: id,
+                    },
+                    success: function(res) {
+                        swal("Success!", res.data, "success");
+                        el.DataTable().ajax.reload(null, false)
+                    },
+                    error: function(xhr) {
+                        console.log(xhr);
+                        swal('Gagal !', xhr.responseJSON.data, 'warning');
+                    }
+                })
+            })
+
+            dtable(el);
+        })
+
+        function getData(url, id) {
+            var json = []
+            $.ajax({
+                url: url,
+                async: false,
+                type: 'POST',
+                dataType: 'json',
+                data: {id: id},
+                success:function(data){
+                    json = data
+                },
+                onerror:function(XMLHttpRequest, textStatus, errorThrown) {
+            
+                }
+            });
+
+            return json
+        }
+
+        function postData(url = null, data = []) {
+            $.ajax({
+                url: url,
+                type: 'POST',
+                dataType: 'json',
+                data: data,
+                processData: false,
+                contentType: false,
+                success: function(res) {
+                    $('#form-berita')[0].reset()
+                    $('#modal-lg').modal('hide');
+                    CKEDITOR.instances['deskripsi'].setData('');
+                    el.DataTable().ajax.reload(null, false)
+                    swal('Success !', res.data, 'success');
+                },
+                error: function(xhr) {
+                    console.log(xhr);
+                    swal('Ups!', xhr.responseText.data, 'warning');
+                }
+            })
+        }
+
+        function dtable(el = null) {
+            let info = 1
+            let cols = [
+                { data: 'judul', name: 'judul' },
+                { data: 'deskripsi_singkat', name: 'deskripsi' },
+                { 
+                    data: 'status_konten', render: function(data, type, row, meta) {
+                        let text = "Terkirim"
+                        let $class = "badge-success"
+
+                        if (row.status_konten == '0') {
+                            text = "Draf"
+                            $class = "badge-secondary"
+                        }
+                            
+                        let html = `<span class="badge ${$class}">${text}</span>`
+                        return  html;
+                    }  
+                },
+                { data: 'type', name: 'type' },
+                { 
+                    data: null, 
+                    render: function(data, type, row, meta) {
+                        let checked = ""
+                        if (row.tayang == 1) {
+                            checked = "checked"
+                        }
+                        let btn = `
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="cbx-tayang custom-control-input" id="tayang-${row.id}" value="${row.id}" ${checked}>
+                            <label class="custom-control-label" for="tayang-${row.id}"></label>
+                        </div>`
+
+                        return btn
+                    },
+                    "searchable": false 
+                },
+                { 
+                    data: null, 
+                    render: function(data, type, row, meta) {
+                        let checked = ""
+                        if (row.moderator == 1) {
+                            checked = "checked"
+                        }
+                        let btn = `
+                         <div class="custom-control custom-switch">
+                            <input type="checkbox" class="cbx-moderator custom-control-input" id="moderator-${row.id}" value="${row.id}" ${checked}>
+                            <label class="custom-control-label" for="moderator-${row.id}"></label>
+                        </div>`
+
+                        return btn
+                    }
+                    , "searchable": false 
+                },
+                { data: 'action', name: 'action' },
+            ]
+
+            if (!$.fn.DataTable.isDataTable(el)) {
+                el.DataTable({
+                    processing: true,
+                    bFilter: true,
+                    serverSide: true,
+                    "bLengthChange": true,
+                    "ajax": {
+                        url: '{{ route("backsite-mkks.konten.berita.datatable") }}',
+                        data: function(data) {
+                           
+                        }
+                    },
+                    columns: cols,
+                    "drawCallback": function( settings ) {
+                        
+                    }
+                });
+            }
+        }
     </script>
 @endpush
