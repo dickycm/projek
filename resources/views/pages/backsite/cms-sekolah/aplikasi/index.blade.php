@@ -46,7 +46,7 @@
                         {{-- Table --}}
                         <div class="card-body">
                             <div class="table-responsive">
-                                <table class="table table-striped bordered " id="tb_galeri" width="100%">
+                                <table class="table table-striped table-bordered display nowrap w-100" id="table">
                                 <thead class="text-center">
                                 <tr>
                                     <th class="align-middle" rowspan="2">No</th>
@@ -62,21 +62,21 @@
                                     <th class="align-middle" rowspan="2">Total Klik</th>
                                 </tr>
                                 <tr>
-                                    <td class="align-middle">SM</td>
-                                    <td class="align-middle">Event</td>
-                                    <td class="align-middle">JA</td>
-                                    <td class="align-middle">Video</td>
-                                    <td class="align-middle">MAU</td>
-                                    <td class="align-middle">UL</td>
-                                    <td class="align-middle">TO</td>
-                                    <td class="align-middle">Try</td>
-                                    <td class="align-middle">MA</td>
-                                    <td class="align-middle">TB</td>
-                                    <td class="align-middle">Biz</td>
-                                    <td class="align-middle">Scoin</td>
-                                    <td class="align-middle">Pit</td>
-                                    <td class="align-middle">Kuis</td>
-                                    <td class="align-middle">PPDB</td>
+                                    <th class="align-middle">SM</th>
+                                    <th class="align-middle">Event</th>
+                                    <th class="align-middle">JA</th>
+                                    <th class="align-middle">Video</th>
+                                    <th class="align-middle">MAU</th>
+                                    <th class="align-middle">UL</th>
+                                    <th class="align-middle">TO</th>
+                                    <th class="align-middle">Try</th>
+                                    <th class="align-middle">MA</th>
+                                    <th class="align-middle">TB</th>
+                                    <th class="align-middle">Biz</th>
+                                    <th class="align-middle">Scoin</th>
+                                    <th class="align-middle">Pit</th>
+                                    <th class="align-middle">Kuis</th>
+                                    <th class="align-middle">PPDB</th>
                                 </tr>
                                 </thead>  
                                 </table>
@@ -93,4 +93,75 @@
 @endsection
 
 @push('after-script')
+<script>
+    $(document).on('ready', function(e){
+        var table =$('#table').DataTable({
+            serverSide: true,
+            processing: true,
+            scrollX: true,
+            ajax: {
+            url: "{{ route('backsite.aplikasi.datatable') }}"
+            },
+            columns: [
+            {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
+            {data: 'negara', name: 'negara'},
+            {data: 'provinsi', name: 'provinsi'},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }}
+            ],
+        });
+    });
+</script>
 @endpush

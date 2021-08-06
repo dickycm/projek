@@ -100,7 +100,61 @@
             scrollX: true,
             ajax: {
             url: "{{ route('backsite.data.datatable') }}"
-            }
+            },
+            columns: [
+            {data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false},
+            {data: 'negara', name: 'negara'},
+            {data: 'provinsi', name: 'provinsi'},
+            {data: 'kab_kota', name: 'kab_kota'},
+            {data: 'kecamatan', name: 'kecamatan'},
+            {data: 'desa_kel', name: 'desa_kel'},
+            {data: 'jenjang', name: 'jenjang'},
+            {data: 'npsn', name: 'npsn'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }},
+            {data: null, render: function(){
+                return '-';
+            }}
+            ],
         });
     });
 </script>
