@@ -66,8 +66,12 @@ Route::group(['namespace' => 'MKKS'], function () {
 
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
+        Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
+            Route::resource('berita', 'BeritaController', [
+                'as' => 'konten',
+            ]);
+        });
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
-
             Route::resource('ki-kd', 'KiKdController', [
                 'as' => 'referensi.ki-kd',
             ]);
