@@ -204,9 +204,10 @@ Route::group(['namespace' => 'SM'], function () {
         * CMS Sekolah
         */
         Route::group(['prefix' => 'cms-sekolah', 'namespace' => 'CmsSekolah'], function () {
-            Route::get('/', function () {
-                dd('OK!');
-            });
+//            Route::get('/', function () {
+//                dd('OK!');
+//            });
+            Route::get('/', 'TotalTrafikController@datatable');
 
             Route::get('pengaturan', 'PengaturanController@index')->name('pengaturan.index');
             Route::get('pengaturan/data-table', 'PengaturanController@datatable')->name('pengaturan.datatable');

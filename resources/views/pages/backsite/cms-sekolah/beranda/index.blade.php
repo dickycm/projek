@@ -76,7 +76,7 @@
                                 <th class="align-middle">Komen</th>
                                 <th class="align-middle">View</th>
                             </tr>
-                            </thead>  
+                            </thead>
                             </table>
                         </div>
                         {{-- End Table --}}
@@ -109,7 +109,7 @@
             {data: 'jenjang', name: 'jenjang'},
             {data: 'npsn', name: 'npsn'},
             {data: 'm_user.nama', name: 'm_user.nama'},
-            {data: 'berita_count', searchable: false},
+            {data: 'berita_count', name: 'berita_count', searchable: false},
             {data: 'berita_komentar_count', searchable: false},
             {data: 'berita_view_count', searchable: false},
             {data: 'galeri_count', searchable: false},

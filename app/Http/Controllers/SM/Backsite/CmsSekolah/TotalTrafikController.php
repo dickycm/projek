@@ -20,6 +20,13 @@ class TotalTrafikController extends Controller
             ->withCount([
                 'log_komentar as komentar_count',
                 'log_viewer as viewer_count',
+
+                'log_viewer as download_count' => function ($q) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Unduhan');
+                    });
+                    $q->where('konten_id', 0);
+                },
             ]);
 
         return DataTables::of($data)->addIndexColumn()->make(true);

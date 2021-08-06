@@ -14,9 +14,9 @@ class InformasiController extends Controller
         return view ('pages.backsite.cms-sekolah.informasi.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains()
+        $data = CmsSekolahService::getDomains($request)
             ->withCount([
                 'pengumuman',
                 'log_viewer as pengumuman_view_count' => function ($q) {

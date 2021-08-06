@@ -3,14 +3,18 @@ namespace App\Services;
 
 
 use App\Models\Report\MDomain;
+use Illuminate\Http\Request;
 
 class CmsSekolahService
 {
     /**
      * Get all domains
+     * @param Request $request
+     * @return
      */
-    public static function getDomains()
+    public static function getDomains(Request $request = null)
     {
+        $req = $request;
         return MDomain::select([
             'id',
             'domain',
