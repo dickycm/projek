@@ -185,6 +185,10 @@
 
             $('#modal-lg').on('hidden.bs.modal', function () {
                 $('#id-berita').val("")
+                $("#sel-domain").html('')
+                $('#canvas-jadwal').hide()
+                $('#canvas-domain').hide()
+                CKEDITOR.instances['deskripsi'].setData("")
                 $('#form-berita')[0].reset()
             })
 
@@ -226,6 +230,41 @@
                 CKEDITOR.instances['deskripsi'].setData(res.data.deskripsi);
                 $('#modal-lg').modal('show')
             })
+
+            $(document).on('click', ".btn-del", function(event) {
+                event.preventDefault();
+                var id = $(this).data('id');
+                alert(id)
+                swal({
+                        title: "Yakin ?",
+                        text: "Data Akan dihapus !",
+                        icon: "warning",
+                        buttons: true,
+                        dangerMode: true,
+                    })
+                    .then((willDelete) => {
+                        if (willDelete) {
+                            $.ajax({
+                                    url: "{{ route('backsite-mkks.konten.berita.destroy') }}",
+                                    type: 'POST',
+                                    data: {
+                                        id: id,
+                                    }
+                                })
+                                .done(function(res) {
+                                    el.DataTable().ajax.reload()
+                                    swal("Data berhasil dihapus !", {
+                                        icon: 'success'
+                                    });
+                                })
+                                .fail(function() {
+                                    swal("Data gagal dihapus !", {
+                                        icon: 'error'
+                                    });
+                                })
+                        }
+                    });
+            });
 
             $(document).on('change', '.cbx-moderator, .cbx-tayang', function() {
                 let id = $(this).val()

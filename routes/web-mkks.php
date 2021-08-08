@@ -107,9 +107,14 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.berita.show'
             ]);
 
+            Route::post('berita/destroy', [
+                'uses' => 'BeritaController@destroy',
+                'as' => 'konten.berita.destroy'
+            ]);
+
             Route::resource('berita', 'BeritaController', [
                 'as' => 'konten',
-                'except' => ['update', 'show']
+                'except' => ['update', 'show', 'destroy']
             ]);
         });
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {

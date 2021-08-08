@@ -37,7 +37,8 @@ class BeritaRequest extends FormRequest
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.moderator":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.tayang":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.show":
-                $rules['id'] = 'required';
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.destroy":
+                $rules['id'] = 'required|exists:berita';
             break;
         }
 

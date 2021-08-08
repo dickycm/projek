@@ -22,6 +22,7 @@ class BeritaController extends Controller
 
     public function index()
     {
+        \Session::forget('images_ckeditor');
         return view('pages.backsite-mkks.konten.berita.index');
     }
 
@@ -88,7 +89,7 @@ class BeritaController extends Controller
 
             $centerBerita = new Berita;
             $centerBerita->judul = $title;
-            $centerBerita->images = implode(',', $arrImages);
+            $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
             $centerBerita->deskripsi = $desc;
             $centerBerita->tayang = $tayang;
             $centerBerita->moderator = $moderator;
@@ -120,6 +121,7 @@ class BeritaController extends Controller
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Berita berhasil disimpan !";
+            \Session::forget('images_ckeditor');
             DB::commit();
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
@@ -132,7 +134,7 @@ class BeritaController extends Controller
 
             DB::rollback();
         }
-
+        
         return $this->json();
     }
 
@@ -148,6 +150,9 @@ class BeritaController extends Controller
 
         DB::beginTransaction();
         try {
+            $centerBerita = Berita::find($id);
+            $imagePost = $this->iterateImage($desc);
+            $this->clearImage($imagePost, $id, (new Berita));
             $oldDomain = Blast::where('parent_id', $id)->get();
             //hapus row di yang mana data tersebut tidak ada di domain yg sebelum nya sudah diblast
             $arrTerubah = array_diff($oldDomain->pluck('domain_id')->toArray(), $request->domain);
@@ -178,7 +183,7 @@ class BeritaController extends Controller
 
             $centerBerita = Berita::find($id);
             $centerBerita->judul = $title;
-            $centerBerita->images = implode(',', $arrImages);
+            $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
             $centerBerita->deskripsi = $desc;
             $centerBerita->tayang = $tayang;
             $centerBerita->moderator = $moderator;
@@ -230,6 +235,7 @@ class BeritaController extends Controller
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Berita berhasil dirubah !";
+            \Session::forget('images_ckeditor');
             DB::commit();
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
@@ -346,6 +352,36 @@ class BeritaController extends Controller
         $this->status = true;
         $this->data = $centerBerita;
 
+        return $this->json();
+    }
+
+    public function destroy(BeritaRequest $request)
+    {
+        $id = $request->id;
+        try {
+            $centerBerita = Berita::find($id);
+            $exp = explode(',', str_replace(['["', '"]'], "", $centerBerita->images));
+            $this->clearImage($exp, $id, (new Berita), true);
+            $centerBerita->delete();
+            $blast = Blast::where(['parent_id' => $id])->get();
+            
+            foreach ($blast as $key => $v) {
+                CMSMkksBerita::where(['id' => $v->external_id, 'domain_id' => $v->domain_id])->delete();
+            }
+
+            $modelBlast = Blast::where(['parent_id' => $id])->delete();
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Berita berhasil dihapus !";
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Berita gagal dihapus !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+        }
         return $this->json();
     }
 }
