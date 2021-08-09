@@ -37,4 +37,9 @@ Route::group(['namespace' => 'Api'], function () {
 
     Route::resource('summary_point', 'SummaryPointsController');
 
+    // Wilayah
+    Route::group(['prefix' => 'wilayah'], function () {
+        Route::get('provinsi', 'WilayahController@provinsi');
+    });
+
 });
