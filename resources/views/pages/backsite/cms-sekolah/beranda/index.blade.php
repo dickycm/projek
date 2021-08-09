@@ -104,6 +104,9 @@
             , scrollX: true
             , ajax: {
                 url: "{{ route('backsite.beranda.datatable') }}"
+                , data: function(d) {
+                    return $.extend({}, d, dataFilter)
+                }
             }
             , columns: [{
                     data: 'DT_RowIndex'
@@ -202,7 +205,14 @@
                     }
                 }
             ]
-        , });
+        });
+        $('#btn-filter').on('click', function() {
+            table.draw();
+        });
+        $('#btn-filter-reset').on('click', function() {
+            table.draw();
+        });
+
     });
 
 </script>
