@@ -40,6 +40,9 @@ Route::group(['namespace' => 'Api'], function () {
     // Wilayah
     Route::group(['prefix' => 'wilayah'], function () {
         Route::get('provinsi', 'WilayahController@provinsi');
+        Route::get('kota', 'WilayahController@kota');
+        Route::get('kecamatan', 'WilayahController@kecamatan');
+        Route::get('kelurahan', 'WilayahController@kelurahan');
     });
 
 });
