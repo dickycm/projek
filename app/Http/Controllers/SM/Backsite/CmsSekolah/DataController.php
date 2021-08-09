@@ -14,9 +14,9 @@ class DataController extends Controller
         return view ('pages.backsite.cms-sekolah.data.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains();
+        $data = CmsSekolahService::getDomains($request);
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }

@@ -14,9 +14,9 @@ class LinkController extends Controller
         return view ('pages.backsite.cms-sekolah.link.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains();
+        $data = CmsSekolahService::getDomains($request);
 
         return DataTables::of($data)->addIndexColumn()->make(true);
     }

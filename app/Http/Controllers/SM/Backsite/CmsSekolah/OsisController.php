@@ -14,9 +14,9 @@ class OsisController extends Controller
         return view ('pages.backsite.cms-sekolah.osis.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains()
+        $data = CmsSekolahService::getDomains($request)
             ->withCount([
                 'osis_tentang',
                 'log_viewer as osis_tentang_view_count' => function ($q) {

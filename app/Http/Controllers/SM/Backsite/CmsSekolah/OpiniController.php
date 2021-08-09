@@ -14,9 +14,9 @@ class OpiniController extends Controller
         return view ('pages.backsite.cms-sekolah.opini.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains()
+        $data = CmsSekolahService::getDomains($request)
             ->withCount([
                 'opini_guru',
                 'log_komentar as opini_guru_komentar_count' => function ($q) {

@@ -14,9 +14,9 @@ class PengaturanController extends Controller
         return view ('pages.backsite.cms-sekolah.pengaturan.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains()
+        $data = CmsSekolahService::getDomains($request)
             ->withCount([
                 'menu' => function ($menu) {
                     $menu->where('tayang', 1);

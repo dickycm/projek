@@ -14,9 +14,9 @@ class ProfilController extends Controller
         return view ('pages.backsite.cms-sekolah.profil.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains()
+        $data = CmsSekolahService::getDomains($request)
         ->withCount([
             'tentang_sekolah as tentang_sekolah_count',
             'log_viewer as tentang_sekolah_view_count' => function ($q) {

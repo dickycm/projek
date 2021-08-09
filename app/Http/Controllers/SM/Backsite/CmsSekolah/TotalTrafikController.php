@@ -14,9 +14,9 @@ class TotalTrafikController extends Controller
         return view ('pages.backsite.cms-sekolah.total-trafik.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
-        $data = CmsSekolahService::getDomains()
+        $data = CmsSekolahService::getDomains($request)
             ->withCount([
                 'log_komentar as komentar_count',
                 'log_viewer as viewer_count',
