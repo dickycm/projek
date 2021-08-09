@@ -184,7 +184,9 @@
     $(document).on('ready', function(e){
 
         // select2 bulan
-        $('.select2').select2();
+        $('.select2').select2({
+          theme: 'bootstrap4'
+        });
 
         //datetimepicker
         $('.date').datetimepicker({

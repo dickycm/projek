@@ -4,6 +4,7 @@
     href="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.css') }}">
 <link rel="stylesheet" type="text/css"
     href="{{ asset('/back-design/assets/vendor/select2/dist/css/select2.min.css') }}">
+<link rel="stylesheet" href="{{ asset('/back-design/assets/vendor/select2-bootstrap4-theme/select2-bootstrap4.min.css') }}">
 <link rel="stylesheet" type="text/css"
     href="{{ asset('/back-design/assets/vendor/hs-mega-menu/dist/hs-mega-menu.min.css') }}">
 <link rel="stylesheet" type="text/css"
