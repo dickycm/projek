@@ -35,20 +35,22 @@ class CmsSekolahService
             }
         ]);
 
-        if ($request->has('jenjang'))
-            $model = $model->where('m_domain.jenjang', $request->jenjang);
+        if (!empty($request)) {
+            if ($request->has('jenjang'))
+                $model = $model->where('m_domain.jenjang', $request->jenjang);
 
-        if ($request->has('provinsi'))
-            $model = $model->where('m_domain.provinsi', 'ilike', '%'.$request->provinsi.'%');
+            if ($request->has('provinsi'))
+                $model = $model->where('m_domain.provinsi', 'ilike', '%'.$request->provinsi.'%');
 
-        if ($request->has('kab_kota'))
-            $model = $model->where('m_domain.kab_kota', 'ilike', '%'.$request->kab_kota.'%');
+            if ($request->has('kab_kota'))
+                $model = $model->where('m_domain.kab_kota', 'ilike', '%'.$request->kab_kota.'%');
 
-        if ($request->has('kecamatan'))
-            $model = $model->where('m_domain.kecamatan', 'ilike', '%'.$request->kecamatan.'%');
+            if ($request->has('kecamatan'))
+                $model = $model->where('m_domain.kecamatan', 'ilike', '%'.$request->kecamatan.'%');
 
-        if ($request->has('desa_kel'))
-            $model = $model->where('m_domain.desa_kel', 'ilike', '%'.$request->desa_kel.'%');
+            if ($request->has('desa_kel'))
+                $model = $model->where('m_domain.desa_kel', 'ilike', '%'.$request->desa_kel.'%');
+        }
 
 
         return $model;
