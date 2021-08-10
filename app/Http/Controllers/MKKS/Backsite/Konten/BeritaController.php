@@ -86,6 +86,10 @@ class BeritaController extends Controller
                 $moderator = CMSMkksBerita::TRUE;
             }
             $arrImages = \Session::get('images_ckeditor');
+            $jadwal = \Carbon\Carbon::now()->toDateTimeString();
+            if (!empty($jadwalTayang)) {
+                $jadwal = $jadwalTayang;
+            }
 
             $centerBerita = new Berita;
             $centerBerita->judul = $title;
@@ -95,7 +99,7 @@ class BeritaController extends Controller
             $centerBerita->moderator = $moderator;
             $centerBerita->status_konten = $statusKonten;
             $centerBerita->type = CMSMkksBerita::TYPES[$type];
-            $centerBerita->jadwal_tayang = $jadwalTayang;
+            $centerBerita->jadwal_tayang = $jadwal;
             $centerBerita->save();
             
             foreach ($domain as $key => $d) {
@@ -108,6 +112,7 @@ class BeritaController extends Controller
                     $cmsBerita->moderator = $moderator;
                     $cmsBerita->by_cms_center = CMSMkksBerita::TRUE;
                     $cmsBerita->type = CMSMkksBerita::TYPES[$type];
+                    $centerBerita->jadwal_tayang = $jadwal;
                     $cmsBerita->save();
 
                     $blast = new Blast;

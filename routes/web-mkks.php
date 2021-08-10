@@ -77,11 +77,12 @@ Route::group(['namespace' => 'MKKS'], function () {
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
-            Route::get('dtable-struktur-kurikulum', [
+            Route::get('dtable-berita', [
                 'uses' => 'BeritaController@datatable',
                 'as' => 'konten.berita.datatable'
             ]);
 
+            // berita
             Route::post('berita/set-moderator', [
                 'uses' => 'BeritaController@moderator',
                 'as' => 'konten.berita.moderator'
@@ -116,7 +117,25 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);
+            
+            //video
+            Route::post('video/show', [
+                'uses' => 'VideoController@show',
+                'as' => 'konten.video.show'
+            ]);
+
+            Route::get('dtable-video', [
+                'uses' => 'VideoController@datatable',
+                'as' => 'konten.video.datatable'
+            ]);
+
+            Route::resource('video', 'VideoController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
         });
+
+
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [
                 'as' => 'referensi.ki-kd',
