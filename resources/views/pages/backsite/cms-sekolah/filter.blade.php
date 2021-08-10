@@ -19,11 +19,11 @@
                     <div class="col-sm-8">
                         <select name="jenjang" id="jenjang" class="form-control select2">
                             <option value="">Pilih Jenjang</option>
-                            <option value="SMK/MAK">SMK/MAK</option>
-                            <option value="SD/MI">SD/MI</option>
-                            <option value="SMA/MA">SMA/MA</option>
-                            <option value="SMP/MTS">SMP/MTS</option>
                             <option value="PAUD">PAUD</option>
+                            <option value="SD/MI">SD/MI</option>
+                            <option value="SMP/MTS">SMP/MTS</option>
+                            <option value="SMA/MA">SMA/MA</option>
+                            <option value="SMK/MAK">SMK/MAK</option>
                         </select>
                     </div>
                 </div>
