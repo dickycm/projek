@@ -35,7 +35,7 @@ class LogViewer extends Model
     {
         return $this->belongsTo('App\Models\Report\MUser', 'user_viewer', 'id');
     }
-    
+
     public function menu()
     {
         return $this->belongsTo('App\Models\Report\Menu', 'menu_id', 'id');
