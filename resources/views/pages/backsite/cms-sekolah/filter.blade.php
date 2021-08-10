@@ -148,9 +148,9 @@
             if ($('#startdate').val()) dataFilter.mulai = $('#startdate').val()
             if ($('#enddate').val()) dataFilter.sampai = $('#enddate').val()
             if ($('#jenjang').val()) dataFilter.jenjang = $('#jenjang').val()
-            if ($('#selectProvinsi').val()) dataFilter.provinsi = $('#selectProvinsi').text()
-            if ($('#kab-kota').val()) dataFilter.kab_kota = $('#kab-kota').text()
-            if ($('#kecamatan').val()) dataFilter.kecamatan = $('#kecamatan').text()
+            if ($('#selectProvinsi').val()) dataFilter.provinsi = $('#selectProvinsi').select2('data')[0].kode_provinsi
+            if ($('#kab-kota').val()) dataFilter.kab_kota = $('#kab-kota').select2('data')[0].kode_kabupaten
+            if ($('#kecamatan').val()) dataFilter.kecamatan = $('#kecamatan').select2('data')[0].kode_kecamatan
 
         })
         window.btnFilterReset = $('#btn-filter-reset').on('click', function() {
