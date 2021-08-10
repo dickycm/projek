@@ -5,13 +5,13 @@
                 <div class="form-group row">
                     <label for="" class="col-sm-4 col-form-label input-label">Dari</label>
                     <div class="col-sm-8">
-                        <input id="startdate" type="text" class="form-control date">
+                        <input id="startdate" type="text" class="form-control date" placeholder="Pilih Tanggal">
                     </div>
                 </div>
                 <div class="form-group row">
                     <label for="" class="col-sm-4 col-form-label input-label">Sampai</label>
                     <div class="col-sm-8">
-                        <input id="enddate" type="text" class="form-control date">
+                        <input id="enddate" type="text" class="form-control date" placeholder="Pilih Tanggal">
                     </div>
                 </div>
                 <div class="form-group row">
@@ -19,6 +19,11 @@
                     <div class="col-sm-8">
                         <select name="jenjang" id="jenjang" class="form-control select2">
                             <option value="">Pilih Jenjang</option>
+                            <option value="SMK/MAK">SMK/MAK</option>
+                            <option value="SD/MI">SD/MI</option>
+                            <option value="SMA/MA">SMA/MA</option>
+                            <option value="SMP/MTS">SMP/MTS</option>
+                            <option value="PAUD">PAUD</option>
                         </select>
                     </div>
                 </div>
@@ -29,7 +34,6 @@
                     <label for="" class="col-sm-4 col-form-label input-label">Provinsi</label>
                     <div class="col-sm-8">
                         <select name="provinsi" id="selectProvinsi" class="form-control select2">
-                            <option value="">Pilih Provinsi</option>
                         </select>
                     </div>
                 </div>
@@ -37,7 +41,7 @@
                     <label for="" class="col-sm-4 col-form-label input-label">Kab/Kota</label>
                     <div class="col-sm-8">
                         <select name="kab_kota" id="kab-kota" class="form-control select2">
-                            <option value="">Pilih Kab/Kota</option>
+                            <option value=""></option>
                         </select>
                     </div>
                 </div>
@@ -45,7 +49,7 @@
                     <label for="" class="col-sm-4 col-form-label input-label">Kecamatan</label>
                     <div class="col-sm-8">
                         <select name="kecamatan" id="kecamatan" class="form-control select2">
-                            <option value="">Pilih Kecamatan</option>
+                            <option value=""></option>
                         </select>
                     </div>
                 </div>
@@ -66,10 +70,12 @@
 <script>
     $(document).on('ready', function(e) {
 
-        // // select2 bulan
-        // $('.select2').select2({
-        //     theme: 'bootstrap4'
-        // });
+        // select2 jenjang
+        $('#jenjang').select2({
+            theme: 'bootstrap4'
+            , placeholder: 'Pilih Jenjang'
+        });
+
         $('#selectProvinsi').select2({
             theme: 'bootstrap4'
             , allowClear: true
@@ -90,12 +96,69 @@
             }
         })
 
+        $('#kab-kota').select2({
+            theme: 'bootstrap4'
+            , allowClear: true
+            , placeholder: 'Pilih Kabupatan/Kota'
+            , ajax: {
+                url: '/api/wilayah/kota'
+                , data: function(params) {
+                    let query = {
+                        term: params.term
+                        , page: params.page || 1
+                        , page_limit: 10
+                        , kode_provinsi: $('#selectProvinsi').val()
+                    }
+                    // Query parameters will be ?search=[term]&page=[page]
+                    return query;
+                }
+            }
+        })
+
+        $('#kecamatan').select2({
+            theme: 'bootstrap4'
+            , allowClear: true
+            , placeholder: 'Pilih Kecamatan'
+            , ajax: {
+                url: '/api/wilayah/kecamatan'
+                , data: function(params) {
+                    let query = {
+                        term: params.term
+                        , page: params.page || 1
+                        , page_limit: 10
+                        , kode_kabupaten: $('#kab-kota').val()
+                    }
+                    // Query parameters will be ?search=[term]&page=[page]
+                    return query;
+                }
+            }
+        })
+
         //datetimepicker
         $('.date').datetimepicker({
             locale: 'id'
             , timepicker: false
-            , format: 'd/m/Y'
+            , format: 'Y-m-d'
         });
+        // Filter
+        window.dataFilter = {}
+        window.btnFilter = $('#btn-filter').on('click', function() {
+            window.dataFilter = {}
+            // set filter
+            if ($('#startdate').val()) dataFilter.mulai = $('#startdate').val()
+            if ($('#enddate').val()) dataFilter.sampai = $('#enddate').val()
+            if ($('#jenjang').val()) dataFilter.jenjang = $('#jenjang').val()
+            if ($('#selectProvinsi').val()) dataFilter.provinsi = $('#selectProvinsi').text()
+            if ($('#kab-kota').val()) dataFilter.kab_kota = $('#kab-kota').text()
+            if ($('#kecamatan').val()) dataFilter.kecamatan = $('#kecamatan').text()
+
+        })
+        window.btnFilterReset = $('#btn-filter-reset').on('click', function() {
+            window.dataFilter = {}
+            $('.select2').val(null).trigger('change')
+        })
+
+
     });
 
 </script>
