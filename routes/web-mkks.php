@@ -124,6 +124,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.video.show'
             ]);
 
+            Route::post('video/destroy', [
+                'uses' => 'VideoController@destroy',
+                'as' => 'konten.video.destroy'
+            ]);
+
             Route::get('dtable-video', [
                 'uses' => 'VideoController@datatable',
                 'as' => 'konten.video.datatable'

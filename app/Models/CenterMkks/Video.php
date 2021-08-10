@@ -22,6 +22,14 @@ class Video extends Model
     const CREATED_AT = 'dibuat_tgl';
     const UPDATED_AT = 'diubah_tgl';
     const VIDEO = 'video';
+    
+    const TRUE = 1;
+    const FALSE = 0;
+    const TYPES = [
+        'approval',
+        'urgent',
+        'draf'
+    ];
 
     protected static function boot()
     {

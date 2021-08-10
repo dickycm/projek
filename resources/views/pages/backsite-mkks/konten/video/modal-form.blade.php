@@ -13,7 +13,7 @@
                     <input type="hidden" name="id" id="id-video" value="">
                     <div class="form-group col-md-12 padding-0">
                         <label for="judul" style="font-weight: bold; ">Judul Video</label>
-                        <input type="text" id="title" name="title" class="effect-2 form-control"
+                        <input type="text" id="txt-title" name="title" class="effect-2 form-control"
                             placeholder="Masukkan Judul Video" required>
                     </div>
                     <div class="form-group col-md-12 padding-0">
@@ -117,12 +117,12 @@
                                 Close
                             </button>
                         </div>
-                        <div class="btn-group">
+                        <div class="btn-group btn-control">
                             <button type="button" class="btn btn-sm btn-secondary float-left " id="btn-draf">
                                 <i class="fas fa-drafting-compass"></i> Draf
                             </button>
                         </div>
-                        <button type="submit" class="btn btn-primary float-right mr-1" id="btn-save">
+                        <button type="submit" class="btn btn-primary float-right mr-1 btn-control" id="btn-save">
                             <i class="fas fa-paper-plane "></i> Kirim
                         </button>
                     </div>
