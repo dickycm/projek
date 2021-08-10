@@ -9,9 +9,9 @@ use Yajra\DataTables\Facades\DataTables;
 
 class TotalTrafikController extends Controller
 {
-    public function index ()
+    public function index()
     {
-        return view ('pages.backsite.cms-sekolah.total-trafik.index');
+        return view('pages.backsite.cms-sekolah.total-trafik.index');
     }
 
     public function datatable(Request $request)
@@ -21,11 +21,17 @@ class TotalTrafikController extends Controller
                 'log_komentar as komentar_count',
                 'log_viewer as viewer_count',
 
-                'log_viewer as download_count' => function ($q) {
+                'log_viewer as download_count' => function ($q) use ($request) {
                     $q->whereHas('menu', function ($qq) {
                         $qq->where('nama_menu', 'Unduhan');
                     });
                     $q->where('konten_id', 0);
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
                 },
             ]);
 

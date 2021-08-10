@@ -12,7 +12,7 @@ class CmsSekolahService
      * @param Request $request
      * @return
      */
-    public static function getDomains(Request $request = null)
+    public static function getDomains(Request $request = null, $where = null)
     {
         $model = MDomain::select([
             'id',
@@ -52,6 +52,9 @@ class CmsSekolahService
                 $model = $model->where('m_domain.desa_kel', 'ilike', '%'.$request->desa_kel.'%');
         }
 
+        if (!empty($where)) {
+            $model = $model->where($where);
+        }
 
         return $model;
     }
