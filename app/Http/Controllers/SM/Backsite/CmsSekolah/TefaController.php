@@ -11,7 +11,7 @@ class TefaController extends Controller
 {
     public function index()
     {
-        //
+        return view('pages.backsite.cms-sekolah.tefa.index');
     }
 
     public function datatable (Request $request)
