@@ -3,11 +3,10 @@
 namespace App\Models\CenterMkks;
 
 use App\Models\CMSMkks\MDomain;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
-
 class Blast extends Model
 {
-    
     protected $connection = 'pgsql_mkks';
 
     protected $dates = [
@@ -38,6 +37,11 @@ class Blast extends Model
                 abort(500, $e->getMessage());
             }
         });
+    }
+
+    public function getDeskripsiSingkatAttribute()
+    {
+        return Str::words(strip_tags($this->attributes['deskripsi']), 10);
     }
 
     public function domain()
