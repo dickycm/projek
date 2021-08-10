@@ -126,8 +126,9 @@ class BerandaController extends Controller
             ->addColumn('berita_view_count', function ($data) use ($request) {
                 $data->loadCount([
                     'log_viewer as berita_view_count' => function ($q) use ($request) {
-                        $q->join('menu', 'menu.id', 'log_viewer.menu_id');
-                        $q->where('menu.nama_menu', 'Berita');
+                        $q->whereHas('menu', function ($qq) {
+                            $qq->where('nama_menu', 'Berita');
+                        });
                         $q->where('konten_id', '!=', 0);
 
                         if ($request->has('mulai')) {
@@ -144,8 +145,9 @@ class BerandaController extends Controller
             ->addColumn('berita_komentar_count', function ($data) use ($request) {
                 $data->loadCount([
                     'log_komentar as berita_komentar_count' => function ($q) use ($request) {
-                        $q->join('menu', 'menu.id', 'log_komentar.menu_id');
-                        $q->where('menu.nama_menu', 'Berita');
+                        $q->whereHas('menu', function ($qq) {
+                            $qq->where('nama_menu', 'Berita');
+                        });
 
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', '>=', $request->mulai);

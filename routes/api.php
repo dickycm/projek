@@ -45,4 +45,9 @@ Route::group(['namespace' => 'Api'], function () {
         Route::get('kelurahan', 'WilayahController@kelurahan');
     });
 
+    // Data
+    Route::group(['prefix' => 'data'], function () {
+        Route::get('total-user/{user}', 'DataController@totalUser');
+    });
+
 });
