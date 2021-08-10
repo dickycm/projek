@@ -129,7 +129,7 @@ class VideoController extends Controller
             $video->status_konten = 2;
             $video->dibuat_oleh = Auth::user()->id;
             $video->dibuat_tgl = date('d-m-Y H:i:s');
-            $video->type = $request->type;
+            $video->type =  Video::TYPES[$type];
             $video->diubah_tgl = null;
             $video->diubah_oleh = null;
             $video->tayang = 1;
@@ -217,9 +217,9 @@ class VideoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(VideoRequest $request)
     {
-        //
+        
     }
 
     /**
@@ -228,8 +228,38 @@ class VideoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(VideoRequest $request)
     {
-        //
+        $id = $request->id;
+        try {
+            $centerVideo = Video::find($id);
+            // $exp = explode(',', str_replace(['["', '"]'], "", $centerVideo->images));
+            if (is_file(storage_path("app/public/cover/$centerVideo->cover")))
+                Storage::disk('public')->delete("cover/$centerVideo->cover");
+            
+            if (is_file(storage_path("app/public/video/$centerVideo->video")))
+                Storage::disk('public')->delete("video/$centerVideo->video");
+            
+            $centerVideo->delete();
+            $blast = Blast::where(['parent_id' => $id])->get();
+            
+            foreach ($blast as $key => $v) {
+                CMSMkksVideo::where(['id' => $v->external_id, 'domain_id' => $v->domain_id])->delete();
+            }
+
+            $modelBlast = Blast::where(['parent_id' => $id])->delete();
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Video berhasil dihapus !";
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Video gagal dihapus !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+        }
+        return $this->json();
     }
 }

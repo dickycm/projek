@@ -103,6 +103,7 @@
 @push('after-script')
     <script>
         let el = $('#video-table')
+        let isPreview = false
     
         $('#sel-type-domain').change(function() {
             let v = $(this).val()
@@ -149,6 +150,7 @@
 
         $(document).on('click', '.btn-detail', function(e) {
             e.preventDefault();
+            isPreview = true
             let id = $(this).data('id')
             let url = "{{ route('backsite-mkks.konten.video.show') }}"
             let res = getData(url, id)
@@ -169,6 +171,7 @@
                 $('#canvas-domain').hide()
             }
             $('#sel-type-domain').val(typeDomain)
+            $('.btn-control').hide()
 
             if (res.data.jadwal_tayang != null) {
                 $('#canvas-jadwal').show()
@@ -180,8 +183,17 @@
                 var $option = $("<option selected></option>").val(v.domain_id).text(v.domain.domain);
                 $("#sel-domain").append($option).trigger('change');
             })
-                console.log(res.data.deskripsi);
 
+            $('#form-video input').attr('readonly', true);
+
+            $('#PreviewVideo').html(`
+                <video controls="controls" id="IdVideo" style="width: 100%; height: 300px;">
+                    <source id="SourceId" src="/storage/video/${res.data.video}">
+                </video>
+            `)
+            $('#form-video > div:nth-child(4) > div.custom-file.mt-3 > label').hide()
+            $('#thumbnail-src').show()
+            $('#thumbnail-src').attr('src', '/storage/cover/'+res.data.cover)
             CKEDITOR.instances['deskripsi'].setData(res.data.deskripsi);
             $('#modal-lg').modal('show')
         })
@@ -203,7 +215,6 @@
 
         $('#form-video').submit(function(e) {
             e.preventDefault()
-            alert(1)
             let idVideo = $('#id-video').val()
             let url = '{{ route("backsite-mkks.konten.video.store") }}'
 
@@ -233,11 +244,17 @@
             });
 
             $('#modal-lg').on('hidden.bs.modal', function () {
+                $('.btn-control').show()
                 $('#id-video').val("")
                 $("#sel-domain").html('')
+                $("#PreviewVideo").html('')
+                $('#thumbnail-src').hide()
+                $('#thumbnail-src').attr("src", "");
                 $('#canvas-jadwal').hide()
                 $('#canvas-domain').hide()
                 CKEDITOR.instances['deskripsi'].setData("")
+                $('#form-video input').attr('readonly', false);
+                $('#form-video > div:nth-child(4) > div.custom-file.mt-3 > label').show()
                 $('#form-video')[0].reset()
             })
 
@@ -283,7 +300,6 @@
             $(document).on('click', ".btn-del", function(event) {
                 event.preventDefault();
                 var id = $(this).data('id');
-                alert(id)
                 swal({
                         title: "Yakin ?",
                         text: "Data Akan dihapus !",
@@ -294,7 +310,7 @@
                     .then((willDelete) => {
                         if (willDelete) {
                             $.ajax({
-                                    url: "{{-- route('backsite-mkks.konten.video.destroy') --}}",
+                                    url: "{{ route('backsite-mkks.konten.video.destroy') }}",
                                     type: 'POST',
                                     data: {
                                         id: id,
@@ -459,23 +475,7 @@
                         return  jadwalTayang;
                     }
                 },
-                { 
-                    data: null, 
-                    render: function(data, type, row, meta) {
-                        let checked = ""
-                        if (row.moderator == 1) {
-                            checked = "checked"
-                        }
-                        let btn = `
-                         <div class="custom-control custom-switch">
-                            <input type="checkbox" class="cbx-moderator custom-control-input" id="moderator-${row.id}" value="${row.id}" ${checked}>
-                            <label class="custom-control-label" for="moderator-${row.id}"></label>
-                        </div>`
-
-                        return btn
-                    }
-                    , "searchable": false 
-                },
+                { data: 'type', name: 'type' },
                 { 
                     data: null, 
                     render: function(data, type, row, meta) {

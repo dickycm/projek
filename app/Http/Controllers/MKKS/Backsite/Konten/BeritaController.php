@@ -256,7 +256,13 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-
+        
+    /**
+     * moderator
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function moderator(BeritaRequest $request)
     {
         $id = $request->id;
@@ -300,7 +306,13 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-
+    
+    /**
+     * tayang
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function tayang(BeritaRequest $request)
     {
         $id = $request->id;
