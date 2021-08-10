@@ -236,6 +236,9 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('link', 'LinkController@index')->name('link.index');
             Route::get('link/data-table', 'LinkController@datatable')->name('link.datatable');
 
+            Route::get('tefa', 'TefaController@index')->name('tefa.index');
+            Route::get('tefa/data-table', 'TefaController@datatable')->name('tefa.datatable');
+
             Route::get('total-trafik', 'TotalTrafikController@index')->name('totalTrafik.index');
             Route::get('total-trafik/data-table', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
         });
