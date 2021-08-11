@@ -298,6 +298,9 @@ class VideoController extends Controller
 
             $video = Video::find($id);
 
+            if (is_file(storage_path("app/public/cover/" . $video->cover)))
+                Storage::disk('public')->delete("cover/$video->cover");
+
             //upload thumbnail
             $imageBase64 = $request->thumbnail;
             $extension = explode('/', explode(':', substr($imageBase64, 0, strpos($imageBase64, ';')))[1])[1];   // .jpg .png .pdf
@@ -311,6 +314,8 @@ class VideoController extends Controller
             // upload video
             $fixVideo = $video->video;
             if ($request->hasFile('video')) {
+                if (is_file(storage_path("app/public/video/" . $video->video)))
+                    Storage::disk('public')->delete("video/$video->video");
                 $uploadVideo = $request->video->store('/video', 'public');
                 $fixVideo = pathinfo($uploadVideo)['basename'];
                 $video->video = $fixVideo;
