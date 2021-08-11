@@ -151,99 +151,84 @@
                     , name: 'm_user.nama'
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'schoolmedia_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'event_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'ja_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'video_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'mau_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'ujian_luring_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'tes_online_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'try_out_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'materi_belajar_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'tes_bakat_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'biz_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'scoin_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'pitakon_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'kuesioner_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'ppdb_count'
+                    , searchable: false
                 }
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.schoolmedia_count +
+                            row.event_count +
+                            row.ja_count +
+                            row.video_count +
+                            row.mau_count +
+                            row.ujian_luring_count +
+                            row.tes_online_count +
+                            row.try_out_count +
+                            row.materi_belajar_count +
+                            row.tes_bakat_count +
+                            row.biz_count +
+                            row.scoin_count +
+                            row.pitakon_count +
+                            row.kuesioner_count +
+                            row.ppdb_count;
                     }
                 }
             ]

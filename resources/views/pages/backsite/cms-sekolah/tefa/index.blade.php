@@ -66,12 +66,11 @@
                                 <th class="align-middle" colspan="2">Komeptensi</th>
                                 <th class="align-middle" colspan="2">Guru</th>
                                 <th class="align-middle" colspan="2">DU/DI</th>
-                                <th class="align-middle" colspan="2">Jobsheet</th>
-                                <th class="align-middle" colspan="2">Jadwal Blok</th>
+                                <th class="align-middle" colspan="1">Jobsheet</th>
+                                <th class="align-middle" colspan="1">Jadwal Blok</th>
                                 <th class="align-middle" colspan="2">Produk</th>
-                                <th class="align-middle" colspan="2">Sertifikasi</th>
+                                <th class="align-middle" colspan="1">Sertifikasi</th>
                                 <th class="align-middle" colspan="2">Total</th>
-
                             </tr>
                             <tr>
                                 <th class="align-middle">Jumlah</th>
@@ -80,13 +79,10 @@
                                 <th class="align-middle">View</th>
                                 <th class="align-middle">Jumlah</th>
                                 <th class="align-middle">View</th>
-                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">View</th>
                                 <th class="align-middle">View</th>
                                 <th class="align-middle">Jumlah</th>
                                 <th class="align-middle">View</th>
-                                <th class="align-middle">Jumlah</th>
-                                <th class="align-middle">View</th>
-                                <th class="align-middle">Jumlah</th>
                                 <th class="align-middle">View</th>
                                 <th class="align-middle">Jumlah</th>
                                 <th class="align-middle">View</th>
@@ -157,101 +153,80 @@
                     , name: 'm_user.nama'
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'kompetensi_keahlian_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'kompetensi_keahlian_view_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'guru_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'guru_view_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'dudi_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'dudi_view_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'jobsheet_view_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'jadwal_blok_view_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'produk_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'produk_view_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'sertifikasi_view_count'
+                    , searchable: false
                 }
+
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.kompetensi_keahlian_count +
+                            row.guru_count +
+                            row.dudi_count +
+                            row.produk_count;
                     }
                 }
+
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.kompetensi_keahlian_view_count +
+                            row.guru_view_count +
+                            row.dudi_view_count +
+                            row.jobsheet_view_count +
+                            row.jadwal_blok_view_count +
+                            row.produk_view_count +
+                            row.sertifikasi_view_count;
                     }
                 }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
+
             ]
         , })
         //tombol filter

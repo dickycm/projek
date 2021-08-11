@@ -200,7 +200,12 @@
                     data: 'npsn'
                     , searchable: false
                     , render: function(data) {
-                        return `<div class="gu-${data}"></div>`;
+                        return `<div class="gu-${data}">
+                            <div class="spinner-border" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>`;
+
                     }
                 }
                 , {
@@ -215,7 +220,12 @@
                     data: 'npsn'
                     , searchable: false
                     , render: function(data) {
-                        return `<div class="si-${data}"></div>`;
+                        return `<div class="si-${data}">
+                            <div class="spinner-border" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>`;
+
                     }
                 }
 
@@ -231,7 +241,12 @@
                     data: 'npsn'
                     , searchable: false
                     , render: function(data) {
-                        return `<div class="la-${data}"></div>`;
+                        return `<div class="la-${data}">
+                            <div class="spinner-border" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>`;
+
                     }
                 }
 
@@ -242,7 +257,11 @@
                 , {
                     data: 'sarpras_count'
                     , render: function(data, type, row) {
-                        return `<div class="total-${row.npsn}" data-total="${data}"</div>`;
+                        return `<div class="total-${row.npsn}" data-total="${data}">
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            </div>`;
                     }
                 }
                 , {

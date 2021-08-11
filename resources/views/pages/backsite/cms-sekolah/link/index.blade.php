@@ -152,83 +152,78 @@
                     , name: 'm_user.nama'
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'link_baku_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'link_baku_klik'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'link_tambahan_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'link_tambahan_klik'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'menu_post_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'menu_post_komentar_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'menu_post_view_count'
+                    , searchable: false
+                }
+
+                , {
+                    data: 'menu_page_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'menu_page_view_count'
+                    , searchable: false
                 }
+
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.link_baku_count + row.link_tambahan_count + row.menu_post_count + row.menu_page_count;
                     }
                 }
+
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.menu_post_komentar_count;
                     }
                 }
+
+
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.menu_post_view_count + row.menu_page_view_count;
                     }
                 }
+
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , searchable: false
+                    , render: function(data, type, row) {
+                        return row.link_baku_klik + row.link_tambahan_count;
                     }
                 }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
+
             ]
         , });
         //tombol filter
