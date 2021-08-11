@@ -129,7 +129,7 @@ class TotalTrafikController extends Controller
                     'log_viewer as klik_count' => function ($q) use ($request) {
                         $q->whereHas('menu', function ($qq) {
                             $qq->where('slug', 'guru');
-                            $qq->orWhere('slug', 'siswa'),
+                            $qq->orWhere('slug', 'siswa');
                             $qq->orWhere('slug', 'lainnya');
                         });
                     }
