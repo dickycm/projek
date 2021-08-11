@@ -1,7 +1,7 @@
 @extends('layouts.default')
 
 {{-- set title --}}
-@section('title', 'Opini')
+@section('title', 'Aplikasi')
 
 @section('content')
 <main id="content" role="main" class="main">
@@ -15,10 +15,10 @@
                         <ol class="breadcrumb breadcrumb-no-gutter">
                             <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('backsite.dashboard.index') }}">Dashboard</a></li>
                             <li class="breadcrumb-item">CMS</li>
-                            <li class="breadcrumb-item active" aria-current="page">Opini</li>
+                            <li class="breadcrumb-item active" aria-current="page">Aplikasi</li>
                         </ol>
                     </nav>
-                    <h3 class="page-title">Opini</h3>
+                    <h3 class="page-title">Aplikasi</h3>
                 </div>
             </div>
 
@@ -36,7 +36,7 @@
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-center">
-                                <h3 class="card-header-title">Opini</h3>
+                                <h3 class="card-header-title">Aplikasi</h3>
                             </div>
                         </div>
                     </div>
@@ -107,6 +107,10 @@
             , scrollX: true
             , ajax: {
                 url: "{{ route('backsite.aplikasi.datatable') }}"
+                , data: function(d) {
+                    return $.extend({}, d, dataFilter)
+                }
+
             }
             , columns: [{
                     data: 'DT_RowIndex'
@@ -244,6 +248,16 @@
                 }
             ]
         , });
+        //tombol filter
+        $('#btn-filter').on('click', function() {
+            table.draw();
+        });
+
+        //tombol reset
+        $('#btn-filter-reset').on('click', function() {
+            table.draw();
+        });
+
     });
 
 </script>

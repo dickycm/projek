@@ -103,6 +103,10 @@
             , scrollX: true
             , ajax: {
                 url: "{{ route('backsite.osis.datatable') }}"
+                , data: function(d) {
+                    return $.extend({}, d, dataFilter)
+                }
+
             }
             , columns: [{
                     data: 'DT_RowIndex'
@@ -197,6 +201,15 @@
                 }
             ]
         , });
+        //tombol filter
+        $('#btn-filter').on('click', function() {
+            table.draw();
+        });
+
+        //tombol reset
+        $('#btn-filter-reset').on('click', function() {
+            table.draw();
+        });
     });
 
 </script>
