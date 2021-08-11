@@ -116,7 +116,64 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);
+
+            // Galery
+            Route::get('dtable-galeri-album', [
+                'uses' => 'GaleriController@datatable',
+                'as' => 'konten.galeri-album.datatable'
+            ]);
+
+            Route::post('galeri-album/set-moderator', [
+                'uses' => 'GaleriController@moderator',
+                'as' => 'konten.galeri-album.moderator'
+            ]);
+
+            Route::post('galeri-album/update', [
+                'uses' => 'GaleriController@update',
+                'as' => 'konten.galeri-album.update'
+            ]);
+
+            Route::post('galeri-album/destroy', [
+                'uses' => 'GaleriController@destroy',
+                'as' => 'konten.galeri-album.destroy'
+            ]);
+
+            Route::get('galeri-album/{slug}/show', [
+                'uses' => 'GaleriController@show',
+                'as' => 'konten.galeri-album.show'
+            ]);
+
+            Route::get('dtable-galeri-detail/{slug}', [
+                'uses' => 'GaleriController@datatableDetail',
+                'as' => 'konten.galeri-detail.datatable-detail'
+            ]);
+
+            Route::get('galeri-detail/{id}/edit-detail', [
+                'uses' => 'GaleriController@editDetail',
+                'as' => 'konten.galeri-detail.edit-detail'
+            ]);
+
+            Route::resource('galeri-album', 'GaleriController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+            // Route::get('galery/data', 'GaleryController@data');
+            // Route::put('galery/update-moderator', 'GaleryController@update_moderator');
+            // Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
+            // Route::put('galery/kirim-langsung', 'GaleryController@kirim_langsung' );
+            // Route::get('galery/domain', 'GaleryController@domain');
+            // Route::resource('galery', 'GaleryController');
+
+
+            // Galery Detail
+            Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
+            Route::get('galerydetail/domain', 'GaleryDetailController@domain');
+            Route::put('galerydetail/update-cover', 'GaleryDetailController@update_cover');
+            Route::put('galerydetail/update-tayang', 'GaleryDetailController@update_tayang');
+            Route::resource('galerydetail', 'GaleryDetailController');
         });
+
+        
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [
                 'as' => 'referensi.ki-kd',
