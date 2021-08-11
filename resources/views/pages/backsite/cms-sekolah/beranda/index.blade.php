@@ -31,9 +31,7 @@
                         <div class="col-12 col-md">
                             {{-- title table --}}
                             <div class="progress" style="margin-bottom: 0px;display: none;">
-                                <div class="progress-bar progress-bar-primary progress-bar-striped active"
-                                     role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
-                                     style="width:0%;">
+                                <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
 
                                 </div>
                             </div>
@@ -55,35 +53,35 @@
                 <div class="card-body">
                     <table class="table table-striped table-bordered display nowrap w-100" id="table">
                         <thead class="text-center">
-                        <tr>
-                            <th class="align-middle" rowspan="2">No</th>
-                            <th class="align-middle" rowspan="2">Negara</th>
-                            <th class="align-middle" rowspan="2">Prov</th>
-                            <th class="align-middle" rowspan="2">Kab/kota</th>
-                            <th class="align-middle" rowspan="2">Kec</th>
-                            <th class="align-middle" rowspan="2">Kel</th>
-                            <th class="align-middle" rowspan="2">Jenjang</th>
-                            <th class="align-middle" rowspan="2">NPSN</th>
-                            <th class="align-middle" rowspan="2">Nama Sekolah</th>
-                            <th class="align-middle" colspan="3">Berita</th>
-                            <th class="align-middle" colspan="3">Galeri</th>
-                            <th class="align-middle" colspan="3">Video</th>
-                            <th class="align-middle" colspan="3">Total</th>
-                        </tr>
-                        <tr>
-                            <th class="align-middle">Jumlah</th>
-                            <th class="align-middle">Komen</th>
-                            <th class="align-middle">View</th>
-                            <th class="align-middle">Jumlah</th>
-                            <th class="align-middle">Komen</th>
-                            <th class="align-middle">View</th>
-                            <th class="align-middle">Jumlah</th>
-                            <th class="align-middle">Komen</th>
-                            <th class="align-middle">View</th>
-                            <th class="align-middle">Jumlah</th>
-                            <th class="align-middle">Komen</th>
-                            <th class="align-middle">View</th>
-                        </tr>
+                            <tr>
+                                <th class="align-middle" rowspan="2">No</th>
+                                <th class="align-middle" rowspan="2">Negara</th>
+                                <th class="align-middle" rowspan="2">Prov</th>
+                                <th class="align-middle" rowspan="2">Kab/kota</th>
+                                <th class="align-middle" rowspan="2">Kec</th>
+                                <th class="align-middle" rowspan="2">Kel</th>
+                                <th class="align-middle" rowspan="2">Jenjang</th>
+                                <th class="align-middle" rowspan="2">NPSN</th>
+                                <th class="align-middle" rowspan="2">Nama Sekolah</th>
+                                <th class="align-middle" colspan="3">Berita</th>
+                                <th class="align-middle" colspan="3">Galeri</th>
+                                <th class="align-middle" colspan="3">Video</th>
+                                <th class="align-middle" colspan="3">Total</th>
+                            </tr>
+                            <tr>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                                <th class="align-middle">Jumlah</th>
+                                <th class="align-middle">Komen</th>
+                                <th class="align-middle">View</th>
+                            </tr>
                         </thead>
                     </table>
                 </div>
@@ -91,7 +89,7 @@
             </div>
         </div>
     </div>
-        {{--End content --}}
+    {{--End content --}}
 </main>
 
 @endsection
@@ -209,9 +207,13 @@
                 }
             ]
         });
+
+        //tombol filter
         $('#btn-filter').on('click', function() {
             table.draw();
         });
+
+        //tombol reset
         $('#btn-filter-reset').on('click', function() {
             table.draw();
         });

@@ -105,6 +105,10 @@
             , scrollX: true
             , ajax: {
                 url: "{{ route('backsite.data.datatable') }}"
+                , data: function(d) {
+                    return $.extend({}, d, dataFilter)
+                }
+
             }
             , drawCallback: function(settings, json) {
                 var data_table = $("#table").DataTable().ajax.json().data;
@@ -255,17 +259,15 @@
                 }
             ]
         });
+        // $//tombol filter
+        $('#btn-filter').on('click', function() {
+            table.draw();
+        });
 
-        // $('#table').dataTable({
-        //     "initComplete": function(settings, json) {
-        //         var data_table = $("#table").DataTable().ajax.json();
-        //         console.log(data_table);
-        //     }
-        // });
-
-        // var data_table = $("#table").DataTable().ajax.json();
-        // console.log(data_table);
-
+        //tombol reset
+        $('#btn-filter-reset').on('click', function() {
+            table.draw();
+        });
     });
 
 </script>
