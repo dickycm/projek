@@ -24,7 +24,7 @@ class TefaController extends Controller
             ->addIndexColumn()
             ->addColumn('kompetensi_keahlian_count', function ($data) use ($request) {
                 $data->loadCount([
-                    'tefa_kompetensi_keahlian' => function ($q) use ($request) {
+                    'tefa_kompetensi_keahlian as kompetensi_keahlian_count' => function ($q) use ($request) {
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', $request->mulai);
                         }
