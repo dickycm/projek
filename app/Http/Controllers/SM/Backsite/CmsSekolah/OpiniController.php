@@ -28,12 +28,12 @@ class OpiniController extends Controller
                 },
 //                'log_komentar as opini_guru_komentar_count' => function ($q) {
 //                    $q->whereHas('menu', function ($qq) {
-//                        $qq->where('nama_menu', 'Opini Guru');
+//                        $qq->where('slug', 'opini-guru');
 //                    });
 //                },
 //                'log_viewer as opini_guru_view_count' => function ($q) {
 //                    $q->whereHas('menu', function ($qq) {
-//                        $qq->where('nama_menu', 'Opini Guru');
+//                        $qq->where('slug', 'opini-guru');
 //                    });
 //                    $q->where('konten_id', '!=', 0);
 //                },
@@ -48,23 +48,24 @@ class OpiniController extends Controller
                 },
 //                'log_komentar as opini_siswa_komentar_count' => function ($q) {
 //                    $q->whereHas('menu', function ($qq) {
-//                        $qq->where('nama_menu', 'Opini Siswa');
+//                        $qq->where('slug', 'opini-siswa');
 //                    });
 //                },
 //                'log_viewer as opini_siswa_view_count' => function ($q) {
 //                    $q->whereHas('menu', function ($qq) {
-//                        $qq->where('nama_menu', 'Opini Siswa');
+//                        $qq->where('slug', 'opini-siswa');
 //                    });
 //                    $q->where('konten_id', '!=', 0);
 //                },
             ]);
 
         return DataTables::of($data)
-            ->addIndexColumn('opini_guru_view_count', function ($data) use ($request) {
+            ->addIndexColumn()
+            ->addColumn('opini_guru_view_count', function ($data) use ($request) {
                 $data->loadCount([
                     'log_viewer as opini_guru_view_count' => function ($q) use ($request) {
                         $q->whereHas('menu', function ($qq) {
-                            $qq->where('nama_menu', 'Opini Guru');
+                            $qq->where('slug', 'opini-guru');
                         });
                         $q->where('konten_id', '!=', 0);
                         if ($request->has('mulai')) {
@@ -82,7 +83,7 @@ class OpiniController extends Controller
                 $data->loadCount([
                     'log_komentar as opini_guru_komentar_count' => function ($q) use ($request) {
                         $q->whereHas('menu', function ($qq) {
-                            $qq->where('nama_menu', 'Opini Guru');
+                            $qq->where('slug', 'opini-guru');
                         });
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', '>=', $request->mulai);
@@ -99,7 +100,7 @@ class OpiniController extends Controller
                 $data->loadCount([
                     'log_viewer as opini_siswa_view_count' => function ($q) use ($request) {
                         $q->whereHas('menu', function ($qq) {
-                            $qq->where('nama_menu', 'Opini Siswa');
+                            $qq->where('slug', 'opini-siswa');
                         });
                         $q->where('konten_id', '!=', 0);
                         if ($request->has('mulai')) {
@@ -117,7 +118,7 @@ class OpiniController extends Controller
                 $data->loadCount([
                     'log_komentar as opini_siswa_komentar_count' => function ($q) use ($request) {
                         $q->whereHas('menu', function ($qq) {
-                            $qq->where('nama_menu', 'Opini Siswa');
+                            $qq->where('slug', 'opini-siswa');
                         });
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', '>=', $request->mulai);
