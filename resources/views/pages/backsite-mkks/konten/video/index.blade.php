@@ -99,10 +99,12 @@
     </main>
 @endsection
 @include('pages.backsite-mkks.konten.video.modal-form')
+@include('pages.backsite-mkks.konten.video.modal-log')
 
 @push('after-script')
     <script>
         let el = $('#video-table')
+        let elLog = ""
         let isPreview = false
     
         $('#sel-type-domain').change(function() {
@@ -198,6 +200,14 @@
             $('#modal-lg').modal('show')
         })
 
+        $(document).on('click', '.btn-log', function(e) {
+            let id = $(this).data('id')
+            $('#id-video').val(id)
+            elLog = $('#dtable-pending')
+            dtableLog(id, 'pending')
+            $('#modal-log').modal('show')
+        });
+
         $('#btn-draf').click(function(e) {
             e.preventDefault();
             let idVideo = $('#id-video').val()
@@ -220,7 +230,7 @@
 
             if (idVideo != "") {
                 //update   
-                url = '{{-- route("backsite-mkks.konten.video.update") --}}'
+                url = '{{ route("backsite-mkks.konten.video.update") }}'
             }
             let data = new FormData(this);
             data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
@@ -258,9 +268,13 @@
                 $('#form-video')[0].reset()
             })
 
+            $('#modal-log').on('hidden.bs.modal', function () {
+                $(elLog).DataTable().destroy()
+            })
+
             $(document).on('click', '.btn-edit', function() {
                 let id = $(this).attr('id')
-                let url = "{{-- route('backsite-mkks.konten.video.show') --}}"
+                let url = "{{ route('backsite-mkks.konten.video.show') }}"
                 $('#id-video').val(id)
 
                 let res = getData(url, id)
@@ -292,9 +306,23 @@
                     var $option = $("<option selected></option>").val(v.domain_id).text(v.domain.domain);
                     $("#sel-domain").append($option).trigger('change');
                 })
-                
+
+                $('#PreviewVideo').html(`
+                    <video controls="controls" id="IdVideo" style="width: 100%; height: 300px;">
+                        <source id="SourceId" src="/storage/video/${res.data.video}">
+                    </video>
+                `)
+                $('#form-video > div:nth-child(4) > div.custom-file.mt-3 > label').hide()
+                $('#thumbnail-src').show()
+                $('#thumbnail-src').attr('src', '/storage/cover/'+res.data.cover)
+                toDataUrl('/storage/cover/'+res.data.cover, function(myBase64) {
+                    $('#thumbnail').val(myBase64)
+                });
+                //$('#thumbnail').val()
                 CKEDITOR.instances['deskripsi'].setData(res.data.deskripsi);
+
                 $('#modal-lg').modal('show')
+                $('#form-video > div:nth-child(4) > div.custom-file.mt-3 > label').show()
             })
 
             $(document).on('click', ".btn-del", function(event) {
@@ -335,9 +363,9 @@
                 let id = $(this).val()
                 let $class = $(this).attr('class').split(' ')[0]
 
-                let url = "{{-- route('backsite-mkks.konten.video.moderator') --}}"
+                let url = "{{ route('backsite-mkks.konten.video.moderator') }}"
                 if ($class == "cbx-tayang")
-                    url = "{{-- route('backsite-mkks.konten.video.tayang') --}}"
+                    url = "{{ route('backsite-mkks.konten.video.tayang') }}"
                 
                 $.ajax({
                     url: url,
@@ -354,6 +382,19 @@
                         swal('Gagal !', xhr.responseJSON.data, 'warning');
                     }
                 })
+            })
+
+            $('.tab-log').click(function() {
+                let id = $('#id-video').val()
+                let type = $(this).attr('href').replace('#', '')
+
+                elLog = $('#dtable-pending')
+                if (type == 'diterima')
+                    elLog = $('#dtable-approved')
+                if (type == 'ditolak')
+                    elLog = $('#dtable-rejected')
+
+                dtableLog(id, type)
             })
 
             dtable(el);
@@ -383,7 +424,20 @@
         //--------------------------------------------------------------------------------------//
         //                                    Function Section                                     //
         //--------------------------------------------------------------------------------------//
-
+       function toDataUrl(url, callback) {
+            var xhr = new XMLHttpRequest();
+            xhr.onload = function() {
+                var reader = new FileReader();
+                reader.onloadend = function() {
+                    callback(reader.result);
+                }
+                reader.readAsDataURL(xhr.response);
+            };
+            xhr.open('GET', url);
+            xhr.responseType = 'blob';
+            xhr.send();
+        }
+        
         function getData(url, id) {
             var json = []
             $.ajax({
@@ -444,7 +498,11 @@
             let cols = [
                 { 
                     data: 'cover', render: function(data, type, row, meta) {
-                        return `<img src="/storage/cover/${row.cover}" width="100px">`
+                        let img = row.cover
+                        if (row.cover == null || row.cover == "")
+                            img = "https://nicolasmelis.com/wp-content/themes/panama/assets/img/empty/600x600.png"
+                        
+                        return `<img src="/storage/cover/${img}" width="100px">`
                     }
                     , "searchable": false 
                 },
@@ -531,6 +589,35 @@
                     }
                 });
             }
+        }
+
+        function dtableLog(id, type = 'pending') {
+            let info = 1
+            let cols = [
+                { data: 'domain.domain', name: 'domain.domain' },
+                { data: 'status', name: 'status' }
+            ]
+
+            if (!$.fn.DataTable.isDataTable(elLog)) {
+                elLog.DataTable({
+                    processing: true,
+                    bFilter: true,
+                    serverSide: true,
+                    "bLengthChange": true,
+                    "ajax": {
+                        url: '{{ route("backsite-mkks.konten.video.datatable-log") }}',
+                        data: function(data) {
+                           data.id = id
+                           data.type = type
+                        }
+                    },
+                    columns: cols,
+                    "drawCallback": function( settings ) {
+                        
+                    }
+                });
+            }
+            elLog.DataTable().ajax.reload()
         }
     </script>
 @endpush

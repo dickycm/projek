@@ -93,11 +93,6 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.berita.tayang'
             ]);
 
-            Route::post('berita/set-tayang', [
-                'uses' => 'BeritaController@tayang',
-                'as' => 'konten.berita.tayang'
-            ]);
-
             Route::post('berita/update', [
                 'uses' => 'BeritaController@update',
                 'as' => 'konten.berita.update'
@@ -119,6 +114,21 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
             
             //video
+            Route::post('video/set-moderator', [
+                'uses' => 'VideoController@moderator',
+                'as' => 'konten.video.moderator'
+            ]);
+
+            Route::post('video/set-tayang', [
+                'uses' => 'VideoController@tayang',
+                'as' => 'konten.video.tayang'
+            ]);
+
+            Route::post('video/update', [
+                'uses' => 'VideoController@update',
+                'as' => 'konten.video.update'
+            ]);
+
             Route::post('video/show', [
                 'uses' => 'VideoController@show',
                 'as' => 'konten.video.show'
@@ -134,6 +144,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.video.datatable'
             ]);
 
+            Route::get('dtable-video-log', [
+                'uses' => 'VideoController@datatableLog',
+                'as' => 'konten.video.datatable-log'
+            ]);
+            
             Route::resource('video', 'VideoController', [
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']

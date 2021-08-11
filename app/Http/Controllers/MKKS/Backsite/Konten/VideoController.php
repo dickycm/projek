@@ -37,7 +37,29 @@ class VideoController extends Controller
             ->addIndexColumn()
             ->addColumn('action', function ($data) {
                 $btn = "";
-                $btn .= '
+                $btn .= <<<BTN
+                    <div class="dropdown">
+                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li>
+                            <button class="btn-edit btn btn-sm mr-1" id="$data->id" name="edit" ><i class="fas fa-edit nav-icon mr-1"></i> Edit</button>
+                            </li>
+                            <li>
+                            <button class="btn-del btn btn-sm " data-id="$data->id" name="hapus"><i class="fas fa-trash nav-icon mr-2"></i> Delete</button>
+                            </li>
+                            <li>
+                            <button class="btn-log btn btn-sm " data-id=$data->id id="$data->id" name="log"><i class="fas fa-history nav-icon"></i> Log</button>
+                            </li>
+                            <li>
+                            <button class="btn-detail btn btn-sm" data-id="$data->id" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
+                            </li>
+                            <li>
+                            <button class="kirim btn btn-sm"  id="$data->id" name="kirim" style="display: none"><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
+                            </li>
+                        </ul>
+                    </div>
+                BTN;
+               /*  $btn .= '
                         <a class="btn btn-warning btn-edit" id="'. $data->id . '">
                             <i class="fa fa-pencil-alt"></i>
                         </a>
@@ -51,7 +73,10 @@ class VideoController extends Controller
                                 <i class="fa fa-trash"></i>
                             </button>
                         </form>
-                        ';
+                        <button class="btn btn-info btn-log" data-id="'. $data->id . '">
+                            <i class="fa fa-history"></i>
+                        </button>
+                        '; */
                 return $btn;
             })
             ->rawColumns(['action']);
@@ -124,16 +149,16 @@ class VideoController extends Controller
                 $domain = MDomain::whereIn('id', $domain)->get();
             }
 
+            $status = 'approve';
+            if ($type == 0)//jika approval maka diset pending ke cms mkks
+                $status = 'pending';
+
             $video->judul = $request->title;
             $video->deskripsi = $request->deskripsi;
-            $video->status_konten = 2;
-            $video->dibuat_oleh = Auth::user()->id;
-            $video->dibuat_tgl = date('d-m-Y H:i:s');
+            $video->status_konten = $statusKonten;
             $video->type =  Video::TYPES[$type];
-            $video->diubah_tgl = null;
-            $video->diubah_oleh = null;
-            $video->tayang = 1;
-            $video->moderator = 1;
+            $video->tayang = $tayang;
+            $video->moderator = $moderator;
             $video->jadwal_tayang = $jadwal;
             $video->save();
 
@@ -142,6 +167,7 @@ class VideoController extends Controller
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsVideo = new CMSMkksVideo;
                     $cmsVideo->domain_id = $d->id;
+                    $cmsVideo->external_id = $video->id;
                     $cmsVideo->judul = $title;
                     $cmsVideo->deskripsi = $desc;
                     $cmsVideo->tayang = $tayang;
@@ -151,6 +177,7 @@ class VideoController extends Controller
                     $cmsVideo->by_cms_center = CMSMkksVideo::TRUE;
                     $cmsVideo->type = CMSMkksVideo::TYPES[$type];
                     $cmsVideo->jadwal_tayang = $jadwal;
+                    $cmsVideo->status = $status;
                     $cmsVideo->save();
 
                     $blast = new Blast;
@@ -161,11 +188,15 @@ class VideoController extends Controller
                     $blast->save();
                 }
             }
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Video berhasil disimpan !";
+
             DB::commit();
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
-            $this->data = "Berita gagal disimpan !";
+            $this->data = "Video gagal disimpan !";
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
@@ -187,16 +218,36 @@ class VideoController extends Controller
     {
         // dd($request->all());
         $id = $request->id;
-        $centerBerita = Video::with(['blast:id,parent_id,domain_id', 'blast.domain:id,domain'])->find($id);
+        $centerVideo = Video::with(['blast:id,parent_id,domain_id', 'blast.domain:id,domain'])->find($id);
         $blast = Blast::where(['parent_id' => $id, 'table_source' => (new Video)->getTable()])->count();
         $domain = MDomain::count();
 
-        $centerBerita->is_all_domain = $blast == $domain;
+        $centerVideo->is_all_domain = $blast == $domain;
         $this->code = \Illuminate\Http\Response::HTTP_OK;
         $this->status = true;
-        $this->data = $centerBerita;
+        $this->data = $centerVideo;
 
         return $this->json();
+    }
+    
+    /**
+     * datatableLog
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function datatableLog(VideoRequest $request)
+    {
+        $id = $request->id;
+        $status = CMSMkksVideo::STATUS[$request->type ?? 'pending'];
+        // dd(CMSMkksVideo::with('domain')->where(['external_id' => $id, 'video.status' => $request->type])->first()->toArray());
+        $blast = CMSMkksVideo::with('domain')->where(['external_id' => $id, 'video.status' => $status])
+            ->select('video.*');
+
+        $dTable = DataTables()->of($blast)
+            ->addIndexColumn();
+
+        return $dTable->toJson();
     }
 
     /**
@@ -219,7 +270,247 @@ class VideoController extends Controller
      */
     public function update(VideoRequest $request)
     {
-        
+        // dd($request->all());
+        $id = $request->id;
+        $domain = $request->domain;
+        $type = $request->type;
+        $statusKonten = $request->status_konten ?? 1; //0 = draf, 1 = terkirim
+        $title = $request->title;
+        $desc = $request->deskripsi;
+        $jadwalTayang = $request->jadwal_tayang;
+
+        DB::beginTransaction();
+        try {
+         /*    $imagePost = $this->iterateImage($desc);
+            $this->clearImage($imagePost, $id, (new Video)); */
+            $oldDomain = Blast::where('parent_id', $id)->get();
+            //hapus row di yang mana data tersebut tidak ada di domain yg sebelum nya sudah diblast
+            $arrTerubah = array_diff($oldDomain->pluck('domain_id')->toArray(), $domain);
+            foreach ($arrTerubah as $key => $value) {
+                $blast = Blast::where(['domain_id' => $value, 'parent_id' => $id])->first();
+                CMSMkksVideo::where([
+                    'id' => $blast->external_id,
+                    'domain_id' => $value
+                ])->delete();
+
+                Blast::where(['domain_id' => $value, 'parent_id' => $id])->delete();
+            }
+
+            $video = Video::find($id);
+
+            //upload thumbnail
+            $imageBase64 = $request->thumbnail;
+            $extension = explode('/', explode(':', substr($imageBase64, 0, strpos($imageBase64, ';')))[1])[1];   // .jpg .png .pdf
+            $replace = substr($imageBase64, 0, strpos($imageBase64, ',') + 1);
+            $image = str_replace($replace, '', $imageBase64);
+            $image = str_replace(' ', '+', $image);
+            $imageName = 'cover_' . time() . '.' . $extension;
+            Storage::disk('thumbnail')->put($imageName, base64_decode($image));
+            $video->cover = $imageName;
+
+            // upload video
+            $fixVideo = $video->video;
+            if ($request->hasFile('video')) {
+                $uploadVideo = $request->video->store('/video', 'public');
+                $fixVideo = pathinfo($uploadVideo)['basename'];
+                $video->video = $fixVideo;
+            }
+
+            //Set Jadwal Tayang
+            $jadwal = \Carbon\Carbon::now()->toDateTimeString();
+            if (!empty($jadwalTayang)) {
+                $jadwal = $jadwalTayang;
+            }
+            
+            if ($request->type_domain == '1') {
+                $domain = MDomain::whereId(2)->get(); //ketika test dev
+                // $domain = MDomain::all();
+            } else {
+                $domain = MDomain::whereIn('id', $domain)->get();
+            }
+
+            $tayang = 1;
+            $moderator = CMSMkksVideo::FALSE;
+            if ($type == 0) {
+                $tayang = 0;
+                $moderator = CMSMkksVideo::TRUE;
+            }
+
+            $status = 'approve';
+            if ($type == 0)//jika approval maka diset pending ke cms mkks
+                $status = 'pending';
+
+            $video->judul = $request->title;
+            $video->deskripsi = $request->deskripsi;
+            $video->status_konten = $statusKonten;
+            $video->type =  Video::TYPES[$type];
+            $video->tayang = $tayang;
+            $video->moderator = $moderator;
+            $video->jadwal_tayang = $jadwal;
+            $video->save();
+
+            //update col-col dari domain yg lama
+            foreach ($domain as $key => $d) {
+                $blast = Blast::where(['parent_id' => $id, 'domain_id' => $d->id])->first();
+                // if ($statusKonten != 0) { //jika bukan draf
+                    if (!empty($blast)) {
+                        $cmsVideo = CMSMkksVideo::find($blast->external_id);
+                        $cmsVideo->domain_id = $d->id;
+                        $cmsVideo->judul = $title;
+                        $cmsVideo->deskripsi = $desc;
+                        $cmsVideo->tayang = $tayang;
+                        $cmsVideo->moderator = $moderator;
+                        $cmsVideo->by_cms_center = CMSMkksVideo::TRUE;
+                        $cmsVideo->type = CMSMkksVideo::TYPES[$type];
+                        $cmsVideo->save();
+                    }
+                // }
+            }
+            $blast = Blast::where(['parent_id' => $id])->get();
+
+            //insert row baru ke domain yang baru saja dipilih
+            $arr = array_values(array_diff($request->domain, $blast->pluck('domain_id')->toArray()));
+            foreach ($arr as $key => $v) {
+                if ($statusKonten != 0) { //jika bukan draf
+                    $cmsVideo = new CMSMkksVideo;
+                    $cmsVideo->domain_id = $v;
+                    $cmsVideo->external_id = $video->id;
+                    $cmsVideo->judul = $title;
+                    $cmsVideo->deskripsi = $desc;
+                    $cmsVideo->tayang = $tayang;
+                    $cmsVideo->video = $fixVideo;
+                    $cmsVideo->cover = $imageName;
+                    $cmsVideo->moderator = $moderator;
+                    $cmsVideo->by_cms_center = CMSMkksVideo::TRUE;
+                    $cmsVideo->type = CMSMkksVideo::TYPES[$type];
+                    $cmsVideo->jadwal_tayang = $jadwal;
+                    $cmsVideo->status = $status;
+                    $cmsVideo->save();
+                }
+
+                $blast = new Blast;
+                $blast->domain_id = $v;
+                $blast->parent_id = $video->id;
+                $blast->external_id = $cmsVideo->id;
+                $blast->table_source = (new Video)->getTable();
+                $blast->save();
+            }
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Video berhasil dirubah !";
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Video gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
+        }
+
+        return $this->json();
+    }
+
+    /**
+     * moderator
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function moderator(VideoRequest $request)
+    {
+        $id = $request->id;
+        try {
+            $centerVideo = Video::find($id);
+
+            $moderator = Video::TRUE;
+            if ($centerVideo->moderator == "1")
+                $moderator = Video::FALSE;
+
+            $centerVideo->moderator = $moderator;
+            $centerVideo->save();
+
+            $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksVideo)->getTable()])->get();
+            
+            //rubah di masing2 domain di cms mkks
+            foreach ($blast as $key => $v) {
+                $cmsVideo = CMSMkksVideo::whereId($v->external_id)
+                    ->where([
+                        'domain_id' => $v->domain_id
+                    ])
+                    ->first();
+                if (!empty($cmsVideo)) {
+                    $cmsVideo->moderator = $moderator;
+                    $cmsVideo->save();
+                }
+            }
+
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Video berhasil dirubah !";
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Video gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+        }
+
+        return $this->json();
+    }
+    
+    /**
+     * tayang
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function tayang(VideoRequest $request)
+    {
+        $id = $request->id;
+        try {
+            $centerVideo = Video::find($id);
+
+            $tayang = Video::TRUE;
+            if ($centerVideo->tayang == "1")
+                $tayang = Video::FALSE;
+
+            $centerVideo->tayang = $tayang;
+            $centerVideo->save();
+
+            $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksVideo)->getTable()])->get();
+            //rubah di masing2 domain di cms mkks
+            foreach ($blast as $key => $v) {
+                $cmsVideo = CMSMkksVideo::whereId($v->external_id)
+                    ->where([
+                        'domain_id' => $v->domain_id
+                    ])
+                    ->first();
+                if (!empty($cmsVideo)) {
+                    $cmsVideo->tayang = $tayang;
+                    $cmsVideo->save();
+                }
+            }
+
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Video berhasil dirubah !";
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Video gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+        }
+
+        return $this->json();
     }
 
     /**
