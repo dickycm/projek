@@ -217,7 +217,8 @@ class BeritaController extends Controller
             $blast = Blast::where(['parent_id' => $id])->get();
             
             //insert row baru ke domain yang baru saja dipilih
-            foreach (array_diff($request->domain, $blast->pluck('domain_id')->toArray()) as $key => $v) {
+            $arr = array_values(array_diff($request->domain, $blast->pluck('domain_id')->toArray()));
+            foreach ($arr as $key => $v) {
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
                     $cmsBerita->domain_id = $v;

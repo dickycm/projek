@@ -4,12 +4,13 @@ namespace App\Models\CMSMkks;
 
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Model;
-
+// use Hoyvoy\CrossDatabase\Eloquent\Model;
 class Video extends Model
 {
     use Sluggable;
     protected $connection = 'pgsql_cms';
     protected $table = 'video';
+    // protected $appends = ['status_on_cms'];
     protected $dates = [
         'dibuat_tgl',
         'diubah_tgl',
@@ -20,6 +21,11 @@ class Video extends Model
     const VIDEO = 'video';
     const TRUE = 1;
     const FALSE = 0;
+    const STATUS = [
+        'pending' => 'pending',
+        'diterima' => 'approve',
+        'ditolak' => 'reject'
+    ];
     const TYPES = [
         'approval',
         'urgent',
