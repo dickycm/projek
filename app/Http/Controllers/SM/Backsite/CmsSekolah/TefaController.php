@@ -55,7 +55,7 @@ class TefaController extends Controller
             })
             ->addColumn('guru_count', function ($data) use ($request) {
                 $data->loadCount([
-                    'tefa_guru' => function ($q) use ($request) {
+                    'tefa_guru as guru_count' => function ($q) use ($request) {
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', $request->mulai);
                         }
@@ -86,7 +86,7 @@ class TefaController extends Controller
             })
             ->addColumn('dudi_count', function ($data) use ($request) {
                 $data->loadCount([
-                    'tefa_mitra' => function ($q) use ($request) {
+                    'tefa_mitra as dudi_count' => function ($q) use ($request) {
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', $request->mulai);
                         }
