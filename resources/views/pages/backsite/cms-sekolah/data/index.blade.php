@@ -106,7 +106,7 @@
             , ajax: {
                 url: "{{ route('backsite.data.datatable') }}"
             }
-            , "initComplete": function(settings, json) {
+            , drawCallback: function(settings, json) {
                 var data_table = $("#table").DataTable().ajax.json().data;
                 var data = '';
                 $.each(data_table, function(key, value) {
