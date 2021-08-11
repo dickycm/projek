@@ -63,7 +63,7 @@
                                 <th class="align-middle" rowspan="2">Jenjang</th>
                                 <th class="align-middle" rowspan="2">NPSN</th>
                                 <th class="align-middle" rowspan="2">Nama Sekolah</th>
-                                <th class="align-middle" colspan="3">Sarpras</th>
+                                <th class="align-middle" colspan="2">Sarpras</th>
                                 <th class="align-middle" colspan="3">Guru</th>
                                 <th class="align-middle" colspan="3">Siswa</th>
                                 <th class="align-middle" colspan="2">Lainnya</th>
@@ -71,8 +71,7 @@
                             </tr>
                             <tr>
                                 <th tdclass="align-middle">Jumlah</th>
-                                <th class="align-middle">View S</th>
-                                <th class="align-middle">View Pr</th>
+                                <th class="align-middle">View</th>
                                 <th class="align-middle">Jumlah</th>
                                 <th class="align-middle">View</th>
                                 <th class="align-middle">Klik</th>
@@ -106,6 +105,45 @@
             , scrollX: true
             , ajax: {
                 url: "{{ route('backsite.data.datatable') }}"
+            }
+            , "initComplete": function(settings, json) {
+                var data_table = $("#table").DataTable().ajax.json().data;
+                var data = '';
+                $.each(data_table, function(key, value) {
+                    data += value.npsn;
+                    data += ',';
+                });
+                var param = data.slice(0, -1);
+                $.ajax({
+                    url: "/api/data/total-user"
+                    , data: {
+                        npsn: param
+                        , user: 'GU,SI,LA'
+                    }
+                }).done(function(data) {
+                    let GU = [];
+                    let SI = [];
+                    let LA = [];
+                    let jumlah = [];
+                    $.map(data.GU, function(value, key, index) {
+                        $('.gu-' + key).html(value);
+                        GU.push(value);
+                    });
+                    $.map(data.SI, function(value, key) {
+                        $('.si-' + key).html(value);
+                        SI.push(value);
+                    })
+                    $.map(data.LA, function(value, key) {
+                        $('.la-' + key).html(value);
+                        LA.push(value);
+                    })
+                    $.map(data.GU, function(value, key) {
+                        jumlah = parseInt(value) + parseInt(data.SI[key]) + parseInt(data.LA[key]) + parseInt($('.total-' + key).data('total'));
+                        $('.total-' + key).html(jumlah);
+                    })
+
+                });
+
             }
             , columns: [{
                     data: 'DT_RowIndex'
@@ -146,92 +184,88 @@
                     , name: 'm_user.nama'
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'sarpras_count'
+                    , searchable: false
                 }
                 , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
+                    data: 'sarpras_view_count'
+                    , searchable: false
                 }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                },
 
-                {
-                    data: null
-                    , render: function() {
-                        return '-';
+                , {
+                    data: 'npsn'
+                    , searchable: false
+                    , render: function(data) {
+                        return `<div class="gu-${data}"></div>`;
+                    }
+                }
+                , {
+                    data: 'guru_view_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'guru_klik_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'npsn'
+                    , searchable: false
+                    , render: function(data) {
+                        return `<div class="si-${data}"></div>`;
+                    }
+                }
+
+                , {
+                    data: 'siswa_view_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'siswa_klik_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'npsn'
+                    , searchable: false
+                    , render: function(data) {
+                        return `<div class="la-${data}"></div>`;
+                    }
+                }
+
+                , {
+                    data: 'lainnya_klik_count'
+                    , searchable: false
+                }
+                , {
+                    data: 'sarpras_count'
+                    , render: function(data, type, row) {
+                        return `<div class="total-${row.npsn}" data-total="${data}"</div>`;
                     }
                 }
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
+                    , render: function(data, type, row) {
+                        return row.guru_view_count + row.siswa_view_count;
                     }
                 }
                 , {
                     data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
-                    }
-                }
-                , {
-                    data: null
-                    , render: function() {
-                        return '-';
+                    , render: function(data, type, row) {
+                        return row.guru_klik_count + row.siswa_klik_count + row.lainnya_klik_count;
                     }
                 }
             ]
-        , });
+        });
+
+        // $('#table').dataTable({
+        //     "initComplete": function(settings, json) {
+        //         var data_table = $("#table").DataTable().ajax.json();
+        //         console.log(data_table);
+        //     }
+        // });
+
+        // var data_table = $("#table").DataTable().ajax.json();
+        // console.log(data_table);
+
     });
 
 </script>
