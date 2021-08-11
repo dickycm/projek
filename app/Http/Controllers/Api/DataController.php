@@ -16,22 +16,26 @@ class DataController extends Controller
         $this->client = $client;
     }
 
-    public function totalUser(Request $request, $user)
+    public function totalUser(Request $request)
     {
         $data = [];
         $arrNpsn = explode(',', $request->npsn);
+        $arrUser = explode(',', $request->user);
         foreach ($arrNpsn as $npsn) {
-            $endpoint = $this->um_url . '/api/publik/v1/user/total/' . $user;
+            // loop by user
+            foreach ($arrUser as $user) {
+                $endpoint = $this->um_url . '/api/publik/v1/user/total/' . $user;
 
-            $response = $this->client->get($endpoint, [
-                'query' => [
-                    'npsn' => $npsn
-                ]
-            ]);
-            $result = $response->getBody()->getContents();
-            $data[$npsn] = $result;
+                $response = $this->client->get($endpoint, [
+                    'query' => [
+                        'npsn' => $npsn
+                    ]
+                ]);
+                $result = $response->getBody()->getContents();
+                $data[$user][$npsn] = $result;
+            }
         }
 
-        return response($data);
+        return response()->json($data);
     }
 }

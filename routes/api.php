@@ -47,7 +47,7 @@ Route::group(['namespace' => 'Api'], function () {
 
     // Data
     Route::group(['prefix' => 'data'], function () {
-        Route::get('total-user/{user}', 'DataController@totalUser');
+        Route::get('total-user', 'DataController@totalUser');
     });
 
 });
