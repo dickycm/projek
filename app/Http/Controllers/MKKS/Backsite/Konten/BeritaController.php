@@ -106,6 +106,7 @@ class BeritaController extends Controller
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
                     $cmsBerita->domain_id = $d->id;
+                    $cmsBerita->external_id = $centerBerita->id;
                     $cmsBerita->judul = $title;
                     $cmsBerita->deskripsi = $desc;
                     $cmsBerita->tayang = $tayang;
@@ -222,6 +223,7 @@ class BeritaController extends Controller
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
                     $cmsBerita->domain_id = $v;
+                    $cmsBerita->external_id = $centerBerita->id;
                     $cmsBerita->judul = $title;
                     $cmsBerita->deskripsi = $desc;
                     $cmsBerita->tayang = $tayang;
