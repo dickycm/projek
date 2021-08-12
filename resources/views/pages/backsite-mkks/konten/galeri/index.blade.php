@@ -62,6 +62,7 @@
                                         <th>Showtimes</th>
                                         <th>Order Status</th>
                                         <th>Type Blast</th>
+                                        <th>Tayang</th>
                                         <th>Moderator</th>
                                         <th>Action</th>
                                     </tr>
@@ -382,7 +383,7 @@
                         }
                     return `<span class="badge ${badge}">${data}</span>`;
                 }},
-                {data: 'type', render: function(data, type, row){
+                {data: 'type', render: function(data, type, row) {
                     var type ='';
                     if (data == 0){
                         type = 'Approval'
@@ -391,6 +392,15 @@
                         type = 'Urgent'
                     }
                     return type;
+                }},
+                {data : "tayang", render : function(data, type, row) {
+                    var active = data == 1 ? 'checked' : '';
+                    return `
+                        <div class="custom-control custom-switch">
+                            <input ${active} type="checkbox" class="custom-control-input toggle-tayang" id="customSwitch${row.id}" data-id="${row.id}">
+                            <label class="custom-control-label" for="customSwitch${row.id}">Show</label>
+                        </div
+                    `;
                 }},
                 {data: 'moderator', render: function(data, type, row) {
                     var checked = data == '1' ? 'checked' : '';
@@ -698,6 +708,49 @@
                 $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+
+        
+        $(document).on('change', ".toggle-tayang", function(event){
+            var id = $(this).data('id');
+            $('.progress').show();
+            setTimeout(function(){
+                $.ajax({
+                    xhr: function(){
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function(evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width',percentComplete+"%");
+                                $('.progress-bar').html(percentComplete+"%");
+                                if (percentComplete === 100) {
+                            }
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    url: "{{ route('backsite-mkks.konten.galeri-album.tayang') }}",
+                    type: 'POST',
+                    data: { id:id, type: 'album', _token:'{{ csrf_token() }}' }
+                })
+                .done(function(res) {
+                    if (res.success === true) {
+                        swal('Success !', res.data,{ icon : 'success'});
+                    } else {
+                        swal('Failed !', res.message,{ icon : 'warning'});
+                    }
+                })
+                .fail(function(xhr){
+                    swal('Gagal !', xhr.responseJSON.data, 'warning');
+                })
+                .always(function(){
+                    table_galeri.draw();
+                    $('.progress').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                });
+            }, 20);
+        });
+
         // Moderator
         $(document).on('change', ".toggle-moderator", function(event){
             var id = $(this).data('id');

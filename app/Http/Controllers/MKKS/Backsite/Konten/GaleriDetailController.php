@@ -198,28 +198,38 @@ class GaleriDetailController extends Controller
     }
     //update tayang
     public function update_tayang(Request $request){
-        $foto = GaleriDetail::findOrFail($request->id);
-        
-        //cek dulu
-        if ($foto->tayang == 0){
-            $foto->tayang = 1;
-        } else {
-            //cek cover
-            if($foto->cover == 1){
-                return response()->json([
-                    'status' => FALSE,
-                    'message' => 'Foto active as Cover Album'
-                ], 200 ); 
+        DB::beginTransaction();
+        try {
+            $foto = GaleriDetail::findOrFail($request->id);
+            //cek dulu
+            if ($foto->tayang == 0){
+                $foto->tayang = 1;
+            } else {
+                //cek cover
+                if($foto->cover == 1){
+                    return response()->json([
+                        'status' => FALSE,
+                        'message' => 'Foto active as Cover Album'
+                    ], 200 ); 
+                }
+                $foto->tayang = 0;
             }
-            $foto->tayang = 0;
+            $foto->save();
+
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
         }
-        $foto->save();
-        return response()->json([
-            'status' => TRUE,
-            'message' => 'Show successfully updated'
-        ], 200);
 
-
+        return $this->json();
     }
     // Update Cover
     public function update_cover(Request $request) {

@@ -482,7 +482,6 @@
 
         $(document).on('change', ".toggle-tayang", function(event){
             var id = $(this).data('id');
-            var status = $(this).prop('checked');
             $('.progress').show();
             setTimeout(function(){
                 $.ajax({
@@ -500,19 +499,19 @@
                         }, false);
                         return xhr;
                     },
-                    url: "{{ url('backsite/galerydetail/update-tayang')}}",
-                    type: 'PUT',
-                    data: {id:id, status: status, tipe : 'galeri_detail'}
+                    url: "{{ route('backsite-mkks.konten.galeri-album.tayang') }}",
+                    type: 'POST',
+                    data: { id:id, type: 'detail', _token:'{{ csrf_token() }}' }
                 })
                 .done(function(res) {
-                    if(res.status){
-                        swal('Success !', res.message,{ icon : 'success'});
-                    }else{
+                    if (res.success === true) {
+                        swal('Success !', res.data,{ icon : 'success'});
+                    } else {
                         swal('Failed !', res.message,{ icon : 'warning'});
                     }
                 })
-                .fail(function(){
-
+                .fail(function(xhr){
+                    swal('Gagal !', xhr.responseJSON.data, 'warning');
                 })
                 .always(function(){
                     table_galeri.draw();
@@ -530,38 +529,38 @@
             var status = $(this).prop('checked');
             $('.progress').show();
             $.ajax({
-            xhr: function() {
-                var xhr = new window.XMLHttpRequest();
-                xhr.upload.addEventListener("progress", function(evt) {
-                    if (evt.lengthComputable) {
-                    var percentComplete = evt.loaded / evt.total;
-                    percentComplete = parseInt(percentComplete * 100);
-                    $('.progress-bar').css('width',percentComplete+"%");
-                    $('.progress-bar').html(percentComplete+"%");
-                    if (percentComplete === 100) {
-                    }
-                }
-                }, false);
-                return xhr;
-            },
-            url: "{{ url('backsite/galerydetail/update-cover') }}",
-            type: 'PUT',
-            data: {id: id, status:status},
+                xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width',percentComplete+"%");
+                            $('.progress-bar').html(percentComplete+"%");
+                            if (percentComplete === 100) {
+                            }
+                        }
+                    }, false);
+                    return xhr;
+                },
+                url: "{{ route('backsite-mkks.konten.galeri-detail.cover') }}",
+                type: 'POST',
+                data: {id: id, _token:'{{ csrf_token() }}'},
             })
             .done(function(res) {
-            if (res.status) {
-                swal('Berhasil !', res.message,'success');
-            }else{
-                swal('Gagal !', '','warning');
-            }
+                if (res.success === true) {
+                    swal('Berhasil !', res.data,'success');
+                } else {
+                    swal('Gagal !', '','warning');
+                }
             })
-            .fail(function() {
-
+            .fail(function(xhr) {
+                swal('Gagal !', xhr.responseJSON.data, 'warning');
             })
             .always(function() {
-            table_galeri.draw();
-            $('.progress').hide();
-            $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                table_galeri.draw();
+                $('.progress').hide();
+                $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
             });
         });
 
