@@ -34,24 +34,51 @@ class BeritaController extends Controller
             ->addIndexColumn()
             ->addColumn('action', function ($data) {
                 $btn = "";
-                $btn .= '
-                        <a class="btn btn-warning btn-edit" id="'. $data->id . '">
-                            <i class="fa fa-pencil-alt"></i>
-                        </a>
-                        <button class="btn btn-primary btn-detail" data-id="'. $data->id . '">
-                            <i class="fa fa-eye"></i>
-                        </button>
-                        <form action="' . route('backsite-mkks.konten.berita.destroy', $data->id) . '" method="POST" style="display:inline-block !important;" class="del-form-'.$data->id.'">
-                            <input type="hidden" name="_method" value="delete" />
-                            ' . csrf_field() . '
-                            <button type="button" class="btn btn-danger btn-del" data-id="'.$data->id.'">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </form>
-                        ';
+                $btn .= <<<BTN
+                    <div class="dropdown">
+                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
+                        <ul class="dropdown-menu dropdown-menu-right">
+                            <li>
+                            <button class="btn-edit btn btn-sm mr-1" id="$data->id" name="edit" ><i class="fas fa-edit nav-icon mr-1"></i> Edit</button>
+                            </li>
+                            <li>
+                            <button class="btn-del btn btn-sm " data-id="$data->id" name="hapus"><i class="fas fa-trash nav-icon mr-2"></i> Delete</button>
+                            </li>
+                            <li>
+                            <button class="btn-log btn btn-sm " data-id=$data->id id="$data->id" name="log"><i class="fas fa-history nav-icon"></i> Log</button>
+                            </li>
+                            <li>
+                            <button class="btn-detail btn btn-sm" data-id="$data->id" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
+                            </li>
+                            <li>
+                            <button class="kirim btn btn-sm"  id="$data->id" name="kirim" style="display: none"><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
+                            </li>
+                        </ul>
+                    </div>
+                BTN;
                 return $btn;
             })
             ->rawColumns(['action']);
+
+        return $dTable->toJson();
+    }
+
+    /**
+     * datatableLog
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function datatableLog(BeritaRequest $request)
+    {
+        $id = $request->id;
+        $status = CMSMkksBerita::STATUS[$request->type ?? 'pending'];
+        // dd(CMSMkksVideo::with('domain')->where(['external_id' => $id, 'video.status' => $request->type])->first()->toArray());
+        $blast = CMSMkksBerita::with('domain')->where(['external_id' => $id, 'berita.status' => $status])
+            ->select('berita.*');
+
+        $dTable = DataTables()->of($blast)
+            ->addIndexColumn();
 
         return $dTable->toJson();
     }
@@ -91,6 +118,10 @@ class BeritaController extends Controller
                 $jadwal = $jadwalTayang;
             }
 
+            $status = 'approve';
+            if ($type == 0)//jika approval maka diset pending ke cms mkks
+                $status = 'pending';
+
             $centerBerita = new Berita;
             $centerBerita->judul = $title;
             $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
@@ -113,7 +144,8 @@ class BeritaController extends Controller
                     $cmsBerita->moderator = $moderator;
                     $cmsBerita->by_cms_center = CMSMkksBerita::TRUE;
                     $cmsBerita->type = CMSMkksBerita::TYPES[$type];
-                    $centerBerita->jadwal_tayang = $jadwal;
+                    $cmsBerita->jadwal_tayang = $jadwal;
+                    $cmsBerita->status = $status;
                     $cmsBerita->save();
 
                     $blast = new Blast;
