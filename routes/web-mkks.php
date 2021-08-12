@@ -129,6 +129,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.moderator'
             ]);
 
+            Route::post('galeri-album/set-tayang', [
+                'uses' => 'GaleriController@tayang',
+                'as' => 'konten.galeri-album.tayang'
+            ]);
+
             Route::post('galeri-album/update', [
                 'uses' => 'GaleriController@update',
                 'as' => 'konten.galeri-album.update'
@@ -142,6 +147,11 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::get('galeri-album/{slug}/show', [
                 'uses' => 'GaleriController@show',
                 'as' => 'konten.galeri-album.show'
+            ]);
+
+            Route::post('galeri-detail/set-cover', [
+                'uses' => 'GaleriController@cover',
+                'as' => 'konten.galeri-detail.cover'
             ]);
 
             Route::get('dtable-galeri-detail/{slug}', [
