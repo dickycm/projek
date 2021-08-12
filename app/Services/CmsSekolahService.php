@@ -3,7 +3,9 @@ namespace App\Services;
 
 
 use App\Models\Report\MDomain;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class CmsSekolahService
 {
@@ -59,4 +61,53 @@ class CmsSekolahService
         return $model;
     }
 
+    /*
+     * Generate Content Point
+     */
+    public static function generateContentPoint()
+    {
+        Log::channel('pointcms')->info('GENERATE CONTENT POINT');
+
+        //
+    }
+
+    /*
+     * Generate View Point
+     */
+    public static function generateViewPoint()
+    {
+        Log::channel('pointcms')->info('GENERATE CONTENT POINT');
+
+        //
+    }
+
+    /*
+     * Generate Like Point
+     */
+    public static function generateLikePoint()
+    {
+        Log::channel('pointcms')->info('GENERATE LIKE POINT');
+
+        //
+    }
+
+    /*
+     * Generate Dislike Point
+     */
+    public static function generateDislikePoint()
+    {
+        Log::channel('pointcms')->info('GENERATE DISLIKE POINT');
+
+        //
+    }
+
+    /*
+     * Generate Comment Point
+     */
+    public static function generateCommentPoint()
+    {
+        Log::channel('pointcms')->info('GENERATE COMMENT POINT');
+
+        //
+    }
 }
