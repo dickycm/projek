@@ -4,50 +4,56 @@
 @section('title', 'Total Trafik')
 
 @section('content')
-    <main id="content" role="main" class="main">
-        {{-- content --}}
-        <div class="content container">
-            <div class="page-header">
-                {{-- breadcrump --}}
-                <div class="row align-items-end pt-lg-5 pt-xl-10">
-                    <div class="col-sm mb-2 mb-sm-0">
-                        <nav aria-label="breadcrumb">
-                            <ol class="breadcrumb breadcrumb-no-gutter">
-                                <li class="breadcrumb-item"><a class="breadcrumb-Total-Trafik" href="{{ route('backsite.dashboard.index') }}">Dashboard</a></li>
-                                <li class="breadcrumb-item">CMS</li>
-                                <li class="breadcrumb-item active" aria-current="page">Total Trafik</li>
-                            </ol>
-                        </nav>
-                        <h3 class="page-title">Total Trafik</h3>
-                    </div>
+<main id="content" role="main" class="main">
+    {{-- content --}}
+    <div class="content container">
+        <div class="page-header">
+            {{-- breadcrump --}}
+            <div class="row align-items-end pt-lg-5 pt-xl-10">
+                <div class="col-sm mb-2 mb-sm-0">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb breadcrumb-no-gutter">
+                            <li class="breadcrumb-item"><a class="breadcrumb-Total-Trafik" href="{{ route('backsite.dashboard.index') }}">Dashboard</a></li>
+                            <li class="breadcrumb-item">CMS</li>
+                            <li class="breadcrumb-item active" aria-current="page">Total Trafik</li>
+                        </ol>
+                    </nav>
+                    <h3 class="page-title">Total Trafik</h3>
                 </div>
+            </div>
 
-                <hr class="mb-5">
-                    {{-- Table --}}
-                    <div class="card">
-                        {{-- Header table --}}
-                        <div class="card-header">
-                            <div class="row justify-content-between align-items-center flex-grow-1">
-                                <div class="col-12 col-md">
-                                    {{-- title table --}}
-                                    <div class="progress" style="margin-bottom: 0px;display: none;">
-                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+            <hr class="mb-5">
+            {{-- Table --}}
+            <div class="card">
+                {{-- Header table --}}
+                <div class="card-header">
+                    <div class="row justify-content-between align-items-center flex-grow-1">
+                        <div class="col-12 col-md">
+                            {{-- title table --}}
+                            <div class="progress" style="margin-bottom: 0px;display: none;">
+                                <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
 
-                                        </div>
-                                    </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <h3 class="card-header-title">Link</h3>
-                                    </div>
                                 </div>
                             </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h3 class="card-header-title">Link</h3>
+                            </div>
                         </div>
-                        {{-- End Header table --}}
+                    </div>
+                </div>
+                {{-- End Header table --}}
 
-                        {{-- Table --}}
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped bordered " id="tb_galeri" width="100%">
-                                <thead class="text-center">
+                {{-- Filter Data --}}
+
+                @include('pages.backsite.cms-sekolah.filter')
+
+                {{-- End Filter Data --}}
+
+                {{-- Table --}}
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered display nowrap w-100" id="table">
+                            <thead class="text-center">
                                 <tr>
                                     <th class="align-middle" rowspan="2">No</th>
                                     <th class="align-middle" rowspan="2">Negara</th>
@@ -62,25 +68,121 @@
                                     <th class="align-middle" rowspan="2">Total Score</th>
                                 </tr>
                                 <tr>
-                                    <td class="align-middle">Jumlah</td>
-                                    <td class="align-middle">Komen</td>
-                                    <td class="align-middle">View</td>
-                                    <td class="align-middle">Klik</td>
-                                    <td class="align-middle">Download</td>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">Komen</th>
+                                    <th class="align-middle">View</th>
+                                    <th class="align-middle">Klik</th>
+                                    <th class="align-middle">Download</th>
                                 </tr>
-                                </thead>  
-                                </table>
-                            </div>
-                        </div>
-                        {{-- End Table --}}
-
+                            </thead>
+                        </table>
                     </div>
+                </div>
+                {{-- End Table --}}
+
             </div>
         </div>
-        {{--End content --}}
-    </main>
+    </div>
+    {{--End content --}}
+</main>
 
 @endsection
 
 @push('after-script')
+<script>
+    $(document).on('ready', function(e) {
+        var table = $('#table').DataTable({
+            serverSide: true
+            , processing: true
+            , scrollX: true
+            , ajax: {
+                url: "{{ route('backsite.totalTrafik.datatable') }}"
+                , data: function(d) {
+                    return $.extend({}, d, dataFilter)
+                }
+
+            }
+            , columns: [{
+                    data: 'DT_RowIndex'
+                    , name: 'id'
+                    , orderable: false
+                    , searchable: false
+                }
+                , {
+                    data: 'negara'
+                    , name: 'negara'
+                }
+                , {
+                    data: 'provinsi'
+                    , name: 'provinsi'
+                }
+                , {
+                    data: 'kab_kota'
+                    , name: 'kab_kota'
+                }
+                , {
+                    data: 'kecamatan'
+                    , name: 'kecamatan'
+                }
+                , {
+                    data: 'desa_kel'
+                    , name: 'desa_kel'
+                }
+                , {
+                    data: 'jenjang'
+                    , name: 'jenjang'
+                }
+                , {
+                    data: 'npsn'
+                    , name: 'npsn'
+                }
+                , {
+                    data: 'm_user.nama'
+                    , name: 'm_user.nama'
+                }
+                , {
+                    data: null
+                    , render: function() {
+                        return '-';
+                    }
+                }
+                , {
+                    data: 'komentar_count'
+                    , name: 'komentar_count'
+                }
+                , {
+                    data: 'viewer_count'
+                    , name: 'viewer_count'
+                }
+                , {
+                    data: null
+                    , render: function() {
+                        return '-';
+                    }
+                }
+                , {
+                    data: 'download_count'
+                    , name: 'download_count'
+                }
+                , {
+                    data: null
+                    , render: function(data, type, row) {
+                        return row.komentar_count + row.viewer_count + row.download_count;
+                    }
+                }
+            ]
+        , });
+        //tombol filter
+        $('#btn-filter').on('click', function() {
+            table.draw();
+        });
+
+        //tombol reset
+        $('#btn-filter-reset').on('click', function() {
+            table.draw();
+        });
+
+    });
+
+</script>
 @endpush

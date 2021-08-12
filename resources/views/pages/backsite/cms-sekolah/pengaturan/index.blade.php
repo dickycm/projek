@@ -45,38 +45,36 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-{{--                            <div class="table-responsive">--}}
-                                <table class="table table-striped display nowrap w-100" id="table">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle" rowspan="2">No</th>
-                                        <th class="align-middle" rowspan="2">Negara</th>
-                                        <th class="align-middle" rowspan="2">Prov</th>
-                                        <th class="align-middle" rowspan="2">Kab/kota</th>
-                                        <th class="align-middle" rowspan="2">Kec</th>
-                                        <th class="align-middle" rowspan="2">Kel</th>
-                                        <th class="align-middle" rowspan="2">Jenjang</th>
-                                        <th class="align-middle" rowspan="2">NPSN</th>
-                                        <th class="align-middle" rowspan="2">Nama Sekolah</th>
-                                        <th class="align-middle" rowspan="2">Menu CMS Aktif</th>
-                                        <th class="align-middle" colspan="2">Tema Website</th>
-                                        <th class="align-middle" colspan="2">Slide Beranda</th>
-                                        <th class="align-middle" colspan="2">User Pengelola</th>
-                                        <th class="align-middle" colspan="2">Total</th>
-                                    </tr>
-                                    <tr>
-                                        <th class="align-middle">Nama</th>
-                                        <th class="align-middle">Warna</th>
-                                        <th class="align-middle">Foto</th>
-                                        <th class="align-middle">View</th>
-                                        <th class="align-middle">Admin</th>
-                                        <th class="align-middle">Operator</th>
-                                        <th class="align-middle">Jumlah</th>
-                                        <th class="align-middle">View</th>
-                                    </tr>
-                                </thead>
-                                </table>
-{{--                            </div>--}}
+                            <table class="table table-striped table-bordered display nowrap w-100" id="table">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle" rowspan="2">No</th>
+                                    <th class="align-middle" rowspan="2">Negara</th>
+                                    <th class="align-middle" rowspan="2">Prov</th>
+                                    <th class="align-middle" rowspan="2">Kab/kota</th>
+                                    <th class="align-middle" rowspan="2">Kec</th>
+                                    <th class="align-middle" rowspan="2">Kel</th>
+                                    <th class="align-middle" rowspan="2">Jenjang</th>
+                                    <th class="align-middle" rowspan="2">NPSN</th>
+                                    <th class="align-middle" rowspan="2">Nama Sekolah</th>
+                                    <th class="align-middle" rowspan="2">Menu CMS Aktif</th>
+                                    <th class="align-middle" colspan="2">Tema Website</th>
+                                    <th class="align-middle" colspan="2">Slide Beranda</th>
+                                    <th class="align-middle" colspan="2">User Pengelola</th>
+                                    <th class="align-middle" colspan="2">Total</th>
+                                </tr>
+                                <tr>
+                                    <th class="align-middle">Nama</th>
+                                    <th class="align-middle">Warna</th>
+                                    <th class="align-middle">Foto</th>
+                                    <th class="align-middle">View</th>
+                                    <th class="align-middle">Admin</th>
+                                    <th class="align-middle">Operator</th>
+                                    <th class="align-middle">Jumlah</th>
+                                    <th class="align-middle">View</th>
+                                </tr>
+                            </thead>
+                            </table>
                         </div>
                         {{-- End Table --}}
 
@@ -107,7 +105,7 @@
             {data: 'desa_kel', name: 'desa_kel'},
             {data: 'jenjang', name: 'jenjang'},
             {data: 'npsn', name: 'npsn'},
-            {data: 'domain', name: 'domain'},
+            {data: 'm_user.nama', name: 'm_user.nama'},
             {data: 'menu_count', searchable: false},
             {data: 'template.m_template.nama', searchable: false},
             {data: 'template.m_template.main_color', searchable: false, render(data){

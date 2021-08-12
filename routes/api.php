@@ -37,4 +37,17 @@ Route::group(['namespace' => 'Api'], function () {
 
     Route::resource('summary_point', 'SummaryPointsController');
 
+    // Wilayah
+    Route::group(['prefix' => 'wilayah'], function () {
+        Route::get('provinsi', 'WilayahController@provinsi');
+        Route::get('kota', 'WilayahController@kota');
+        Route::get('kecamatan', 'WilayahController@kecamatan');
+        Route::get('kelurahan', 'WilayahController@kelurahan');
+    });
+
+    // Data
+    Route::group(['prefix' => 'data'], function () {
+        Route::get('total-user', 'DataController@totalUser');
+    });
+
 });
