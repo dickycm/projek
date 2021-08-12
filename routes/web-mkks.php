@@ -76,6 +76,7 @@ Route::group(['namespace' => 'MKKS'], function () {
 
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
+        /* Module konten / beranda  */
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
             // berita
             Route::get('dtable-berita', [
@@ -195,14 +196,14 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.artikel.moderator'
             ]);
 
-            Route::get('dtable-artikel-log', [
-                'uses' => 'ArtikelController@datatableLog',
-                'as' => 'konten.artikel.datatable-log'
-            ]);
-
             Route::post('artikel/set-tayang', [
                 'uses' => 'ArtikelController@tayang',
                 'as' => 'konten.artikel.tayang'
+            ]);
+
+            Route::get('dtable-artikel-log', [
+                'uses' => 'ArtikelController@datatableLog',
+                'as' => 'konten.artikel.datatable-log'
             ]);
 
             Route::post('artikel/update', [
@@ -267,18 +268,65 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
         });
 
+        /* Module program kerja  */
+        Route::group(['namespace' => 'ProgramKerja', 'prefix' => 'program-kerja'], function () {
+
+            // agenda
+            Route::get('dtable-agenda', [
+                'uses' => 'AgendaController@datatable',
+                'as' => 'program-kerja.agenda.datatable'
+            ]);
+
+            Route::post('agenda/set-moderator', [
+                'uses' => 'AgendaController@moderator',
+                'as' => 'program-kerja.agenda.moderator'
+            ]);
+
+            Route::post('agenda/set-tayang', [
+                'uses' => 'AgendaController@tayang',
+                'as' => 'program-kerja.agenda.tayang'
+            ]);
+
+            Route::post('agenda/update', [
+                'uses' => 'AgendaController@update',
+                'as' => 'program-kerja.agenda.update'
+            ]);
+
+            Route::post('agenda/show', [
+                'uses' => 'AgendaController@show',
+                'as' => 'program-kerja.agenda.show'
+            ]);
+
+            Route::post('agenda/destroy', [
+                'uses' => 'AgendaController@destroy',
+                'as' => 'program-kerja.agenda.destroy'
+            ]);
+
+            Route::get('dtable-agenda-log', [
+                'uses' => 'AgendaController@datatableLog',
+                'as' => 'program-kerja.agenda.datatable-log'
+            ]);
+
+            Route::resource('agenda', 'AgendaController', [
+                'as' => 'program-kerja',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+        });
+
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [
-                'as' => 'referensi.ki-kd',
+                'as' => 'referensi',
             ]);
 
             Route::resource('struktur-kurikulum', 'StrukturKurikulumController', [
-                'as' => 'referensi.struktur-kurikulum',
+                'as' => 'referensi',
             ]);
+
             Route::get('dtable-struktur-kurikulum', [
                 'uses' => 'StrukturKurikulumController@datatable',
                 'as' => 'referensi.struktur-kurikulum.datatable'
             ]);
+
             Route::post('get-detail', [
                 'uses' => 'StrukturKurikulumController@show',
                 'as' => 'referensi.struktur-kurikulum.show',
