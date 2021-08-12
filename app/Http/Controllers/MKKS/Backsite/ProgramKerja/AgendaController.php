@@ -64,7 +64,27 @@ class AgendaController extends Controller
         return $dTable->toJson();
     }
 
-        /**
+    /**
+     * datatableLog
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function datatableLog(AgendaRequest $request)
+    {
+        $id = $request->id;
+        $status = CMSMkksAgenda::STATUS[$request->type ?? 'pending'];
+        // dd(CMSMkksVideo::with('domain')->where(['external_id' => $id, 'video.status' => $request->type])->first()->toArray());
+        $blast = CMSMkksAgenda::with('domain')->where(['external_id' => $id, 'agenda.status' => $status])
+            ->select('agenda.*');
+
+        $dTable = DataTables()->of($blast)
+            ->addIndexColumn();
+
+        return $dTable->toJson();
+    }
+
+    /**
      * moderator
      *
      * @param  mixed $request
