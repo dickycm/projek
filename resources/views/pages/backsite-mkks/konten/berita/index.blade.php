@@ -186,6 +186,7 @@
 
             $('#modal-lg').on('hidden.bs.modal', function () {
                 $('.btn-control').show()
+                CKEDITOR.instances.deskripsi.setReadOnly(false);
                 $('#id-berita').val("")
                 $("#sel-domain").html('')
                 $('#canvas-jadwal').hide()
