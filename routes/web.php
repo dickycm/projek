@@ -18,7 +18,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
 Auth::routes(['register' => false, 'reset' => false, 'verify' => false,]);
-
 Route::group(['namespace' => 'SM'], function () {
     Route::group(['prefix' => 'backsite-filemanager', 'middleware' => ['auth']], function () {
         \UniSharp\LaravelFilemanager\Lfm::routes();
@@ -204,9 +203,6 @@ Route::group(['namespace' => 'SM'], function () {
         * CMS Sekolah
         */
         Route::group(['prefix' => 'cms-sekolah', 'namespace' => 'CmsSekolah'], function () {
-//            Route::get('/', function () {
-//                dd('OK!');
-//            });
             Route::get('/', 'TotalTrafikController@datatable');
 
             Route::get('pengaturan', 'PengaturanController@index')->name('pengaturan.index');

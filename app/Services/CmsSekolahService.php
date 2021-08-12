@@ -3,6 +3,11 @@ namespace App\Services;
 
 
 use App\Models\Report\MDomain;
+use App\Models\Report\LogPoints;
+use App\Models\Report\LogPointViews;
+use App\Models\Report\LogPointLikes;
+use App\Models\Report\LogPointDislikes;
+use App\Models\Report\LogPointComments;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -68,7 +73,26 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE CONTENT POINT');
 
-        //
+        //log konten dari semua domain
+        $kontenCount = MDomain::select('id', 'domain')->withCount(['log_konten' => function($q) use ($yesterday) 
+            {
+                $q ->where('dibuat_tgl', Carbon::yesterday());
+            }
+        ])->get();
+
+        //point per konten
+        $kontenPoint = 100;
+
+        //memasukan data point total pada tabel log_point
+        foreach ($kontenCount as $point) 
+        {
+            LogPoints::create([
+                'domain_id' => $point->domain_id,
+                'point' => $point->log_konten_count*$kontenPoint,
+                'last_check_date' => null
+            ]);
+        }
+
     }
 
     /*
@@ -78,7 +102,25 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE CONTENT POINT');
 
-        //
+        //log viewer dari semua domain
+        $viewerCount = MDomain::select('id')->withCount(['log_viewer' => function($q) use ($yesterday) 
+            {
+                $q ->where('dibuat_tgl', Carbon::yesterday());
+            }
+        ])->get();
+
+        //point per view
+        $viewerPoint = 2;
+
+        //memasukan data point viewer pada tabel log_point_views
+        foreach ($viewerCount as $point) 
+        {
+            LogPointViews::create([
+                'domain_id' => $point->domain_id,
+                'point' => $point->log_viewer_count*$viewerPoint,
+                'last_check_date' => null
+            ]);
+        }
     }
 
     /*
@@ -88,7 +130,25 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE LIKE POINT');
 
-        //
+        //log like dari semua domain
+        $likeCount = MDomain::select('id')->withCount(['log_like_dislike as log_like_count'=> function($q) use ($yesterday)
+            {
+                $q ->where('dibuat_tgl', Carbon::yesterday())->whereStatus(1);
+            }
+        ])->get();
+
+        //point per like
+        $likePoint = 2;
+
+        //memasukan data point like pada tabel log_point_likes
+        foreach ($likeCount as $point) 
+        {
+            LogPointLikes::create([
+                'domain_id' => $point->domain_id,
+                'point' => $point->log_like_dislike_count*$likePoint,
+                'last_check_date' => null
+            ]);
+        }
     }
 
     /*
@@ -98,7 +158,25 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE DISLIKE POINT');
 
-        //
+        //log dislike dari semua domain
+        $dislikeCount = MDomain::select('id')->withCount(['log_like_dislike as log_dislike_count'=> function($q) use ($yesterday)
+            {
+                $q ->where('dibuat_tgl', Carbon::yesterday())->whereStatus(0);
+            }
+        ])->get();
+
+        //point per dislike
+        $dislikePoint = 1;
+
+        //memasukan data point dislike pada tabel log_point_dislikes
+        foreach ($dislikeCount as $point) 
+        {
+            LogPointDislikes::create([
+                'domain_id' => $point->domain_id,
+                'point' => $point->log_like_dislike_count*$dislikePoint,
+                'last_check_date' => null
+            ]);
+        }
     }
 
     /*
@@ -108,6 +186,24 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE COMMENT POINT');
 
-        //
+        //log komentar dari semua domain
+        $komentarCount = MDomain::select('id')->withCount(['log_komentar'=> function($q) use ($yesterday)
+            {
+                $q ->where('dibuat_tgl', Carbon::yesterday());
+            }
+        ])->get();   
+        
+        //point per komentar
+        $komentarPoint = 5;
+
+        //memasukan data point komentar pada tabel log_point_comments
+        foreach ($komentarCount as $point) 
+        {
+            LogPointComments::create([
+                'domain_id' => $point->domain_id,
+                'point' => $point->log_komentar_count*$komentarPoint,
+                'last_check_date' => null
+            ]);
+        }
     }
 }
