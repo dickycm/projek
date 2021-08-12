@@ -19,6 +19,7 @@ class User extends Authenticatable
     use Notifiable;
 
     public $table = 'admins';
+    protected $connection = 'pgsql';
 
     protected $hidden = [
         'password',

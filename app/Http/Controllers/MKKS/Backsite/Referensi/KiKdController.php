@@ -36,25 +36,7 @@ class KiKdController extends Controller
      */
     public function index()
     {
-        $response = $this->client->request('GET', $this->api.'referensi/filter/jenjang');
-        $data['jenjang'] =  json_decode($response->getBody()->getContents());
-        
-        return view('pages.backsite-mkks.referensi.ki-kd.index', $data);
-    }
-
-    public function datatable(Request $request) {
-        $query = ['m_struktur_ki_terapan_id' => $request->m_struktur_ki_terapan_id ?? 1, 'page' => $request->page ?? 1, 'per-page' => 10];
-        if (!empty($request->search)) {
-            $query['q'] = $request->search;
-        }
-        $response = $this->client->request('GET', $this->api.'referensi/ki-kd/datatable?'.http_build_query($query), [
-            'headers' => [
-                // 'Authorization' => 'Bearer ' . env('TOKEN_API')
-            ],
-            'exceptions' => false
-        ]);
-        
-        return $response->getBody()->getContents();
+        return view('pages.backsite-mkks.referensi.ki-kd.index');
     }
 
     /**
