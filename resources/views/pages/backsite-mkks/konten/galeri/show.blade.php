@@ -37,7 +37,7 @@
                                     </div>
                                 </div>
                                 <div class="box-header">
-                                    <a href="{{ route('backsite.galery.index') }}"class="btn btn-danger btn-flat btn-primary ripple-effect btn-foto pull-right">
+                                    <a href="{{ route('backsite-mkks.konten.galeri-album.index') }}"class="btn btn-danger btn-flat btn-primary ripple-effect btn-foto pull-right">
                                         <i class="fas fa-arrow-circle-left"></i> Back to Galery
                                     </a>
                                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-foto pull-right" data-toggle="modal" data-target="#modal-tambah">
@@ -231,7 +231,7 @@
             <div class="col-md-8">
                 <div class="form-group">
                 <label>Judul</label>
-                <input name="foto[${no_foto}][judul]" type="text" class="effect-3" placeholder="Masukkan Judul">
+                <input name="foto[${no_foto}][judul]" class="form-control" type="text" class="effect-3" placeholder="Masukkan Judul">
                 </div>
                 <div class="form-group">
                 <label>Keterangan</label>
@@ -349,20 +349,21 @@
                             }, false);
                             return xhr;
                         },
-                        url: "{{URL ('backsite/galerydetail')}}/"+id,
-                        type: 'DELETE',
+                        url: "{{ route('backsite-mkks.konten.galeri-detail.destroy')}}",
+                        type: 'POST',
+                        data: {id:id},
                     })
                     .done(function(res) {
-                        if (res.status) {
-                            swal("Foto Berhasil dihapus !", {
+                        if (res.success === true) {
+                            swal("Image succesfully deleted !", {
                                 icon: "success",
                             });
                         }else {
-                            swal("Data gagal dihapus !",{ icon : 'warning'});
+                            swal("Image failed deleted !",{ icon : 'warning'});
                         }
                     })
-                    .fail(function() {
-
+                    .fail(function(xhr) {
+                        swal('Gagal !', xhr.responseJSON.data, 'warning');
                     })
                     .always(function() {
                         table_galeri.draw();
@@ -398,7 +399,7 @@
                         <input type="text" name="judul" class="form-control" class="effect-3" value="${res.data.judul}">
                         <span class="focus-border"></span>
                     </div>
-                    <input type="hidden" name="id_galeri_detail_di_news" value="${res.data.id}">
+                    <input type="hidden" name="id" value="${res.data.id}">
                     <label for="">Deskripsi</label>
                     <div class="form-group col-md-12 padding-0">
                         <textarea name="deskripsi" rows="4" cols="20" class="form-control form-text effect-9">${res.data.deskripsi}</textarea>

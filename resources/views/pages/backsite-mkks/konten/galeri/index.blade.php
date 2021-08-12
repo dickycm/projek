@@ -586,15 +586,15 @@
                     })
                     .done(function(res) {
                         if (res.success === true) {
-                            swal("Album failed deleted !",{ icon : 'warning'});
-                        }else {
                             swal("Album succesfully deleted !", {
                                 icon: "success",
                             });
+                        } else {
+                            swal("Album failed deleted !",{ icon : 'warning'});
                         }
                     })
                     .fail(function() {
-
+                        swal('Gagal !', xhr.responseJSON.data, 'warning');
                     })
                     .always(function() {
                         table_galeri.draw();

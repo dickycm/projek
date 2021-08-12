@@ -162,7 +162,7 @@ class GaleriController extends Controller
     
                         $blast = new Blast;
                         $blast->domain_id = $d->id;
-                        $blast->parent_id = $centerFoto->id;
+                        $blast->parent_id = $item->id;
                         $blast->external_id = $cmsFoto->id;
                         $blast->table_source = Blast::GALERI_DETAIL;
                         $blast->save();
@@ -298,15 +298,20 @@ class GaleriController extends Controller
     {
         try {
             $album = GaleriAlbum::with('galeriDetail')->findOrFail($request->id);
-            $blast = Blast::where(['parent_id' => $request->id])
-                ->get();
+            $blast = Blast::where(['parent_id' => $request->id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()]);
             
             foreach ($album->galeriDetail as $key => $value) {
                 \File::delete("storage/galery-mkks/" . $value['gambar']);
             }
-            foreach ($blast as $key => $d) {
+
+            //delete Konten CMS Mkks
+            foreach ($blast->get() as $key => $d) {
                 $cmsAlbum = CMSMkksGaleriAlbum::find($d->external_id);
-                CMSMkksGaleriDetail::where('galeri_album_id', $cmsAlbum->id)->delete();
+                $cmsDetail = CMSMkksGaleriDetail::where('galeri_album_id', $cmsAlbum->id);
+                foreach ($cmsDetail->get() as $index => $row) {
+                    Blast::where(['external_id' => $row->id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->delete();
+                }
+                $cmsDetail->delete();
                 $cmsAlbum->delete();
             }
             
@@ -316,11 +321,11 @@ class GaleriController extends Controller
 
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
-            $this->data = "Berita berhasil dihapus !";
+            $this->data = "Galeri berhasil dihapus !";
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
-            $this->data = "Berita gagal dihapus !";
+            $this->data = "Galeri gagal dihapus !";
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
@@ -332,30 +337,44 @@ class GaleriController extends Controller
     public function destroyDetail(GaleriRequest $request)
     {
         try {
-            $album = GaleriAlbum::with('galeriDetail')->findOrFail($request->id);
-            $blast = Blast::where(['parent_id' => $request->id])
-                ->get();
+            $id = $request->id;
+            $gambar = GaleriDetail::findOrFail($id);
             
-            foreach ($album->galeriDetail as $key => $value) {
-                \File::delete("storage/galery-mkks/" . $value['gambar']);
-            }
-            foreach ($blast as $key => $d) {
-                $cmsAlbum = CMSMkksGaleriAlbum::find($d->external_id);
-                CMSMkksGaleriDetail::where('galeri_album_id', $cmsAlbum->id)->delete();
-                $cmsAlbum->delete();
-            }
-            
-            GaleriDetail::where('galeri_album_id', $album->id)->delete();
-            $album->delete();
-            $blast->delete();
+            //cek cover
+            $cover = false;
+            if ($gambar->cover == 1)
+                $cover = true;
 
-            $this->code = \Illuminate\Http\Response::HTTP_OK;
-            $this->status = true;
-            $this->data = "Berita berhasil dihapus !";
+            // cek lebih dari 1
+            $countGambar = GaleriDetail::where('galeri_album_id', $gambar->galeri_album_id)
+                ->get()->count();
+
+            if ($countGambar > 1 && $cover == false) {
+                $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()]);
+                    
+                \File::delete("storage/galery-mkks/" . $gambar->gambar);
+    
+                foreach ($blast->get() as $key => $d) {
+                    $cmsGambar = CMSMkksGaleriDetail::find($d->external_id)->delete();
+                }
+    
+                $gambar->delete();
+                $blast->delete();
+    
+                $this->code = \Illuminate\Http\Response::HTTP_OK;
+                $this->status = true;
+                $this->data = "Gambar berhasil dihapus !";
+            } else {
+                $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+                $this->status = false;
+                $this->data = "Gambar Album tidak boleh kurang dari 1 !";
+                if ($cover == true)
+                    $this->data = "Tidak boleh menghapus cover silahkan ganti cover ke gambar lain !";
+            }
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
-            $this->data = "Berita gagal dihapus !";
+            $this->data = "Gambar gagal dihapus !";
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
