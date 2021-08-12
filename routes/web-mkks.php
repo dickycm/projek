@@ -159,6 +159,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-detail.datatable-detail'
             ]);
 
+            Route::post('galeri-detail/store', [
+                'uses' => 'GaleriController@storeDetail',
+                'as' => 'konten.galeri-detail.store'
+            ]);
+            
             Route::post('galeri-detail/destroy', [
                 'uses' => 'GaleriController@destroyDetail',
                 'as' => 'konten.galeri-detail.destroy'
