@@ -118,6 +118,57 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'except' => ['update', 'show', 'destroy']
             ]);
 
+            // Galery
+            Route::get('dtable-galeri-album', [
+                'uses' => 'GaleriController@datatable',
+                'as' => 'konten.galeri-album.datatable'
+            ]);
+
+            Route::post('galeri-album/set-moderator', [
+                'uses' => 'GaleriController@moderator',
+                'as' => 'konten.galeri-album.moderator'
+            ]);
+
+            Route::post('galeri-album/update', [
+                'uses' => 'GaleriController@update',
+                'as' => 'konten.galeri-album.update'
+            ]);
+
+            Route::post('galeri-album/destroy', [
+                'uses' => 'GaleriController@destroy',
+                'as' => 'konten.galeri-album.destroy'
+            ]);
+
+            Route::get('galeri-album/{slug}/show', [
+                'uses' => 'GaleriController@show',
+                'as' => 'konten.galeri-album.show'
+            ]);
+
+            Route::get('dtable-galeri-detail/{slug}', [
+                'uses' => 'GaleriController@datatableDetail',
+                'as' => 'konten.galeri-detail.datatable-detail'
+            ]);
+
+            Route::post('galeri-detail/destroy', [
+                'uses' => 'GaleriController@destroyDetail',
+                'as' => 'konten.galeri-detail.destroy'
+            ]);
+
+            Route::post('galeri-detail/update', [
+                'uses' => 'GaleriController@updateDetail',
+                'as' => 'konten.galeri-detail.update'
+            ]);
+
+            Route::get('galeri-detail/{id}/edit-detail', [
+                'uses' => 'GaleriController@editDetail',
+                'as' => 'konten.galeri-detail.edit-detail'
+            ]);
+
+            Route::resource('galeri-album', 'GaleriController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+
             // artikel
             Route::get('dtable-artikel', [
                 'uses' => 'ArtikelController@datatable',
@@ -200,7 +251,6 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'except' => ['update', 'show', 'destroy']
             ]);
         });
-
 
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [

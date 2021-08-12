@@ -11,4 +11,9 @@ class OpiniController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.opini.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }

@@ -11,4 +11,9 @@ class TotalTrafikController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.total-trafik.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }

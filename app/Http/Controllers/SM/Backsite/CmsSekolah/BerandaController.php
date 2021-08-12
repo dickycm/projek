@@ -11,4 +11,9 @@ class BerandaController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.beranda.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }

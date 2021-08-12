@@ -18,6 +18,8 @@ class Blast extends Model
     const CREATED_AT = 'dibuat_tgl';
     const UPDATED_AT = 'diubah_tgl';
     const BERITA = 'berita';
+    const GALERI_ALBUM = 'galeri_album';
+    const GALERI_DETAIL = 'galeri_detail';
     const ARTIKEL = 'artikel';
     const VIDEO = 'video';
 

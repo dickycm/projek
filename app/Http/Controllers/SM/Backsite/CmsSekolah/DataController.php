@@ -11,4 +11,9 @@ class DataController extends Controller
     {
         return view ('pages.backsite.cms-sekolah.data.index');
     }
+
+    public function datatable()
+    {
+        //
+    }
 }
