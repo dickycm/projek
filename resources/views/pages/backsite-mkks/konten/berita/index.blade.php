@@ -20,7 +20,7 @@
                             </ol>
                         </nav>
 
-                        <h3 class="page-title">Home</h3>
+                        <h3 class="page-title">Berita</h3>
                     </div>
                 </div>
 
