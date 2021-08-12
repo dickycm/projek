@@ -77,19 +77,15 @@ Route::group(['namespace' => 'MKKS'], function () {
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
-            Route::get('dtable-struktur-kurikulum', [
+            Route::get('dtable-berita', [
                 'uses' => 'BeritaController@datatable',
                 'as' => 'konten.berita.datatable'
             ]);
 
+            // berita
             Route::post('berita/set-moderator', [
                 'uses' => 'BeritaController@moderator',
                 'as' => 'konten.berita.moderator'
-            ]);
-
-            Route::post('berita/set-tayang', [
-                'uses' => 'BeritaController@tayang',
-                'as' => 'konten.berita.tayang'
             ]);
 
             Route::post('berita/set-tayang', [
@@ -148,6 +144,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-detail.datatable-detail'
             ]);
 
+            Route::post('galeri-detail/destroy', [
+                'uses' => 'GaleriController@destroyDetail',
+                'as' => 'konten.galeri-detail.destroy'
+            ]);
+
             Route::get('galeri-detail/{id}/edit-detail', [
                 'uses' => 'GaleriController@editDetail',
                 'as' => 'konten.galeri-detail.edit-detail'
@@ -157,23 +158,49 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);
-            // Route::get('galery/data', 'GaleryController@data');
-            // Route::put('galery/update-moderator', 'GaleryController@update_moderator');
-            // Route::post('galery/kirim-form', 'GaleryController@kirim_form' );
-            // Route::put('galery/kirim-langsung', 'GaleryController@kirim_langsung' );
-            // Route::get('galery/domain', 'GaleryController@domain');
-            // Route::resource('galery', 'GaleryController');
+            
+            //video
+            Route::post('video/set-moderator', [
+                'uses' => 'VideoController@moderator',
+                'as' => 'konten.video.moderator'
+            ]);
 
+            Route::post('video/set-tayang', [
+                'uses' => 'VideoController@tayang',
+                'as' => 'konten.video.tayang'
+            ]);
 
-            // Galery Detail
-            Route::get('galerydetail/data/{slug}', 'GaleryDetailController@data')->name('galerydetail.data');
-            Route::get('galerydetail/domain', 'GaleryDetailController@domain');
-            Route::put('galerydetail/update-cover', 'GaleryDetailController@update_cover');
-            Route::put('galerydetail/update-tayang', 'GaleryDetailController@update_tayang');
-            Route::resource('galerydetail', 'GaleryDetailController');
+            Route::post('video/update', [
+                'uses' => 'VideoController@update',
+                'as' => 'konten.video.update'
+            ]);
+
+            Route::post('video/show', [
+                'uses' => 'VideoController@show',
+                'as' => 'konten.video.show'
+            ]);
+
+            Route::post('video/destroy', [
+                'uses' => 'VideoController@destroy',
+                'as' => 'konten.video.destroy'
+            ]);
+
+            Route::get('dtable-video', [
+                'uses' => 'VideoController@datatable',
+                'as' => 'konten.video.datatable'
+            ]);
+
+            Route::get('dtable-video-log', [
+                'uses' => 'VideoController@datatableLog',
+                'as' => 'konten.video.datatable-log'
+            ]);
+            
+            Route::resource('video', 'VideoController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
         });
 
-        
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [
                 'as' => 'referensi.ki-kd',

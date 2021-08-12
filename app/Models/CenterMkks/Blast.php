@@ -3,11 +3,11 @@
 namespace App\Models\CenterMkks;
 
 use App\Models\CMSMkks\MDomain;
+use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
-
+// use Hoyvoy\CrossDatabase\Eloquent\Model;
 class Blast extends Model
 {
-    
     protected $connection = 'pgsql_mkks';
 
     protected $dates = [
@@ -42,8 +42,18 @@ class Blast extends Model
         });
     }
 
+    public function getDeskripsiSingkatAttribute()
+    {
+        return Str::words(strip_tags($this->attributes['deskripsi']), 10);
+    }
+
     public function domain()
     {
         return $this->hasOne(MDomain::class, 'id', 'domain_id');
+    }
+
+    public function videoCms()
+    {
+        return $this->hasOne(\App\Models\CMSMkks\Video::class, 'id', 'external_id');
     }
 }

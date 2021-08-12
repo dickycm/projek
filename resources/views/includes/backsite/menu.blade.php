@@ -350,6 +350,12 @@
                                         class="dropdown-item {{ request()->is('backsite/berita') || request()->is('backsite/berita/*') || request()->is('backsite/*/berita') || request()->is('backsite/*/berita/*') ? 'active' : '' }}">Berita</a>
                                 </li>
                                 <li>
+                                    <a href="{{ route('backsite-mkks.konten.video.index') }}"
+                                        class="dropdown-item {{ request()->is('backsite/video') || request()->is('backsite/video/*') || request()->is('backsite/*/video') || request()->is('backsite/*/video/*') ? 'active' : '' }}">
+                                        Video
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="{{ route('backsite.galery.index') }}" class="dropdown-item {{ request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}">Galery</a>
                                 </li>
                             </ul>

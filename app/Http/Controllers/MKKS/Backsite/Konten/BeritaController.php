@@ -86,6 +86,10 @@ class BeritaController extends Controller
                 $moderator = CMSMkksBerita::TRUE;
             }
             $arrImages = \Session::get('images_ckeditor');
+            $jadwal = \Carbon\Carbon::now()->toDateTimeString();
+            if (!empty($jadwalTayang)) {
+                $jadwal = $jadwalTayang;
+            }
 
             $centerBerita = new Berita;
             $centerBerita->judul = $title;
@@ -95,19 +99,21 @@ class BeritaController extends Controller
             $centerBerita->moderator = $moderator;
             $centerBerita->status_konten = $statusKonten;
             $centerBerita->type = CMSMkksBerita::TYPES[$type];
-            $centerBerita->jadwal_tayang = $jadwalTayang;
+            $centerBerita->jadwal_tayang = $jadwal;
             $centerBerita->save();
             
             foreach ($domain as $key => $d) {
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
                     $cmsBerita->domain_id = $d->id;
+                    $cmsBerita->external_id = $centerBerita->id;
                     $cmsBerita->judul = $title;
                     $cmsBerita->deskripsi = $desc;
                     $cmsBerita->tayang = $tayang;
                     $cmsBerita->moderator = $moderator;
                     $cmsBerita->by_cms_center = CMSMkksBerita::TRUE;
                     $cmsBerita->type = CMSMkksBerita::TYPES[$type];
+                    $centerBerita->jadwal_tayang = $jadwal;
                     $cmsBerita->save();
 
                     $blast = new Blast;
@@ -212,10 +218,12 @@ class BeritaController extends Controller
             $blast = Blast::where(['parent_id' => $id])->get();
             
             //insert row baru ke domain yang baru saja dipilih
-            foreach (array_diff($request->domain, $blast->pluck('domain_id')->toArray()) as $key => $v) {
+            $arr = array_values(array_diff($request->domain, $blast->pluck('domain_id')->toArray()));
+            foreach ($arr as $key => $v) {
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
                     $cmsBerita->domain_id = $v;
+                    $cmsBerita->external_id = $centerBerita->id;
                     $cmsBerita->judul = $title;
                     $cmsBerita->deskripsi = $desc;
                     $cmsBerita->tayang = $tayang;
@@ -251,7 +259,13 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-
+        
+    /**
+     * moderator
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function moderator(BeritaRequest $request)
     {
         $id = $request->id;
@@ -295,7 +309,13 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-
+    
+    /**
+     * tayang
+     *
+     * @param  mixed $request
+     * @return void
+     */
     public function tayang(BeritaRequest $request)
     {
         $id = $request->id;
