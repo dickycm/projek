@@ -34,21 +34,6 @@ class BeritaController extends Controller
             ->addIndexColumn()
             ->addColumn('action', function ($data) {
                 $btn = "";
-                /* $btn .= '
-                        <a class="btn btn-warning btn-edit" id="'. $data->id . '">
-                            <i class="fa fa-pencil-alt"></i>
-                        </a>
-                        <button class="btn btn-primary btn-detail" data-id="'. $data->id . '">
-                            <i class="fa fa-eye"></i>
-                        </button>
-                        <form action="' . route('backsite-mkks.konten.berita.destroy', $data->id) . '" method="POST" style="display:inline-block !important;" class="del-form-'.$data->id.'">
-                            <input type="hidden" name="_method" value="delete" />
-                            ' . csrf_field() . '
-                            <button type="button" class="btn btn-danger btn-del" data-id="'.$data->id.'">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </form>
-                        '; */
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>

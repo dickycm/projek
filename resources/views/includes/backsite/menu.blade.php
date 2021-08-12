@@ -356,6 +356,12 @@
                                     </a>
                                 </li>
                                 <li>
+                                    <a href="{{ route('backsite-mkks.konten.artikel.index') }}"
+                                        class="dropdown-item {{ request()->is('backsite/artikel') || request()->is('backsite/artikel/*') || request()->is('backsite/*/artikel') || request()->is('backsite/*/artikel/*') ? 'active' : '' }}">
+                                        Artikel
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="{{ route('backsite.galery.index') }}" class="dropdown-item {{ request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}">Galery</a>
                                 </li>
                             </ul>
