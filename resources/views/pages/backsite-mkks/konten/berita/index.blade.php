@@ -94,6 +94,7 @@
     </main>
 @endsection
 @include('pages.backsite-mkks.konten.berita.modal-form')
+@include('pages.backsite-mkks.konten.berita.modal-log')
 
 @push('after-script')
     <script>
@@ -184,6 +185,8 @@
             });
 
             $('#modal-lg').on('hidden.bs.modal', function () {
+                $('.btn-control').show()
+                CKEDITOR.instances.deskripsi.setReadOnly(false);
                 $('#id-berita').val("")
                 $("#sel-domain").html('')
                 $('#canvas-jadwal').hide()
@@ -191,6 +194,56 @@
                 CKEDITOR.instances['deskripsi'].setData("")
                 $('#form-berita')[0].reset()
             })
+
+            $(document).on('click', '.btn-detail', function(e) {
+                e.preventDefault();
+                isPreview = true
+                let id = $(this).data('id')
+                let url = "{{ route('backsite-mkks.konten.berita.show') }}"
+                let res = getData(url, id)
+                $('#txt-title').val(res.data.judul)
+                
+                $('#canvas-jadwal').hide()
+
+                let type = 0
+                if (res.data.type == "urgent")
+                    type = 1
+                $('#sel-type').val(type)
+                $("#sel-type-schedule").val(0);
+
+                let typeDomain = 0
+                $('#canvas-domain').show()
+                if (res.data.is_all_domain) {
+                    typeDomain = 1
+                    $('#canvas-domain').hide()
+                }
+                $('#sel-type-domain').val(typeDomain)
+                $('.btn-control').hide()
+
+                if (res.data.jadwal_tayang != null) {
+                    $('#canvas-jadwal').show()
+                    $("#sel-type-schedule").val(1);
+                }
+                $('#txt-jadwal-tayang').val(res.data.jadwal_tayang)
+                $("#sel-domain").html('').trigger('change');
+                $.each(res.data.blast, function(i, v) {
+                    var $option = $("<option selected></option>").val(v.domain_id).text(v.domain.domain);
+                    $("#sel-domain").append($option).trigger('change');
+                })
+
+                $('#form-berita input').attr('readonly', true);
+                CKEDITOR.instances.deskripsi.setReadOnly(true);
+                CKEDITOR.instances['deskripsi'].setData(res.data.deskripsi);
+                $('#modal-lg').modal('show')
+            })
+
+            $(document).on('click', '.btn-log', function(e) {
+                let id = $(this).data('id')
+                $('#id-berita').val(id)
+                elLog = $('#dtable-pending')
+                dtableLog(id, 'pending')
+                $('#modal-log').modal('show')
+            });
 
             $(document).on('click', '.btn-edit', function() {
                 let id = $(this).attr('id')
@@ -234,7 +287,6 @@
             $(document).on('click', ".btn-del", function(event) {
                 event.preventDefault();
                 var id = $(this).data('id');
-                alert(id)
                 swal({
                         title: "Yakin ?",
                         text: "Data Akan dihapus !",
@@ -289,6 +341,19 @@
                         swal('Gagal !', xhr.responseJSON.data, 'warning');
                     }
                 })
+            })
+
+            $('.tab-log').click(function() {
+                let id = $('#id-berita').val()
+                let type = $(this).attr('href').replace('#', '')
+
+                elLog = $('#dtable-pending')
+                if (type == 'diterima')
+                    elLog = $('#dtable-approved')
+                if (type == 'ditolak')
+                    elLog = $('#dtable-rejected')
+
+                dtableLog(id, type)
             })
 
             dtable(el);
@@ -410,6 +475,35 @@
                     }
                 });
             }
+        }
+
+        function dtableLog(id, type = 'pending') {
+            let info = 1
+            let cols = [
+                { data: 'domain.domain', name: 'domain.domain' },
+                { data: 'status', name: 'status' }
+            ]
+
+            if (!$.fn.DataTable.isDataTable(elLog)) {
+                elLog.DataTable({
+                    processing: true,
+                    bFilter: true,
+                    serverSide: true,
+                    "bLengthChange": true,
+                    "ajax": {
+                        url: '{{ route("backsite-mkks.konten.berita.datatable-log") }}',
+                        data: function(data) {
+                           data.id = id
+                           data.type = type
+                        }
+                    },
+                    columns: cols,
+                    "drawCallback": function( settings ) {
+                        
+                    }
+                });
+            }
+            elLog.DataTable().ajax.reload()
         }
     </script>
 @endpush

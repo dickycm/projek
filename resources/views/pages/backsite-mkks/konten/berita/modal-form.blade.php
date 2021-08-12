@@ -80,11 +80,11 @@
                                 </button>
                             </div>
                             <div class="btn-group">
-                                <button type="button" class="btn btn-sm btn-secondary float-left " id="btn-draf">
+                                <button type="button" class="btn btn-sm btn-secondary float-left btn-control " id="btn-draf">
                                     <i class="fas fa-drafting-compass"></i> Draf
                                 </button>
                             </div>
-                            <button type="submit" class="btn btn-primary float-right mr-1" id="btn-save">
+                            <button type="submit" class="btn btn-primary float-right mr-1 btn-control" id="btn-save">
                                 <i class="fas fa-paper-plane "></i> Kirim
                             </button>
                         </div>

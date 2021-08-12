@@ -77,15 +77,20 @@ Route::group(['namespace' => 'MKKS'], function () {
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
+            // berita
             Route::get('dtable-berita', [
                 'uses' => 'BeritaController@datatable',
                 'as' => 'konten.berita.datatable'
             ]);
 
-            // berita
             Route::post('berita/set-moderator', [
                 'uses' => 'BeritaController@moderator',
                 'as' => 'konten.berita.moderator'
+            ]);
+
+            Route::get('dtable-berita-log', [
+                'uses' => 'BeritaController@datatableLog',
+                'as' => 'konten.berita.datatable-log'
             ]);
 
             Route::post('berita/set-tayang', [
@@ -160,6 +165,47 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
 
             Route::resource('galeri-album', 'GaleriController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+
+            // artikel
+            Route::get('dtable-artikel', [
+                'uses' => 'ArtikelController@datatable',
+                'as' => 'konten.artikel.datatable'
+            ]);
+
+            Route::post('artikel/set-moderator', [
+                'uses' => 'ArtikelController@moderator',
+                'as' => 'konten.artikel.moderator'
+            ]);
+
+            Route::get('dtable-artikel-log', [
+                'uses' => 'ArtikelController@datatableLog',
+                'as' => 'konten.artikel.datatable-log'
+            ]);
+
+            Route::post('artikel/set-tayang', [
+                'uses' => 'ArtikelController@tayang',
+                'as' => 'konten.artikel.tayang'
+            ]);
+
+            Route::post('artikel/update', [
+                'uses' => 'ArtikelController@update',
+                'as' => 'konten.artikel.update'
+            ]);
+
+            Route::post('artikel/show', [
+                'uses' => 'ArtikelController@show',
+                'as' => 'konten.artikel.show'
+            ]);
+
+            Route::post('artikel/destroy', [
+                'uses' => 'ArtikelController@destroy',
+                'as' => 'konten.artikel.destroy'
+            ]);
+
+            Route::resource('artikel', 'ArtikelController', [
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);
