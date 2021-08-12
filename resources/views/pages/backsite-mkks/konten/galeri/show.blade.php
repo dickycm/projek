@@ -428,58 +428,58 @@
         $(document).on('submit', ".form-edit", function(event) {
             event.preventDefault();
             var data = new FormData(this);
-            var id = data.get('id')
 
             $('#btn-edit').html('<i class="fa fa-spinner fa-spin"></i> Tunggu');
             $("#btn-edit").prop('disabled', true);
             $('.progress-edit').show();
 
             $.ajax({
-            xhr: function() {
-                var xhr = new window.XMLHttpRequest();
-                xhr.upload.addEventListener("progress", function(evt) {
-                    if (evt.lengthComputable) {
-                    var percentComplete = evt.loaded / evt.total;
-                    percentComplete = parseInt(percentComplete * 100);
-                    $('.progress-bar').css('width',percentComplete+"%");
-                    $('.progress-bar').html(percentComplete+"%");
-                    if (percentComplete === 100) {
-                    }
-                }
-                }, false);
-                return xhr;
-            },
-            url : "{{ url('backsite/galerydetail') }}/"+id,
-            type: 'POST',
-            data: data,
-            contentType: false,
-            cache      : false,
-            processData: false
+                xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width',percentComplete+"%");
+                            $('.progress-bar').html(percentComplete+"%");
+                            if (percentComplete === 100) {
+                            }
+                        }
+                    }, false);
+                    return xhr;
+                },
+                url : "{{ route('backsite-mkks.konten.galeri-detail.update') }}",
+                type: 'POST',
+                data: data,
+                contentType: false,
+                cache      : false,
+                processData: false
             })
             .done(function(res) {
-            if (res.status) {
-                swal('Berhasil diubah !', res.message, 'success').then(function(){
-                $('#modal-edit').modal('hide');
-                });
-            }else {
-                var errors = ''
-                res.message.forEach(function(e) {
-                errors += e + '\n'
-                })
-                swal('Gagal diubah !', errors, 'warning');
-            }
+                if (res.success === true) {
+                    swal('Berhasil diubah !', res.data, 'success').then(function(){
+                        $('#modal-edit').modal('hide');
+                    });
+                } else {
+                    var errors = ''
+                    res.message.forEach(function(e) {
+                        errors += e + '\n'
+                    })
+                    swal('Gagal diubah !', errors, 'warning');
+                }
             })
             .fail(function() {
 
             })
             .always(function() {
-            table_galeri.draw();
-            $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
-            $('.progress-edit').hide();
-            $("#btn-edit").prop('disabled', false);
-            $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
+                table_galeri.draw();
+                $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                $('.progress-edit').hide();
+                $("#btn-edit").prop('disabled', false);
+                $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+
         $(document).on('change', ".toggle-tayang", function(event){
             var id = $(this).data('id');
             var status = $(this).prop('checked');

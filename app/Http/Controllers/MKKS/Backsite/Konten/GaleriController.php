@@ -288,6 +288,51 @@ class GaleriController extends Controller
         return $this->json();
     }
 
+    public function updateDetail(GaleriRequest $request)
+    {
+        $id = $request->id;
+        $judul = $request->judul;
+        $deskripsi = $request->deskripsi;
+        DB::beginTransaction();
+
+        try {
+            $centerDetail = GaleriDetail::findOrFail($id);
+            $centerDetail->judul = $judul;
+            $centerDetail->deskripsi = $deskripsi;
+            $centerDetail->save();
+
+            $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])
+                ->get();
+
+            $ex = [];
+            foreach ($blast as $key => $value) {
+                array_push($ex, $value->external_id);
+            }
+            $cmsAlbum = CMSMkksGaleriDetail::whereIn('id', $ex)->update([
+                'judul' => $judul,
+                'deskripsi' => $deskripsi,
+            ]);
+
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Galeri berhasil dirubah !";
+
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
+        }
+
+        return $this->json();
+    }
+
     /**
      * Remove the specified resource from storage.
      *

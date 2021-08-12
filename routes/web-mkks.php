@@ -149,6 +149,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-detail.destroy'
             ]);
 
+            Route::post('galeri-detail/update', [
+                'uses' => 'GaleriController@updateDetail',
+                'as' => 'konten.galeri-detail.update'
+            ]);
+
             Route::get('galeri-detail/{id}/edit-detail', [
                 'uses' => 'GaleriController@editDetail',
                 'as' => 'konten.galeri-detail.edit-detail'
