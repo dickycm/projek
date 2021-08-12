@@ -264,11 +264,11 @@ Route::group(['namespace' => 'MKKS'], function () {
 
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [
-                'as' => 'referensi.ki-kd',
+                'as' => 'referensi',
             ]);
 
             Route::resource('struktur-kurikulum', 'StrukturKurikulumController', [
-                'as' => 'referensi.struktur-kurikulum',
+                'as' => 'referensi',
             ]);
             Route::get('dtable-struktur-kurikulum', [
                 'uses' => 'StrukturKurikulumController@datatable',
