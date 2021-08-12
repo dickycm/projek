@@ -88,6 +88,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.berita.moderator'
             ]);
 
+            Route::get('dtable-berita-log', [
+                'uses' => 'BeritaController@datatableLog',
+                'as' => 'konten.berita.datatable-log'
+            ]);
+
             Route::post('berita/set-tayang', [
                 'uses' => 'BeritaController@tayang',
                 'as' => 'konten.berita.tayang'

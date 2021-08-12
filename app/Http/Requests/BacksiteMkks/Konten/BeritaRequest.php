@@ -24,6 +24,7 @@ class BeritaRequest extends FormRequest
     public function rules()
     {
         $rules = [];
+        $db = env('DB_CONNECTION_MKKS');
         $uri = $this->route()->uri;
         switch (true) {
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.store":
@@ -38,7 +39,12 @@ class BeritaRequest extends FormRequest
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.tayang":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.show":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.destroy":
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.datatable-log":
                 $rules['id'] = 'required|exists:berita';
+            break;
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.datatable-log":
+                $rules['id'] = "required|exists:$db.berita";
+                $rules['type'] = "required|in:pending,diterima,ditolak";
             break;
         }
 
