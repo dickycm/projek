@@ -189,6 +189,66 @@ class GaleriController extends Controller
         return $this->json();
     }
 
+    public function storeDetail(GaleriRequest $request)
+    {
+        // cek album
+        $id = $request->id_galeri;
+        
+        DB::beginTransaction();
+        try {
+            $album = GaleriAlbum::where(['id' => $id])->first();
+            $blast = Blast::where(['parent_id' => $album->id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()])
+                ->get();
+
+            // simpan ke news
+            foreach ($request->foto as $key => $value) {
+                $gambar = $value['file']->store('/galery-mkks', 'public');
+
+                $foto = new GaleriDetail;
+                $foto->galeri_album_id = $album->id;
+                $foto->judul = $value['judul'];
+                $foto->deskripsi = $value['deskripsi'];
+                $foto->gambar = pathinfo($gambar)['basename'];
+                $foto->cover = 0;
+                $foto->tayang = 1;
+                // $foto->type = $album->type;
+                $foto->dibuat_oleh = 1;
+                $foto->save();
+
+                foreach ($blast as $index => $row) {
+                    if ($album->status_konten != 0) {
+                        $cmsFoto = new CMSMkksGaleriDetail;
+                        $cmsFoto->domain_id = $row->domain_id;
+                        $cmsFoto->galeri_album_id = $row->external_id;
+                        $cmsFoto->judul = $value['judul'];
+                        $cmsFoto->deskripsi = $value['deskripsi'];
+                        $cmsFoto->gambar = pathinfo($gambar)['basename'];
+                        $cmsFoto->cover = 0;
+                        $cmsFoto->tayang = 1;
+                        $cmsFoto->by_cms_center = CMSMkksGaleriDetail::TRUE;
+                        // $cmsFoto->type = $album->type;
+                        $cmsFoto->dibuat_oleh = 1;
+                        $cmsFoto->save();
+                    }
+                }
+            }
+
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal disimpan !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
+        }
+
+        return $this->json();
+    }
+
     /**
      * Display the specified resource.
      *
