@@ -159,6 +159,16 @@ class MDomain extends Model
         return $this->hasMany('App\Models\Content\Opini', 'domain_id');
     }
 
+    public function opini_guru()
+    {
+        return $this->hasMany('App\Models\Content\Opini','domain_id')->where('jenis', 0);
+    }
+
+    public function opini_siswa()
+    {
+        return $this->hasMany('App\Models\Content\Opini', 'domain_id')->where('jenis', 1);
+    }
+
     public function osis_kegiatan()
     {
         return $this->hasMany('App\Models\Content\OsisKegiatan', 'domain_id');
