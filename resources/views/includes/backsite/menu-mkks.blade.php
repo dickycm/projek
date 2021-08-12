@@ -37,7 +37,7 @@
             aria-labelledby="documentationSetting" style="min-width: 16rem;">
             <li>
                 <a href="{{ route('backsite-mkks.konten.berita.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/berita') || request()->is('backsite-mkks/konten/berita/*') || request()->is('backsite-mkks/konten/*/berita') || request()->is('backsite-mkks/konten/*/berita/*') ? 'active' : '' }}">Berita</a>
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/agenda') || request()->is('backsite-mkks/konten/berita/*') || request()->is('backsite-mkks/konten/*/berita') || request()->is('backsite-mkks/konten/*/berita/*') ? 'active' : '' }}">Berita</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.konten.video.index') }}"
@@ -59,4 +59,28 @@
         <!-- End Dropdown -->
     </li>
     {{-- End Konten --}}
+
+     {{-- program kerja --}}
+    <li class="hs-has-sub-menu navbar-nav-item">
+        <a id="documentationSetting"
+            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
+            href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
+            <div style="font-size:12px;"><i class="tio-tune-vertical nav-icon"></i> Program Kerja</div>
+        </a>
+
+        <!-- Dropdown -->
+        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+            aria-labelledby="documentationSetting" style="min-width: 16rem;">
+            <li>
+                <a href="javascript:void(0)"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/berita') || request()->is('backsite-mkks/konten/berita/*') || request()->is('backsite-mkks/konten/*/berita') || request()->is('backsite-mkks/konten/*/berita/*') ? 'active' : '' }}">Visi Misi</a>
+            </li>
+            <li>
+                <a href="{{ route('backsite-mkks.program-kerja.agenda.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/agenda') || request()->is('backsite-mkks/program-kerja/agenda/*') || request()->is('backsite-mkks/program-kerja/*/berita') || request()->is('backsite-mkks/program-kerja/*/berita/*') ? 'active' : '' }}">Agenda</a>
+            </li>
+        </ul>
+        <!-- End Dropdown -->
+    </li>
+    {{-- End Program kerja --}}
 </ul>
