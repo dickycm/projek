@@ -78,7 +78,7 @@ Route::group(['namespace' => 'MKKS'], function () {
 
         /* Module konten / beranda  */
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
-            // berita
+            //berita
             Route::get('dtable-berita', [
                 'uses' => 'BeritaController@datatable',
                 'as' => 'konten.berita.datatable'
@@ -92,6 +92,11 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::get('dtable-berita-log', [
                 'uses' => 'BeritaController@datatableLog',
                 'as' => 'konten.berita.datatable-log'
+            ]);
+
+            Route::post('berita/set-publish', [
+                'uses' => 'BeritaController@publish',
+                'as' => 'konten.berita.publish'
             ]);
 
             Route::post('berita/set-tayang', [
@@ -201,6 +206,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.artikel.tayang'
             ]);
 
+            Route::post('artikel/set-publish', [
+                'uses' => 'ArtikelController@publish',
+                'as' => 'konten.artikel.publish'
+            ]);
+
             Route::get('dtable-artikel-log', [
                 'uses' => 'ArtikelController@datatableLog',
                 'as' => 'konten.artikel.datatable-log'
@@ -235,6 +245,11 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::post('video/set-tayang', [
                 'uses' => 'VideoController@tayang',
                 'as' => 'konten.video.tayang'
+            ]);
+
+            Route::post('video/set-publish', [
+                'uses' => 'VideoController@publish',
+                'as' => 'konten.video.publish'
             ]);
 
             Route::post('video/update', [
@@ -285,6 +300,11 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::post('agenda/set-tayang', [
                 'uses' => 'AgendaController@tayang',
                 'as' => 'program-kerja.agenda.tayang'
+            ]);
+
+            Route::post('agenda/set-publish', [
+                'uses' => 'AgendaController@publish',
+                'as' => 'program-kerja.agenda.publish'
             ]);
 
             Route::post('agenda/update', [

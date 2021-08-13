@@ -35,6 +35,14 @@ class ArtikelController extends Controller
             ->addIndexColumn()
             ->addColumn('action', function ($data) {
                 $btn = "";
+                $btnPublish = "";
+                if (empty($data->status_konten))
+                    $btnPublish = <<<BTNPUBLISH
+                        <li>
+                        <button class="btn-publish btn btn-sm mr-1" data-id="$data->id" name="edit" ><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
+                        </li>
+                    BTNPUBLISH;
+
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
@@ -51,9 +59,7 @@ class ArtikelController extends Controller
                             <li>
                             <button class="btn-detail btn btn-sm" data-id="$data->id" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
                             </li>
-                            <li>
-                            <button class="kirim btn btn-sm"  id="$data->id" name="kirim" style="display: none"><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
-                            </li>
+                            $btnPublish
                         </ul>
                     </div>
                 BTN;
@@ -159,14 +165,14 @@ class ArtikelController extends Controller
                     $cmsArtikel->jadwal_tayang = $jadwal;
                     $cmsArtikel->status = $status;
                     $cmsArtikel->save();
-
-                    $blast = new Blast;
-                    $blast->domain_id = $d->id;
-                    $blast->parent_id = $centerArtikel->id;
-                    $blast->external_id = $cmsArtikel->id;
-                    $blast->table_source = (new Artikel)->getTable();
-                    $blast->save();
                 }
+
+                $blast = new Blast;
+                $blast->domain_id = $d->id;
+                $blast->parent_id = $centerArtikel->id;
+                $blast->external_id = $cmsArtikel->id ?? null;
+                $blast->table_source = (new Artikel)->getTable();
+                $blast->save();
             }
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
@@ -288,6 +294,9 @@ class ArtikelController extends Controller
                 // if ($statusKonten != 0) { //jika bukan draf
                     if (!empty($blast)) {
                         $cmsArticle = CMSMkksArtikel::find($blast->external_id);
+                        if (empty($cmsArticle))
+                            $cmsArticle = new CMSMkksArtikel;
+
                         $cmsArticle->domain_id = $d->id;
                         $cmsArticle->judul = $title;
                         $cmsArticle->deskripsi = $desc;
@@ -321,7 +330,7 @@ class ArtikelController extends Controller
                 $blast->domain_id = $v;
                 $blast->parent_id = $centerArticle->id;
                 $blast->external_id = $cmsArticle->id;
-                $blast->table_source = Blast::BERITA;
+                $blast->table_source = (new Artikel)->getTable();
                 $blast->save(); 
             }
             $this->code = \Illuminate\Http\Response::HTTP_OK;
@@ -363,7 +372,7 @@ class ArtikelController extends Controller
             $centerArtikel->moderator = $moderator;
             $centerArtikel->save();
 
-            $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksArtikel)->getTable()])->get();
+            $blast = Blast::where(['parent_id' => $id, 'table_source' => (new Artikel)->getTable()])->get();
             
             //rubah di masing2 domain di cms mkks
             foreach ($blast as $key => $v) {
@@ -439,6 +448,61 @@ class ArtikelController extends Controller
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
             \Log::error($e->getMessage());
+        }
+
+        return $this->json();
+    }
+
+    /**
+     * publish
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function publish(ArtikelRequest $request)
+    {
+        $id = $request->id;
+        $centerArtikel = Artikel::find($id);
+        $centerArtikel->status_konten = Artikel::TRUE;
+        $centerArtikel->save();
+
+        $blast = Blast::where(['parent_id' => $id])->get();
+
+        DB::beginTransaction();
+        try {
+            foreach ($blast as $bl) {
+                $cmsArtikel = new CMSMkksArtikel;
+                $cmsArtikel->domain_id = $bl->domain_id;
+                $cmsArtikel->external_id = $centerArtikel->id;
+                $cmsArtikel->judul = $centerArtikel->judul;
+                $cmsArtikel->deskripsi = $centerArtikel->deskripsi;
+                $cmsArtikel->tayang = $centerArtikel->tayang;
+                $cmsArtikel->moderator = $centerArtikel->moderator;
+                $cmsArtikel->by_cms_center = CMSMkksArtikel::TRUE;
+                $cmsArtikel->type = $centerArtikel->type;
+                $cmsArtikel->jadwal_tayang = $centerArtikel->jadwal_tayang;
+                $cmsArtikel->status = $centerArtikel->status;
+                $cmsArtikel->save();
+
+                $blastModel = Blast::find($bl->id);
+                $blastModel->external_id = $cmsArtikel->id;
+                $blastModel->save();
+            }
+
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Artikel berhasil dipublish !";
+            DB::commit();
+
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Artikel gagal dipublish !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+            DB::rollBack();
         }
 
         return $this->json();

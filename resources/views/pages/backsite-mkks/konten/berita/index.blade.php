@@ -193,6 +193,7 @@
                 $('#canvas-domain').hide()
                 CKEDITOR.instances['deskripsi'].setData("")
                 $('#form-berita')[0].reset()
+                $('#form-berita input').attr('readonly', false);
             })
 
             $(document).on('click', '.btn-detail', function(e) {
@@ -235,6 +236,15 @@
                 CKEDITOR.instances.deskripsi.setReadOnly(true);
                 CKEDITOR.instances['deskripsi'].setData(res.data.deskripsi);
                 $('#modal-lg').modal('show')
+            })
+
+            $(document).on('click', '.btn-publish', function(e) {
+                e.preventDefault();
+                let id = $(this).data('id')
+                let url = "{{ route('backsite-mkks.konten.berita.publish') }}"
+                let data = new FormData($('#form-berita')[0]);
+                data.append('id', id)
+                postData(url, data)
             })
 
             $(document).on('click', '.btn-log', function(e) {
