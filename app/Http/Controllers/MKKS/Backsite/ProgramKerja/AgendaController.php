@@ -297,9 +297,19 @@ class AgendaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(AgendaRequest $request)
     {
-        //
+        $id = $request->id;
+        $centerBerita = Agenda::with(['blast:id,parent_id,domain_id', 'blast.domain:id,domain'])->find($id);
+        $blast = Blast::where(['parent_id' => $id, 'table_source' => Blast::BERITA])->count();
+        $domain = MDomain::count();
+
+        $centerBerita->is_all_domain = $blast == $domain;
+        $this->code = \Illuminate\Http\Response::HTTP_OK;
+        $this->status = true;
+        $this->data = $centerBerita;
+
+        return $this->json();
     }
 
     /**

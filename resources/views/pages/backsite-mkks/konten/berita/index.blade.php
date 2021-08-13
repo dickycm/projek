@@ -193,6 +193,7 @@
                 $('#canvas-domain').hide()
                 CKEDITOR.instances['deskripsi'].setData("")
                 $('#form-berita')[0].reset()
+                $('#form-berita input').attr('readonly', false);
             })
 
             $(document).on('click', '.btn-detail', function(e) {

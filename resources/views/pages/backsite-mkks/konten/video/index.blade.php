@@ -266,6 +266,7 @@
                 $('#form-video input').attr('readonly', false);
                 $('#form-video > div:nth-child(4) > div.custom-file.mt-3 > label').show()
                 $('#form-video')[0].reset()
+                $('#form-video input').attr('readonly', false);
             })
 
             $('#modal-log').on('hidden.bs.modal', function () {
