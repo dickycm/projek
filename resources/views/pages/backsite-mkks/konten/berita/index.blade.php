@@ -238,6 +238,15 @@
                 $('#modal-lg').modal('show')
             })
 
+            $(document).on('click', '.btn-publish', function(e) {
+                e.preventDefault();
+                let id = $(this).data('id')
+                let url = "{{ route('backsite-mkks.konten.berita.publish') }}"
+                let data = new FormData($('#form-berita')[0]);
+                data.append('id', id)
+                postData(url, data)
+            })
+
             $(document).on('click', '.btn-log', function(e) {
                 let id = $(this).data('id')
                 $('#id-berita').val(id)

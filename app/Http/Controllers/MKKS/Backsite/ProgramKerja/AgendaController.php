@@ -35,6 +35,14 @@ class AgendaController extends Controller
             ->addIndexColumn()
             ->addColumn('action', function ($data) {
                 $btn = "";
+                $btnPublish = "";
+                if (empty($data->status_konten))
+                    $btnPublish = <<<BTNPUBLISH
+                        <li>
+                        <button class="btn-publish btn btn-sm mr-1" data-id="$data->id"><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
+                        </li>
+                    BTNPUBLISH;
+                
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
@@ -51,9 +59,7 @@ class AgendaController extends Controller
                             <li>
                             <button class="btn-detail btn btn-sm" data-id="$data->id" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
                             </li>
-                            <li>
-                            <button class="kirim btn btn-sm"  id="$data->id" name="kirim" style="display: none"><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
-                            </li>
+                            $btnPublish
                         </ul>
                     </div>
                 BTN;
@@ -179,6 +185,55 @@ class AgendaController extends Controller
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
             \Log::error($e->getMessage());
+        }
+
+        return $this->json();
+    }
+
+    public function publish(AgendaRequest $request)
+    {
+        $id = $request->id;
+        $centerAgenda = Agenda::find($id);
+        $centerAgenda->status_konten = Agenda::TRUE;
+        $centerAgenda->save();
+
+        $blast = Blast::where(['parent_id' => $id])->get();
+
+        DB::beginTransaction();
+        try {
+            foreach ($blast as $bl) {
+                $cmsAgenda = new CMSMkksAgenda;
+                $cmsAgenda->domain_id = $bl->domain_id;
+                $cmsAgenda->external_id = $centerAgenda->id;
+                $cmsAgenda->judul = $centerAgenda->judul;
+                $cmsAgenda->deskripsi = $centerAgenda->deskripsi;
+                $cmsAgenda->tayang = $centerAgenda->tayang;
+                $cmsAgenda->moderator = $centerAgenda->moderator;
+                $cmsAgenda->by_cms_center = CMSMkksAgenda::TRUE;
+                $cmsAgenda->type = $centerAgenda->type;
+                $cmsAgenda->jadwal_tayang = $centerAgenda->jadwal_tayang;
+                $cmsAgenda->status = $centerAgenda->status;
+                $cmsAgenda->save();
+
+                $blastModel = Blast::find($bl->id);
+                $blastModel->external_id = $cmsAgenda->id;
+                $blastModel->save();
+            }
+
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Agenda berhasil dipublish !";
+            DB::commit();
+
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Agenda gagal dipublish !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+            DB::rollBack();
         }
 
         return $this->json();

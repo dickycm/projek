@@ -34,6 +34,14 @@ class BeritaController extends Controller
             ->addIndexColumn()
             ->addColumn('action', function ($data) {
                 $btn = "";
+                $btnPublish = "";
+                if (empty($data->status_konten))
+                    $btnPublish = <<<BTNPUBLISH
+                        <li>
+                        <button class="btn-publish btn btn-sm mr-1" data-id="$data->id" name="edit" ><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
+                        </li>
+                    BTNPUBLISH;
+                
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
@@ -50,9 +58,7 @@ class BeritaController extends Controller
                             <li>
                             <button class="btn-detail btn btn-sm" data-id="$data->id" name="preview" ><i class="fas fa-eye nav-icon mr-1"></i> Preview</button>
                             </li>
-                            <li>
-                            <button class="kirim btn btn-sm"  id="$data->id" name="kirim" style="display: none"><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
-                            </li>
+                            $btnPublish
                         </ul>
                     </div>
                 BTN;
@@ -147,14 +153,14 @@ class BeritaController extends Controller
                     $cmsBerita->jadwal_tayang = $jadwal;
                     $cmsBerita->status = $status;
                     $cmsBerita->save();
-
-                    $blast = new Blast;
-                    $blast->domain_id = $d->id;
-                    $blast->parent_id = $centerBerita->id;
-                    $blast->external_id = $cmsBerita->id;
-                    $blast->table_source = Blast::BERITA;
-                    $blast->save();
                 }
+                
+                $blast = new Blast;
+                $blast->domain_id = $d->id;
+                $blast->parent_id = $centerBerita->id;
+                $blast->external_id = $cmsBerita->id ?? null;
+                $blast->table_source = Blast::BERITA;
+                $blast->save();
             }
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
@@ -236,6 +242,10 @@ class BeritaController extends Controller
                 // if ($statusKonten != 0) { //jika bukan draf
                     if (!empty($blast)) {
                         $cmsBerita = CMSMkksBerita::find($blast->external_id);
+                        
+                        if (empty($cmsBerita))
+                            $cmsBerita = new CMSMkksBerita;
+
                         $cmsBerita->domain_id = $d->id;
                         $cmsBerita->judul = $title;
                         $cmsBerita->deskripsi = $desc;
@@ -287,6 +297,61 @@ class BeritaController extends Controller
             \Log::error($e->getMessage());
 
             DB::rollback();
+        }
+
+        return $this->json();
+    }
+    
+    /**
+     * publish
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function publish(BeritaRequest $request)
+    {
+        $id = $request->id;
+        $centerBerita = Berita::find($id);
+        $centerBerita->status_konten = Berita::TRUE;
+        $centerBerita->save();
+
+        $blast = Blast::where(['parent_id' => $id])->get();
+
+        DB::beginTransaction();
+        try {
+            foreach ($blast as $bl) {
+                $cmsBerita = new CMSMkksBerita;
+                $cmsBerita->domain_id = $bl->domain_id;
+                $cmsBerita->external_id = $centerBerita->id;
+                $cmsBerita->judul = $centerBerita->judul;
+                $cmsBerita->deskripsi = $centerBerita->deskripsi;
+                $cmsBerita->tayang = $centerBerita->tayang;
+                $cmsBerita->moderator = $centerBerita->moderator;
+                $cmsBerita->by_cms_center = CMSMkksBerita::TRUE;
+                $cmsBerita->type = $centerBerita->type;
+                $cmsBerita->jadwal_tayang = $centerBerita->jadwal_tayang;
+                $cmsBerita->status = $centerBerita->status;
+                $cmsBerita->save();
+
+                $blastModel = Blast::find($bl->id);
+                $blastModel->external_id = $cmsBerita->id;
+                $blastModel->save();
+            }
+
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Berita berhasil dipublish !";
+            DB::commit();
+
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Berita gagal dipublish !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+            DB::rollBack();
         }
 
         return $this->json();

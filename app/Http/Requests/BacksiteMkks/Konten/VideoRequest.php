@@ -52,6 +52,7 @@ class VideoRequest extends FormRequest
             case \Route::currentRouteName() == "backsite-mkks.konten.video.tayang":
             case \Route::currentRouteName() == "backsite-mkks.konten.video.show":
             case \Route::currentRouteName() == "backsite-mkks.konten.video.destroy":
+            case \Route::currentRouteName() == "backsite-mkks.konten.video.publish":
                 $rules['id'] = "required|exists:$db.video";
             break;
             case \Route::currentRouteName() == "backsite-mkks.konten.video.datatable-log":
