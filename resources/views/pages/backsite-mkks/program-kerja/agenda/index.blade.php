@@ -122,16 +122,16 @@
 
         $('#btn-draf').click(function(e) {
             e.preventDefault();
-            let idBerita = $('#id-agenda').val()
+            let idAgenda = $('#id-agenda').val()
             let url = '{{ route("backsite-mkks.program-kerja.agenda.store") }}'
 
-            if (idBerita != "") {
+            if (idAgenda != "") {
                 //update   
+                url = '{{ route("backsite-mkks.program-kerja.agenda.update") }}'
             }
             let data = new FormData($('#form-agenda')[0]);
             data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
             data.append('status_konten', 0);
-
             postData(url, data)
         })
 
@@ -202,6 +202,7 @@
                     $("#sel-type-schedule").val(1);
                 }
                 $('#txt-jadwal-tayang').val(res.data.jadwal_tayang)
+                $('#txt-waktu-agenda').val(res.data.waktu_agenda)
                 $("#sel-domain").html('').trigger('change');
                 $.each(res.data.blast, function(i, v) {
                     var $option = $("<option selected></option>").val(v.domain_id).text(v.domain.domain);
@@ -260,6 +261,7 @@
                     $("#sel-type-schedule").val(1);
                 }
                 $('#txt-jadwal-tayang').val(res.data.jadwal_tayang)
+                $('#txt-waktu-agenda').val(res.data.waktu_agenda)
                 $("#sel-domain").html('').trigger('change');
                 $.each(res.data.blast, function(i, v) {
                     var $option = $("<option selected></option>").val(v.domain_id).text(v.domain.domain);
