@@ -317,14 +317,14 @@ class AgendaController extends Controller
                     $cmsAgenda->status = $status;
                     $cmsAgenda->waktu_agenda = $waktuAgenda;
                     $cmsAgenda->save();
-
-                    $blast = new Blast;
-                    $blast->domain_id = $d->id;
-                    $blast->parent_id = $centerAgenda->id;
-                    $blast->external_id = $cmsAgenda->id;
-                    $blast->table_source = (new Agenda)->getTable();
-                    $blast->save();
                 }
+
+                $blast = new Blast;
+                $blast->domain_id = $d->id;
+                $blast->parent_id = $centerAgenda->id;
+                $blast->external_id = $cmsAgenda->id ?? null;
+                $blast->table_source = (new Agenda)->getTable();
+                $blast->save();
             }
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
@@ -387,7 +387,125 @@ class AgendaController extends Controller
      */
     public function update(AgendaRequest $request)
     {
-        //
+        $id = $request->id;
+        $domain = $request->domain;
+        $type = $request->type;
+        $statusKonten = $request->status_konten ?? 1; //0 = draf, 1 = terkirim
+        $title = $request->title;
+        $desc = $request->deskripsi;
+        $jadwalTayang = $request->jadwal_tayang;
+        $waktuAgenda = $request->waktu_agenda;
+
+        DB::beginTransaction();
+        try {
+            $centerAgenda = Agenda::find($id);
+            $imagePost = $this->iterateImage($desc);
+            $this->clearImage($imagePost, $id, (new Agenda));
+            $oldDomain = Blast::where('parent_id', $id)->get();
+            //hapus row di yang mana data tersebut tidak ada di domain yg sebelum nya sudah diblast
+            $arrTerubah = array_diff($oldDomain->pluck('domain_id')->toArray(), $request->domain);
+            foreach ($arrTerubah as $key => $value) {
+                $blast = Blast::where(['domain_id' => $value, 'parent_id' => $id])->first();
+                CMSMkksAgenda::where([
+                    'id' => $blast->external_id,
+                    'domain_id' => $value
+                ])->delete();
+
+                Blast::where(['domain_id' => $value, 'parent_id' => $id])->delete();
+            }
+
+            if ($request->type_domain == '1') {
+                $domain = MDomain::whereId(2)->get(); //ketika test dev
+                // $domain = MDomain::all();
+            } else {
+                $domain = MDomain::whereIn('id', $domain)->get();
+            }
+
+            $tayang = 1;
+            $moderator = CMSMkksAgenda::FALSE;
+            if ($type == 0) {
+                $tayang = 0;
+                $moderator = CMSMkksAgenda::TRUE;
+            }
+            $arrImages = \Session::get('images_ckeditor');
+
+            $centerAgenda = Agenda::find($id);
+            $centerAgenda->judul = $title;
+            $centerAgenda->images = !empty($arrImages) ? implode(',', $arrImages) : null;
+            $centerAgenda->deskripsi = $desc;
+            $centerAgenda->tayang = $tayang;
+            $centerAgenda->moderator = $moderator;
+            $centerAgenda->status_konten = $statusKonten;
+            $centerAgenda->type = CMSMkksAgenda::TYPES[$type];
+            $centerAgenda->jadwal_tayang = $jadwalTayang;
+            $centerAgenda->waktu_agenda = $waktuAgenda;
+            $centerAgenda->save();
+
+            //update col-col dari domain yg lama
+            foreach ($domain as $key => $d) {
+                $blast = Blast::where(['parent_id' => $id, 'domain_id' => $d->id])->first();
+                // if ($statusKonten != 0) { //jika bukan draf
+                    if (!empty($blast)) {
+                        $cmsAgenda = CMSMkksAgenda::find($blast->external_id);
+                        if (empty($cmsAgenda))
+                            $cmsAgenda = new CMSMkksAgenda;
+
+                        $cmsAgenda->domain_id = $d->id;
+                        $cmsAgenda->judul = $title;
+                        $cmsAgenda->deskripsi = $desc;
+                        $cmsAgenda->tayang = $tayang;
+                        $cmsAgenda->waktu_agenda = $waktuAgenda;
+                        $cmsAgenda->moderator = $moderator;
+                        $cmsAgenda->by_cms_center = CMSMkksAgenda::TRUE;
+                        $cmsAgenda->type = CMSMkksAgenda::TYPES[$type];
+                        $cmsAgenda->save();
+                    }
+                // }
+            }
+            $blast = Blast::where(['parent_id' => $id])->get();
+            
+            //insert row baru ke domain yang baru saja dipilih
+            $arr = array_values(array_diff($request->domain, $blast->pluck('domain_id')->toArray()));
+            foreach ($arr as $key => $v) {
+                if ($statusKonten != 0) { //jika bukan draf
+                    $cmsAgenda = new CMSMkksAgenda;
+                    $cmsAgenda->domain_id = $v;
+                    $cmsAgenda->external_id = $centerAgenda->id;
+                    $cmsAgenda->judul = $title;
+                    $cmsAgenda->deskripsi = $desc;
+                    $cmsAgenda->tayang = $tayang;
+                    $cmsAgenda->waktu_agenda = $waktuAgenda;
+                    $cmsAgenda->moderator = $moderator;
+                    $cmsAgenda->by_cms_center = CMSMkksAgenda::TRUE;
+                    $cmsAgenda->type = CMSMkksAgenda::TYPES[$type];
+                    $cmsAgenda->save();
+                }
+
+                $blast = new Blast;
+                $blast->domain_id = $v;
+                $blast->parent_id = $centerAgenda->id;
+                $blast->external_id = $cmsAgenda->id;
+                $blast->table_source = (new Agenda)->getTable();
+                $blast->save(); 
+            }
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = "Agenda berhasil dirubah !";
+            \Session::forget('images_ckeditor');
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Agenda gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
+        }
+
+        return $this->json();
     }
 
     /**
