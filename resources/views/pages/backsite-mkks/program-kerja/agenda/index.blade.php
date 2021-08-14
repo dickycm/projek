@@ -122,10 +122,10 @@
 
         $('#btn-draf').click(function(e) {
             e.preventDefault();
-            let idBerita = $('#id-agenda').val()
+            let idAgenda = $('#id-agenda').val()
             let url = '{{ route("backsite-mkks.program-kerja.agenda.store") }}'
 
-            if (idBerita != "") {
+            if (idAgenda != "") {
                 //update   
                 url = '{{ route("backsite-mkks.program-kerja.agenda.update") }}'
             }

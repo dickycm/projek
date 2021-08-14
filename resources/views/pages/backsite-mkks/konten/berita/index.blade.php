@@ -151,6 +151,7 @@
 
             if (idBerita != "") {
                 //update   
+                url = '{{ route("backsite-mkks.konten.berita.update") }}'
             }
             let data = new FormData($('#form-berita')[0]);
             data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());

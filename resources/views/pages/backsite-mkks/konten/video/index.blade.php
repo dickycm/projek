@@ -224,6 +224,7 @@
 
             if (idVideo != "") {
                 //update   
+                url = '{{ route("backsite-mkks.konten.video.update") }}'
             }
             let data = new FormData($('#form-video')[0]);
             data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
