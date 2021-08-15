@@ -130,6 +130,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.datatable'
             ]);
 
+            Route::get('dtable-galeri-album-log', [
+                'uses' => 'GaleriController@datatableLog',
+                'as' => 'konten.galeri-album.datatable-log'
+            ]);
+
             Route::post('galeri-album/set-moderator', [
                 'uses' => 'GaleriController@moderator',
                 'as' => 'konten.galeri-album.moderator'
