@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Services;
 
 
@@ -8,17 +9,23 @@ use App\Models\Report\LogPointViews;
 use App\Models\Report\LogPointLikes;
 use App\Models\Report\LogPointDislikes;
 use App\Models\Report\LogPointComments;
+use App\Models\Setting\ActivityPoints;
+use App\Models\Setting\ContentPoints;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class CmsSekolahService
 {
+    private static $from;
+    private static $to;
+
     public function __construct()
     {
-        $this->from = Carbon::yesterday()->startOfDay();
-        $this->to = Carbon::yesterday()->endOfDay();
+        self::$from = Carbon::yesterday()->startOfDay();
+        self::$to = Carbon::yesterday()->endOfDay();
     }
+
     /**
      * Get all domains
      * @param Request $request
@@ -52,16 +59,16 @@ class CmsSekolahService
                 $model = $model->where('m_domain.jenjang', $request->jenjang);
 
             if ($request->has('provinsi'))
-                $model = $model->where('m_domain.provinsi', 'ilike', '%'.$request->provinsi.'%');
+                $model = $model->where('m_domain.provinsi', 'ilike', '%' . $request->provinsi . '%');
 
             if ($request->has('kab_kota'))
-                $model = $model->where('m_domain.kab_kota', 'ilike', '%'.$request->kab_kota.'%');
+                $model = $model->where('m_domain.kab_kota', 'ilike', '%' . $request->kab_kota . '%');
 
             if ($request->has('kecamatan'))
-                $model = $model->where('m_domain.kecamatan', 'ilike', '%'.$request->kecamatan.'%');
+                $model = $model->where('m_domain.kecamatan', 'ilike', '%' . $request->kecamatan . '%');
 
             if ($request->has('desa_kel'))
-                $model = $model->where('m_domain.desa_kel', 'ilike', '%'.$request->desa_kel.'%');
+                $model = $model->where('m_domain.desa_kel', 'ilike', '%' . $request->desa_kel . '%');
         }
 
         if (!empty($where)) {
@@ -74,26 +81,27 @@ class CmsSekolahService
     /*
      * Generate Content Point
      */
-    public static function generateContentPoint()
+    public static function generateContentPoint($date = null)
     {
-        //log konten dari semua domain
-        $kontenCount = MDomain::select('id')->withCount(['log_konten' => function($q)
-        {
-            $q ->whereBetween('dibuat_tgl', [$this->from, $this->to]);
-        }
+        Log::channel('pointcms')->info('GENERATE CONTENT POINT');
+
+        // log konten dari semua domain
+        $kontenCount = MDomain::select('id')->withCount([
+            'log_konten' => function ($q) {
+                $q->whereBetween('dibuat_tgl', [self::$from, self::$to]);
+            }
         ])->get();
-        
-        //point per konten
+
+        // point per konten
         $checkKontenPoint = ContentPoints::select('point')->whereInformation('Nilai Awal')->first();
-        if($checkKontenPoint){
+        if ($checkKontenPoint) {
             $kontenPoint = $checkKontenPoint->point;
-        }else{
+        } else {
             $kontenPoint = 100;
         }
 
-        //memasukan data point total pada tabel log_point
-        foreach ($kontenCount as $point) 
-        {
+        // memasukan data point total pada tabel log_point
+        foreach ($kontenCount as $point) {
             $log = LogPoints::where([
                 'domain_id' => $point->id
             ])->whereDate('created_at', Carbon::today()->toDateString());
@@ -103,37 +111,36 @@ class CmsSekolahService
                 $log = new LogPoints;
             }
             $log->domain_id = $point->id;
-            $log->point = $point->log_konten_count*$kontenPoint;
+            $log->point = $point->log_konten_count * $kontenPoint;
             $log->last_check_date = null;
             $log->save();
         }
-
-
     }
 
     /*
      * Generate View Point
      */
-    public static function generateViewPoint()
+    public static function generateViewPoint($date = null)
     {
+        Log::channel('pointcms')->info('GENERATE VIEW POINT');
+
         //log viewer dari semua domain
-        $viewerCount = MDomain::select('id')->withCount(['log_viewer' => function($q)
-            {
+        $viewerCount = MDomain::select('id')->withCount([
+            'log_viewer' => function ($q) {
                 $q->whereBetween('dibuat_tgl', [$this->from, $this->to]);
             }
         ])->get();
 
         //point per view
         $checkViewerPoint = ActivityPoints::select('point')->whereType('Views')->first();
-        if($checkViewerPoint){
+        if ($checkViewerPoint) {
             $viewerPoint = $checkViewerPoint->point;
-        }else{
+        } else {
             $viewerPoint = 1;
         }
-        
+
         //memasukan data point viewer pada tabel log_point_views
-        foreach ($viewerCount as $point) 
-        {
+        foreach ($viewerCount as $point) {
             $log = LogPointViews::where([
                 'domain_id' => $point->id
             ])->whereDate('created_at', Carbon::today()->toDateString());
@@ -143,7 +150,7 @@ class CmsSekolahService
                 $log = new LogPointViews;
             }
             $log->domain_id = $point->id;
-            $log->point = $point->log_viewer_count*$viewerPoint;
+            $log->point = $point->log_viewer_count * $viewerPoint;
             $log->last_check_date = null;
             $log->save();
         }
@@ -152,114 +159,116 @@ class CmsSekolahService
     /*
      * Generate Like Point
      */
-    public static function generateLikePoint()
+    public static function generateLikePoint($date = null)
     {
+        Log::channel('pointcms')->info('GENERATE LIKE POINT');
+
         //log like dari semua domain
-       $likeCount = MDomain::select('id')->withCount(['log_like_dislike as log_like_count'=> function($q)
-        {
-            $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(1);
-        }
+        $likeCount = MDomain::select('id')->withCount([
+            'log_like_dislike as log_like_count' => function ($q) {
+                $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(1);
+            }
         ])->get();
-        
-        
+
+
         //point per like
         $checkLikePoint = ActivityPoints::select('point')->whereType('Likes')->first();
-        if($checkLikePoint){
+        if ($checkLikePoint) {
             $likePoint = $checkLikePoint->point;
-        }else{ 
+        } else {
             $likePoint = 3;
         }
-        
+
         //memasukan data point like pada tabel log_point_likes
-        foreach ($likeCount as $point) 
-        {
+        foreach ($likeCount as $point) {
             $log = LogPointLikes::where([
                 'domain_id' => $point->id
             ])->whereDate('created_at', Carbon::today()->toDateString());
-            if($log->count() > 0){
+            if ($log->count() > 0) {
                 $log = $log->first();
-            }else{
+            } else {
                 $log = new LogPointLikes;
             }
             $log->domain_id = $point->id;
-            $log->point = $point->log_like_count*$likePoint;
+            $log->point = $point->log_like_count * $likePoint;
             $log->last_check_date = null;
-            $log->save();      
+            $log->save();
         }
     }
 
     /*
      * Generate Dislike Point
      */
-    public static function generateDislikePoint()
+    public static function generateDislikePoint($date = null)
     {
+        Log::channel('pointcms')->info('GENERATE DISLIKE POINT');
+
         //log dislike dari semua domain
-        $dislikeCount = MDomain::select('id')->withCount(['log_like_dislike as log_dislike_count'=> function($q)
-        {
-            $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(0);
-        }
+        $dislikeCount = MDomain::select('id')->withCount([
+            'log_like_dislike as log_dislike_count' => function ($q) {
+                $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(0);
+            }
         ])->get();
-        
+
         //point per dislike
         $checkDislikePoint = ActivityPoints::select('point')->whereType('Dislikes')->first();
-        if($checkDislikePoint){
+        if ($checkDislikePoint) {
             $dislikePoint = $checkDislikePoint->point;
-        }else{
+        } else {
             $dislikePoint = 1;
         }
 
         //memasukan data point dislike pada tabel log_point_dislikes
-        foreach ($dislikeCount as $point) 
-        {
+        foreach ($dislikeCount as $point) {
             $log = LogPointDislikes::where([
                 'domain_id' => $point->id
             ])->whereDate('created_at', Carbon::today()->toDateString());
-            if($log->count() > 0){
+            if ($log->count() > 0) {
                 $log = $log->first();
-            }else{
+            } else {
                 $log = new LogPointDislikes;
             }
             $log->domain_id = $point->id;
-            $log->point = $point->log_dislike_count*$dislikePoint;
+            $log->point = $point->log_dislike_count * $dislikePoint;
             $log->last_check_date = null;
-            $log->save();   
+            $log->save();
         }
-        
+
     }
 
     /*
      * Generate Comment Point
      */
-    public static function generateCommentPoint()
+    public static function generateCommentPoint($date = null)
     {
+        Log::channel('pointcms')->info('GENERATE COMMENT POINT');
+
         //log komentar dari semua domain
-        $komentarCount = MDomain::select('id')->withCount(['log_komentar'=> function($q)
-        {
+        $komentarCount = MDomain::select('id')->withCount(['log_komentar' => function ($q) {
             $q->whereBetween('dibuat_tgl', [$this->from, $this->to]);
         }
-        ])->get();   
-        
+        ])->get();
+
         //point per komentar
         $checkKomentarPoint = ActivityPoints::select('point')->whereType('Comments')->first();
-        if($checkKomentarPoint){
+        if ($checkKomentarPoint) {
             $komentarPoint = $checkKomentarPoint->point;
-        }else{ 
+        } else {
             $komentarPoint = 5;
         }
-        
+
         //memasukan data point komentar pada tabel log_point_comments
-        foreach ($komentarCount as $point) 
-        {
+        foreach ($komentarCount as $point) {
             $log = LogPointComments::where([
                 'domain_id' => $point->id
             ])->whereDate('created_at', Carbon::today()->toDateString());
-            if($log->count() > 0){ 
+            if ($log->count() > 0) {
                 $log = $log->first();
-            }else{ 
+            } else {
                 $log = new LogPointComments;
             }
             $log->domain_id = $point->id;
-            $log->point = $point->log_komentar_count*$komentarPoint;
+            $log->point = $point->log_komentar_count * $komentarPoint;
             $log->last_check_date = null;
             $log->save();
         }
