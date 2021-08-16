@@ -121,7 +121,7 @@ class CmsSekolahService
             {
                 $q->whereBetween('dibuat_tgl', [$this->from, $this->to]);
             }
-        ])->take(1)->get();
+        ])->get();
 
         //point per view
         $checkViewerPoint = ActivityPoints::select('point')->whereType('Views')->first();
@@ -159,7 +159,7 @@ class CmsSekolahService
         {
             $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(1);
         }
-        ])->take(1)->get();
+        ])->get();
         
         
         //point per like
@@ -198,7 +198,7 @@ class CmsSekolahService
         {
             $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(0);
         }
-        ])->take(1)->get();
+        ])->get();
         
         //point per dislike
         $checkDislikePoint = ActivityPoints::select('point')->whereType('Dislikes')->first();
@@ -237,7 +237,7 @@ class CmsSekolahService
         {
             $q->whereBetween('dibuat_tgl', [$this->from, $this->to]);
         }
-        ])->take(1)->get();   
+        ])->get();   
         
         //point per komentar
         $checkKomentarPoint = ActivityPoints::select('point')->whereType('Comments')->first();
