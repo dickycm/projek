@@ -155,6 +155,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.destroy'
             ]);
 
+            Route::post('galeri-album/set-publish', [
+                'uses' => 'GaleriController@publish',
+                'as' => 'konten.galeri-album.publish'
+            ]);
+
             Route::get('galeri-album/{slug}/show', [
                 'uses' => 'GaleriController@show',
                 'as' => 'konten.galeri-album.show'

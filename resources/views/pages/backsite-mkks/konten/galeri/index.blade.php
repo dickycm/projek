@@ -724,15 +724,15 @@
                 if(willSend){
                     var id = $(this).data('id')
                     $.ajax({
-                        url: "{{ url('backsite/galery/kirim-langsung')}}",
-                        type: 'PUT',
+                        url: "{{ route('backsite-mkks.konten.galeri-album.publish') }}",
+                        type: 'POST',
                         data: {id:id},
                     })
                     .done(function(res){
-                        if(res.status){
-                            swal('Success !', res.message, { icon: 'success'});
+                        if(res.success == true){
+                            swal('Success !', res.data, { icon: 'success'});
                         }else{
-                            swal('Failed !', res.message, { icon: 'warning'});
+                            swal('Failed !', res.data, { icon: 'warning'});
                         }
                     })
                     .fail(function(){
