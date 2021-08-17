@@ -57,7 +57,7 @@
                                     <th class="align-middle" rowspan="2">Kel</th>
                                     <th class="align-middle" rowspan="2">Jenjang</th>
                                     <th class="align-middle" rowspan="2">NPSN</th>
-                                    <th class="align-middle" rowspan="2">Nama Sekolah</th>
+                                    <th class="align-middle" rowspan="2">Nama MKKS</th>
                                     <th class="align-middle" rowspan="2">Menu CMS Aktif</th>
                                     <th class="align-middle" colspan="2">Tema Website</th>
                                     <th class="align-middle" colspan="2">Slide Beranda</th>
@@ -110,7 +110,12 @@
                 { data: 'desa_kel', name: 'desa_kel' },
                 { data: 'jenjang', name: 'jenjang' },
                 { data: 'npsn', name: 'npsn' },
-                { data: 'm_user.nama', name: 'm_user.nama' },
+                { data: 'm_user.nama', render: function(data, type, row) {
+                    let ret = `<a target="_blank" href="http://${row.domain}">${row.m_user.nama}</a>`
+                    if (row.domain == "" || row.domain == null)
+                        ret = `${row.m_user.nama}`
+                    return ret;
+                }},
                 { data: 'menu_count', searchable: false },
                 { data: 'template.m_template.nama', searchable: false },
                 {
