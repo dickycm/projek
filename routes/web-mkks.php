@@ -240,6 +240,22 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);
+
+            // artikel
+            Route::get('dtable-visi-misi', [
+                'uses' => 'VisiMisiController@datatable',
+                'as' => 'konten.visi-misi.datatable'
+            ]);
+
+            Route::post('visi-misi/show', [
+                'uses' => 'VisiMisiController@show',
+                'as' => 'konten.visi-misi.show'
+            ]);
+
+            Route::resource('visi-misi', 'VisiMisiController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
             
             //video
             Route::post('video/set-moderator', [
