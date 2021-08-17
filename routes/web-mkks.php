@@ -130,6 +130,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.datatable'
             ]);
 
+            Route::get('dtable-galeri-album-log', [
+                'uses' => 'GaleriController@datatableLog',
+                'as' => 'konten.galeri-album.datatable-log'
+            ]);
+
             Route::post('galeri-album/set-moderator', [
                 'uses' => 'GaleriController@moderator',
                 'as' => 'konten.galeri-album.moderator'
@@ -165,6 +170,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-detail.datatable-detail'
             ]);
 
+            Route::post('galeri-detail/store', [
+                'uses' => 'GaleriController@storeDetail',
+                'as' => 'konten.galeri-detail.store'
+            ]);
+            
             Route::post('galeri-detail/destroy', [
                 'uses' => 'GaleriController@destroyDetail',
                 'as' => 'konten.galeri-detail.destroy'
@@ -227,6 +237,22 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
 
             Route::resource('artikel', 'ArtikelController', [
+                'as' => 'konten',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+
+            // artikel
+            Route::get('dtable-visi-misi', [
+                'uses' => 'VisiMisiController@datatable',
+                'as' => 'konten.visi-misi.datatable'
+            ]);
+
+            Route::post('visi-misi/show', [
+                'uses' => 'VisiMisiController@show',
+                'as' => 'konten.visi-misi.show'
+            ]);
+
+            Route::resource('visi-misi', 'VisiMisiController', [
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);

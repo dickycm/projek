@@ -23,6 +23,13 @@ class GaleriAlbum extends Model
         'urgent',
         'draf'
     ];
+
+    const STATUS = [
+        'pending' => 'pending',
+        'diterima' => 'approve',
+        'ditolak' => 'reject'
+    ];
+
     const CREATED_AT = 'dibuat_tgl';
     const UPDATED_AT = 'diubah_tgl';
 
@@ -50,6 +57,11 @@ class GaleriAlbum extends Model
     public function galeriDetail()
     {
         return $this->hasMany(GaleriDetail::class, 'galeri_album_id', 'id');
+    }
+
+    public function domain()
+    {
+        return $this->hasOne(MDomain::class, 'id', 'domain_id');
     }
 
     public function sluggable(): array
