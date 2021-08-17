@@ -348,5 +348,15 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
         });
 
+        Route::group(['namespace' => 'CmsSekolah', 'prefix' => 'cms-sekolah'], function () {
+            Route::resource('pengaturan', 'PengaturanController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-pengaturan', [
+                'uses' => 'PengaturanController@datatable',
+                'as' => 'cms-sekolah.pengaturan.datatable'
+            ]);
+        });
     });
 });

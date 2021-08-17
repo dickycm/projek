@@ -79,8 +79,32 @@
                 <a href="{{ route('backsite-mkks.program-kerja.agenda.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/agenda') || request()->is('backsite-mkks/program-kerja/agenda/*') || request()->is('backsite-mkks/program-kerja/*/berita') || request()->is('backsite-mkks/program-kerja/*/berita/*') ? 'active' : '' }}">Agenda</a>
             </li>
+            <li>
+                <a href="javascript:void(0)"
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/kalender-pendidikan') || request()->is('backsite-mkks/program-kerja/kalender-pendidikan/*') || request()->is('backsite-mkks/program-kerja/*/berita') || request()->is('backsite-mkks/program-kerja/*/berita/*') ? 'active' : '' }}">Kalender Pendidikan</a>
+            </li>
         </ul>
         <!-- End Dropdown -->
     </li>
     {{-- End Program kerja --}}
+
+    {{-- cms sekolah --}}
+    <li class="hs-has-sub-menu navbar-nav-item">
+        <a id="documentationSetting"
+            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
+            href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
+            <div style="font-size:12px;"><i class="tio-steam nav-icon"></i> CMS Sekolah</div>
+        </a>
+
+        <!-- Dropdown -->
+        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+            aria-labelledby="documentationSetting" style="min-width: 16rem;">
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.pengaturan.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
+            </li>
+        </ul>
+        <!-- End Dropdown -->
+    </li>
+    {{-- End cms sekolah --}}
 </ul>
