@@ -90,7 +90,6 @@ class CmsSekolahService
             $startDate = self::$from;
             $endDate = self::$to;
             $today = Carbon::today();
-            dd($today);
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
