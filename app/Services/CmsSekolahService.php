@@ -89,7 +89,7 @@ class CmsSekolahService
         if (!$date) {
             $startDate = self::$from;
             $endDate = self::$to;
-            $today = Carbon::today();
+            $today = Carbon::now();
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
@@ -139,10 +139,20 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE VIEW POINT');
 
+        if (!$date) {
+            $startDate = self::$from;
+            $endDate = self::$to;
+            $today = Carbon::now();
+        } else {
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
+            $today = Carbon::parse($date);
+        }
+
         //log viewer dari semua domain
         $viewerCount = MDomain::select('id')->withCount([
-            'log_viewer' => function ($q) {
-                $q->whereBetween('dibuat_tgl', [$this->from, $this->to]);
+            'log_viewer' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('dibuat_tgl', [$startDate, $endDate]);
             }
         ])->get();
 
@@ -158,7 +168,8 @@ class CmsSekolahService
         foreach ($viewerCount as $point) {
             $log = LogPointViews::where([
                 'domain_id' => $point->id
-            ])->whereDate('created_at', Carbon::today()->toDateString());
+            ])->whereDate('created_at', $today->toDateString());
+
             if ($log->count() > 0) {
                 $log = $log->first();
             } else {
@@ -167,6 +178,8 @@ class CmsSekolahService
             $log->domain_id = $point->id;
             $log->point = $point->log_viewer_count * $viewerPoint;
             $log->last_check_date = null;
+            $log->created_at = $today;
+            $log->updated_at = $today;
             $log->save();
         }
     }
@@ -178,10 +191,20 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE LIKE POINT');
 
+        if (!$date) {
+            $startDate = self::$from;
+            $endDate = self::$to;
+            $today = Carbon::now();
+        } else {
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
+            $today = Carbon::parse($date);
+        }
+
         //log like dari semua domain
         $likeCount = MDomain::select('id')->withCount([
-            'log_like_dislike as log_like_count' => function ($q) {
-                $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(1);
+            'log_like_dislike as log_like_count' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('dibuat_tgl', [$startDate, $endDate])->whereStatus(1);
             }
         ])->get();
 
@@ -198,7 +221,7 @@ class CmsSekolahService
         foreach ($likeCount as $point) {
             $log = LogPointLikes::where([
                 'domain_id' => $point->id
-            ])->whereDate('created_at', Carbon::today()->toDateString());
+            ])->whereDate('created_at', $today->toDateString());
             if ($log->count() > 0) {
                 $log = $log->first();
             } else {
@@ -218,10 +241,20 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE DISLIKE POINT');
 
+        if (!$date) {
+            $startDate = self::$from;
+            $endDate = self::$to;
+            $today = Carbon::now();
+        } else {
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
+            $today = Carbon::parse($date);
+        }
+
         //log dislike dari semua domain
         $dislikeCount = MDomain::select('id')->withCount([
-            'log_like_dislike as log_dislike_count' => function ($q) {
-                $q->whereBetween('dibuat_tgl', [$this->from, $this->to])->whereStatus(0);
+            'log_like_dislike as log_dislike_count' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('dibuat_tgl', [$startDate, $endDate])->whereStatus(0);
             }
         ])->get();
 
@@ -237,7 +270,7 @@ class CmsSekolahService
         foreach ($dislikeCount as $point) {
             $log = LogPointDislikes::where([
                 'domain_id' => $point->id
-            ])->whereDate('created_at', Carbon::today()->toDateString());
+            ])->whereDate('created_at', $today->toDateString());
             if ($log->count() > 0) {
                 $log = $log->first();
             } else {
@@ -258,9 +291,19 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE COMMENT POINT');
 
+        if (!$date) {
+            $startDate = self::$from;
+            $endDate = self::$to;
+            $today = Carbon::now();
+        } else {
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
+            $today = Carbon::parse($date);
+        }
+
         //log komentar dari semua domain
-        $komentarCount = MDomain::select('id')->withCount(['log_komentar' => function ($q) {
-            $q->whereBetween('dibuat_tgl', [$this->from, $this->to]);
+        $komentarCount = MDomain::select('id')->withCount(['log_komentar' => function ($q) use ($startDate, $endDate) {
+            $q->whereBetween('dibuat_tgl', [$startDate, $endDate]);
         }
         ])->get();
 
@@ -276,7 +319,7 @@ class CmsSekolahService
         foreach ($komentarCount as $point) {
             $log = LogPointComments::where([
                 'domain_id' => $point->id
-            ])->whereDate('created_at', Carbon::today()->toDateString());
+            ])->whereDate('created_at', $today->toDateString());
             if ($log->count() > 0) {
                 $log = $log->first();
             } else {
