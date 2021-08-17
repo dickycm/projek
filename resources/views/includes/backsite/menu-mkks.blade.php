@@ -52,8 +52,8 @@
                 </a>
             </li>
             <li>
-                <a href="{{ route('backsite.galery.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/galery') || request()->is('backsite-mkks/konten/galery/*') || request()->is('backsite-mkks/konten/*/galery') || request()->is('backsite-mkks/konten/*/galery/*') || request()->is('backsite-mkks/konten/galerydetail') || request()->is('backsite-mkks/konten/galerydetail/*') || request()->is('backsite-mkks/konten/*/galerydetail') || request()->is('backsite-mkks/konten/*/galerydetail/*') ? 'active' : '' }}">Galery</a>
+                <a href="{{ route('backsite-mkks.konten.galeri-album.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/galeri-album') || request()->is('backsite-mkks/konten/galeri-album/*') || request()->is('backsite-mkks/konten/*/galeri-album') || request()->is('backsite-mkks/konten/*/galeri-album/*') || request()->is('backsite-mkks/konten/galeri-detail') || request()->is('backsite-mkks/konten/galeri-detail/*') || request()->is('backsite-mkks/konten/*/galeri-detail') || request()->is('backsite-mkks/konten/*/galeri-detail/*') ? 'active' : '' }}">Galery</a>
             </li>
         </ul>
         <!-- End Dropdown -->
@@ -72,8 +72,8 @@
         <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
             aria-labelledby="documentationSetting" style="min-width: 16rem;">
             <li>
-                <a href="javascript:void(0)"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/berita') || request()->is('backsite-mkks/konten/berita/*') || request()->is('backsite-mkks/konten/*/berita') || request()->is('backsite-mkks/konten/*/berita/*') ? 'active' : '' }}">Visi Misi</a>
+                <a href="{{ route('backsite-mkks.program-kerja.visi-misi.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/visi-misi') || request()->is('backsite-mkks/program-kerja/visi-misi/*') || request()->is('backsite-mkks/program-kerja/*/visi-misi') || request()->is('backsite-mkks/program-kerja/*/visi-misi/*') ? 'active' : '' }}">Visi Misi</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.program-kerja.agenda.index') }}"

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\MKKS\Backsite\Konten;
+namespace App\Http\Controllers\MKKS\Backsite\ProgramKerja;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BacksiteMkks\Konten\VisiMisiRequest;
@@ -22,24 +22,30 @@ class VisiMisiController extends Controller
      */
     public function index()
     {
-        \Session::forget('images_ckeditor');
-        return view('pages.backsite-mkks.konten.visi-misi.index');
+        return view('pages.backsite-mkks.program-kerja.visi-misi.index');
     }
 
     public function datatable()
     {
-        $model = CMSMkksVisiMisi::with('domain')->orderBy('dibuat_tgl', 'desc');
+        $model = CMSMkksVisiMisi::with('domain.m_user')->with([
+            'domain.m_user' => function ($q) {
+                $q->select(['id', 'domain_id', 'nama'])->where('group_code', 'NI');
+            }
+        ])->orderBy('dibuat_tgl', 'desc')
+        ->get();
 
         $dTable = DataTables()->of($model)
             ->addIndexColumn()
             ->addColumn('domain', function ($data) {
                 $domain = $data->domain->domain;
-
                 return $domain;
+            })
+            ->addColumn('nama_mkks', function ($data) {
+                $mkks = $data->domain->m_user->nama;
+                return $mkks;
             })
             ->addColumn('action', function ($data) {
                 $btn = "";
-
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
