@@ -50,6 +50,12 @@ class CmsMkksService
 
             if ($request->has('desa_kel'))
                 $model = $model->where('m_domain.desa_kel', 'ilike', '%'.$request->desa_kel.'%');
+            
+            if ($request->has('mulai'))
+                $model = $model->where('m_domain.dibuat_tgl', '>=', $request->mulai);
+
+            if ($request->has('sampai'))
+                $model = $model->where('m_domain.dibuat_tgl', '<=', $request->sampai);
         }
 
         if (!empty($where)) {

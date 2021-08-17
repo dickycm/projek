@@ -95,6 +95,10 @@
             dtable(el)
         });
 
+        $('#btn-filter').on('click', function() {
+            el.DataTable().draw()
+        });
+
         function dtable(el = null) {
             let info = 1
             let cols = [
@@ -138,7 +142,7 @@
                     "ajax": {
                         url: '{{ route("backsite-mkks.cms-sekolah.pengaturan.datatable") }}',
                         data: function(data) {
-                           
+                            return $.extend({}, data, dataFilter)
                         }
                     },
                     columns: cols,

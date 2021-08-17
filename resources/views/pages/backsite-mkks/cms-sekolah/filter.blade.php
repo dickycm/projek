@@ -1,67 +1,69 @@
 <div class="card-body">
-    <div class="tab-pane fade show" id="view-sumber" role="tabpanel" aria-labelledby="view-list-tab">
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="form-group row">
-                    <label for="" class="col-sm-4 col-form-label input-label">Dari</label>
-                    <div class="col-sm-8">
-                        <input id="startdate" type="text" class="form-control date" placeholder="Pilih Tanggal">
+    <form id="form-filter">
+        <div class="tab-pane fade show" id="view-sumber" role="tabpanel" aria-labelledby="view-list-tab">
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group row">
+                        <label for="" class="col-sm-4 col-form-label input-label">Dari</label>
+                        <div class="col-sm-8">
+                            <input id="startdate" type="text" class="form-control date" placeholder="Pilih Tanggal">
+                        </div>
                     </div>
-                </div>
-                <div class="form-group row">
-                    <label for="" class="col-sm-4 col-form-label input-label">Sampai</label>
-                    <div class="col-sm-8">
-                        <input id="enddate" type="text" class="form-control date" placeholder="Pilih Tanggal">
+                    <div class="form-group row">
+                        <label for="" class="col-sm-4 col-form-label input-label">Sampai</label>
+                        <div class="col-sm-8">
+                            <input id="enddate" type="text" class="form-control date" placeholder="Pilih Tanggal">
+                        </div>
                     </div>
-                </div>
-                <div class="form-group row">
-                    <label for="" class="col-sm-4 col-form-label input-label">Jenjang</label>
-                    <div class="col-sm-8">
-                        <select name="jenjang" id="jenjang" class="form-control select2">
-                            <option value="">Pilih Jenjang</option>
-                            <option value="PAUD">PAUD</option>
-                            <option value="SD/MI">SD/MI</option>
-                            <option value="SMP/MTS">SMP/MTS</option>
-                            <option value="SMA/MA">SMA/MA</option>
-                            <option value="SMK/MAK">SMK/MAK</option>
-                        </select>
+                    <div class="form-group row">
+                        <label for="" class="col-sm-4 col-form-label input-label">Jenjang</label>
+                        <div class="col-sm-8">
+                            <select name="jenjang" id="jenjang" class="form-control select2">
+                                <option value="">Pilih Jenjang</option>
+                                <option value="PAUD">PAUD</option>
+                                <option value="SD/MI">SD/MI</option>
+                                <option value="SMP/MTS">SMP/MTS</option>
+                                <option value="SMA/MA">SMA/MA</option>
+                                <option value="SMK/MAK">SMK/MAK</option>
+                            </select>
+                        </div>
                     </div>
-                </div>
 
-            </div>
-            <div class="col-md-6 col-sm-12">
-                <div class="form-group row">
-                    <label for="" class="col-sm-4 col-form-label input-label">Provinsi</label>
-                    <div class="col-sm-8">
-                        <select name="provinsi" id="selectProvinsi" class="form-control select2">
-                        </select>
-                    </div>
                 </div>
-                <div class="form-group row">
-                    <label for="" class="col-sm-4 col-form-label input-label">Kab/Kota</label>
-                    <div class="col-sm-8">
-                        <select name="kab_kota" id="kab-kota" class="form-control select2">
-                            <option value=""></option>
-                        </select>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group row">
+                        <label for="" class="col-sm-4 col-form-label input-label">Provinsi</label>
+                        <div class="col-sm-8">
+                            <select name="provinsi" id="selectProvinsi" class="form-control select2">
+                            </select>
+                        </div>
                     </div>
-                </div>
-                <div class="form-group row">
-                    <label for="" class="col-sm-4 col-form-label input-label">Kecamatan</label>
-                    <div class="col-sm-8">
-                        <select name="kecamatan" id="kecamatan" class="form-control select2">
-                            <option value=""></option>
-                        </select>
+                    <div class="form-group row">
+                        <label for="" class="col-sm-4 col-form-label input-label">Kab/Kota</label>
+                        <div class="col-sm-8">
+                            <select name="kab_kota" id="kab-kota" class="form-control select2">
+                                <option value=""></option>
+                            </select>
+                        </div>
                     </div>
-                </div>
-                <div class="float-right">
-                    <button type="button" class="btn btn-sm btn-outline-success mr-1" id="btn-filter"><i class="tio-search"></i> Filter
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" id="btn-filter-reset"><i class="tio-refresh"></i> Reset
-                    </button>
+                    <div class="form-group row">
+                        <label for="" class="col-sm-4 col-form-label input-label">Kecamatan</label>
+                        <div class="col-sm-8">
+                            <select name="kecamatan" id="kecamatan" class="form-control select2">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="float-right">
+                        <button type="button" class="btn btn-sm btn-outline-success mr-1" id="btn-filter"><i class="tio-search"></i> Filter
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger" id="btn-filter-reset"><i class="tio-refresh"></i> Reset
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    </form>
 </div>
 
 
@@ -142,7 +144,7 @@
         });
         // Filter
         window.dataFilter = {}
-        window.btnFilter = $('#btn-filter').on('click', function() {
+        window.btnFilter = $('#form-filter input[type=text], #form-filter select').on('click change', function() {
             window.dataFilter = {}
             // set filter
             if ($('#startdate').val()) dataFilter.mulai = $('#startdate').val()
@@ -151,7 +153,6 @@
             if ($('#selectProvinsi').val()) dataFilter.provinsi = $('#selectProvinsi').select2('data')[0].kode_provinsi
             if ($('#kab-kota').val()) dataFilter.kab_kota = $('#kab-kota').select2('data')[0].kode_kabupaten
             if ($('#kecamatan').val()) dataFilter.kecamatan = $('#kecamatan').select2('data')[0].kode_kecamatan
-
         })
         window.btnFilterReset = $('#btn-filter-reset').on('click', function() {
             window.dataFilter = {}
