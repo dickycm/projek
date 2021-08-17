@@ -29,6 +29,7 @@ class CmsSekolahService
     /**
      * Get all domains
      * @param Request $request
+     * @param null $where
      * @return
      */
     public static function getDomains(Request $request = null, $where = null)
@@ -85,10 +86,22 @@ class CmsSekolahService
     {
         Log::channel('pointcms')->info('GENERATE CONTENT POINT');
 
+        if (!$date) {
+            $startDate = self::$from;
+            $endDate = self::$to;
+            $today = Carbon::today();
+            dd($today);
+        } else {
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
+            $today = Carbon::parse($date);
+        }
+
+
         // log konten dari semua domain
         $kontenCount = MDomain::select('id')->withCount([
-            'log_konten' => function ($q) {
-                $q->whereBetween('dibuat_tgl', [self::$from, self::$to]);
+            'log_konten' => function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('dibuat_tgl', [$startDate, $endDate]);
             }
         ])->get();
 
@@ -104,7 +117,8 @@ class CmsSekolahService
         foreach ($kontenCount as $point) {
             $log = LogPoints::where([
                 'domain_id' => $point->id
-            ])->whereDate('created_at', Carbon::today()->toDateString());
+            ])->whereDate('created_at', $today->toDateString());
+
             if ($log->count() > 0) {
                 $log = $log->first();
             } else {
@@ -113,6 +127,8 @@ class CmsSekolahService
             $log->domain_id = $point->id;
             $log->point = $point->log_konten_count * $kontenPoint;
             $log->last_check_date = null;
+            $log->created_at = $today;
+            $log->updated_at = $today;
             $log->save();
         }
     }
