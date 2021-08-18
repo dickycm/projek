@@ -374,7 +374,10 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
         });
 
+
+        // cms sekolah
         Route::group(['namespace' => 'CmsSekolah', 'prefix' => 'cms-sekolah'], function () {
+            // pengaturan
             Route::resource('pengaturan', 'PengaturanController', [
                 'as' => 'cms-sekolah'
             ]);
@@ -382,6 +385,16 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::get('dtable-pengaturan', [
                 'uses' => 'PengaturanController@datatable',
                 'as' => 'cms-sekolah.pengaturan.datatable'
+            ]);
+
+            // program kerja
+            Route::resource('program-kerja', 'ProgramKerjaController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-program-kerja', [
+                'uses' => 'ProgramKerjaController@datatable',
+                'as' => 'cms-sekolah.program-kerja.datatable'
             ]);
         });
     });
