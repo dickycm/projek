@@ -155,6 +155,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.destroy'
             ]);
 
+            Route::post('galeri-album/set-publish', [
+                'uses' => 'GaleriController@publish',
+                'as' => 'konten.galeri-album.publish'
+            ]);
+
             Route::get('galeri-album/{slug}/show', [
                 'uses' => 'GaleriController@show',
                 'as' => 'konten.galeri-album.show'
@@ -241,22 +246,6 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'except' => ['update', 'show', 'destroy']
             ]);
 
-            // artikel
-            Route::get('dtable-visi-misi', [
-                'uses' => 'VisiMisiController@datatable',
-                'as' => 'konten.visi-misi.datatable'
-            ]);
-
-            Route::post('visi-misi/show', [
-                'uses' => 'VisiMisiController@show',
-                'as' => 'konten.visi-misi.show'
-            ]);
-
-            Route::resource('visi-misi', 'VisiMisiController', [
-                'as' => 'konten',
-                'except' => ['update', 'show', 'destroy']
-            ]);
-            
             //video
             Route::post('video/set-moderator', [
                 'uses' => 'VideoController@moderator',
@@ -349,6 +338,22 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
 
             Route::resource('agenda', 'AgendaController', [
+                'as' => 'program-kerja',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+
+            // visi misi
+            Route::get('dtable-visi-misi', [
+                'uses' => 'VisiMisiController@datatable',
+                'as' => 'program-kerja.visi-misi.datatable'
+            ]);
+
+            Route::post('visi-misi/show', [
+                'uses' => 'VisiMisiController@show',
+                'as' => 'program-kerja.visi-misi.show'
+            ]);
+
+            Route::resource('visi-misi', 'VisiMisiController', [
                 'as' => 'program-kerja',
                 'except' => ['update', 'show', 'destroy']
             ]);

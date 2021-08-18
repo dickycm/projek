@@ -68,6 +68,7 @@
                                             <thead>
                                                 <tr>
                                                     {{-- <th>No</th> --}}
+                                                    <th>Nama MKKS</th>
                                                     <th>Domain</th>
                                                     <th>Visi</th>
                                                     <th>Misi</th>
@@ -85,7 +86,7 @@
         </div>
     </main>
 @endsection
-@include('pages.backsite-mkks.konten.visi-misi.modal-form')
+@include('pages.backsite-mkks.program-kerja.visi-misi.modal-form')
 
 @push('after-script')
     <script>
@@ -97,7 +98,7 @@
                 e.preventDefault();
                 isPreview = true
                 let id = $(this).data('id')
-                let url = "{{ route('backsite-mkks.konten.visi-misi.show') }}"
+                let url = "{{ route('backsite-mkks.program-kerja.visi-misi.show') }}"
                 let res = getData(url, id)
 
                 $('#detailVisi').html(res.data.visi);
@@ -153,6 +154,7 @@
         function dtable(el = null) {
             let info = 1
             let cols = [
+                { data: 'nama_mkks', name: 'nama_mkks' },
                 { data: 'domain', name: 'domain' },
                 { data: 'visi_singkat', name: 'visi_singkat' },
                 { data: 'misi_singkat', name: 'misi_singkat' },
@@ -166,7 +168,7 @@
                     serverSide: true,
                     "bLengthChange": true,
                     "ajax": {
-                        url: '{{ route("backsite-mkks.konten.visi-misi.datatable") }}',
+                        url: '{{ route("backsite-mkks.program-kerja.visi-misi.datatable") }}',
                         data: function(data) {
                            
                         }
