@@ -103,6 +103,10 @@
                 <a href="{{ route('backsite-mkks.cms-sekolah.pengaturan.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
             </li>
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.program-kerja.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/program-kerja') || request()->is('backsite-mkks/konten/program-kerja/*') || request()->is('backsite-mkks/konten/*/program-kerja') || request()->is('backsite-mkks/konten/*/program-kerja/*') ? 'active' : '' }}">Program Kerja</a>
+            </li>
         </ul>
         <!-- End Dropdown -->
     </li>

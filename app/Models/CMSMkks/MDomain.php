@@ -32,6 +32,16 @@ class MDomain extends Model
         return $this->hasMany('App\Models\Content\SlideDetail', 'domain_id');
     }
 
+    public function visi_misi()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\VisiMisi::class, 'domain_id');
+    }
+
+    public function agenda()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\Agenda::class, 'domain_id');
+    }
+
     public function log_viewer()
     {
         return $this->hasMany('App\Models\Report\LogViewer', 'domain_id');
