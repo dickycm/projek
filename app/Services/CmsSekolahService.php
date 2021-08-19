@@ -196,7 +196,7 @@ class CmsSekolahService
         //log like dari semua domain
         $likeCount = MDomain::select('id')->withCount([
             'log_like_dislike as log_like_count' => function ($q) use ($startDate, $endDate) {
-                $q->whereBetween('dibuat_tgl', [$startDate, $endDate])->whereStatus(1);
+                $q->whereBetween('dibuat_tgl', [$startDate, $endDate])->whereStatus('1');
             }
         ])->get();
 
@@ -248,7 +248,7 @@ class CmsSekolahService
         //log dislike dari semua domain
         $dislikeCount = MDomain::select('id')->withCount([
             'log_like_dislike as log_dislike_count' => function ($q) use ($startDate, $endDate) {
-                $q->whereBetween('dibuat_tgl', [$startDate, $endDate])->whereStatus(0);
+                $q->whereBetween('dibuat_tgl', [$startDate, $endDate])->whereStatus('0');
             }
         ])->get();
 

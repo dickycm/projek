@@ -342,7 +342,12 @@ class SummaryPointsController extends Controller
                     $q->select(DB::raw('SUM(point)'));
                     $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
                 },
-            ]);
+            ])
+        ->orderBy('point', 'desc')
+        ->orderBy('point_view', 'desc')
+        ->orderBy('point_like', 'desc')
+        ->orderBy('point_dislike', 'desc')
+        ->orderBy('point_comment', 'desc');
 
         if ($request->has('jenjang')) {
             $data = $data->where('m_domain.jenjang', 'ilike', '%'. $request->jenjang . '%');

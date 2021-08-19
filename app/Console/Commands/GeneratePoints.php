@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Report\MDomain;
 use App\Services\CmsSekolahService;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class GeneratePoints extends Command
 {
@@ -39,6 +40,7 @@ class GeneratePoints extends Command
      */
     public function handle()
     {
+        Log::channel('pointcms')->info('===== STARTING GENERATE POINT =====');
         $date = $this->argument('date');
 
         $methods = [
@@ -68,6 +70,8 @@ class GeneratePoints extends Command
             $bar->advance();
         }
         $bar->finish();
+
+        Log::channel('pointcms')->info('===== FINISHED GENERATE POINT =====');
 
         return 0;
     }
