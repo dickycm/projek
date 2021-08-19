@@ -147,6 +147,16 @@ Route::group(['namespace' => 'SM'], function () {
 
             // global
             Route::resource('rank_globals', 'GlobalController');
+
+            // Rank baru
+            Route::group(['prefix' => 'rank'], function() {
+                Route::get('sd', 'RankController@indexSd');
+                Route::get('smp', 'RankController@indexSmp');
+                Route::get('sma', 'RankController@indexSma');
+                Route::get('smk', 'RankController@indexSmk');
+                Route::get('global', 'RankController@indexGlobal');
+                Route::get('datatable/{jenjang?}', 'RankController@datatable');
+            });
         });
 
         Route::group(['namespace' => 'Content'], function () {
