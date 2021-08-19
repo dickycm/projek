@@ -392,6 +392,16 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'cms-sekolah.pengaturan.datatable'
             ]);
 
+            // beranda
+            Route::resource('beranda', 'BerandaController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-beranda', [
+                'uses' => 'BerandaController@datatable',
+                'as' => 'cms-sekolah.beranda.datatable'
+            ]);
+
             // program kerja
             Route::resource('program-kerja', 'ProgramKerjaController', [
                 'as' => 'cms-sekolah'

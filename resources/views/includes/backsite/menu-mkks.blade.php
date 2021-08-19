@@ -104,6 +104,10 @@
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
             </li>
             <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.beranda.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/beranda') || request()->is('backsite-mkks/konten/beranda/*') || request()->is('backsite-mkks/konten/*/beranda') || request()->is('backsite-mkks/konten/*/beranda/*') ? 'active' : '' }}">Beranda</a>
+            </li>
+            <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.program-kerja.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/program-kerja') || request()->is('backsite-mkks/konten/program-kerja/*') || request()->is('backsite-mkks/konten/*/program-kerja') || request()->is('backsite-mkks/konten/*/program-kerja/*') ? 'active' : '' }}">Program Kerja</a>
             </li>

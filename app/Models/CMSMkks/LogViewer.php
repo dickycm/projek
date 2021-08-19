@@ -12,4 +12,9 @@ class LogViewer extends Model
         'dibuat_tgl',
         'diubah_tgl',
     ];
+
+    public function menu()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\Menu::class, 'domain_id');
+    }
 }
