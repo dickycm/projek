@@ -4,13 +4,14 @@ namespace App\Models\CMSMkks;
 
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Support\Str;
 class Agenda extends Model
 {
     use Sluggable;
 
     protected $connection = 'pgsql_cms';
     protected $table = 'agenda';
+    protected $appends = ['deskripsi_singkat'];
     protected $dates = [
         'dibuat_tgl',
         'diubah_tgl',
@@ -57,6 +58,11 @@ class Agenda extends Model
     public function domain()
     {
         return $this->hasOne(MDomain::class, 'id', 'domain_id');
+    }
+
+    public function getDeskripsiSingkatAttribute()
+    {
+        return Str::words(strip_tags($this->attributes['deskripsi']), 10);
     }
 
     public function sluggable(): array

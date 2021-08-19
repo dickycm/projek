@@ -27,7 +27,7 @@ class AgendaController extends Controller
         return view('pages.backsite-mkks.program-kerja.agenda.index');
     }
 
-    public function datatable()
+    public function datatable(Request $request)
     {
         $model = Agenda::orderBy('dibuat_tgl', 'desc');
 
@@ -66,6 +66,18 @@ class AgendaController extends Controller
                 return $btn;
             })
             ->rawColumns(['action']);
+
+        return $dTable->toJson();
+    }
+
+    public function datatableAgendaCms(Request $request)
+    {
+        if ($request->has('domain_id'))
+            $domainId = $request->domain_id;
+
+        $model = CMSMkksAgenda::where('domain_id', $domainId);
+        $dTable = DataTables()->of($model)
+            ->addIndexColumn();
 
         return $dTable->toJson();
     }
