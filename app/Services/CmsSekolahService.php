@@ -17,14 +17,6 @@ use Illuminate\Support\Facades\Log;
 
 class CmsSekolahService
 {
-    private static $from;
-    private static $to;
-
-    public function __construct()
-    {
-        self::$from = Carbon::yesterday()->startOfDay();
-        self::$to = Carbon::yesterday()->endOfDay();
-    }
 
     /**
      * Get all domains
@@ -91,8 +83,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->startOfDay();
-            $endDate = Carbon::parse($date)->endOfDay();
+            $startDate = Carbon::parse($date)->subDay()->startOfDay();
+            $endDate = Carbon::parse($date)->subDay()->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -144,8 +136,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->startOfDay();
-            $endDate = Carbon::parse($date)->endOfDay();
+            $startDate = Carbon::parse($date)->subDay()->startOfDay();
+            $endDate = Carbon::parse($date)->subDay()->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -196,8 +188,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->startOfDay();
-            $endDate = Carbon::parse($date)->endOfDay();
+            $startDate = Carbon::parse($date)->subDay()->startOfDay();
+            $endDate = Carbon::parse($date)->subDay()->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -248,8 +240,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->startOfDay();
-            $endDate = Carbon::parse($date)->endOfDay();
+            $startDate = Carbon::parse($date)->subDay()->startOfDay();
+            $endDate = Carbon::parse($date)->subDay()->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -300,8 +292,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->startOfDay();
-            $endDate = Carbon::parse($date)->endOfDay();
+            $startDate = Carbon::parse($date)->subDay()->startOfDay();
+            $endDate = Carbon::parse($date)->subDay()->endOfDay();
             $today = Carbon::parse($date);
         }
 
