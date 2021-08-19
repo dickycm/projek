@@ -5,6 +5,9 @@ namespace App\Http\Controllers\MKKS\Backsite\CmsSekolah;
 use App\Http\Controllers\Controller;
 use App\Services\CmsMkksService;
 use Illuminate\Http\Request;
+use App\Models\CMSMkks\Berita as CMSMkksBerita;
+use App\Models\CMSMkks\GaleriAlbum as CMSMkksGaleriAlbum;
+use App\Models\CMSMkks\Video as CMSMkksVideo;
 
 class BerandaController extends Controller
 {
@@ -21,41 +24,51 @@ class BerandaController extends Controller
     public function datatable(Request $request)
     {
         $data = CmsMkksService::getDomains($request)
-        ->withCount([
-            // berita
-            'berita' => function ($q) use ($request) {
-                if ($request->has('mulai')) {
-                    $q->where('dibuat_tgl', '>=', $request->mulai);
-                }
-                if ($request->has('sampai')) {
-                    $q->where('dibuat_tgl', '<=', $request->sampai);
-                }
-            },
+            ->withCount([
+                // berita
+                'berita' => function ($q) use ($request) {
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
 
-            // galeri
-            'galeri_detail as galeri_count' => function ($q) use ($request) {
-                if ($request->has('mulai')) {
-                    $q->where('dibuat_tgl', '>=', $request->mulai);
-                }
-                if ($request->has('sampai')) {
-                    $q->where('dibuat_tgl', '<=', $request->sampai);
-                }
-            },
-            
-            // video
-            'video' => function ($q) use ($request) {
-                if ($request->has('mulai')) {
-                    $q->where('dibuat_tgl', '>=', $request->mulai);
-                }
-                if ($request->has('sampai')) {
-                    $q->where('dibuat_tgl', '<=', $request->sampai);
-                }
-            },
-        ])
-        ;
+                // galeri
+                'galeri_detail as galeri_count' => function ($q) use ($request) {
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                
+                // video
+                'video' => function ($q) use ($request) {
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+
+                // anggota sekolah
+                'anggota_sekolah',
+            ]);
 
         $dTable = DataTables()::of($data)
             ->addIndexColumn()
+            ->addColumn('anggota_sekolah_count', function($data) use ($request) {
+                $btn = '<a href="#" class="btn-anggota" data-id="'.$data->id.'">'.$data->anggota_sekolah_count.'</a>';
+                return $btn;
+            })
+            ->addColumn('berita_count', function($data) use ($request) {
+                $btn = '<a href="#" class="btn-konten" data-type="berita" data-domain="'.$data->domain.'" data-id="'.$data->id.'">'.$data->berita_count.'</a>';
+                return $btn;
+            })
             ->addColumn('berita_view_count', function ($data) use ($request) {
                 $data->loadCount([
                     'log_viewer as berita_view_count' => function ($q) use ($request) {
@@ -93,6 +106,10 @@ class BerandaController extends Controller
 
                 return $data->berita_komentar_count;
             })
+            ->addColumn('galeri_count', function($data) use ($request) {
+                $btn = '<a href="#" class="btn-konten" data-type="galeri" data-domain="'.$data->domain.'" data-id="'.$data->id.'">'.$data->galeri_count.'</a>';
+                return $btn;
+            })
             ->addColumn('galeri_view_count', function ($data) use ($request) {
                 $data->loadCount([
                     'log_viewer as galeri_view_count' => function ($q) use ($request) {
@@ -127,6 +144,10 @@ class BerandaController extends Controller
                 ]);
 
                 return $data->galeri_komentar_count;
+            })
+            ->addColumn('video_count', function($data) use ($request) {
+                $btn = '<a href="#" class="btn-konten" data-type="video" data-domain="'.$data->domain.'" data-id="'.$data->id.'">'.$data->video_count.'</a>';
+                return $btn;
             })
             ->addColumn('video_view_count', function ($data) use ($request) {
                 $data->loadCount([
@@ -163,6 +184,52 @@ class BerandaController extends Controller
 
                 return $data->video_komentar_count;
             })
+            ->rawColumns(['anggota_sekolah_count', 'berita_count', 'galeri_count', 'video_count'])
+            ->make(true);
+
+        return $dTable;
+    }
+
+    public function datatableKonten(Request $request)
+    {
+        $id = $request->id;
+        $domain = $request->domain;
+        $type = $request->type;
+
+        if ($type == "berita") 
+            $data = CMSMkksBerita::where('domain_id', $id);
+        if ($type == "galeri") 
+            $data = CMSMkksGaleriAlbum::where('domain_id', $id);
+        if ($type == "video") 
+            $data = CMSMkksVideo::where('domain_id', $id);
+
+        $data = $data->withCount([
+            'log_viewer' => function ($q) use ($request) {
+                if ($request->has('mulai')) {
+                    $q->where('dibuat_tgl', '>=', $request->mulai);
+                }
+                if ($request->has('sampai')) {
+                    $q->where('dibuat_tgl', '<=', $request->sampai);
+                }
+            },
+
+            'log_komentar' => function ($q) use ($request) {
+                if ($request->has('mulai')) {
+                    $q->where('dibuat_tgl', '>=', $request->mulai);
+                }
+                if ($request->has('sampai')) {
+                    $q->where('dibuat_tgl', '<=', $request->sampai);
+                }
+            },
+        ]);
+
+        $dTable = DataTables()::of($data)
+            ->addIndexColumn()
+            ->addColumn('judul', function($data) use ($domain, $type) {
+                $btn = '<a target="_blank" href="http://'.$domain.'/'.$type.'/'.$data->slug.'" >'.$data->judul.'</a>';
+                return $btn;
+            })
+            ->rawColumns(['judul'])
             ->make(true);
 
         return $dTable;

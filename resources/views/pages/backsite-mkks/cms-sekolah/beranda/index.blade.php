@@ -58,6 +58,7 @@
                                     <th class="align-middle" rowspan="2">Jenjang</th>
                                     <th class="align-middle" rowspan="2">NPSN</th>
                                     <th class="align-middle" rowspan="2">Nama MKKS</th>
+                                    <th class="align-middle" rowspan="2">Anggota MKKS</th>
                                     <th class="align-middle" colspan="3">Berita</th>
                                     <th class="align-middle" colspan="3">Galeri</th>
                                     <th class="align-middle" colspan="3">Video</th>
@@ -89,10 +90,13 @@
     </main>
 
 @endsection
+@include('pages.backsite-mkks.cms-sekolah.beranda.modal-konten')
+@include('pages.backsite-mkks.cms-sekolah.modal-anggota')
 
 @push('after-script')
     <script>
         const el = $('#pengaturan-table')
+        const elKonten = $('#dtable-konten');
 
         $(document).ready(function(){
             dtable(el)
@@ -119,6 +123,7 @@
                         ret = `${row.m_user.nama}`
                     return ret;
                 }},
+                { data: 'anggota_sekolah_count', name: 'anggota_sekolah_count' },
                 { data: 'berita_count', name: 'berita_count', searchable: false }, 
                 { data: 'berita_komentar_count', searchable: false }, 
                 { data: 'berita_view_count', searchable: false}, 
@@ -160,5 +165,58 @@
                 });
             }
         }
+
+        $(document).on('click', '.btn-detail', function(e) {
+            e.preventDefault()
+            let id = $(this).data('id')
+            let domain = $(this).data('domain')
+            let type = $(this).data('type')
+            
+            dtableKonten(null, null, null, false)
+            dtableKonten(id, domain, type, true)
+            $('#modal-konten').modal('show')
+        });
+
+        function dtableKonten(id, domain, type, show) {
+            let info = 1
+            let cols = [
+                { data: 'judul', name: 'judul' },
+                { data: 'log_komentar_count', name: 'log_komentar_count' },
+                { data: 'log_viewer_count', name: 'log_viewer_count' },
+            ]
+            
+            if (show === true) {
+                elKonten.DataTable({
+                    processing: true,
+                    bFilter: true,
+                    serverSide: true,
+                    "bLengthChange": true,
+                    "ajax": {
+                        url: '{{ route("backsite-mkks.cms-sekolah.beranda.datatable-konten") }}',
+                        data: function(data) {
+                            data.id = id
+                            data.type = type
+                            data.domain = domain
+                        }
+                    },
+                    columns: cols,
+                    "drawCallback": function( settings ) {
+                        
+                    }
+                });
+            } else {
+                elKonten.DataTable().destroy();
+            }
+            
+        }
+
+        $(document).on('click', '.btn-anggota', function(e) {
+            e.preventDefault()
+            let id = $(this).data('id')
+            
+            dtableAnggota(null, false)
+            dtableAnggota(id, true)
+            $('#modal-anggota').modal('show')
+        });
     </script>
 @endpush
