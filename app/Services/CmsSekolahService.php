@@ -230,6 +230,8 @@ class CmsSekolahService
             $log->domain_id = $point->id;
             $log->point = $point->log_like_count * $likePoint;
             $log->last_check_date = null;
+            $log->created_at = $today;
+            $log->updated_at = $today;
             $log->save();
         }
     }
@@ -279,6 +281,8 @@ class CmsSekolahService
             $log->domain_id = $point->id;
             $log->point = $point->log_dislike_count * $dislikePoint;
             $log->last_check_date = null;
+            $log->created_at = $today;
+            $log->updated_at = $today;
             $log->save();
         }
 
@@ -328,6 +332,8 @@ class CmsSekolahService
             $log->domain_id = $point->id;
             $log->point = $point->log_komentar_count * $komentarPoint;
             $log->last_check_date = null;
+            $log->created_at = $today;
+            $log->updated_at = $today;
             $log->save();
         }
     }
