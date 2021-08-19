@@ -87,9 +87,9 @@ class CmsSekolahService
         Log::channel('pointcms')->info('GENERATE CONTENT POINT');
 
         if (!$date) {
-            $startDate = self::$from;
-            $endDate = self::$to;
-            $today = Carbon::now();
+            $startDate = Carbon::yesterday()->startOfDay();
+            $endDate = Carbon::yesterday()->endOfDay();
+            $today = Carbon::yesterday();
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
@@ -140,9 +140,9 @@ class CmsSekolahService
         Log::channel('pointcms')->info('GENERATE VIEW POINT');
 
         if (!$date) {
-            $startDate = self::$from;
-            $endDate = self::$to;
-            $today = Carbon::now();
+            $startDate = Carbon::yesterday()->startOfDay();
+            $endDate = Carbon::yesterday()->endOfDay();
+            $today = Carbon::yesterday();
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
@@ -192,9 +192,9 @@ class CmsSekolahService
         Log::channel('pointcms')->info('GENERATE LIKE POINT');
 
         if (!$date) {
-            $startDate = self::$from;
-            $endDate = self::$to;
-            $today = Carbon::now();
+            $startDate = Carbon::yesterday()->startOfDay();
+            $endDate = Carbon::yesterday()->endOfDay();
+            $today = Carbon::yesterday();
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
@@ -242,9 +242,9 @@ class CmsSekolahService
         Log::channel('pointcms')->info('GENERATE DISLIKE POINT');
 
         if (!$date) {
-            $startDate = self::$from;
-            $endDate = self::$to;
-            $today = Carbon::now();
+            $startDate = Carbon::yesterday()->startOfDay();
+            $endDate = Carbon::yesterday()->endOfDay();
+            $today = Carbon::yesterday();
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
@@ -292,9 +292,9 @@ class CmsSekolahService
         Log::channel('pointcms')->info('GENERATE COMMENT POINT');
 
         if (!$date) {
-            $startDate = self::$from;
-            $endDate = self::$to;
-            $today = Carbon::now();
+            $startDate = Carbon::yesterday()->startOfDay();
+            $endDate = Carbon::yesterday()->endOfDay();
+            $today = Carbon::yesterday();
         } else {
             $startDate = Carbon::parse($date)->startOfDay();
             $endDate = Carbon::parse($date)->endOfDay();
