@@ -18,6 +18,11 @@ class MDomain extends Model
         return $this->hasMany(\App\Models\CMSMkks\Menu::class, 'domain_id');
     }
 
+    public function anggota_sekolah()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\AnggotaSekolah::class, 'domain_id');
+    }
+
     public function template() {
         return $this->hasOne(\App\Models\CMSMkks\Template::class, 'domain_id');
     }
