@@ -61,7 +61,7 @@
                                     <th class="align-middle" colspan="2">Visi Misi</th>
                                     <th class="align-middle" colspan="2">Agenda</th>
                                     <th class="align-middle" colspan="2">Kalender Pendidikan</th>
-                                    <th class="align-middle" colspan="2">User Pengelola</th>
+                                    {{-- <th class="align-middle" colspan="2">User Pengelola</th> --}}
                                     <th class="align-middle" colspan="2">Total</th>
                                 </tr>
                                 <tr>
@@ -71,8 +71,8 @@
                                     <th class="align-middle">View</th>
                                     <th class="align-middle">Kalender Pendidikan</th>
                                     <th class="align-middle">View</th>
-                                    <th class="align-middle">Admin</th>
-                                    <th class="align-middle">Operator</th>
+                                    {{-- <th class="align-middle">Admin</th>
+                                    <th class="align-middle">Operator</th> --}}
                                     <th class="align-middle">Jumlah</th>
                                     <th class="align-middle">View</th>
                                 </tr>
@@ -88,18 +88,73 @@
     </main>
 
 @endsection
+@include('pages.backsite-mkks.cms-sekolah.program-kerja.modal-form')
 
 @push('after-script')
     <script>
         const el = $('#pengaturan-table')
-
+        isPreview = false
         $(document).ready(function(){
             dtable(el)
+
+            $(document).on('click', '.btn-detail-visimisi', function(e) {
+                e.preventDefault();
+                isPreview = true
+                let id = $(this).data('id')
+                let url = "{{ route('backsite-mkks.program-kerja.visi-misi.show') }}"
+                let res = getData(url, id)
+
+                $('#detailVisi').html(res.data?.visi);
+                $('#detailMisi').html(res.data?.misi);
+                $('#txt-title-modal').text('Visi Misi MKKS')
+
+                $('#canvas-visimisi').show()
+                $('#modal-lg').modal('show')
+            })
+
+            $(document).on('click', '.btn-detail-agenda', function(e) {
+                e.preventDefault();
+                isPreview = true
+                let id = $(this).data('id')
+                $('#txt-title-modal').text('Agenda MKKS')
+                //$('#detailVisi').html(res.data.visi);
+                //$('#detailMisi').html(res.data.misi);
+                dtableAgenda(id)
+                $('#canvas-agenda').show()
+                $('#modal-lg').modal('show')
+            })
+
+            $('#modal-lg').on('hidden.bs.modal', function () {
+                $('#canvas-visimisi').hide()
+                $('#canvas-agenda').hide()
+            })
         });
 
         $('#btn-filter').on('click', function() {
             el.DataTable().draw()
         });
+
+        //--------------------------------------------------------------------------------------//
+        //                                   Function Section                                   //
+        //--------------------------------------------------------------------------------------//
+        function getData(url, id) {
+            var json = []
+            $.ajax({
+                url: url,
+                async: false,
+                type: 'POST',
+                dataType: 'json',
+                data: {id: id},
+                success:function(data){
+                    json = data
+                },
+                onerror:function(XMLHttpRequest, textStatus, errorThrown) {
+            
+                }
+            });
+
+            return json
+        }
 
         function dtable(el = null) {
             let info = 1
@@ -118,9 +173,19 @@
                         ret = `${row.m_user.nama}`
                     return ret;
                 }},
-                { data: 'visimisi_count', searchable: false },
+                { 
+                    data: 'visimisi_count', render: function(data, type, row) {
+                        return `<a href="javascript;" class="btn-detail-visimisi" data-id=${row.id}>${row.visimisi_count}</a>`;
+                    },
+                    searchable: false 
+                },
                 { data: 'visimisi_view_count', searchable: false },
-                { data: 'agenda_count', searchable: false },
+                { 
+                    data: 'agenda_count', render: function(data, type, row) {
+                        return `<a href="javascript;" class="btn-detail-agenda" data-id=${row.id}>${row.agenda_count}</a>`;
+                    },
+                    searchable: false 
+                },
                 { data: 'agenda_view_count', searchable: false },
                 { 
                     data: null, render: function(data, type, row) {
@@ -134,15 +199,15 @@
                     },
                     searchable: false 
                 },
-                { data: 'user_admin_count', searchable: false },
-                { data: 'user_operator_count', searchable: false },
+                /*{ data: 'user_admin_count', searchable: false },
+                { data: 'user_operator_count', searchable: false },*/
                 {
                     data: null, searchable: false, render: function(data, type, row) {
                     return row.visimisi_count + row.agenda_count + row.user_admin_count + row.user_operator_count;
                 }},
                 {
                     data: null, searchable: false, render: function(data, type, row) {
-                    return row.visimisi_view_count + row.agenda_view_count + row.user_admin_count;
+                    return row.visimisi_view_count + row.agenda_view_count; //+ row.user_admin_count;
                 }}
             ]
 
@@ -166,6 +231,34 @@
                     }
                 });
             }
+        }
+
+        function dtableAgenda(id = null) {
+            let info = 1
+            let cols = [
+                { data: 'judul', name: 'judul' },
+                { data: 'deskripsi_singkat', name: 'deskripsi' }
+            ]
+
+            if (!$.fn.DataTable.isDataTable($('#dtable-agenda'))) {
+                $('#dtable-agenda').DataTable({
+                    processing: true,
+                    bFilter: true,
+                    serverSide: true,
+                    "bLengthChange": true,
+                    "ajax": {
+                        url: '{{ route("backsite-mkks.program-kerja.agenda.datatable-agenda-cms") }}',
+                        data: function(data) {
+                           data.domain_id = id
+                        }
+                    },
+                    columns: cols,
+                    "drawCallback": function( settings ) {
+                        
+                    }
+                });
+            }
+            $('#dtable-agenda').DataTable().ajax.reload()
         }
     </script>
 @endpush

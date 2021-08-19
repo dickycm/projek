@@ -302,6 +302,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'program-kerja.agenda.datatable'
             ]);
 
+            Route::get('dtable-agenda-cms', [
+                'uses' => 'AgendaController@datatableAgendaCms',
+                'as' => 'program-kerja.agenda.datatable-agenda-cms'
+            ]);
+
             Route::post('agenda/set-moderator', [
                 'uses' => 'AgendaController@moderator',
                 'as' => 'program-kerja.agenda.moderator'
