@@ -189,13 +189,13 @@
                 { data: 'agenda_view_count', searchable: false },
                 { 
                     data: null, render: function(data, type, row) {
-                        return `Comming Soon`;
+                        return `<a href="http://${row.domain}/tanggal" _target="blank">${row.kalender_count}</a>`;
                     },
                     searchable: false 
                 },
                 { 
                     data: null, render: function(data, type, row) {
-                        return `Comming Soon`;
+                        return row.kalender_view_count;
                     },
                     searchable: false 
                 },
