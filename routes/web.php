@@ -155,7 +155,7 @@ Route::group(['namespace' => 'SM'], function () {
                 Route::get('sma', 'RankController@indexSma')->name('rank.sma');
                 Route::get('smk', 'RankController@indexSmk')->name('rank.smk');
                 Route::get('global', 'RankController@indexGlobal')->name('rank.global');
-                Route::get('datatable/{jenjang?}', 'RankController@datatable')->name('rank.datatable');
+                Route::get('datatable/{jenjang?}', 'RankController@datatable')->where('jenjang', '.*')->name('rank.datatable');
             });
         });
 

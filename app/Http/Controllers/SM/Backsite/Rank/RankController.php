@@ -13,22 +13,22 @@ class RankController extends Controller
 {
     public function indexSd()
     {
-        //
+        return view('pages.backsite.score.rank.sd.index'); 
     }
 
     public function indexSmp()
     {
-        //
+        return view('pages.backsite.score.rank.smp.index'); 
     }
 
     public function indexSma()
     {
-        //
+        return view('pages.backsite.score.rank.sma.index'); 
     }
 
     public function indexSmk()
     {
-        //
+        return view('pages.backsite.score.rank.smk.index'); 
     }
 
     public function indexGlobal()
