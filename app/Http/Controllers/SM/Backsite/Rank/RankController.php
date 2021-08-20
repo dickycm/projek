@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Report\MDomain;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -33,11 +34,20 @@ class RankController extends Controller
 
     public function indexGlobal()
     {
-        return view('pages.backsite.score.rank.global.index');  
+        return view('pages.backsite.score.rank.global.index');
     }
 
     public function datatable(Request $request, $jenjang = null)
     {
+        $startDate = Carbon::now()->startOfMonth();
+        $endDate = Carbon::now()->endOfMonth();
+        if ($request->has('start_date')) {
+            $startDate = Carbon::parse($request->start_date);
+        }
+        if ($request->has('end_date')) {
+            $endDate = Carbon::parse($request->end_date);
+        }
+
         $data = MDomain::select([
             'm_domain.id AS id_domain',
             'm_domain.npsn',
@@ -54,26 +64,25 @@ class RankController extends Controller
             ->join('m_user', 'm_user.domain_id', 'm_domain.id')
             ->where('m_user.group_code', 'NI')
             ->withCount([
-                'log_points as point' => function ($q) {
+                'log_points as point' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_views as point_view' => function ($q) {
+                'log_point_views as point_view' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_likes as point_like' => function ($q) {
+                'log_point_likes as point_like' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_dislikes as point_dislike' => function ($q) {
+                'log_point_dislikes as point_dislike' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_comments as point_comment' => function ($q) {
+                'log_point_comments as point_comment' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
             ]);
 
@@ -109,5 +118,21 @@ class RankController extends Controller
                 return $total;
             })
             ->make(true);
+    }
+
+    public function generatePoint(Request $request)
+    {
+        $date = Carbon::parse($request->date)->toDateString();
+        $type = '--type=' . $request->get('type', 'point');
+        Artisan::call('generate:point-cms ' . $date . ' ' . $type);
+
+        if (!$request->ajax()) {
+            return redirect('/backsite/rank/global');
+        }
+
+        return response()->json([
+            'status' => TRUE,
+            'message' => 'Successfully generate point'
+        ], 200);
     }
 }

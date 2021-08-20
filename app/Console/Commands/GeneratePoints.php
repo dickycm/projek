@@ -14,7 +14,7 @@ class GeneratePoints extends Command
      *
      * @var string
      */
-    protected $signature = 'generate:point-cms {date?}';
+    protected $signature = 'generate:point-cms {date? : date (ex: 2021-08-17)} {--type=point : content, view, like, dislike, comment}';
 
     /**
      * The console command description.
@@ -42,33 +42,47 @@ class GeneratePoints extends Command
     {
         Log::channel('pointcms')->info('===== STARTING GENERATE POINT =====');
         $date = $this->argument('date');
+        $type = $this->option('type');
 
         $methods = [
-            function () use ($date) {
+            'content' => function () use ($date) {
                 CmsSekolahService::generateContentPoint($date);
             },
-            function () use ($date) {
+            'view' => function () use ($date) {
                 CmsSekolahService::generateViewPoint($date);
             },
-            function () use ($date) {
+            'like' => function () use ($date) {
                 CmsSekolahService::generateLikePoint($date);
             },
-            function () use ($date) {
+            'dislike' => function () use ($date) {
                 CmsSekolahService::generateDislikePoint($date);
             },
-            function () use ($date) {
+            'comment' => function () use ($date) {
                 CmsSekolahService::generateCommentPoint($date);
             }
         ];
 
         $this->output->title('Generate Point CMS');
 
-        $bar = $this->output->createProgressBar(count($methods));
-        $bar->start();
-        foreach ($methods as $method) {
-            $method();
-            $bar->advance();
+        if ($type != 'point') {
+            $barCount = 1;
+        } else {
+            $barCount =  count($methods);
         }
+
+        $bar = $this->output->createProgressBar($barCount);
+        $bar->start();
+
+        if ($type != 'point') {
+            $methods[$type]();
+            $bar->advance();
+        } else {
+            foreach ($methods as $key => $method) {
+                $method();
+                $bar->advance();
+            }
+        }
+
         $bar->finish();
 
         Log::channel('pointcms')->info('===== FINISHED GENERATE POINT =====');

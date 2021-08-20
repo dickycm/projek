@@ -156,6 +156,7 @@ Route::group(['namespace' => 'SM'], function () {
                 Route::get('smk', 'RankController@indexSmk')->name('rank.smk');
                 Route::get('global', 'RankController@indexGlobal')->name('rank.global');
                 Route::get('datatable/{jenjang?}', 'RankController@datatable')->name('rank.datatable');
+                Route::post('generate-point', 'RankController@generatePoint');
             });
         });
 
