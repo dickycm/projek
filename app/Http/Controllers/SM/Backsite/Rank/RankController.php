@@ -33,7 +33,7 @@ class RankController extends Controller
 
     public function indexGlobal()
     {
-        //
+        return view('pages.backsite.score.rank.global.index');  
     }
 
     public function datatable(Request $request, $jenjang = null)
