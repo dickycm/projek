@@ -163,6 +163,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.jumlah_count + row.komentar_count + row.viewer_count + row.klik_count + row.download_count;
 

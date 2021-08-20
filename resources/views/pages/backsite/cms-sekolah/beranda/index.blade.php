@@ -187,6 +187,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.berita_count + row.galeri_count + row.video_count;
                     }
@@ -194,6 +195,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.berita_komentar_count + row.galeri_komentar_count + row.video_komentar_count;
                     }
@@ -201,6 +203,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.berita_view_count + row.galeri_view_count + row.video_view_count;
                     }

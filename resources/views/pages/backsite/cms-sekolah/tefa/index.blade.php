@@ -205,6 +205,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.kompetensi_keahlian_count +
                             row.guru_count +
@@ -216,6 +217,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.kompetensi_keahlian_view_count +
                             row.guru_view_count +

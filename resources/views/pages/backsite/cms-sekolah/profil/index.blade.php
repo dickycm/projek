@@ -202,6 +202,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.tentang_sekolah_count + row.visi_misi_count + row.kepsek_count + row.prestasi_count + row.peminatan_count;
                     }
@@ -209,6 +210,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.prestasi_komentar_count + row.peminatan_komentar_count;
                     }
@@ -216,6 +218,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.tentang_sekolah_view_count + row.visi_misi_view_count + row.kepsek_view_count + row.prestasi_view_count + row.peminatan_view_count;
                     }

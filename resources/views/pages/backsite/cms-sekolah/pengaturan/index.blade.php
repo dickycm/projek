@@ -115,10 +115,10 @@
             {data: 'slide_view_count', searchable: false},
             {data: 'user_admin_count', searchable: false},
             {data: 'user_operator_count', searchable: false},
-            {data: null, searchable: false, render: function(data, type, row){
+            {data: null, searchable: false, orderable: false, render: function(data, type, row){
                 return row.slide_count + row.user_admin_count + row.user_operator_count;
             }},
-            {data: null, searchable: false, render: function(data, type, row){
+            {data: null, searchable: false, orderable: false, render: function(data, type, row){
                 return row.slide_view_count;
             }}
             ],
