@@ -33,10 +33,12 @@ class AnggotaController extends Controller
                 return $data->nama_kepala_sekolah;
             })
             ->addColumn('jenis_kelamin', function($data) use ($request) {
-                return $data->jenis_kelamin;
+                $jenisKelamin = $data->jenis_kelamin ?? 0;
+                return AnggotaSekolah::JENIS_KELAMIN[$jenisKelamin] ?? '-';
             })
             ->addColumn('jabatan', function($data) use ($request) {
-                return $data->jabatan;
+                $jabatan = $data->jabatan ?? 0;
+                return AnggotaSekolah::JABATAN[$jabatan] ?? '-';
             })
             ->rawColumns(['nama_sekolah'])
             ->make(true);
