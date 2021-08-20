@@ -47,7 +47,6 @@
                     <table class="table table-striped table-bordered display nowrap w-100" id="table">
                         <thead class="text-center">
                             <tr>
-                                <th>No</th>
                                 <th>Negara</th>
                                 <th>Provinsi</th>
                                 <th>Kab/Kota</th>
@@ -74,23 +73,33 @@
 @push('after-script')
 <script>
     $(document).on('ready', function(e) {
+        $('#table thead tr').clone(true).appendTo( '#table thead' );
+        $('#table thead tr:eq(1) th').each( function (i) {
+            var title = $(this).text();
+            $(this).html( '<input type="text" class="form-control form-control-sm" placeholder="Search '+title+'" />' );
+
+            $( 'input', this ).on( 'keyup change', function () {
+                if ( table.column(i).search() !== this.value ) {
+                    table
+                        .column(i)
+                        .search( this.value )
+                        .draw();
+                }
+            } );
+        });
+
         var table = $('#table').DataTable({
             serverSide: false
             , processing: true
             , scrollX: true
             , order: [
-                [9, 'desc']
+                [8, 'desc']
             ]
             , ajax: {
                 url: "{{ route('backsite.rank.datatable') }}"
             }
-            , columns: [{
-                    data: 'DT_RowIndex'
-                    , name: 'id'
-                    , orderable: false
-                    , searchable: false
-                }
-                , {
+            , columns: [
+                {
                     data: 'negara'
                     , name: 'negara'
                 }
