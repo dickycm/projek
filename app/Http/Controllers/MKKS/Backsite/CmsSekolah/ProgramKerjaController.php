@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\MKKS\Backsite\CmsSekolah;
 
 use App\Http\Controllers\Controller;
+use App\Models\CMSMkks\MDomain;
+use App\Models\CMSMkks\MTanggalUser;
+use App\Models\CMSMkks\MUser;
 use App\Services\CmsMkksService;
 use Illuminate\Http\Request;
 
@@ -20,7 +23,12 @@ class ProgramKerjaController extends Controller
 
     public function datatable(Request $request)
     {
-        $data = CmsMkksService::getDomains($request)
+        $subquery = [
+            'kalender_count' => MTanggalUser::selectRaw('COUNT(*)')
+               ->whereColumn((new MDomain)->getTable().".id", (new MTanggalUser)->getTable().".domain_id")
+        ];
+
+        $data = CmsMkksService::getDomains($request, null, $subquery)
         ->withCount([
             'menu' => function ($menu) {
                 $menu->where('tayang', 1);
@@ -37,6 +45,11 @@ class ProgramKerjaController extends Controller
                     $menu->where('nama_menu', 'Beranda');
                 });
             },
+            'log_viewer as kalender_view_count' => function ($q) {
+                $q->whereHas('menu', function ($menu) {
+                    $menu->where('nama_menu', 'Tanggal');
+                });
+            },
             'users as user_admin_count' => function ($q) {
                 $q->where('group_code', 'NI');
             },
@@ -46,6 +59,10 @@ class ProgramKerjaController extends Controller
         ])->with([
             'template.mTemplate:id,nama,main_color,second_color'
         ]);
+        // ->join((new MTanggalUser)->getTable(), 'm_domain.id', 'domain_id')
+        // ->where('m_domain.id', 5);
+        // ->dd();
+        // dd($data->first()->toArray());
         $dTable = DataTables()::of($data)->addIndexColumn()->make(true);
 
         return $dTable;
