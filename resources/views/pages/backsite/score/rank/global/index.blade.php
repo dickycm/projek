@@ -33,7 +33,7 @@
             <div id="basicsAccordionManual" class="card">
                 {{-- header --}}
                 <div class="card-header bg-primary" id="basicsManual">
-                    <h4 class="card-header-title text-white">Generate Points</h4>
+                    <h4 class="card-header-title text-white">Generate Points (Manual)</h4>
                     <a class="card-btn collapsed" href="javascript:;" role="button" data-toggle="collapse" data-target="#basicsProsesManual" aria-expanded="false" aria-controls="basicsProsesManual">
                         <span class="card-btn-toggle">
                             <span class="card-btn-toggle-default">
@@ -92,7 +92,7 @@
                     <div class="row justify-content-between align-items-center flex-grow-1">
                         <div class="col-12 col-md">
                             <div class="d-flex justify-content-between align-items-center">
-                                <h3 class="card-header-title">List rank global bulan ini</h3>
+                                <h3 class="card-header-title">List Rank Global Bulan Ini</h3>
                             </div>
                         </div>
                     </div>

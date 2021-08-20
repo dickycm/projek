@@ -35,7 +35,7 @@
                     <div class="row justify-content-between align-items-center flex-grow-1">
                         <div class="col-12 col-md">
                             <div class="d-flex justify-content-between align-items-center">
-                                <h3 class="card-header-title">List rank SMA/MA bulan ini</h3>
+                                <h3 class="card-header-title">List Rank SMA/MA Bulan Ini</h3>
                             </div>
                         </div>
                     </div>
@@ -73,6 +73,21 @@
 @push('after-script')
 <script>
     $(document).on('ready', function(e) {
+        $('#table thead tr').clone(true).appendTo('#table thead');
+        $('#table thead tr:eq(1) th').each(function(i) {
+            var title = $(this).text();
+            $(this).html('<input type="text" class="form-control form-control-sm" placeholder="Search ' + title + '" />');
+
+            $('input', this).on('keyup change', function() {
+                if (table.column(i).search() !== this.value) {
+                    table
+                        .column(i)
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
         var table = $('#table').DataTable({
             serverSide: false
             , processing: true
