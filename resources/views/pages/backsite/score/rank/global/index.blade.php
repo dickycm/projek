@@ -75,7 +75,7 @@
 <script>
     $(document).on('ready', function(e) {
         var table = $('#table').DataTable({
-            serverSide: true
+            serverSide: false
             , processing: true
             , scrollX: true
             , order: [
@@ -123,7 +123,7 @@
                     , name: 'domain'
                 }
                 , {
-                    data: 'point'
+                    data: 'total_point'
                     , orderable: true
                     , searchable: false
                 }
