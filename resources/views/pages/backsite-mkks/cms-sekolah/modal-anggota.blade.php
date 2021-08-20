@@ -38,6 +38,9 @@
         let info = 1
         let cols = [
             { data: 'nama_sekolah', name: 'nama_sekolah' },
+            { data: 'kepala_sekolah', name: 'kepala_sekolah' },
+            { data: 'jenis_kelamin', name: 'jenis_kelamin' },
+            { data: 'jabatan', name: 'jabatan' },
         ]
         
         if (show === true) {

@@ -29,6 +29,15 @@ class AnggotaController extends Controller
                 $btn = '<a target="_blank" href="http://'.$data->website.'">'.$data->nama_sekolah.'</a>';
                 return $btn;
             })
+            ->addColumn('kepala_sekolah', function($data) use ($request) {
+                return $data->nama_kepala_sekolah;
+            })
+            ->addColumn('jenis_kelamin', function($data) use ($request) {
+                return $data->jenis_kelamin;
+            })
+            ->addColumn('jabatan', function($data) use ($request) {
+                return $data->jabatan;
+            })
             ->rawColumns(['nama_sekolah'])
             ->make(true);
 
