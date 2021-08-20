@@ -277,7 +277,7 @@
 
 {{-- CMS --}}
 <li class="hs-has-sub-menu navbar-nav-item">
-    <a id="documentationSetting" class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite/cms-sekolah/pengaturan') || request()->is('backsite/cms-sekolah/beranda') || request()->is('backsite/cms-sekolah/profil') || request()->is('backsite/cms-sekolah/data') || request()->is('backsite/cms-sekolah/informasi') || request()->is('backsite/cms-sekolah/osis') || request()->is('backsite/cms-sekolah/opini') || request()->is('backsite/cms-sekolah/aplikasi') || request()->is('backsite/cms-sekolah/link') || request()->is('backsite/cms-sekolah/tefa') || request()->is('backsite/cms-sekolah/total-trafik') ? 'active' : '' }}"" href="" aria-haspopup=" true" aria-expanded="false" aria-labelledby="navLinkSetting" width="100%">
+    <a id="documentationSetting" class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle w-100 {{ request()->is('backsite/cms-sekolah/pengaturan') || request()->is('backsite/cms-sekolah/beranda') || request()->is('backsite/cms-sekolah/profil') || request()->is('backsite/cms-sekolah/data') || request()->is('backsite/cms-sekolah/informasi') || request()->is('backsite/cms-sekolah/osis') || request()->is('backsite/cms-sekolah/opini') || request()->is('backsite/cms-sekolah/aplikasi') || request()->is('backsite/cms-sekolah/link') || request()->is('backsite/cms-sekolah/tefa') || request()->is('backsite/cms-sekolah/total-trafik') ? 'active' : '' }}" href="#" aria-haspopup=" true" aria-expanded="false" aria-labelledby="navLinkSetting">
         <i class="tio-steam nav-icon"></i> CMSSekolah
     </a>
     <!-- Dropdown -->
