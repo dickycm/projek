@@ -29,6 +29,62 @@
             </div>
 
             <hr class="mb-5">
+            {{-- Generate Point --}}
+            <div id="basicsAccordionManual" class="card">
+                {{-- header --}}
+                <div class="card-header bg-primary" id="basicsManual">
+                    <h4 class="card-header-title text-white">Generate Points</h4>
+                    <a class="card-btn collapsed" href="javascript:;" role="button" data-toggle="collapse" data-target="#basicsProsesManual" aria-expanded="false" aria-controls="basicsProsesManual">
+                        <span class="card-btn-toggle">
+                            <span class="card-btn-toggle-default">
+                                <i class="tio-add text-white" data-toggle="tooltip" data-placement="top" title="expand"></i>
+                            </span>
+                            <span class="card-btn-toggle-active">
+                                <i class="tio-remove text-white" data-toggle="tooltip" data-placement="top" title="collapse"></i>
+                            </span>
+                        </span>
+                    </a>
+                </div>
+
+                {{-- body --}}
+                <div id="basicsProsesManual" class="collapse" aria-labelledby="basicsManual" data-parent="#basicsAccordionManual">
+                    <div class="container mt-5">
+                        {{-- footer --}}
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-4 col-form-label input-label">Tanggal</label>
+                                    <div class="col-sm-8">
+                                        <input id="date" type="text" class="form-control" value="{{ \Carbon\Carbon::now()->toDateString() }} ">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group row">
+                                    <label for="" class="col-sm-4 col-form-label input-label">Jenis</label>
+                                    <div class="col-sm-8">
+                                        <select name="type" id="jenis" class="form-control select2">
+                                            <option value="point">All</option>
+                                            <option value="content">Contents Points</option>
+                                            <option value="view">Views Points</option>
+                                            <option value="like">Likes Points</option>
+                                            <option value="dislike,">Dislike Points</option>
+                                            <option value="comment">Comments Point</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button style="width:200px;" class="btn btn-outline-primary mr-1" id="generate-point">
+                                <i class="ft-x"></i> Generate Point
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- End Generate Point --}}
+            <hr class="mb-5">
 
             <div class="card">
                 {{-- Title Table --}}
@@ -73,20 +129,71 @@
 @push('after-script')
 <script>
     $(document).on('ready', function(e) {
-        $('#table thead tr').clone(true).appendTo( '#table thead' );
-        $('#table thead tr:eq(1) th').each( function (i) {
+        $('#table thead tr').clone(true).appendTo('#table thead');
+        $('#table thead tr:eq(1) th').each(function(i) {
             var title = $(this).text();
-            $(this).html( '<input type="text" class="form-control form-control-sm" placeholder="Search '+title+'" />' );
+            $(this).html('<input type="text" class="form-control form-control-sm" placeholder="Search ' + title + '" />');
 
-            $( 'input', this ).on( 'keyup change', function () {
-                if ( table.column(i).search() !== this.value ) {
+            $('input', this).on('keyup change', function() {
+                if (table.column(i).search() !== this.value) {
                     table
                         .column(i)
-                        .search( this.value )
+                        .search(this.value)
                         .draw();
                 }
-            } );
+            });
         });
+
+        $('#jenis').select2({
+            theme: 'bootstrap4'
+        });
+
+        $('#date').datetimepicker({
+            locale: 'id'
+            , defaultDate: new Date()
+            , timepicker: false
+            , format: 'Y-m-d'
+        });
+
+        $('#generate-point').on('click', function(e) {
+            swal({
+                title: "Please wait"
+                , text: "Generating Point..."
+                , icon: "{{ asset('back-design/assets/img/4q43.gif') }}"
+                , buttons: false
+                , closeOnClickOutside: false
+            });
+
+            let date = $('#date').val();
+            let type = $('#jenis').val();
+            $.ajax({
+                url: "{{ route('backsite.rank.generatePoint') }}"
+                , dataType: "json"
+                , type: "POST"
+                , async: true
+                , data: {
+                    date: date
+                    , type: type
+                }
+                , success: function(data) {
+                    swal({
+                        text: data.message
+                        , title: "Success"
+                        , icon: "success"
+                    , });
+
+                }
+                , error: function(xhr, exception) {
+                    swal({
+                        title: "Failed"
+                        , icon: "error"
+                    , });
+
+                }
+            });
+
+        })
+
 
         var table = $('#table').DataTable({
             serverSide: false
@@ -98,8 +205,7 @@
             , ajax: {
                 url: "{{ route('backsite.rank.datatable') }}"
             }
-            , columns: [
-                {
+            , columns: [{
                     data: 'negara'
                     , name: 'negara'
                 }
