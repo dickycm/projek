@@ -305,6 +305,15 @@ class SummaryPointsController extends Controller
     // Total point
     public function totalPoint(Request $request)
     {
+        $startDate = Carbon::now()->startOfMonth();
+        $endDate = Carbon::now()->endOfMonth();
+        if ($request->has('start_date')) {
+            $startDate = Carbon::parse($request->start_date);
+        }
+        if ($request->has('end_date')) {
+            $endDate = Carbon::parse($request->end_date);
+        }
+
         $data = MDomain::select([
             'm_domain.id AS id_domain',
             'm_domain.npsn',
@@ -321,26 +330,25 @@ class SummaryPointsController extends Controller
             ->join('m_user', 'm_user.domain_id', 'm_domain.id')
             ->where('m_user.group_code', 'NI')
             ->withCount([
-                'log_points as point' => function ($q) {
+                'log_points as point' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_views as point_view' => function ($q) {
+                'log_point_views as point_view' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_likes as point_like' => function ($q) {
+                'log_point_likes as point_like' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_dislikes as point_dislike' => function ($q) {
+                'log_point_dislikes as point_dislike' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
-                'log_point_comments as point_comment' => function ($q) {
+                'log_point_comments as point_comment' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
-                    $q->whereBetween('created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                    $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
             ])
         ->orderBy('point', 'desc')
