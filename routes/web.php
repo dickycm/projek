@@ -150,12 +150,12 @@ Route::group(['namespace' => 'SM'], function () {
 
             // Rank baru
             Route::group(['prefix' => 'rank'], function() {
-                Route::get('sd', 'RankController@indexSd');
-                Route::get('smp', 'RankController@indexSmp');
-                Route::get('sma', 'RankController@indexSma');
-                Route::get('smk', 'RankController@indexSmk');
-                Route::get('global', 'RankController@indexGlobal');
-                Route::get('datatable/{jenjang?}', 'RankController@datatable');
+                Route::get('sd', 'RankController@indexSd')->name('rank.sd');
+                Route::get('smp', 'RankController@indexSmp')->name('rank.smp');
+                Route::get('sma', 'RankController@indexSma')->name('rank.sma');
+                Route::get('smk', 'RankController@indexSmk')->name('rank.smk');
+                Route::get('global', 'RankController@indexGlobal')->name('rank.global');
+                Route::get('datatable/{jenjang?}', 'RankController@datatable')->name('rank.datatable');
             });
         });
 
