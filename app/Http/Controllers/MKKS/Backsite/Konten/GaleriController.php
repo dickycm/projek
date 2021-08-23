@@ -55,6 +55,19 @@ class GaleriController extends Controller
             ->make(true);
     }
 
+    public function datatableLog(GaleriRequest $request)
+    {
+        $id = $request->id;
+        $status = CMSMkksGaleriAlbum::STATUS[$request->type ?? 'pending'];
+        $blast = CMSMkksGaleriAlbum::with('domain')->where(['external_id' => $id, 'galeri_album.status' => $status])
+            ->select('galeri_album.*')
+            ->get();
+
+        return DataTables::of($blast)
+            ->addIndexColumn()
+            ->make(true);
+    }
+
     /**
      * Show the form for creating a new resource.
      *
@@ -78,7 +91,6 @@ class GaleriController extends Controller
         $judul = $request->judul;
         $deskripsi = $request->deskripsi;
         $moderator = $request->moderator;
-        $tayang = $request->tayang;
         $domain = $request->domain;
         $custom_domain = $request->custom_domain;
         $statusKonten = $request->status_konten;
@@ -87,6 +99,11 @@ class GaleriController extends Controller
 
         if (empty($jadwalTayang)) 
             $jadwalTayang = Carbon::now();
+        
+        $status = 'approve';
+        if ($type == 0) //jika approval maka diset pending ke cms mkks
+            $status = 'pending';
+            
 
         DB::beginTransaction();
         try {
@@ -94,7 +111,7 @@ class GaleriController extends Controller
             $centerAlbum->judul = $judul;
             $centerAlbum->deskripsi = $deskripsi;
             $centerAlbum->dibuat_oleh = Auth::user()->id;
-            $centerAlbum->tayang = $tayang;
+            $centerAlbum->tayang = 1;
             $centerAlbum->moderator = 1;
             $centerAlbum->status_konten = $statusKonten;
             $centerAlbum->type = $type;
@@ -134,23 +151,28 @@ class GaleriController extends Controller
                     $cmsAlbum->domain_id = $d->id;
                     $cmsAlbum->judul = $centerAlbum->judul;
                     $cmsAlbum->deskripsi = $centerAlbum->deskripsi;
-                    $cmsAlbum->tayang = $tayang;
+                    $cmsAlbum->external_id = $centerAlbum->id;
+                    $cmsAlbum->tayang = 1;
                     $cmsAlbum->moderator = 1;
                     $cmsAlbum->by_cms_center = CMSMkksGaleriAlbum::TRUE;
                     $cmsAlbum->type = $type;
+                    $cmsAlbum->status = $status;
                     $cmsAlbum->save();
+                }
 
-                    $blast = new Blast;
-                    $blast->domain_id = $d->id;
-                    $blast->parent_id = $centerAlbum->id;
-                    $blast->external_id = $cmsAlbum->id;
-                    $blast->table_source = Blast::GALERI_ALBUM;
-                    $blast->save();
+                $blastAlbum = new Blast;
+                $blastAlbum->domain_id = $d->id;
+                $blastAlbum->parent_id = $centerAlbum->id;
+                $blastAlbum->external_id = $cmsAlbum->id ?? null;
+                $blastAlbum->table_source = Blast::GALERI_ALBUM;
+                $blastAlbum->save();
 
-                    foreach($fotoAll as $index => $item) {
+                foreach($fotoAll as $index => $item) {
+                    if ($statusKonten != 0) { //jika bukan draf
                         $cmsFoto = new CMSMkksGaleriDetail;
                         $cmsFoto->domain_id = $d->id;
                         $cmsFoto->galeri_album_id = $cmsAlbum->id;
+                        $cmsFoto->external_id = $item->id;
                         $cmsFoto->judul = $item->judul;
                         $cmsFoto->deskripsi = $item->deskripsi;
                         $cmsFoto->tayang = $item->tayang;
@@ -159,20 +181,174 @@ class GaleriController extends Controller
                         $cmsFoto->by_cms_center = CMSMkksGaleriDetail::TRUE;
                         $cmsFoto->type = $type;
                         $cmsFoto->save();
-    
-                        $blast = new Blast;
-                        $blast->domain_id = $d->id;
-                        $blast->parent_id = $item->id;
-                        $blast->external_id = $cmsFoto->id;
-                        $blast->table_source = Blast::GALERI_DETAIL;
-                        $blast->save();
                     }
+
+                    $blastFoto = new Blast;
+                    $blastFoto->domain_id = $d->id;
+                    $blastFoto->parent_id = $item->id;
+                    $blastFoto->external_id = $cmsFoto->id ?? null;
+                    $blastFoto->table_source = Blast::GALERI_DETAIL;
+                    $blastFoto->save();
                 }
             }
 
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Galeri berhasil disimpan !";
+
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal disimpan !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
+        }
+
+        return $this->json();
+    }
+
+    public function publish(GaleriRequest $request)
+    {
+        $id = $request->id;
+        $centerAlbum = GaleriAlbum::find($id);
+
+        DB::beginTransaction();
+        try {
+            if ($centerAlbum->status_konten == GaleriAlbum::TRUE) {
+                $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+                $this->status = false;
+                $this->data = "Galeri sebelumnya sudah terpublish !";
+            } else {
+                // Album Blast
+                $centerAlbum->status_konten = GaleriAlbum::TRUE;
+                $centerAlbum->save();
+                $blastA = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()])->get();
+                foreach ($blastA as $bl) {
+                    $cmsAlbum = new CMSMkksGaleriAlbum;
+                    $cmsAlbum->domain_id = $bl->domain_id;
+                    $cmsAlbum->judul = $centerAlbum->judul;
+                    $cmsAlbum->deskripsi = $centerAlbum->deskripsi;
+                    $cmsAlbum->external_id = $centerAlbum->id;
+                    $cmsAlbum->tayang = $centerAlbum->tayang;
+                    $cmsAlbum->moderator = $centerAlbum->moderator;
+                    $cmsAlbum->by_cms_center = CMSMkksGaleriAlbum::TRUE;
+                    $cmsAlbum->type = $centerAlbum->type;
+                    $cmsAlbum->status = $centerAlbum->status;
+                    $cmsAlbum->save();
+
+                    $blastAlbum = Blast::find($bl->id);
+                    $blastAlbum->external_id = $cmsAlbum->id;
+                    $blastAlbum->save();
+
+                    // Detail Blast
+                    $foto = GaleriDetail::where('galeri_album_id', $id)->get();
+                    $fotoAll = [];
+                    foreach ($foto as $index => $row) {
+                        array_push($fotoAll, $row->id);
+                    }
+                    $blastB = Blast::where([
+                            'table_source' => (new CMSMkksGaleriDetail)->getTable(), 
+                            'domain_id' => $bl->domain_id
+                        ])
+                        ->whereIn('parent_id', $fotoAll)
+                        ->get();
+
+                    foreach ($blastB as $item) {
+                        $centerFoto = GaleriDetail::find($item->parent_id);
+
+                        $cmsFoto = new CMSMkksGaleriDetail;
+                        $cmsFoto->domain_id = $item->domain_id;
+                        $cmsFoto->galeri_album_id = $cmsAlbum->id;
+                        $cmsFoto->external_id = $centerFoto->id;
+                        $cmsFoto->judul = $centerFoto->judul;
+                        $cmsFoto->deskripsi = $centerFoto->deskripsi;
+                        $cmsFoto->tayang = $centerFoto->tayang;
+                        $cmsFoto->gambar = $centerFoto->gambar;
+                        // $cmsFoto->moderator = $item->moderator;
+                        $cmsFoto->by_cms_center = CMSMkksGaleriDetail::TRUE;
+                        $cmsFoto->type = $centerFoto->type;
+                        $cmsFoto->save();
+
+                        $blastFoto = Blast::find($bl->id);
+                        $blastFoto->external_id = $cmsFoto->id;
+                        $blastFoto->save();
+                    }
+                }
+
+                $this->code = \Illuminate\Http\Response::HTTP_OK;
+                $this->status = true;
+                $this->data = "Galeri berhasil dipublish !";
+                DB::commit();
+            }
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal dipublish !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+            DB::rollBack();
+        }
+
+        return $this->json();
+    }
+
+    public function storeDetail(GaleriRequest $request)
+    {
+        // cek album
+        $id = $request->id_galeri;
+        
+        DB::beginTransaction();
+        try {
+            $album = GaleriAlbum::where(['id' => $id])->first();
+            $blast = Blast::where(['parent_id' => $album->id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()])
+                ->get();
+
+            // simpan ke news
+            foreach ($request->foto as $key => $value) {
+                $gambar = $value['file']->store('/galery-mkks', 'public');
+
+                $foto = new GaleriDetail;
+                $foto->galeri_album_id = $album->id;
+                $foto->judul = $value['judul'];
+                $foto->deskripsi = $value['deskripsi'];
+                $foto->gambar = pathinfo($gambar)['basename'];
+                $foto->cover = 0;
+                $foto->tayang = 1;
+                // $foto->type = $album->type;
+                $foto->dibuat_oleh = 1;
+                $foto->save();
+
+                foreach ($blast as $index => $row) {
+                    if ($album->status_konten != 0) {
+                        $cmsFoto = new CMSMkksGaleriDetail;
+                        $cmsFoto->domain_id = $row->domain_id;
+                        $cmsFoto->galeri_album_id = $row->external_id;
+                        $cmsFoto->judul = $value['judul'];
+                        $cmsFoto->deskripsi = $value['deskripsi'];
+                        $cmsFoto->gambar = pathinfo($gambar)['basename'];
+                        $cmsFoto->cover = 0;
+                        $cmsFoto->tayang = 1;
+                        $cmsFoto->by_cms_center = CMSMkksGaleriDetail::TRUE;
+                        // $cmsFoto->type = $album->type;
+                        $cmsFoto->dibuat_oleh = 1;
+                        $cmsFoto->save();
+                    }
+
+                    $blast = new Blast;
+                    $blast->domain_id = $row->id;
+                    $blast->parent_id = $foto->id;
+                    $blast->external_id = $cmsFoto->id ?? null;
+                    $blast->table_source = Blast::GALERI_DETAIL;
+                    $blast->save();
+                }
+            }
 
             DB::commit();
         } catch (\Exception $e) {
@@ -352,12 +528,14 @@ class GaleriController extends Controller
             //delete Konten CMS Mkks
             foreach ($blast->get() as $key => $d) {
                 $cmsAlbum = CMSMkksGaleriAlbum::find($d->external_id);
-                $cmsDetail = CMSMkksGaleriDetail::where('galeri_album_id', $cmsAlbum->id);
-                foreach ($cmsDetail->get() as $index => $row) {
-                    Blast::where(['external_id' => $row->id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->delete();
+                if (!empty($cmsAlbum)) {
+                    $cmsDetail = CMSMkksGaleriDetail::where('galeri_album_id', $cmsAlbum->id);
+                    foreach ($cmsDetail->get() as $index => $row) {
+                        Blast::where(['external_id' => $row->id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->delete();
+                    }
+                    $cmsDetail->delete();
+                    $cmsAlbum->delete();
                 }
-                $cmsDetail->delete();
-                $cmsAlbum->delete();
             }
             
             GaleriDetail::where('galeri_album_id', $album->id)->delete();
@@ -431,8 +609,9 @@ class GaleriController extends Controller
     //update Moderator
     public function moderator(GaleriRequest $request)
     {
-        $id = $request->id;
+        DB::beginTransaction();
         try {
+            $id = $request->id;
             $centerGaleriAlbum = GaleriAlbum::find($id);
 
             $moderator = GaleriAlbum::TRUE;
@@ -461,6 +640,7 @@ class GaleriController extends Controller
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Galeri berhasil dirubah !";
+            DB::commit();
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
@@ -469,122 +649,122 @@ class GaleriController extends Controller
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
             \Log::error($e->getMessage());
+            DB::rollback();
         }
 
         return $this->json();
     }
 
-    //langsung kirim
-    public function kirim_form(Request $request)
-    {
-        // return $request->all();
-        $validator = Validator::make($request->all(), [
-            'judul' => 'required',
-            'deskripsi' => 'required',
-            'foto.*.judul' => 'required',
-            'foto.*.deskripsi' => 'required',
-            'foto.*.file' => 'required|mimes:jpeg,jpg,gif,bmp,png',
-            'cover' => 'required'
-        ], [
-            'required' => 'Form :attribute wajib diisi'
-        ]);
+    public function tayang(GaleriRequest $request){
+        $id = $request->id;
+        $type = $request->type;
 
-        if ($validator->fails()) {
-            return response()->json([
-                'status' => FALSE,
-                'message' => $validator->errors()->all()
-            ], 200);
-        }
-
-        if ($request->jadwal_tayang == "") {
-            $request->jadwal_tayang = Carbon::now();
-        }
-
-
-        $album = new Galeri;
-        $album->judul = $request->judul;
-        $album->deskripsi = $request->deskripsi;
-        $album->status_konten = 2;
-        $album->type = $request->type;
-        $album->jadwal_tayang = $request->jadwal_tayang;
-        $album->dibuat_oleh = Auth::user()->id;
-        if ($request->domain == "") {
-            $album->status = 1;
-        } else {
-            $album->status = 0;
-        }
-        $album->save();
-
-        // simpan foto
-        // $simpan_foto = [];
-        // $simpan_foto['id_foreign_galeri_sekolah'] = $album->id;
-        foreach ($request->foto as $key => $value) {
-            if ($key == $request->cover) {
-                $cover = 1;
+        DB::beginTransaction();
+        try {
+            // tayang album dan tayang detail
+            if ($type == 'album') {
+                $foto = GaleriAlbum::findOrFail($id);
+                $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()])->get();
             } else {
-                $cover = 0;
+                $foto = GaleriDetail::findOrFail($id);
+                $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->get();
             }
-            // $cover = !empty($value['cover']) ? 1 : 0;
+            
+            //cek dulu
+            if ($type == 'detail' && $foto->cover == 1) {
+                $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+                $this->status = false;
+                $this->data = "Gambar adalah cover !";
+            } else {
+                if ($foto->tayang == 0){
+                    $foto->tayang = 1;
+                } else {
+                    $foto->tayang = 0;
+                }
+                $foto->save();
 
-            $foto = new GaleriDetail;
-            $foto->judul = $value['judul'];
-            $foto->konten_galeri_album_id = $album->id;
-            $foto->deskripsi = $value['deskripsi'];
-            $gambar = $value['file']->store('/galery', 'public');
-            $foto->gambar = pathinfo($gambar)['basename'];
-            $foto->tayang = 1;
-            $foto->cover = 1;
-            $foto->dibuat_oleh = 1;
-            $foto->save();
+                // blast
+                foreach ($blast as $key => $value) {
+                    if ($type == 'album') {
+                        $cmsGaleri = CMSMkksGaleriAlbum::find($value->external_id);
+                    } else {
+                        $cmsGaleri = CMSMkksGaleriDetail::find($value->external_id);
+                    }
+                    $cmsGaleri->tayang = $foto->tayang;
+                    $cmsGaleri->save();
+                }
 
-            // log konten
-            // event(new \App\Events\LogKonten\RecordLog($foto->id));
+                $this->code = \Illuminate\Http\Response::HTTP_OK;
+                $this->status = true;
+                $this->data = "Galeri berhasil rubah !";
+            }
 
-            // // simpan news
-            // $simpan_news['id_galeri_detail_sekolah'][] = $foto->id;
-            // $simpan_news['judul'][] = $foto->judul;
-            // $simpan_news['keterangan'][] = $foto->deskripsi;
-            // $simpan_news['foto'][] = $foto->gambar;
-            // $simpan_news['cover'][] = $foto->cover;
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal dirubah !";
+
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
         }
 
-        if ($request->domain) {
-          
-            Helper::blas($request->domain,$album->id,1);
-
-        }
-        // kirim ke news
-        // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));
-
-        return response()->json([
-            'status' => TRUE,
-            'message' => 'Album successfully sent'
-        ], 200);
+        return $this->json();
     }
 
-    //data api domain
-    public function domain(Request $request)
-    {
-        $domains = MDomain::select('id AS id', 'domain AS text')->get();
+    public function cover(Request $request) {
+        $id = $request->id;
+        $type = $request->type;
 
-        return response()->json(['data' => $domains]);
-    }
+        DB::beginTransaction();
+        try {
+            $foto = GaleriDetail::findOrFail($id);
+            if ($foto->tayang == 0) {
+                $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+                $this->status = false;
+                $this->data = "Gambar adalah tayang, sehingga tidak bisa jadi cover !";
+            } else {
+                $fotoAll = GaleriDetail::where('galeri_album_id', $foto->galeri_album_id)
+                    ->update([
+                        'cover' => 0
+                    ]);
+                $foto->cover = 1;
+                $foto->save();
+    
+                $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->get();
+                
+                // blast
+                foreach ($blast as $key => $value) {
+                    $cmsFoto = CMSMkksGaleriDetail::find($value->external_id);
+                    $cmsFotoAll = CMSMkksGaleriDetail::where('galeri_album_id', $cmsFoto->galeri_album_id)
+                        ->update([
+                            'cover' => 0
+                        ]);
+                    $cmsFoto->cover = 1;
+                    $cmsFoto->save();
+                }
+    
+                $this->code = \Illuminate\Http\Response::HTTP_OK;
+                $this->status = true;
+                $this->data = "Galeri berhasil rubah !";
+            }
 
-    //kirim pada option send
-    public function kirim_langsung(Request $request)
-    {
-        $album = Galeri::findOrFail($request->id);
-        $album->status_konten = 2;
-        $album->save();
+            DB::commit();
+        } catch (\Exception $e) {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Galeri gagal dirubah !";
 
-        foreach ($album->foto as $key => $value) {
-            $foto = GaleriDetail::findOrFail($value['id']);
-            $foto->tayang = 1;
-            $foto->save();
+            if (env('CATCH_DEBUG'))
+                dd($e->getMessage());
+            \Log::error($e->getMessage());
+
+            DB::rollback();
         }
-        return response()->json([
-            'status' => TRUE,
-            'message' => 'Album successfully send'
-        ], 200);
+
+        return $this->json();
     }
 }

@@ -35,12 +35,22 @@ class BeritaRequest extends FormRequest
                 $rules['type_schedule'] = 'required|in:0,1';
                 $rules['status_konten'] = 'sometimes|in:0,1,2';
             break;
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.update":
+                $rules['id'] = "required|exists:$db.berita";
+                $rules['title'] = 'required|max:500';
+                $rules['deskripsi'] = 'required';
+                $rules['type_domain'] = 'required|in:0,1';
+                $rules['type'] = 'required|in:0,1,2';
+                $rules['type_schedule'] = 'required|in:0,1';
+                $rules['status_konten'] = 'sometimes|in:0,1,2';
+            break;
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.moderator":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.tayang":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.show":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.destroy":
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.datatable-log":
-                $rules['id'] = 'required|exists:berita';
+            case \Route::currentRouteName() == "backsite-mkks.konten.berita.publish":
+                $rules['id'] = "required|exists:$db.berita";
             break;
             case \Route::currentRouteName() == "backsite-mkks.konten.berita.datatable-log":
                 $rules['id'] = "required|exists:$db.berita";

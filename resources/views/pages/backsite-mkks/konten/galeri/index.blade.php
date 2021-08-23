@@ -62,6 +62,7 @@
                                         <th>Showtimes</th>
                                         <th>Order Status</th>
                                         <th>Type Blast</th>
+                                        <th>Tayang</th>
                                         <th>Moderator</th>
                                         <th>Action</th>
                                     </tr>
@@ -210,84 +211,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- ========== MODAL LOG ========== -->
-                    <div class="modal fade" id="modal">
-                        <div class="modal-dialog modal-lg">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h3 class="modal-title"><i class="fas fa-history nav-icon"></i> Log</h3>
-                                    <button type="button" class="close" data-dismiss="modal"
-                                        aria-label="Close" id="btn-close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-                                    <!-- general form elements -->
-                                    <div class="card-header">
-                                        <ul class="nav nav-tabs">
-                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="pendingc" href="#pending">Pending</a></li>
-                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="terkirim" href="#menu1">Approved</a></li>
-                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="ditolak" href="#menu2">Rejected</a></li>
-                                        </ul>
-                                    </div>
-                                    <div class="card card-body">
-                                        <input type="hidden" id="idc" value="">
-
-                                        <div class="tab-content">
-                                            <div id="pending" class="tab-pane fade in active">
-                                            <h1><span class="badge badge-secondary">Pending...</span></h1>
-                                            <table class="table" id="datatablec">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Domain</th>
-                                                        <th>Status</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    
-                                                </tbody>
-                                            </table>
-                                            </div>
-                                            <div id="menu1" class="tab-pane fade">
-                                            <h1><span class="badge badge-success">Approved</span></h1>
-                                            <table class="table" id="datatablecc">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Domain</th>
-                                                        <th>Status</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    
-                                                </tbody>
-                                            </table>
-                                            </div>
-                                            <div id="menu2" class="tab-pane fade">
-                                            <h1><span class="badge badge-danger">Rejected</span></h1>
-                                            <table class="table" id="datatableccc">
-                                                <thead>
-                                                    <tr>
-                                                        <th>Domain</th>
-                                                        <th>Status</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    
-                                                </tbody>
-                                            </table>
-                                            </div>
-                                        </div>
-                                        
-                                    </div>
-                                    <!-- /.card -->
-                                </div>
-                            </div>
-                            <!-- /.modal-content -->
-                        </div>
-                        <!-- /.modal-dialog -->
-                    </div>
-                    <!-- ========== END MODAL LOG========== -->
                 </section>
             </div>
         </div>
@@ -295,7 +218,7 @@
     </main>
 
 @endsection
-
+@include('pages.backsite-mkks.konten.berita.modal-log')
 @push('after-script')
     <script>
        
@@ -382,7 +305,7 @@
                         }
                     return `<span class="badge ${badge}">${data}</span>`;
                 }},
-                {data: 'type', render: function(data, type, row){
+                {data: 'type', render: function(data, type, row) {
                     var type ='';
                     if (data == 0){
                         type = 'Approval'
@@ -391,6 +314,15 @@
                         type = 'Urgent'
                     }
                     return type;
+                }},
+                {data : "tayang", render : function(data, type, row) {
+                    var active = data == 1 ? 'checked' : '';
+                    return `
+                        <div class="custom-control custom-switch">
+                            <input ${active} type="checkbox" class="custom-control-input toggle-tayang" id="customSwitch${row.id}" data-id="${row.id}">
+                            <label class="custom-control-label" for="customSwitch${row.id}">Show</label>
+                        </div
+                    `;
                 }},
                 {data: 'moderator', render: function(data, type, row) {
                     var checked = data == '1' ? 'checked' : '';
@@ -404,18 +336,17 @@
                     var status = data == 'Draft' ? '' : 'hidden';
                     var html = `
                     <div class="dropdown">
-                    <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
-                        </a>
+                        <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true">
+                            <i class="fa fa-navicon">Actions</i>
+                        </button>
 
-                            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                             <a href="#" data-id="${row.id}" data-toggle="modal" data-target="#modal-edit" class="dropdown-item btn-detail-edit"><i class="fas fa-edit nav-icon mr-1"></i> Edit</a>
                             <a type="button" data-id="${row.id}" class="dropdown-item btn-hapus" href="#"><i class="fas fa-trash nav-icon mr-2"></i> Delete </a>
                             <a href="{{ url('backsite-mkks/konten/galeri-album/') }}/${row.slug}/show" class="dropdown-item"><i class="fas fa-eye nav-icon mr-1"></i> Details</a>
-                            <a class="dropdown-item log btn btn-sm" data-id="${row.id}" id="${row.id}" name="log"><i class="fas fa-history nav-icon mr-2"></i>log</a>
+                            <a class="dropdown-item log btn btn-sm btn-log" data-id="${row.id}" id="${row.id}" name="log"><i class="fas fa-history nav-icon mr-2"></i>log</a>
                             <a href="#" data-id="${row.id}" class="dropdown-item kirim-langsung" ${status}><i class="fas fa-paper-plane nav-icon mr-1"></i> Send</a>
-                            </div>
-                            </div>
-                            <div class="mt-2">
+                        </div>
                     </div>`;
                     return html;
                     }
@@ -698,6 +629,49 @@
                 $("#btn-edit").html('<i class="fa fa-floppy-o"></i> Simpan');
             });
         });
+
+        
+        $(document).on('change', ".toggle-tayang", function(event){
+            var id = $(this).data('id');
+            $('.progress').show();
+            setTimeout(function(){
+                $.ajax({
+                    xhr: function(){
+                        var xhr = new window.XMLHttpRequest();
+                        xhr.upload.addEventListener("progress", function(evt) {
+                            if (evt.lengthComputable) {
+                                var percentComplete = evt.loaded / evt.total;
+                                percentComplete = parseInt(percentComplete * 100);
+                                $('.progress-bar').css('width',percentComplete+"%");
+                                $('.progress-bar').html(percentComplete+"%");
+                                if (percentComplete === 100) {
+                            }
+                            }
+                        }, false);
+                        return xhr;
+                    },
+                    url: "{{ route('backsite-mkks.konten.galeri-album.tayang') }}",
+                    type: 'POST',
+                    data: { id:id, type: 'album', _token:'{{ csrf_token() }}' }
+                })
+                .done(function(res) {
+                    if (res.success === true) {
+                        swal('Success !', res.data,{ icon : 'success'});
+                    } else {
+                        swal('Failed !', res.message,{ icon : 'warning'});
+                    }
+                })
+                .fail(function(xhr){
+                    swal('Gagal !', xhr.responseJSON.data, 'warning');
+                })
+                .always(function(){
+                    table_galeri.draw();
+                    $('.progress').hide();
+                    $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                });
+            }, 20);
+        });
+
         // Moderator
         $(document).on('change', ".toggle-moderator", function(event){
             var id = $(this).data('id');
@@ -750,15 +724,15 @@
                 if(willSend){
                     var id = $(this).data('id')
                     $.ajax({
-                        url: "{{ url('backsite/galery/kirim-langsung')}}",
-                        type: 'PUT',
+                        url: "{{ route('backsite-mkks.konten.galeri-album.publish') }}",
+                        type: 'POST',
                         data: {id:id},
                     })
                     .done(function(res){
-                        if(res.status){
-                            swal('Success !', res.message, { icon: 'success'});
+                        if(res.success == true){
+                            swal('Success !', res.data, { icon: 'success'});
                         }else{
-                            swal('Failed !', res.message, { icon: 'warning'});
+                            swal('Failed !', res.data, { icon: 'warning'});
                         }
                     })
                     .fail(function(){
@@ -771,96 +745,55 @@
             })
         })
 
-        $(document).on('click', '.log', function(event) {
-            event.preventDefault();
-            $('#idc').val($(this).data('id'));
-
-            $('#modal').modal('show');
-
+        $(document).on('click', '.btn-log', function(e) {
+            let id = $(this).data('id')
+            $('#id-galeri').val(id)
+            elLog = $('#dtable-pending')
+            dtableLog(id, 'pending')
+            $('#modal-log').modal('show')
         });
 
-        $(document).on('click', '#pendingc', function(event) {
-        event.preventDefault();
-        var dataccc =   $('#datatablec').DataTable({
-            serverSide: true,
-            processing: true,
-            ajax: {
-                url: "{{ url('backsite/log') }}",
-                data: {
-                    id: $('#idc').val(),
-                    status: 'galery',
-                    prov:'prov'
-                }
-            },
-            columns: [{
-                    data: 'domain',
-                    name: 'm_domain.domain'
-                },
-                {
-                    data: 'terkirim',
-                    name: 'terkirim'
-                }
+        $('.tab-log').click(function() {
+            let id = $('#id-galeri').val()
+            let type = $(this).attr('href').replace('#', '')
+
+            elLog = $('#dtable-pending')
+            if (type == 'diterima')
+                elLog = $('#dtable-approved')
+            if (type == 'ditolak')
+                elLog = $('#dtable-rejected')
+
+            dtableLog(id, type)
+        })
+
+        function dtableLog(id, type = 'pending') {
+            let info = 1
+            let cols = [
+                { data: 'domain.domain', name: 'domain.domain' },
+                { data: 'status', name: 'status' }
             ]
-        });
-        dataccc.destroy();
-        dataccc.draw();
-    
-    });
-        $(document).on('click', '#terkirim', function(event) {
-        event.preventDefault();
 
-        var ccc =  $('#datatablecc').DataTable({
-            serverSide: true,
-            processing: true,
-            paging: true,
-            ajax: {
-                url: "{{ url('backsite/log') }}",
-                data: {
-                    id: $('#idc').val(),
-                    status: 'galery',
-                    prov:'terkirim'
-                }
-            },
-            columns: [{
-                    data: 'domain',
-                    name: 'm_domain.domain'
-                },
-                {
-                    data: 'terkirim',
-                    name: 'terkirim'
-                }
-            ]
-        });
-        ccc.destroy();
-        ccc.draw();  
-    });
-
-        $(document).on('click', '#ditolak', function(event) {
-        event.preventDefault();
-            var ccc = $('#datatableccc').DataTable({
-            serverSide: true,
-            processing: true,
-            ajax: {
-                url: "{{ url('backsite/log') }}",
-                data: {
-                    id: $('#idc').val(),
-                    status: 'galery',
-                    prov:'tolak'
-                }
-            },
-            columns: [{
-                    data: 'domain',
-                    name: 'm_domain.domain'
-                },
-                {
-                    data: 'terkirim',
-                    name: 'terkirim'
-                }
-            ]
-        });
-        ccc.destroy();
-        ccc.draw();
-    });
+            if (!$.fn.DataTable.isDataTable(elLog)) {
+                elLog.DataTable({
+                    processing: true,
+                    bFilter: true,
+                    serverSide: true,
+                    "bLengthChange": true,
+                    "ajax": {
+                        url: '{{ route("backsite-mkks.konten.galeri-album.datatable-log") }}',
+                        data: function(data) {
+                            data.id = id
+                            data.type = type
+                        }
+                    },
+                    columns: cols,
+                    "drawCallback": function( settings ) {
+                        
+                    }
+                });
+            }
+            elLog.DataTable().ajax.reload()
+        }
         
 
     </script>

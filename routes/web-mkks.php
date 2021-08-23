@@ -76,8 +76,9 @@ Route::group(['namespace' => 'MKKS'], function () {
 
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
+        /* Module konten / beranda  */
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
-            // berita
+            //berita
             Route::get('dtable-berita', [
                 'uses' => 'BeritaController@datatable',
                 'as' => 'konten.berita.datatable'
@@ -91,6 +92,11 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::get('dtable-berita-log', [
                 'uses' => 'BeritaController@datatableLog',
                 'as' => 'konten.berita.datatable-log'
+            ]);
+
+            Route::post('berita/set-publish', [
+                'uses' => 'BeritaController@publish',
+                'as' => 'konten.berita.publish'
             ]);
 
             Route::post('berita/set-tayang', [
@@ -124,9 +130,19 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.datatable'
             ]);
 
+            Route::get('dtable-galeri-album-log', [
+                'uses' => 'GaleriController@datatableLog',
+                'as' => 'konten.galeri-album.datatable-log'
+            ]);
+
             Route::post('galeri-album/set-moderator', [
                 'uses' => 'GaleriController@moderator',
                 'as' => 'konten.galeri-album.moderator'
+            ]);
+
+            Route::post('galeri-album/set-tayang', [
+                'uses' => 'GaleriController@tayang',
+                'as' => 'konten.galeri-album.tayang'
             ]);
 
             Route::post('galeri-album/update', [
@@ -139,9 +155,19 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-album.destroy'
             ]);
 
+            Route::post('galeri-album/set-publish', [
+                'uses' => 'GaleriController@publish',
+                'as' => 'konten.galeri-album.publish'
+            ]);
+
             Route::get('galeri-album/{slug}/show', [
                 'uses' => 'GaleriController@show',
                 'as' => 'konten.galeri-album.show'
+            ]);
+
+            Route::post('galeri-detail/set-cover', [
+                'uses' => 'GaleriController@cover',
+                'as' => 'konten.galeri-detail.cover'
             ]);
 
             Route::get('dtable-galeri-detail/{slug}', [
@@ -149,6 +175,11 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.galeri-detail.datatable-detail'
             ]);
 
+            Route::post('galeri-detail/store', [
+                'uses' => 'GaleriController@storeDetail',
+                'as' => 'konten.galeri-detail.store'
+            ]);
+            
             Route::post('galeri-detail/destroy', [
                 'uses' => 'GaleriController@destroyDetail',
                 'as' => 'konten.galeri-detail.destroy'
@@ -180,14 +211,19 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten.artikel.moderator'
             ]);
 
-            Route::get('dtable-artikel-log', [
-                'uses' => 'ArtikelController@datatableLog',
-                'as' => 'konten.artikel.datatable-log'
-            ]);
-
             Route::post('artikel/set-tayang', [
                 'uses' => 'ArtikelController@tayang',
                 'as' => 'konten.artikel.tayang'
+            ]);
+
+            Route::post('artikel/set-publish', [
+                'uses' => 'ArtikelController@publish',
+                'as' => 'konten.artikel.publish'
+            ]);
+
+            Route::get('dtable-artikel-log', [
+                'uses' => 'ArtikelController@datatableLog',
+                'as' => 'konten.artikel.datatable-log'
             ]);
 
             Route::post('artikel/update', [
@@ -209,7 +245,7 @@ Route::group(['namespace' => 'MKKS'], function () {
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
             ]);
-            
+
             //video
             Route::post('video/set-moderator', [
                 'uses' => 'VideoController@moderator',
@@ -219,6 +255,11 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::post('video/set-tayang', [
                 'uses' => 'VideoController@tayang',
                 'as' => 'konten.video.tayang'
+            ]);
+
+            Route::post('video/set-publish', [
+                'uses' => 'VideoController@publish',
+                'as' => 'konten.video.publish'
             ]);
 
             Route::post('video/update', [
@@ -252,23 +293,139 @@ Route::group(['namespace' => 'MKKS'], function () {
             ]);
         });
 
+        /* Module program kerja  */
+        Route::group(['namespace' => 'ProgramKerja', 'prefix' => 'program-kerja'], function () {
+
+            // agenda
+            Route::get('dtable-agenda', [
+                'uses' => 'AgendaController@datatable',
+                'as' => 'program-kerja.agenda.datatable'
+            ]);
+
+            Route::get('dtable-agenda-cms', [
+                'uses' => 'AgendaController@datatableAgendaCms',
+                'as' => 'program-kerja.agenda.datatable-agenda-cms'
+            ]);
+
+            Route::post('agenda/set-moderator', [
+                'uses' => 'AgendaController@moderator',
+                'as' => 'program-kerja.agenda.moderator'
+            ]);
+
+            Route::post('agenda/set-tayang', [
+                'uses' => 'AgendaController@tayang',
+                'as' => 'program-kerja.agenda.tayang'
+            ]);
+
+            Route::post('agenda/set-publish', [
+                'uses' => 'AgendaController@publish',
+                'as' => 'program-kerja.agenda.publish'
+            ]);
+
+            Route::post('agenda/update', [
+                'uses' => 'AgendaController@update',
+                'as' => 'program-kerja.agenda.update'
+            ]);
+
+            Route::post('agenda/show', [
+                'uses' => 'AgendaController@show',
+                'as' => 'program-kerja.agenda.show'
+            ]);
+
+            Route::post('agenda/destroy', [
+                'uses' => 'AgendaController@destroy',
+                'as' => 'program-kerja.agenda.destroy'
+            ]);
+
+            Route::get('dtable-agenda-log', [
+                'uses' => 'AgendaController@datatableLog',
+                'as' => 'program-kerja.agenda.datatable-log'
+            ]);
+
+            Route::resource('agenda', 'AgendaController', [
+                'as' => 'program-kerja',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+
+            // visi misi
+            Route::get('dtable-visi-misi', [
+                'uses' => 'VisiMisiController@datatable',
+                'as' => 'program-kerja.visi-misi.datatable'
+            ]);
+
+            Route::post('visi-misi/show', [
+                'uses' => 'VisiMisiController@show',
+                'as' => 'program-kerja.visi-misi.show'
+            ]);
+
+            Route::resource('visi-misi', 'VisiMisiController', [
+                'as' => 'program-kerja',
+                'except' => ['update', 'show', 'destroy']
+            ]);
+        });
+
         Route::group(['namespace' => 'Referensi', 'prefix' => 'referensi'], function () {
             Route::resource('ki-kd', 'KiKdController', [
-                'as' => 'referensi.ki-kd',
+                'as' => 'referensi',
             ]);
 
             Route::resource('struktur-kurikulum', 'StrukturKurikulumController', [
-                'as' => 'referensi.struktur-kurikulum',
+                'as' => 'referensi',
             ]);
+
             Route::get('dtable-struktur-kurikulum', [
                 'uses' => 'StrukturKurikulumController@datatable',
                 'as' => 'referensi.struktur-kurikulum.datatable'
             ]);
+
             Route::post('get-detail', [
                 'uses' => 'StrukturKurikulumController@show',
                 'as' => 'referensi.struktur-kurikulum.show',
             ]);
         });
 
+
+        // cms sekolah
+        Route::group(['namespace' => 'CmsSekolah', 'prefix' => 'cms-sekolah'], function () {
+            Route::get('dtable-anggota', [
+                'uses' => 'AnggotaController@datatable',
+                'as' => 'cms-sekolah.anggota.datatable'
+            ]);
+
+            // pengaturan
+            Route::resource('pengaturan', 'PengaturanController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-pengaturan', [
+                'uses' => 'PengaturanController@datatable',
+                'as' => 'cms-sekolah.pengaturan.datatable'
+            ]);
+
+            // beranda
+            Route::resource('beranda', 'BerandaController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-beranda', [
+                'uses' => 'BerandaController@datatable',
+                'as' => 'cms-sekolah.beranda.datatable'
+            ]);
+
+            Route::get('dtable-beranda-konten', [
+                'uses' => 'BerandaController@datatableKonten',
+                'as' => 'cms-sekolah.beranda.datatable-konten'
+            ]);
+
+            // program kerja
+            Route::resource('program-kerja', 'ProgramKerjaController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-program-kerja', [
+                'uses' => 'ProgramKerjaController@datatable',
+                'as' => 'cms-sekolah.program-kerja.datatable'
+            ]);
+        });
     });
 });

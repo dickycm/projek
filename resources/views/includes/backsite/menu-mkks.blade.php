@@ -11,13 +11,13 @@
         <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
             aria-labelledby="documentationSetting" style="min-width: 16rem;">
             <li>
-                <a href="{{ route('backsite.opini.index') }}"
-                    class="dropdown-item {{ request()->is('backsite/berita') || request()->is('backsite/berita/*') || request()->is('backsite/*/berita') || request()->is('backsite/*/berita/*') ? 'active' : '' }}">Kompetisi
+                <a href="{{ route('backsite-mkks.referensi.ki-kd.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/referensi/ki-kd') || request()->is('backsite-mkks/referensi/ki-kd/*') || request()->is('backsite-mkks/referensi/*/ki-kd') || request()->is('backsite-mkks/referensi/*/ki-kd/*') ? 'active' : '' }}">Kompetisi
                     Dasar</a>
             </li>
             <li>
-                <a href="{{ route('backsite.galery.index') }}"
-                    class="dropdown-item {{ request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}">Galery</a>
+                <a href="{{ route('backsite-mkks.referensi.struktur-kurikulum.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/referensi/struktur-kurikulum') || request()->is('backsite-mkks/konten/struktur-kurikulum/*') || request()->is('backsite-mkks/konten/*/struktur-kurikulum') || request()->is('backsite-mkks/konten/*/struktur-kurikulum/*') ? 'active' : '' }}">Struktur Kurikulum</a>
             </li>
         </ul>
         <!-- End Dropdown -->
@@ -37,26 +37,82 @@
             aria-labelledby="documentationSetting" style="min-width: 16rem;">
             <li>
                 <a href="{{ route('backsite-mkks.konten.berita.index') }}"
-                    class="dropdown-item {{ request()->is('backsite/berita') || request()->is('backsite/berita/*') || request()->is('backsite/*/berita') || request()->is('backsite/*/berita/*') ? 'active' : '' }}">Berita</a>
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/agenda') || request()->is('backsite-mkks/konten/berita/*') || request()->is('backsite-mkks/konten/*/berita') || request()->is('backsite-mkks/konten/*/berita/*') ? 'active' : '' }}">Berita</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.konten.video.index') }}"
-                    class="dropdown-item {{ request()->is('backsite/video') || request()->is('backsite/video/*') || request()->is('backsite/*/video') || request()->is('backsite/*/video/*') ? 'active' : '' }}">
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/video') || request()->is('backsite-mkks/konten/video/*') || request()->is('backsite-mkks/konten/*/video') || request()->is('backsite-mkks/konten/*/video/*') ? 'active' : '' }}">
                     Video
                 </a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.konten.artikel.index') }}"
-                    class="dropdown-item {{ request()->is('backsite/artikel') || request()->is('backsite/artikel/*') || request()->is('backsite/*/artikel') || request()->is('backsite/*/artikel/*') ? 'active' : '' }}">
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/artikel') || request()->is('backsite-mkks/konten/artikel/*') || request()->is('backsite-mkks/konten/*/artikel') || request()->is('backsite-mkks/konten/*/artikel/*') ? 'active' : '' }}">
                     Artikel
                 </a>
             </li>
             <li>
-                <a href="{{ route('backsite.galery.index') }}"
-                    class="dropdown-item {{ request()->is('backsite/galery') || request()->is('backsite/galery/*') || request()->is('backsite/*/galery') || request()->is('backsite/*/galery/*') || request()->is('backsite/galerydetail') || request()->is('backsite/galerydetail/*') || request()->is('backsite/*/galerydetail') || request()->is('backsite/*/galerydetail/*') ? 'active' : '' }}">Galery</a>
+                <a href="{{ route('backsite-mkks.konten.galeri-album.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/galeri-album') || request()->is('backsite-mkks/konten/galeri-album/*') || request()->is('backsite-mkks/konten/*/galeri-album') || request()->is('backsite-mkks/konten/*/galeri-album/*') || request()->is('backsite-mkks/konten/galeri-detail') || request()->is('backsite-mkks/konten/galeri-detail/*') || request()->is('backsite-mkks/konten/*/galeri-detail') || request()->is('backsite-mkks/konten/*/galeri-detail/*') ? 'active' : '' }}">Galery</a>
             </li>
         </ul>
         <!-- End Dropdown -->
     </li>
     {{-- End Konten --}}
+
+     {{-- program kerja --}}
+    <li class="hs-has-sub-menu navbar-nav-item">
+        <a id="documentationSetting"
+            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
+            href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
+            <div style="font-size:12px;"><i class="tio-tune-vertical nav-icon"></i> Program Kerja</div>
+        </a>
+
+        <!-- Dropdown -->
+        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+            aria-labelledby="documentationSetting" style="min-width: 16rem;">
+            <li>
+                <a href="{{ route('backsite-mkks.program-kerja.visi-misi.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/visi-misi') || request()->is('backsite-mkks/program-kerja/visi-misi/*') || request()->is('backsite-mkks/program-kerja/*/visi-misi') || request()->is('backsite-mkks/program-kerja/*/visi-misi/*') ? 'active' : '' }}">Visi Misi</a>
+            </li>
+            <li>
+                <a href="{{ route('backsite-mkks.program-kerja.agenda.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/agenda') || request()->is('backsite-mkks/program-kerja/agenda/*') || request()->is('backsite-mkks/program-kerja/*/berita') || request()->is('backsite-mkks/program-kerja/*/berita/*') ? 'active' : '' }}">Agenda</a>
+            </li>
+            <li>
+                <a href="javascript:void(0)"
+                    class="dropdown-item {{ request()->is('backsite-mkks/program-kerja/kalender-pendidikan') || request()->is('backsite-mkks/program-kerja/kalender-pendidikan/*') || request()->is('backsite-mkks/program-kerja/*/berita') || request()->is('backsite-mkks/program-kerja/*/berita/*') ? 'active' : '' }}">Kalender Pendidikan</a>
+            </li>
+        </ul>
+        <!-- End Dropdown -->
+    </li>
+    {{-- End Program kerja --}}
+
+    {{-- cms sekolah --}}
+    <li class="hs-has-sub-menu navbar-nav-item">
+        <a id="documentationSetting"
+            class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
+            href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
+            <div style="font-size:12px;"><i class="tio-steam nav-icon"></i> CMS MKKS</div>
+        </a>
+
+        <!-- Dropdown -->
+        <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
+            aria-labelledby="documentationSetting" style="min-width: 16rem;">
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.pengaturan.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
+            </li>
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.beranda.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/beranda') || request()->is('backsite-mkks/konten/beranda/*') || request()->is('backsite-mkks/konten/*/beranda') || request()->is('backsite-mkks/konten/*/beranda/*') ? 'active' : '' }}">Beranda</a>
+            </li>
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.program-kerja.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/program-kerja') || request()->is('backsite-mkks/konten/program-kerja/*') || request()->is('backsite-mkks/konten/*/program-kerja') || request()->is('backsite-mkks/konten/*/program-kerja/*') ? 'active' : '' }}">Program Kerja</a>
+            </li>
+        </ul>
+        <!-- End Dropdown -->
+    </li>
+    {{-- End cms sekolah --}}
 </ul>

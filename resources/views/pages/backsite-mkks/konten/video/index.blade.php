@@ -200,6 +200,15 @@
             $('#modal-lg').modal('show')
         })
 
+        $(document).on('click', '.btn-publish', function(e) {
+            e.preventDefault();
+            let id = $(this).data('id')
+            let url = "{{ route('backsite-mkks.konten.video.publish') }}"
+            let data = new FormData($('#form-video')[0]);
+            data.append('id', id)
+            postData(url, data)
+        })
+
         $(document).on('click', '.btn-log', function(e) {
             let id = $(this).data('id')
             $('#id-video').val(id)
@@ -215,6 +224,7 @@
 
             if (idVideo != "") {
                 //update   
+                url = '{{ route("backsite-mkks.konten.video.update") }}'
             }
             let data = new FormData($('#form-video')[0]);
             data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
@@ -266,6 +276,7 @@
                 $('#form-video input').attr('readonly', false);
                 $('#form-video > div:nth-child(4) > div.custom-file.mt-3 > label').show()
                 $('#form-video')[0].reset()
+                $('#form-video input').attr('readonly', false);
             })
 
             $('#modal-log').on('hidden.bs.modal', function () {

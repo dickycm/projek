@@ -35,12 +35,22 @@ class ArtikelRequest extends FormRequest
                 $rules['type_schedule'] = 'required|in:0,1';
                 $rules['status_konten'] = 'sometimes|in:0,1,2';
             break;
+            case \Route::currentRouteName() == "backsite-mkks.konten.artikel.update":
+                $rules['id'] = "required|exists:$db.artikel";
+                $rules['title'] = 'required|max:500';
+                $rules['deskripsi'] = 'required';
+                $rules['type_domain'] = 'required|in:0,1';
+                $rules['type'] = 'required|in:0,1,2';
+                $rules['type_schedule'] = 'required|in:0,1';
+                $rules['status_konten'] = 'sometimes|in:0,1,2';
+            break;
             case \Route::currentRouteName() == "backsite-mkks.konten.artikel.moderator":
             case \Route::currentRouteName() == "backsite-mkks.konten.artikel.tayang":
             case \Route::currentRouteName() == "backsite-mkks.konten.artikel.show":
             case \Route::currentRouteName() == "backsite-mkks.konten.artikel.destroy":
             case \Route::currentRouteName() == "backsite-mkks.konten.artikel.datatable-log":
-                $rules['id'] = 'required|exists:artikel';
+            case \Route::currentRouteName() == "backsite-mkks.konten.artikel.publish":
+                $rules['id'] = "required|exists:$db.artikel";
             break;
             case \Route::currentRouteName() == "backsite-mkks.konten.artikel.datatable-log":
                 $rules['id'] = "required|exists:$db.artikel";

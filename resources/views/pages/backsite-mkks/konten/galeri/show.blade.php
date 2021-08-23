@@ -71,48 +71,46 @@
                 <section class="col-lg-5 connectedSortable">
                     <!-- modal tambah -->
                     <div class="modal fade" id="modal-tambah" tabindex="-1" role="dialog" aria-labelledby=""
-                    aria-hidden="true">
+                        aria-hidden="true">
                         <div class="modal-dialog">
                             <div class="modal-content">
-                            <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
-                                <div class="modal-header">
-                                <h4 class="modal-title" id="">Add</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-                                </div>
-                                <div class="modal-body">
-                                <div class="form-group">
-                                    <div id="id-album-news"></div>
-                                    <input type="hidden" id="no_urut" value="5">
-                                    <input type="hidden" name="id_galeri" value="18">
-
-                                    <div>
-                                    <p>
-                                        <strong>Photo list :</strong>
-                                    </p>
-                                    <div class="well" id="file_belum_dipilih">File not selected...</div>
-                                    <div id="temp_gambar">
+                                <form id="form-tambah" enctype="multipart/form-data" accept-charset="utf-8">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title" id="">Add</h4>
+                                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
                                     </div>
+                                    <div class="modal-body">
+                                        <div class="form-group">
+                                            <div id="id-album-news"></div>
+                                                <input type="hidden" value="{{ $galeri->id }}" name="id_galeri">
+                                            <div>
+                                            <p>
+                                                <strong>Photo list :</strong>
+                                            </p>
+                                            <div class="well" id="file_belum_dipilih">File not selected...</div>
+                                                <div id="temp_gambar">
+                                                </div>
+                                            </div>
+                                            <div style="margin-top: 10px">
+                                                <button type="button" class="btn btn-sm btn-success" id="tambah-foto"><i class="fa fa-plus"></i> Tambah Foto</button>
+                                            </div>
+                                        </div>
+                                        <div class="progress-tambah" style="display:none;">
+                                            <div class="progress-bar progress-bar-primary progress-bar-striped active"
+                                            role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+                                            style="width:0%;">
+                                            </div>
+                                        </div>
+                                        <div id="result"></div>
                                     </div>
-                                    <div style="margin-top: 10px">
-                                    <button type="button" class="btn btn-sm btn-success" id="tambah-foto"><i class="fa fa-plus"></i> Tambah Foto</button>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect"
+                                            data-dismiss="modal">Close</button>
+                                        <button type="submit"
+                                            class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i
+                                            class="fa fa-paper-plane"></i> Save</button>
                                     </div>
-                                </div>
-                                <div class="progress-tambah" style="display:none;">
-                                    <div class="progress-bar progress-bar-primary progress-bar-striped active"
-                                    role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
-                                    style="width:0%;">
-                                    </div>
-                                </div>
-                                <div id="result"></div>
-                                </div>
-                                <div class="modal-footer">
-                                <button type="button" class="btn btn-raised btn-flat btn-default ripple-effect"
-                                    data-dismiss="modal">Close</button>
-                                <button type="submit"
-                                    class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"><i
-                                    class="fa fa-paper-plane"></i> Save</button>
-                                </div>
-                            </form>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -265,7 +263,6 @@
         $(document).on('submit', '#form-tambah', function(event) {
             event.preventDefault();
             var data = new FormData(this)
-            data.append('album', "{{ Request::segment(count(Request::segments())) }}")
 
             $(".btn-tambah").prop('disabled', true);
             $(".btn-tambah").html('<i class="fa fa-spin fa-spinner"></i> Tunggu');
@@ -286,7 +283,7 @@
                     }, false);
                     return xhr;
                 },
-                url: "{{ route('backsite.galerydetail.store') }}",
+                url: "{{ route('backsite-mkks.konten.galeri-detail.store') }}",
                 type: 'POST',
                 data: data,
                 contentType: false,
@@ -294,23 +291,23 @@
                 processData: false,
             })
             .done(function(res) {
-            if (res.status) {
-                swal('Berhasil ditambah !',{icon : 'success'}).then(function(){
-                $('#modal-tambah').modal('hide');
-                $('#temp_gambar').empty()
-                $('#file_belum_dipilih').show()
-                table_galeri.draw();
-                });
-            }else {
-                var errors = '';
-                res.message.forEach(function(e) {
-                errors += e + '\n'
-                })
-                swal('Gagal ditambah !', errors, 'warning');
-            }
+                if (res.success === true) {
+                    swal('Berhasil ditambah !',{icon : 'success'}).then(function(){
+                        $('#modal-tambah').modal('hide');
+                        $('#temp_gambar').empty()
+                        $('#file_belum_dipilih').show()
+                        table_galeri.draw();
+                    });
+                } else {
+                    var errors = '';
+                    res.message.forEach(function(e) {
+                        errors += e + '\n'
+                    })
+                    swal('Gagal ditambah !', errors, 'warning');
+                }
             })
-            .fail(function() {
-
+            .fail(function(xhr) {
+                swal('Gagal !', xhr.responseJSON.data, 'warning');
             })
             .always(function() {
                 $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
@@ -482,7 +479,6 @@
 
         $(document).on('change', ".toggle-tayang", function(event){
             var id = $(this).data('id');
-            var status = $(this).prop('checked');
             $('.progress').show();
             setTimeout(function(){
                 $.ajax({
@@ -500,19 +496,19 @@
                         }, false);
                         return xhr;
                     },
-                    url: "{{ url('backsite/galerydetail/update-tayang')}}",
-                    type: 'PUT',
-                    data: {id:id, status: status, tipe : 'galeri_detail'}
+                    url: "{{ route('backsite-mkks.konten.galeri-album.tayang') }}",
+                    type: 'POST',
+                    data: { id:id, type: 'detail', _token:'{{ csrf_token() }}' }
                 })
                 .done(function(res) {
-                    if(res.status){
-                        swal('Success !', res.message,{ icon : 'success'});
-                    }else{
+                    if (res.success === true) {
+                        swal('Success !', res.data,{ icon : 'success'});
+                    } else {
                         swal('Failed !', res.message,{ icon : 'warning'});
                     }
                 })
-                .fail(function(){
-
+                .fail(function(xhr){
+                    swal('Gagal !', xhr.responseJSON.data, 'warning');
                 })
                 .always(function(){
                     table_galeri.draw();
@@ -520,7 +516,6 @@
                     $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
                 });
             }, 20);
-
         });
         // Untuk Cover
         $(document).on('change', '.toggle-cover', function(event) {
@@ -530,38 +525,38 @@
             var status = $(this).prop('checked');
             $('.progress').show();
             $.ajax({
-            xhr: function() {
-                var xhr = new window.XMLHttpRequest();
-                xhr.upload.addEventListener("progress", function(evt) {
-                    if (evt.lengthComputable) {
-                    var percentComplete = evt.loaded / evt.total;
-                    percentComplete = parseInt(percentComplete * 100);
-                    $('.progress-bar').css('width',percentComplete+"%");
-                    $('.progress-bar').html(percentComplete+"%");
-                    if (percentComplete === 100) {
-                    }
-                }
-                }, false);
-                return xhr;
-            },
-            url: "{{ url('backsite/galerydetail/update-cover') }}",
-            type: 'PUT',
-            data: {id: id, status:status},
+                xhr: function() {
+                    var xhr = new window.XMLHttpRequest();
+                    xhr.upload.addEventListener("progress", function(evt) {
+                        if (evt.lengthComputable) {
+                            var percentComplete = evt.loaded / evt.total;
+                            percentComplete = parseInt(percentComplete * 100);
+                            $('.progress-bar').css('width',percentComplete+"%");
+                            $('.progress-bar').html(percentComplete+"%");
+                            if (percentComplete === 100) {
+                            }
+                        }
+                    }, false);
+                    return xhr;
+                },
+                url: "{{ route('backsite-mkks.konten.galeri-detail.cover') }}",
+                type: 'POST',
+                data: {id: id, _token:'{{ csrf_token() }}'},
             })
             .done(function(res) {
-            if (res.status) {
-                swal('Berhasil !', res.message,'success');
-            }else{
-                swal('Gagal !', '','warning');
-            }
+                if (res.success === true) {
+                    swal('Berhasil !', res.data,'success');
+                } else {
+                    swal('Gagal !', '','warning');
+                }
             })
-            .fail(function() {
-
+            .fail(function(xhr) {
+                swal('Gagal !', xhr.responseJSON.data, 'warning');
             })
             .always(function() {
-            table_galeri.draw();
-            $('.progress').hide();
-            $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
+                table_galeri.draw();
+                $('.progress').hide();
+                $('.progress-bar').css('width', '0%').attr('aria-valuenow', 0);
             });
         });
 

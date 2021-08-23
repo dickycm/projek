@@ -21,6 +21,7 @@ class Blast extends Model
     const GALERI_ALBUM = 'galeri_album';
     const GALERI_DETAIL = 'galeri_detail';
     const ARTIKEL = 'artikel';
+    const VISI_MISI = 'visi_misi';
     const VIDEO = 'video';
 
     protected static function boot()

@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers\MKKS\Backsite\Konten;
+namespace App\Http\Controllers\MKKS\Backsite\CmsSekolah;
 
 use App\Http\Controllers\Controller;
+use App\Services\CmsMkksService;
 use Illuminate\Http\Request;
 
-class AgendaController extends Controller
+class PengaturanController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +15,34 @@ class AgendaController extends Controller
      */
     public function index()
     {
-        //
+        return view('pages.backsite-mkks.cms-sekolah.pengaturan.index');
+    }
+
+    public function datatable(Request $request)
+    {
+        $data = CmsMkksService::getDomains($request)
+        ->withCount([
+            'menu' => function ($menu) {
+                $menu->where('tayang', 1);
+            },
+            'slide_detail as slide_count',
+            'log_viewer as slide_view_count' => function ($q) {
+                $q->whereHas('menu', function ($menu) {
+                    $menu->where('nama_menu', 'Beranda');
+                });
+            },
+            'users as user_admin_count' => function ($q) {
+                $q->where('group_code', 'NI');
+            },
+            'users as user_operator_count' => function ($q) {
+                $q->where('group_code', '!=', 'NI');
+            }
+        ])->with([
+            'template.mTemplate:id,nama,main_color,second_color'
+        ]);
+        $dTable = DataTables()::of($data)->addIndexColumn()->make(true);
+
+        return $dTable;
     }
 
     /**
