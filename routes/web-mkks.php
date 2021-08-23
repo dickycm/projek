@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::group(['namespace' => 'MKKS'], function () {
+Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
 
     Route::get('select2/select-jenjang', [
         'uses' => 'SelectController@selectJenjang',
