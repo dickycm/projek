@@ -14,6 +14,9 @@
                     <thead>
                         <tr>
                             <th>Nama Sekolah</th>
+                            <th>Kepala Sekolah</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Jabatan</th>
                         </tr>
                     </thead>
                     <tbody>

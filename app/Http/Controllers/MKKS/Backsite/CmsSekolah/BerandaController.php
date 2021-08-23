@@ -65,7 +65,7 @@ class BerandaController extends Controller
                 $btn = '<a href="#" class="btn-anggota" data-id="'.$data->id.'">'.$data->anggota_sekolah_count.'</a>';
                 return $btn;
             })
-            ->addColumn('berita_count', function($data) use ($request) {
+            ->addColumn('berita_link_count', function($data) use ($request) {
                 $btn = '<a href="#" class="btn-konten" data-type="berita" data-domain="'.$data->domain.'" data-id="'.$data->id.'">'.$data->berita_count.'</a>';
                 return $btn;
             })
@@ -106,7 +106,7 @@ class BerandaController extends Controller
 
                 return $data->berita_komentar_count;
             })
-            ->addColumn('galeri_count', function($data) use ($request) {
+            ->addColumn('galeri_link_count', function($data) use ($request) {
                 $btn = '<a href="#" class="btn-konten" data-type="galeri" data-domain="'.$data->domain.'" data-id="'.$data->id.'">'.$data->galeri_count.'</a>';
                 return $btn;
             })
@@ -145,7 +145,7 @@ class BerandaController extends Controller
 
                 return $data->galeri_komentar_count;
             })
-            ->addColumn('video_count', function($data) use ($request) {
+            ->addColumn('video_link_count', function($data) use ($request) {
                 $btn = '<a href="#" class="btn-konten" data-type="video" data-domain="'.$data->domain.'" data-id="'.$data->id.'">'.$data->video_count.'</a>';
                 return $btn;
             })
@@ -184,7 +184,7 @@ class BerandaController extends Controller
 
                 return $data->video_komentar_count;
             })
-            ->rawColumns(['anggota_sekolah_count', 'berita_count', 'galeri_count', 'video_count'])
+            ->rawColumns(['anggota_sekolah_count', 'berita_link_count', 'galeri_link_count', 'video_link_count'])
             ->make(true);
 
         return $dTable;

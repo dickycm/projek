@@ -124,13 +124,13 @@
                     return ret;
                 }},
                 { data: 'anggota_sekolah_count', name: 'anggota_sekolah_count' },
-                { data: 'berita_count', name: 'berita_count', searchable: false }, 
+                { data: 'berita_link_count', name: 'berita_count', searchable: false }, 
                 { data: 'berita_komentar_count', searchable: false }, 
                 { data: 'berita_view_count', searchable: false}, 
-                { data: 'galeri_count', searchable: false}, 
+                { data: 'galeri_link_count', searchable: false}, 
                 { data: 'galeri_komentar_count', searchable: false }, 
                 { data: 'galeri_view_count', searchable: false }, 
-                { data: 'video_count', searchable: false }, 
+                { data: 'video_link_count', searchable: false }, 
                 { data: 'video_komentar_count', searchable: false }, 
                 { data: 'video_view_count', searchable: false }, 
                 { data: null, searchable: false , render: function(data, type, row) {
@@ -166,7 +166,7 @@
             }
         }
 
-        $(document).on('click', '.btn-detail', function(e) {
+        $(document).on('click', '.btn-konten', function(e) {
             e.preventDefault()
             let id = $(this).data('id')
             let domain = $(this).data('domain')
