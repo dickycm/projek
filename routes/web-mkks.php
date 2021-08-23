@@ -77,6 +77,29 @@ Route::group(['namespace' => 'MKKS'], function () {
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         /* Module konten / beranda  */
+        Route::group(['namespace' => 'Dashboard', 'prefix' => 'dashboard'], function () {
+            Route::get('/', [
+                'uses' => 'DashboardController@index',
+                'as' => 'index'
+            ]);
+
+            Route::post('slide', [
+                'uses' => 'DashboardController@slide',
+                'as' => 'dashboard.slide'
+            ]);
+
+            Route::get('get-slide', [
+                'uses' => 'DashboardController@getSlide',
+                'as' => 'dashboard.get-slide'
+            ]);
+
+            Route::get('get-slide-domain', [
+                'uses' => 'DashboardController@getDomainSlide',
+                'as' => 'dashboard.get-domain-slide'
+            ]);
+        });
+
+        /* Module konten / beranda  */
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
             //berita
             Route::get('dtable-berita', [
