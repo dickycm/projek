@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::group(['namespace' => 'MKKS'], function () {
+Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
 
     Route::get('select2/select-jenjang', [
         'uses' => 'SelectController@selectJenjang',
@@ -75,6 +75,29 @@ Route::group(['namespace' => 'MKKS'], function () {
     ]);
 
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
+
+        /* Module konten / beranda  */
+        Route::group(['namespace' => 'Dashboard', 'prefix' => 'dashboard'], function () {
+            Route::get('/', [
+                'uses' => 'DashboardController@index',
+                'as' => 'index'
+            ]);
+
+            Route::post('slide', [
+                'uses' => 'DashboardController@slide',
+                'as' => 'dashboard.slide'
+            ]);
+
+            Route::get('get-slide', [
+                'uses' => 'DashboardController@getSlide',
+                'as' => 'dashboard.get-slide'
+            ]);
+
+            Route::get('get-slide-domain', [
+                'uses' => 'DashboardController@getDomainSlide',
+                'as' => 'dashboard.get-domain-slide'
+            ]);
+        });
 
         /* Module konten / beranda  */
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
@@ -387,10 +410,16 @@ Route::group(['namespace' => 'MKKS'], function () {
 
         // cms sekolah
         Route::group(['namespace' => 'CmsSekolah', 'prefix' => 'cms-sekolah'], function () {
-            Route::get('dtable-anggota', [
-                'uses' => 'AnggotaController@datatable',
-                'as' => 'cms-sekolah.anggota.datatable'
+            // Sekolah Binaan
+            Route::resource('sekolah-binaan', 'SekolahBinaanController', [
+                'as' => 'cms-sekolah'
             ]);
+
+            Route::get('dtable-sekolah-binaan', [
+                'uses' => 'SekolahBinaanController@datatable',
+                'as' => 'cms-sekolah.sekolah-binaan.datatable'
+            ]);
+            
 
             // pengaturan
             Route::resource('pengaturan', 'PengaturanController', [

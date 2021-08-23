@@ -203,7 +203,7 @@
                 { data: 'user_operator_count', searchable: false },*/
                 {
                     data: null, searchable: false, render: function(data, type, row) {
-                    return row.visimisi_count + row.agenda_count + row.user_admin_count + row.user_operator_count;
+                    return row.visimisi_count + row.agenda_count;
                 }},
                 {
                     data: null, searchable: false, render: function(data, type, row) {
