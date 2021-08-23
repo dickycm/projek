@@ -40,7 +40,7 @@
     function dtableAnggota(id, show) {
         let info = 1
         let cols = [
-            { data: 'nama_sekolah', name: 'nama_sekolah' },
+            { data: 'nama_sekolah_link', name: 'nama_sekolah_link' },
             { data: 'kepala_sekolah', name: 'kepala_sekolah' },
             { data: 'jenis_kelamin', name: 'jenis_kelamin' },
             { data: 'jabatan', name: 'jabatan' },
@@ -53,7 +53,7 @@
                 serverSide: true,
                 "bLengthChange": true,
                 "ajax": {
-                    url: '{{ route("backsite-mkks.cms-sekolah.anggota.datatable") }}',
+                    url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable") }}',
                     data: function(data) {
                         data.id = id
                     }
