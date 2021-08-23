@@ -181,6 +181,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.osis_tentang_count + row.osis_pengurus_count + row.osis_kegiatan_count;
                     }
@@ -188,6 +189,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.osis_kegiatan_komentar_count;
                     }
@@ -195,6 +197,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.osis_tentang_view_count + row.osis_pengurus_view_count + row.osis_kegiatan_view_count;
                     }

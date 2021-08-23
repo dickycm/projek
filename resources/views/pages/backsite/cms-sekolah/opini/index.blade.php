@@ -169,6 +169,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.opini_guru_count + row.opini_siswa_count;
                     }
@@ -176,6 +177,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.opini_guru_komentar_count + row.opini_siswa_komentar_count;
                     }
@@ -183,6 +185,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.opini_guru_view_count + row.opini_siswa_view_count;
                     }

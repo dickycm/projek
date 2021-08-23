@@ -194,6 +194,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.link_baku_count + row.link_tambahan_count + row.menu_post_count + row.menu_page_count;
                     }
@@ -202,6 +203,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.menu_post_komentar_count;
                     }
@@ -211,6 +213,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.menu_post_view_count + row.menu_page_view_count;
                     }
@@ -219,6 +222,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.link_baku_klik + row.link_tambahan_count;
                     }
