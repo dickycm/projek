@@ -3,6 +3,7 @@ namespace App\Services;
 
 
 use App\Models\CMSMkks\MDomain;
+use App\Models\CMSMkks\MTanggalUser;
 use Illuminate\Http\Request;
 
 class CmsMkksService
@@ -12,12 +13,12 @@ class CmsMkksService
      * @param Request $request
      * @return
      */
-    public static function getDomains(Request $request = null, $where = null)
+    public static function getDomains(Request $request = null, $where = null, $subquery = null)
     {
-        $model = MDomain::select([
-            'id',
+        $cols = [
+            'm_domain.id',
             'domain',
-            'npsn',
+            'm_domain.npsn',
             'jenjang',
             'jenis_institusi',
             'logo',
@@ -28,12 +29,25 @@ class CmsMkksService
             'provinsi',
             'kab_kota',
             'kecamatan',
-            'desa_kel',
-        ])->with([
+            'desa_kel'
+        ];
+
+        /* if (!empty($select)) {
+            $arrSelect = explode(',', $select);
+            foreach ($arrSelect as $key => $c) {
+                $cols[] = $c;
+            }
+        } */
+
+        $model = MDomain::select($cols)
+        ->with([
             'm_user' => function ($q) {
                 $q->select(['id', 'domain_id', 'nama'])->where('group_code', 'NI');
             }
         ]);
+        
+        if (!empty($subquery))
+            $model = $model->addSelect($subquery);
 
         if (!empty($request)) {
             if ($request->has('jenjang'))

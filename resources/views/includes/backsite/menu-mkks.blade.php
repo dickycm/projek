@@ -29,7 +29,7 @@
         <a id="documentationSetting"
             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
             href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
-            <i class="tio-book nav-icon"></i> Beranda
+            <i class="tio-tune-vertical nav-icon"></i> Konten
         </a>
 
         <!-- Dropdown -->
@@ -93,7 +93,7 @@
         <a id="documentationSetting"
             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
             href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
-            <div style="font-size:12px;"><i class="tio-steam nav-icon"></i> CMS Sekolah</div>
+            <div style="font-size:12px;"><i class="tio-steam nav-icon"></i> CMS MKKS</div>
         </a>
 
         <!-- Dropdown -->
