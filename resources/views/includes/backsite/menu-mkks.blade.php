@@ -61,7 +61,7 @@
     {{-- End Konten --}}
 
      {{-- program kerja --}}
-    <li class="hs-has-sub-menu navbar-nav-item">
+    <li class="hs-has-sub-menu navbar-nav-item" style="display:none;">
         <a id="documentationSetting"
             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
             href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
