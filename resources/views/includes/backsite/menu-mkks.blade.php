@@ -111,6 +111,10 @@
                 <a href="{{ route('backsite-mkks.cms-sekolah.program-kerja.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/program-kerja') || request()->is('backsite-mkks/konten/program-kerja/*') || request()->is('backsite-mkks/konten/*/program-kerja') || request()->is('backsite-mkks/konten/*/program-kerja/*') ? 'active' : '' }}">Program Kerja</a>
             </li>
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.sekolah-binaan.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/sekolah-binaan') || request()->is('backsite-mkks/konten/sekolah-binaan/*') || request()->is('backsite-mkks/konten/*/sekolah-binaan') || request()->is('backsite-mkks/konten/*/sekolah-binaan/*') ? 'active' : '' }}">Sekolah Binaan</a>
+            </li>
         </ul>
         <!-- End Dropdown -->
     </li>

@@ -410,10 +410,16 @@ Route::group(['namespace' => 'MKKS'], function () {
 
         // cms sekolah
         Route::group(['namespace' => 'CmsSekolah', 'prefix' => 'cms-sekolah'], function () {
-            Route::get('dtable-anggota', [
-                'uses' => 'AnggotaController@datatable',
-                'as' => 'cms-sekolah.anggota.datatable'
+            // Sekolah Binaan
+            Route::resource('sekolah-binaan', 'SekolahBinaanController', [
+                'as' => 'cms-sekolah'
             ]);
+
+            Route::get('dtable-sekolah-binaan', [
+                'uses' => 'SekolahBinaanController@datatable',
+                'as' => 'cms-sekolah.sekolah-binaan.datatable'
+            ]);
+            
 
             // pengaturan
             Route::resource('pengaturan', 'PengaturanController', [
