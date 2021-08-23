@@ -64,6 +64,16 @@ class GaleriAlbum extends Model
         return $this->hasOne(MDomain::class, 'id', 'domain_id');
     }
 
+    public function log_viewer()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\LogViewer::class, 'konten_id');
+    }
+
+    public function log_komentar()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\LogKomentar::class, 'konten_id');
+    }
+
     public function sluggable(): array
     {
         return [

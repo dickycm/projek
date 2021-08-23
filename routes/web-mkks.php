@@ -77,6 +77,29 @@ Route::group(['namespace' => 'MKKS'], function () {
     Route::group(['prefix' => 'backsite-mkks', 'as' => 'backsite-mkks.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
 
         /* Module konten / beranda  */
+        Route::group(['namespace' => 'Dashboard', 'prefix' => 'dashboard'], function () {
+            Route::get('/', [
+                'uses' => 'DashboardController@index',
+                'as' => 'index'
+            ]);
+
+            Route::post('slide', [
+                'uses' => 'DashboardController@slide',
+                'as' => 'dashboard.slide'
+            ]);
+
+            Route::get('get-slide', [
+                'uses' => 'DashboardController@getSlide',
+                'as' => 'dashboard.get-slide'
+            ]);
+
+            Route::get('get-slide-domain', [
+                'uses' => 'DashboardController@getDomainSlide',
+                'as' => 'dashboard.get-domain-slide'
+            ]);
+        });
+
+        /* Module konten / beranda  */
         Route::group(['namespace' => 'Konten', 'prefix' => 'konten'], function () {
             //berita
             Route::get('dtable-berita', [
@@ -387,6 +410,11 @@ Route::group(['namespace' => 'MKKS'], function () {
 
         // cms sekolah
         Route::group(['namespace' => 'CmsSekolah', 'prefix' => 'cms-sekolah'], function () {
+            Route::get('dtable-anggota', [
+                'uses' => 'AnggotaController@datatable',
+                'as' => 'cms-sekolah.anggota.datatable'
+            ]);
+
             // pengaturan
             Route::resource('pengaturan', 'PengaturanController', [
                 'as' => 'cms-sekolah'
@@ -395,6 +423,21 @@ Route::group(['namespace' => 'MKKS'], function () {
             Route::get('dtable-pengaturan', [
                 'uses' => 'PengaturanController@datatable',
                 'as' => 'cms-sekolah.pengaturan.datatable'
+            ]);
+
+            // beranda
+            Route::resource('beranda', 'BerandaController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-beranda', [
+                'uses' => 'BerandaController@datatable',
+                'as' => 'cms-sekolah.beranda.datatable'
+            ]);
+
+            Route::get('dtable-beranda-konten', [
+                'uses' => 'BerandaController@datatableKonten',
+                'as' => 'cms-sekolah.beranda.datatable-konten'
             ]);
 
             // program kerja

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\MKKS\Backsite\ProgramKerja;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\BacksiteMkks\Konten\VisiMisiRequest;
+use App\Http\Requests\BacksiteMkks\ProgramKerja\VisiMisiRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Traits\AjaxTrait;
