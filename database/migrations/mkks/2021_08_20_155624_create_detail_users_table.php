@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateDetailUsersTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('detail_users', function (Blueprint $table) {
+            $table->bigInteger('id', true);
+            $table->integer('users_id')->nullable();
+            $table->integer('application_types_id')->nullable();
+            $table->text('photo')->nullable();
+            $table->string('mobile_phone', 255)->nullable();
+            $table->text('information')->nullable();
+            $table->softDeletes();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('detail_users');
+    }
+}
