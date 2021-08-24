@@ -65,10 +65,10 @@
                 <div class="w-100 pt-10 pt-lg-7 pb-7" style="max-width: 25rem;">
                     <ul class="nav nav-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
-                            <a class="nav-link active" id="nav-center-sm" data-toggle="tab" href="#center-sm" role="tab" aria-controls="home" aria-selected="true">Home</a>
+                            <a class="nav-link active" id="nav-center-sm" data-toggle="tab" href="#center-sm" role="tab" aria-controls="home" aria-selected="true">CMS CENTER SM</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" id="nav-center-mkks" data-toggle="tab" href="#center-mkks" role="tab" aria-controls="profile" aria-selected="false">Profile</a>
+                            <a class="nav-link" id="nav-center-mkks" data-toggle="tab" href="#center-mkks" role="tab" aria-controls="profile" aria-selected="false">CMS CENTER MKKS</a>
                         </li>
                     </ul>
                     <div class="tab-content" id="myTabContent">
