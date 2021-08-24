@@ -213,6 +213,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.schoolmedia_count +
                             row.event_count +

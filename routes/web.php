@@ -18,7 +18,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/login');
 Auth::routes(['register' => false, 'reset' => false, 'verify' => false,]);
-
 Route::group(['namespace' => 'SM'], function () {
     Route::group(['prefix' => 'backsite-filemanager', 'middleware' => ['auth']], function () {
         \UniSharp\LaravelFilemanager\Lfm::routes();
@@ -148,6 +147,17 @@ Route::group(['namespace' => 'SM'], function () {
 
             // global
             Route::resource('rank_globals', 'GlobalController');
+
+            // Rank baru
+            Route::group(['prefix' => 'rank'], function() {
+                Route::get('sd', 'RankController@indexSd')->name('rank.sd');
+                Route::get('smp', 'RankController@indexSmp')->name('rank.smp');
+                Route::get('sma', 'RankController@indexSma')->name('rank.sma');
+                Route::get('smk', 'RankController@indexSmk')->name('rank.smk');
+                Route::get('global', 'RankController@indexGlobal')->name('rank.global');
+                Route::get('datatable/{jenjang?}', 'RankController@datatable')->where('jenjang', '.*')->name('rank.datatable');
+                Route::post('generate-point', 'RankController@generatePoint')->name('rank.generatePoint');
+            });
         });
 
         Route::group(['namespace' => 'Content'], function () {
@@ -204,10 +214,6 @@ Route::group(['namespace' => 'SM'], function () {
         * CMS Sekolah
         */
         Route::group(['prefix' => 'cms-sekolah', 'namespace' => 'CmsSekolah'], function () {
-//            Route::get('/', function () {
-//                dd('OK!');
-//            });
-            Route::get('/', 'TotalTrafikController@datatable');
 
             Route::get('pengaturan', 'PengaturanController@index')->name('pengaturan.index');
             Route::get('pengaturan/data-table', 'PengaturanController@datatable')->name('pengaturan.datatable');

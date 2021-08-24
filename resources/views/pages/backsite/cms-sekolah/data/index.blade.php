@@ -253,9 +253,11 @@
                 , {
                     data: 'lainnya_klik_count'
                     , searchable: false
+                    , orderable: false
                 }
                 , {
                     data: 'sarpras_count'
+                    , orderable: false
                     , render: function(data, type, row) {
                         return `<div class="total-${row.npsn}" data-total="${data}">
                             <div class="spinner-border text-warning" role="status">
@@ -266,12 +268,14 @@
                 }
                 , {
                     data: null
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.guru_view_count + row.siswa_view_count;
                     }
                 }
                 , {
                     data: null
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.guru_klik_count + row.siswa_klik_count + row.lainnya_klik_count;
                     }

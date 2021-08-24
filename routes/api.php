@@ -50,4 +50,7 @@ Route::group(['namespace' => 'Api'], function () {
         Route::get('total-user', 'DataController@totalUser');
     });
 
+    // Total poin cms sekolah
+    Route::get('total-point', 'SummaryPointsController@totalPoint');
+
 });

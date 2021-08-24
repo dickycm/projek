@@ -187,6 +187,7 @@
                 }
                 , {
                     data: null
+                    , orderable: false
                     , render: function() {
                         return '-';
                     }
@@ -218,6 +219,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.pengumuman_count + row.agenda_count + row.ekstrakurikuler_count + row.unduhan_count;
                     }
@@ -225,6 +227,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.pengumuman_komentar_count + row.agenda_komentar_count + row.ekstrakurikuler_komentar_count;
                     }
@@ -232,6 +235,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.pengumuman_view_count + row.agenda_count + row.jadwal_pelajaran_view_count + row.ekstrakurikuler_view_count;
                     }
@@ -239,6 +243,7 @@
                 , {
                     data: null
                     , searchable: false
+                    , orderable: false
                     , render: function(data, type, row) {
                         return row.unduhan_view_count;
                     }

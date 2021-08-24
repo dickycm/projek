@@ -33,6 +33,14 @@ class TotalTrafikController extends Controller
                         $q->where('dibuat_tgl', '<=', $request->sampai);
                     }
                 },
+
+                'log_viewer as klik_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('slug', 'guru');
+                        $qq->orWhere('slug', 'siswa');
+                        $qq->orWhere('slug', 'lainnya');
+                    });
+                },
             ]);
 
         return DataTables::of($data)
@@ -123,19 +131,6 @@ class TotalTrafikController extends Controller
                 $jumlah += $data->menu_count;
 
                 return $jumlah;
-            })
-            ->addColumn('klik_count', function ($data) use ($request) {
-                $data->loadCount([
-                    'log_viewer as klik_count' => function ($q) use ($request) {
-                        $q->whereHas('menu', function ($qq) {
-                            $qq->where('slug', 'guru');
-                            $qq->orWhere('slug', 'siswa');
-                            $qq->orWhere('slug', 'lainnya');
-                        });
-                    }
-                ]);
-
-                return $data->klik_count;
             })
             ->make(true);
     }
