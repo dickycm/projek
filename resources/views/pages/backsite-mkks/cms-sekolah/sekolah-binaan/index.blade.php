@@ -131,46 +131,14 @@
             $('#modal-konten').modal('show')
         });
 
-        function dtableKonten(id, domain, type, show) {
-            let info = 1
-            let cols = [
-                { data: 'judul', name: 'judul' },
-                { data: 'log_komentar_count', name: 'log_komentar_count' },
-                { data: 'log_viewer_count', name: 'log_viewer_count' },
-            ]
-            
-            if (show === true) {
-                elKonten.DataTable({
-                    processing: true,
-                    bFilter: true,
-                    serverSide: true,
-                    "bLengthChange": true,
-                    "ajax": {
-                        url: '{{ route("backsite-mkks.cms-sekolah.beranda.datatable-konten") }}',
-                        data: function(data) {
-                            data.id = id
-                            data.type = type
-                            data.domain = domain
-                        }
-                    },
-                    columns: cols,
-                    "drawCallback": function( settings ) {
-                        
-                    }
-                });
-            } else {
-                elKonten.DataTable().destroy();
-            }
-            
-        }
-
         $(document).on('click', '.btn-user', function(e) {
             e.preventDefault()
-            let id = $(this).data('id')
+            let npsn = $(this).data('npsn')
+            let type = $(this).data('type')
             
-            dtableAnggota(null, false)
-            dtableAnggota(id, true)
-            $('#modal-anggota').modal('show')
+            dtableUser(null, null, false)
+            dtableUser(npsn, type, true)
+            $('#modal-user').modal('show')
         });
     </script>
 @endpush

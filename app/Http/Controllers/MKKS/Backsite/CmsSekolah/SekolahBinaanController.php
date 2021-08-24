@@ -5,9 +5,31 @@ namespace App\Http\Controllers\MKKS\Backsite\CmsSekolah;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\CMSMkks\AnggotaSekolah;
+use App\Traits\AjaxTrait;
+use GuzzleHttp\Client;
 
 class SekolahBinaanController extends Controller
 {
+    use AjaxTrait;
+    private $api;
+    private $client;
+    private $limit;
+    private $jenjang;
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->api = env('UM_API');
+        $this->client = new Client([
+            'verify' => false
+        ]);
+        $this->limit = 10;
+        $this->jenjang = range(1,5);
+    }
     /**
      * Display a listing of the resource.
      *
@@ -89,6 +111,63 @@ class SekolahBinaanController extends Controller
             ->make(true);
 
         return $dTable;
+    }
+
+    public function datatableUser(Request $request) {
+        $type = $request->type;
+        $npsn = $request->npsn;
+        $start = $request->start;
+        $length = $request->length;
+        $page = 1;
+
+        if ($start > 1) {
+            $page = 2;
+            if ($start >= $length)
+                $page = ($start / $length) + 1;
+        } 
+            
+        $query = [
+            'page' => $page, 
+            'length' => 10,
+            'paging' => 'true',
+            'start' => $request->start,
+        ];
+
+        if (!empty($request->search)) {
+            $query['q'] = $request->search;
+        }
+
+        $res = [];
+        try {
+            if ($type == 'guru') 
+                $type = 'user-guru';
+
+            $response = $this->client->request('GET', $this->api."publik/v1/user/".$type."?npsn=$npsn&".http_build_query($query), [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . env('TOKEN_API')
+                ],
+                'exceptions' => false
+            ]);
+            
+            $res = $response->getBody()->getContents();
+            $json = json_decode($res);
+            // $json->recordsTotal = $json->total;
+            // $json->recordsFiltered = $json->total;
+            $res = json_encode($json);
+        } catch (\GuzzleHttp\Exception\RequestException $e) {
+             // You can either use logs here use Illuminate\Support\Facades\Log;
+            $error['error'] = $e->getMessage();
+            $error['request'] = $e->getRequest();
+            if($e->hasResponse()){
+                if ($e->getResponse()->getStatusCode() == '400'){
+                    $error['response'] = $e->getResponse(); 
+                }
+            }
+            $res = $error;
+            Log::error('Error occurred in get request.', ['error' => $error]);
+        }
+
+        return $res;
     }
 
     /**
