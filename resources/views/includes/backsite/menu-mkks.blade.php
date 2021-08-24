@@ -100,12 +100,12 @@
         <ul id="navLinkSetting" class="hs-sub-menu dropdown-menu dropdown-menu-lg"
             aria-labelledby="documentationSetting" style="min-width: 16rem;">
             <li>
-                <a href="{{ route('backsite-mkks.cms-sekolah.pengaturan.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
-            </li>
-            <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.beranda.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/beranda') || request()->is('backsite-mkks/konten/beranda/*') || request()->is('backsite-mkks/konten/*/beranda') || request()->is('backsite-mkks/konten/*/beranda/*') ? 'active' : '' }}">Beranda</a>
+            </li>
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.pengaturan.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.program-kerja.index') }}"
