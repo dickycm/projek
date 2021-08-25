@@ -85,4 +85,9 @@ class MDomain extends Model
     public function users() {
         return $this->hasMany(\App\Models\CMSMkks\MUser::class, 'domain_id');
     }
+
+    public function organisasi()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\Organisasi::class, 'domain_id');
+    }
 }

@@ -101,19 +101,23 @@
             aria-labelledby="documentationSetting" style="min-width: 16rem;">
             <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.beranda.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/beranda') || request()->is('backsite-mkks/konten/beranda/*') || request()->is('backsite-mkks/konten/*/beranda') || request()->is('backsite-mkks/konten/*/beranda/*') ? 'active' : '' }}">Beranda</a>
+                    class="dropdown-item {{ request()->is('backsite-mkks/cms-sekolah/beranda') || request()->is('backsite-mkks/cms-sekolah/beranda/*') || request()->is('backsite-mkks/cms-sekolah/*/beranda') || request()->is('backsite-mkks/cms-sekolah/*/beranda/*') ? 'active' : '' }}">Beranda</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.pengaturan.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/pengaturan') || request()->is('backsite-mkks/konten/pengaturan/*') || request()->is('backsite-mkks/konten/*/pengaturan') || request()->is('backsite-mkks/konten/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
+                    class="dropdown-item {{ request()->is('backsite-mkks/cms-sekolah/pengaturan') || request()->is('backsite-mkks/cms-sekolah/pengaturan/*') || request()->is('backsite-mkks/cms-sekolah/*/pengaturan') || request()->is('backsite-mkks/cms-sekolah/*/pengaturan/*') ? 'active' : '' }}">Pengaturan</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.program-kerja.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/program-kerja') || request()->is('backsite-mkks/konten/program-kerja/*') || request()->is('backsite-mkks/konten/*/program-kerja') || request()->is('backsite-mkks/konten/*/program-kerja/*') ? 'active' : '' }}">Program Kerja</a>
+                    class="dropdown-item {{ request()->is('backsite-mkks/cms-sekolah/program-kerja') || request()->is('backsite-mkks/cms-sekolah/program-kerja/*') || request()->is('backsite-mkks/cms-sekolah/*/program-kerja') || request()->is('backsite-mkks/cms-sekolah/*/program-kerja/*') ? 'active' : '' }}">Program Kerja</a>
+            </li>
+            <li>
+                <a href="{{ route('backsite-mkks.cms-sekolah.personal.index') }}"
+                    class="dropdown-item {{ request()->is('backsite-mkks/cms-sekolah/personal') || request()->is('backsite-mkks/cms-sekolah/personal/*') || request()->is('backsite-mkks/cms-sekolah/*/personal') || request()->is('backsite-mkks/cms-sekolah/*/personal/*') ? 'active' : '' }}">Personal</a>
             </li>
             <li>
                 <a href="{{ route('backsite-mkks.cms-sekolah.sekolah-binaan.index') }}"
-                    class="dropdown-item {{ request()->is('backsite-mkks/konten/sekolah-binaan') || request()->is('backsite-mkks/konten/sekolah-binaan/*') || request()->is('backsite-mkks/konten/*/sekolah-binaan') || request()->is('backsite-mkks/konten/*/sekolah-binaan/*') ? 'active' : '' }}">Sekolah Binaan</a>
+                    class="dropdown-item {{ request()->is('backsite-mkks/cms-sekolah/sekolah-binaan') || request()->is('backsite-mkks/cms-sekolah/sekolah-binaan/*') || request()->is('backsite-mkks/cms-sekolah/*/sekolah-binaan') || request()->is('backsite-mkks/konten/*/sekolah-binaan/*') ? 'active' : '' }}">Sekolah Binaan</a>
             </li>
         </ul>
         <!-- End Dropdown -->

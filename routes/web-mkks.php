@@ -455,6 +455,16 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'ProgramKerjaController@datatable',
                 'as' => 'cms-sekolah.program-kerja.datatable'
             ]);
+
+            // personal
+            Route::resource('personal', 'PersonalController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::get('dtable-personal', [
+                'uses' => 'PersonalController@datatable',
+                'as' => 'cms-sekolah.personal.datatable'
+            ]);
         });
     });
 });
