@@ -424,6 +424,16 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'SekolahBinaanController@datatableUser',
                 'as' => 'cms-sekolah.sekolah-binaan.datatable-user'
             ]);
+
+            Route::get('dtable-sarpras', [
+                'uses' => 'SekolahBinaanController@datatableSarpras',
+                'as' => 'cms-sekolah.sekolah-binaan.datatable-sarpras'
+            ]);
+
+            Route::get('sekolah-binaan/{npsn}/show-info-sekolah', [
+                'uses' => 'SekolahBinaanController@showSekolah',
+                'as' => 'cms-sekolah.sekolah-binaan.show-info-sekolah'
+            ]);
             
 
             // pengaturan

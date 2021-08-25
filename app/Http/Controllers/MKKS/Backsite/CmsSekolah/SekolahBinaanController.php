@@ -59,8 +59,8 @@ class SekolahBinaanController extends Controller
             })
             ->addColumn('sarpras', function($data) use ($request) {
                 $btn = '-';
-                if (!empty($data->sapras_id)) {
-                    $btn = '<button type="button" class="btn btn-sm btn-primary float-right mb-3 btn-sapras" data-sapras="'.$data->sarpras_id.'">
+                if (!empty($data->npsn)) {
+                    $btn = '<button type="button" class="btn btn-sm btn-primary float-right mb-3 btn-sarpras" data-npsn="'.$data->npsn.'">
                                 Detail Sarpras
                             </button>';
                 }
@@ -118,13 +118,60 @@ class SekolahBinaanController extends Controller
         $npsn = $request->npsn;
         $start = $request->start;
         $length = $request->length;
-        $page = 1;
+        $page = $this->_pagingPage($start, $length);
+            
+        $query = [
+            'page' => $page, 
+            'length' => 10,
+            'paging' => 'true',
+            'start' => $start,
+        ];
 
-        if ($start > 1) {
-            $page = 2;
-            if ($start >= $length)
-                $page = ($start / $length) + 1;
-        } 
+        if (!empty($request->search)) {
+            $query['q'] = $request->search;
+        }
+
+        $res = [];
+        try {
+            if ($type == 'guru') 
+                $type = 'user-guru';
+            if ($type == 'lainnya') 
+                $type = 'user-lainnya';
+
+            $response = $this->client->request('GET', $this->api."publik/v1/user/".$type."?npsn=$npsn&".http_build_query($query), [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . env('TOKEN_API')
+                ],
+                'exceptions' => false
+            ]);
+            
+            $res = $response->getBody()->getContents();
+            $json = json_decode($res);
+            // $json->recordsTotal = $json->total;
+            // $json->recordsFiltered = $json->total;
+            $res = json_encode($json);
+        } catch (\GuzzleHttp\Exception\RequestException $e) {
+             // You can either use logs here use Illuminate\Support\Facades\Log;
+            $error['error'] = $e->getMessage();
+            $error['request'] = $e->getRequest();
+            if($e->hasResponse()){
+                if ($e->getResponse()->getStatusCode() == '400'){
+                    $error['response'] = $e->getResponse(); 
+                }
+            }
+            $res = $error;
+            Log::error('Error occurred in get request.', ['error' => $error]);
+        }
+
+        return $res;
+    }
+
+    public function datatableSarpras(Request $request) {
+        $type = $request->type;
+        $npsn = $request->npsn;
+        $start = $request->start;
+        $length = $request->length;
+        $page = $this->_pagingPage($start, $length);
             
         $query = [
             'page' => $page, 
@@ -139,10 +186,14 @@ class SekolahBinaanController extends Controller
 
         $res = [];
         try {
-            if ($type == 'guru') 
-                $type = 'user-guru';
+            if ($type == 'ruang') 
+                $type = '';
+            if ($type == 'lahan') 
+                $type = 'sarpras-lahan';
+            if ($type == 'bangunan') 
+                $type = 'sarpras-bangunan';
 
-            $response = $this->client->request('GET', $this->api."publik/v1/user/".$type."?npsn=$npsn&".http_build_query($query), [
+            $response = $this->client->request('GET', $this->api."publik/v1/sarpras/".$type."?npsn=$npsn&".http_build_query($query), [
                 'headers' => [
                     'Authorization' => 'Bearer ' . env('TOKEN_API')
                 ],
@@ -202,6 +253,21 @@ class SekolahBinaanController extends Controller
         //
     }
 
+    public function showSekolah($npsn) {
+        $data = AnggotaSekolah::where('npsn', $npsn)->first();
+        if (!empty($data)) {
+            $this->code = \Illuminate\Http\Response::HTTP_OK;
+            $this->status = true;
+            $this->data = $data;
+        } else {
+            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+            $this->status = false;
+            $this->data = "Terjadi Kesalah !";
+        }
+
+        return $this->json();
+    }
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -234,5 +300,15 @@ class SekolahBinaanController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function _pagingPage($start) {
+        $page = 1;
+        if ($start > 1) {
+            $page = 2;
+            if ($start >= $length)
+                $page = ($start / $length) + 1;
+        } 
+        return $page;
     }
 }
