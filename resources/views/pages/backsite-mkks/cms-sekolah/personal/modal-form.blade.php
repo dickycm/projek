@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="txt-title-modal">MGMP</h4>
+                <h4 class="modal-title" id="txt-title-modal">Anggota MKKS</h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -22,7 +22,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="txt-title-modal">MGMP</h4>
+                <h4 class="modal-title" id="txt-title-modal">Pengurus MKKS</h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="btn-close">
                     <span aria-hidden="true">&times;</span>
                 </button>

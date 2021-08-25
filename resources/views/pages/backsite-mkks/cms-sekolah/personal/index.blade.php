@@ -85,6 +85,7 @@
 
 @endsection
 @include('pages.backsite-mkks.cms-sekolah.personal.modal-form')
+@include('pages.backsite-mkks.cms-sekolah.modal-anggota')
 
 @push('after-script')
     <script>
@@ -103,7 +104,11 @@
         });
 
         $(document).on('click', '.btn-anggota-mkks', function() {
-            $('#modal-anggota-mkks').modal('show')
+            let id = $(this).data('id')
+
+            dtableAnggota(null, false)
+            dtableAnggota(id, true)
+            $('#modal-anggota').modal('show')
         });
 
         $(document).on('click', '.btn-pengurus', function() {
@@ -131,17 +136,22 @@
                         return ret;
                     }
                 },
-                { data: 'pengurus_count', name: 'pengurus_count' },
-                { data: 'pengurus_view_count', name: 'pengurus_view_count' },
+                { 
+                    data: 'pengurus_count', render: function(data, type, row) {
+                        return `<a class="btn-pengurus" href="javascript:;" data-id="${row.id}">${row.pengurus_count}</a>`
+                    },
+                    searchable: false
+                },
+                { data: 'pengurus_view_count', name: 'pengurus_view_count' , searchable: false },
                 { data: 'pengurus_klik_count', name: 'pengurus_klik_count', searchable: false },
                 { 
                     data: 'anggota_sekolah_count', render: function(data, type, row) {
-                        return `<a class="btn-anggota-mkks" href="javascript:;">${row.anggota_sekolah_count}</a>`
+                        return `<a class="btn-anggota-mkks" href="javascript:;" data-id="${row.id}">${row.anggota_sekolah_count}</a>`
                     }
                 },
                 { 
                     data: null, render: function(data, type, row) {
-                        return `<button class="btn btn-sm btn-primary btn-mgmp">Lihat MGMP</button>`;
+                        return `<button class="btn btn-sm btn-primary btn-mgmp" data-id="${row.id}">Lihat MGMP</button>`;
                     }, 
                     searchable: false 
                 },
