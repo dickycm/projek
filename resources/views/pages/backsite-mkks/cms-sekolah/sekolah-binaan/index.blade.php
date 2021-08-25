@@ -70,12 +70,14 @@
     </main>
 
 @endsection
+@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-sarpras')
 @include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-user')
+@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-informasi')
 
 @push('after-script')
     <script>
         const el = $('#sekolah-table')
-        const elKonten = $('#dtable-konten');
+        const elSarpras = $('#dtable-lahan');
 
         $(document).ready(function(){
             dtable(el)
@@ -120,57 +122,41 @@
             }
         }
 
-        $(document).on('click', '.btn-konten', function(e) {
+        $(document).on('click', '.btn-sarpras', function(e) {
             e.preventDefault()
-            let id = $(this).data('id')
-            let domain = $(this).data('domain')
-            let type = $(this).data('type')
-            
-            dtableKonten(null, null, null, false)
-            dtableKonten(id, domain, type, true)
-            $('#modal-konten').modal('show')
+            let npsn = $(this).data('npsn')
+            dtableSarpras(elSarpras, npsn, "lahan")
+            $('#modal-sarpras').modal('show')
         });
-
-        function dtableKonten(id, domain, type, show) {
-            let info = 1
-            let cols = [
-                { data: 'judul', name: 'judul' },
-                { data: 'log_komentar_count', name: 'log_komentar_count' },
-                { data: 'log_viewer_count', name: 'log_viewer_count' },
-            ]
-            
-            if (show === true) {
-                elKonten.DataTable({
-                    processing: true,
-                    bFilter: true,
-                    serverSide: true,
-                    "bLengthChange": true,
-                    "ajax": {
-                        url: '{{ route("backsite-mkks.cms-sekolah.beranda.datatable-konten") }}',
-                        data: function(data) {
-                            data.id = id
-                            data.type = type
-                            data.domain = domain
-                        }
-                    },
-                    columns: cols,
-                    "drawCallback": function( settings ) {
-                        
-                    }
-                });
-            } else {
-                elKonten.DataTable().destroy();
-            }
-            
-        }
 
         $(document).on('click', '.btn-user', function(e) {
             e.preventDefault()
-            let id = $(this).data('id')
+            let npsn = $(this).data('npsn')
+            let type = $(this).data('type')
             
-            dtableAnggota(null, false)
-            dtableAnggota(id, true)
-            $('#modal-anggota').modal('show')
+            dtableUser(null, null, false)
+            dtableUser(npsn, type, true)
+            $('#modal-user').modal('show')
+        });
+
+        $(document).on('click', '.btn-informasi', function(e) {
+            e.preventDefault()
+            let npsn = $(this).data('npsn')
+            $.ajax({
+                url     : "{{ URL('backsite-mkks/cms-sekolah/sekolah-binaan') }}/"+npsn+"/show-info-sekolah",
+                type    : 'GET',
+            })
+            .done(function(res) {
+                informationShow(res.data)
+                $('#modal-informasi').modal('show')
+            })
+            .fail(function() {
+
+            })
+            .always(function() {
+
+            });
+            
         });
     </script>
 @endpush
