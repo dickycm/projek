@@ -37,7 +37,7 @@
                                         </div>
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center">
-                                        <h3 class="card-header-title">Pengaturan</h3>
+                                        <h3 class="card-header-title">Personal</h3>
                                     </div>
                                 </div>
                             </div>
@@ -84,6 +84,7 @@
     </main>
 
 @endsection
+@include('pages.backsite-mkks.cms-sekolah.personal.modal-form')
 
 @push('after-script')
     <script>
@@ -97,6 +98,21 @@
             el.DataTable().draw()
         });
 
+        $(document).on('click', '.btn-mgmp', function() {
+            $('#modal-mgmp').modal('show')
+        });
+
+        $(document).on('click', '.btn-anggota-mkks', function() {
+            $('#modal-anggota-mkks').modal('show')
+        });
+
+        $(document).on('click', '.btn-pengurus', function() {
+            $('#modal-pengurus').modal('show')
+        });
+        
+        //--------------------------------------------------------------------------------------//
+        //                                   Function Section                                   //
+        //--------------------------------------------------------------------------------------//
         function dtable(el = null) {
             let info = 1
             let cols = [
@@ -118,10 +134,14 @@
                 { data: 'pengurus_count', name: 'pengurus_count' },
                 { data: 'pengurus_view_count', name: 'pengurus_view_count' },
                 { data: 'pengurus_klik_count', name: 'pengurus_klik_count', searchable: false },
-                { data: 'anggota_sekolah_count', name: 'anggota_sekolah_count' },
+                { 
+                    data: 'anggota_sekolah_count', render: function(data, type, row) {
+                        return `<a class="btn-anggota-mkks" href="javascript:;">${row.anggota_sekolah_count}</a>`
+                    }
+                },
                 { 
                     data: null, render: function(data, type, row) {
-                        return `<button class="btn btn-sm btn-primary" id="btn-mgmp">Lihat MGMP</button>`;
+                        return `<button class="btn btn-sm btn-primary btn-mgmp">Lihat MGMP</button>`;
                     }, 
                     searchable: false 
                 },
@@ -161,5 +181,6 @@
                 });
             }
         }
+
     </script>
 @endpush
