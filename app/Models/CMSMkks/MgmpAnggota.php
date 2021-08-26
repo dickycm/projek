@@ -4,7 +4,7 @@ namespace App\Models\CMSMkks;
 
 use Illuminate\Database\Eloquent\Model;
 
-class MGMPAnggota extends Model
+class MgmpAnggota extends Model
 {
     protected $connection = 'pgsql_cms';
     protected $table = 'mgmp_anggota';
