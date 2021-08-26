@@ -14,6 +14,7 @@
                     <thead>
                         <tr>
                             <th>Nama</th>
+                            <th>Jenis Kelamin</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -32,33 +33,39 @@
 
 @push('after-script')
 <script>
-    const elAnggota = $('#dtable-user');
+    const elUser = $('#dtable-user');
     
-    function dtableAnggota(id, show) {
+    function dtableUser(npsn, type, show) {
         let info = 1
+        var jenisKelamin = ['Laki - laki', 'Perempuan'];
         let cols = [
             { data: 'nama', name: 'nama' },
+            { data: 'jenis_kelamin', name: 'jenis_kelamin', render:function(row) {
+                return jenisKelamin[row] ?? '-';
+            }},
         ]
         
         if (show === true) {
-            elAnggota.DataTable({
+            elUser.DataTable({
                 processing: true,
                 bFilter: true,
                 serverSide: true,
                 "bLengthChange": true,
                 "ajax": {
-                    url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable") }}',
+                    url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable-user") }}',
                     data: function(data) {
-                        data.id = id
+                        data.type = type;
+                        data.npsn = npsn;
                     }
                 },
+                paging: true,
                 columns: cols,
                 "drawCallback": function( settings ) {
                     
                 }
             });
         } else {
-            elAnggota.DataTable().destroy();
+            elUser.DataTable().destroy();
         }
     }
 </script>

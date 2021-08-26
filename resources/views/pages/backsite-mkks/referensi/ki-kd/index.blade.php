@@ -151,8 +151,6 @@
             var table = null;
 
             function dTable(show, ki = null) {
-                console.log(ki)
-                console.log(show)
                 if (show === true) {
                     table = $('#table-master').DataTable({
                         processing: true,

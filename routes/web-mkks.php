@@ -415,9 +415,29 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'as' => 'cms-sekolah'
             ]);
 
+            Route::get('dtable-mkks-sekolah', [
+                'uses' => 'SekolahBinaanController@datatableMkks',
+                'as' => 'cms-sekolah.sekolah-binaan.datatable-mkks-sekolah'
+            ]);
+            
             Route::get('dtable-sekolah-binaan', [
                 'uses' => 'SekolahBinaanController@datatable',
                 'as' => 'cms-sekolah.sekolah-binaan.datatable'
+            ]);
+
+            Route::get('dtable-user', [
+                'uses' => 'SekolahBinaanController@datatableUser',
+                'as' => 'cms-sekolah.sekolah-binaan.datatable-user'
+            ]);
+
+            Route::get('dtable-sarpras', [
+                'uses' => 'SekolahBinaanController@datatableSarpras',
+                'as' => 'cms-sekolah.sekolah-binaan.datatable-sarpras'
+            ]);
+
+            Route::get('sekolah-binaan/{npsn}/show-info-sekolah', [
+                'uses' => 'SekolahBinaanController@showSekolah',
+                'as' => 'cms-sekolah.sekolah-binaan.show-info-sekolah'
             ]);
             
 
@@ -454,6 +474,26 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
             Route::get('dtable-program-kerja', [
                 'uses' => 'ProgramKerjaController@datatable',
                 'as' => 'cms-sekolah.program-kerja.datatable'
+            ]);
+
+            // personal
+            Route::resource('personal', 'PersonalController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::post('get-pengurus', [
+                'uses' => 'PersonalController@getPengurus',
+                'as' => 'cms-sekolah.personal.get-pengurus'
+            ]);
+
+            Route::post('get-mgmp', [
+                'uses' => 'PersonalController@getMgmp',
+                'as' => 'cms-sekolah.personal.get-mgmp'
+            ]);
+
+            Route::get('dtable-personal', [
+                'uses' => 'PersonalController@datatable',
+                'as' => 'cms-sekolah.personal.datatable'
             ]);
         });
     });
