@@ -176,7 +176,7 @@
 
                     $.each(jabatan, function(i, v) {
                         let x = String(v).trim().replace(/[^A-Z0-9]/ig, "")
-                        $('#'+x).text(f[i][0]?.['nama'])
+                        $('#'+x).text(f[i]?.[0]?.['nama'])
                     });
                     $('#modal-pengurus').modal('show')
                 },
