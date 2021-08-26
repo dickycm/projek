@@ -397,7 +397,18 @@
                 data: data,
                 processData: false,
                 contentType: false,
+                beforeSend: function() {
+                    swal({
+                        title:"", 
+                        text:"Loading...",
+                        icon: "https://www.boasnotas.com/img/loading2.gif",
+                        buttons: false,      
+                        closeOnClickOutside: false,
+                        //icon: "success"
+                    });
+                },
                 success: function(res) {
+                    swal.close();
                     $('#form-berita')[0].reset()
                     $('#modal-lg').modal('hide');
                     CKEDITOR.instances['deskripsi'].setData('');

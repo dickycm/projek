@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title"><i class="fas fa-history nav-icon"></i> Detail Anggota</h3>
+                <h3 class="modal-title"><i class="fas fa-history nav-icon"></i>Anggota MKKS</h3>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"
                     id="btn-close">
                     <span aria-hidden="true">&times;</span>

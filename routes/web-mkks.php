@@ -475,6 +475,26 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'ProgramKerjaController@datatable',
                 'as' => 'cms-sekolah.program-kerja.datatable'
             ]);
+
+            // personal
+            Route::resource('personal', 'PersonalController', [
+                'as' => 'cms-sekolah'
+            ]);
+
+            Route::post('get-pengurus', [
+                'uses' => 'PersonalController@getPengurus',
+                'as' => 'cms-sekolah.personal.get-pengurus'
+            ]);
+
+            Route::post('get-mgmp', [
+                'uses' => 'PersonalController@getMgmp',
+                'as' => 'cms-sekolah.personal.get-mgmp'
+            ]);
+
+            Route::get('dtable-personal', [
+                'uses' => 'PersonalController@datatable',
+                'as' => 'cms-sekolah.personal.datatable'
+            ]);
         });
     });
 });
