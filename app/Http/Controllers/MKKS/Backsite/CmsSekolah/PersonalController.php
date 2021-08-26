@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\MKKS\Backsite\CmsSekolah;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BacksiteMkks\Personal\PersonalRequest;
+use App\Models\CMSMkks\Organisasi;
 use App\Services\CmsMkksService;
+use App\Traits\AjaxTrait;
 use Illuminate\Http\Request;
 
 class PersonalController extends Controller
 {
+    use AjaxTrait;
     /**
      * Display a listing of the resource.
      *
@@ -76,6 +80,17 @@ class PersonalController extends Controller
         $dTable = DataTables()::of($data)->addIndexColumn()->make(true);
 
         return $dTable;
+    }
+
+    public function getPengurus(PersonalRequest $request)
+    {
+        $id = $request->id;
+        $org = Organisasi::where('domain_id', $id)->get();
+
+        $this->code = \Illuminate\Http\Response::HTTP_OK;
+        $this->success = true;
+        $this->data = $org;
+        return $this->json();
     }
 
 

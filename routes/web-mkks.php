@@ -476,6 +476,11 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'as' => 'cms-sekolah'
             ]);
 
+            Route::post('get-pengurus', [
+                'uses' => 'PersonalController@getPengurus',
+                'as' => 'cms-sekolah.personal.get-pengurus'
+            ]);
+
             Route::get('dtable-personal', [
                 'uses' => 'PersonalController@datatable',
                 'as' => 'cms-sekolah.personal.datatable'

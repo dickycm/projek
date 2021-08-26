@@ -27,7 +27,31 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" id="body-pengurus">
+                <table class="table table-bordered" id="organisasi-table">
+                    @php
+                        $jabatan = [
+                            'KETUA',
+                            'WAKIL KETUA',
+                            'SEKRETARIS',
+                            'WAKIL SEKRETARIS',
+                            'BENDAHARA',
+                            'WAKIL BENDAHARA',
+                            'BIDANG KESKRETARIATAN',
+                            'BIDANG MGMP',
+                            'BIDANG AKADEMIS PENINGKATAN SDM',
+                            'BIDANG HUMAS & PERLENGKAPAN',
+                        ];
+                    @endphp
+                    <tbody id="tbody-organisasi">
+                        @foreach ($jabatan as $v)
+                            <tr>
+                                <td><b>{{ $v }}</b></td>
+                                <td id="{{ str_replace(' ', '', str_replace('&', '', $v)) }}"></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
         <!-- /.modal-content -->

@@ -82,14 +82,25 @@
         </div>
         {{--End content --}}
     </main>
-
 @endsection
+
 @include('pages.backsite-mkks.cms-sekolah.personal.modal-form')
 @include('pages.backsite-mkks.cms-sekolah.modal-anggota')
-
 @push('after-script')
     <script>
         const el = $('#personal-table')
+        const jabatan = [
+            "KETUA",
+            "WAKIL KETUA",
+            "SEKRETARIS",
+            "WAKIL SEKRETARIS",
+            "BENDAHARA",
+            "WAKIL BENDAHARA",
+            "BIDANG KESKRETARIATAN",
+            "BIDANG MGMP",
+            "BIDANG AKADEMIS PENINGKATAN SDM",
+            "BIDANG HUMAS & PERLENGKAPAN"
+        ]
 
         $(document).ready(function(){
             dtable(el)
@@ -112,7 +123,33 @@
         });
 
         $(document).on('click', '.btn-pengurus', function() {
-            $('#modal-pengurus').modal('show')
+            let id = $(this).data('id')
+            $.ajax({
+                type: "POST",
+                url: "{{ route('backsite-mkks.cms-sekolah.personal.get-pengurus') }}",
+                data: { id: id },
+                dataType: "json",
+                success: function (data) {
+                    let res = data.data
+                    let html = ``
+                    let f = []
+                    $.each(res, function(i, v) {
+                        for (let n = 0; n < jabatan.length; n++) {
+                            f.push(filter(res, 'status_jabatan', jabatan[n]))
+                        }
+                    });
+
+                    $.each(jabatan, function(i, v) {
+                        let x = String(v).trim().replace(/[^A-Z0-9]/ig, "")
+                        $('#'+x).text(f[i][0]?.['nama'])
+                    });
+                    $('#modal-pengurus').modal('show')
+                },
+                error: function(requestObject, error, errorThrown) {
+                    console.log(error);
+                    console.log(errorThrown);
+               }
+            });
         });
         
         //--------------------------------------------------------------------------------------//
@@ -192,5 +229,13 @@
             }
         }
 
+        function filter(arr, col, find) {
+            let data = arr.filter(function (item) {
+                //console.log('test', String(item[col]).toLowerCase())
+                //console.log('find', String(find).toLowerCase())
+                return String(item[col]).trim().toLowerCase() == String(find).trim().toLowerCase()
+            })
+            return data
+        }
     </script>
 @endpush
