@@ -13,4 +13,9 @@ class Mgmp extends Model
         'dibuat_tgl',
         'diubah_tgl',
     ];
+
+    public function mgmp_anggotas()
+    {
+        return $this->hasMany(\App\Models\CMSMkks\MgmpAnggota::class, 'mgmp_id', 'id');
+    }
 }

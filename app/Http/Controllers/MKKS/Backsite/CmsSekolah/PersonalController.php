@@ -4,6 +4,7 @@ namespace App\Http\Controllers\MKKS\Backsite\CmsSekolah;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BacksiteMkks\Personal\PersonalRequest;
+use App\Models\CMSMkks\Mgmp;
 use App\Models\CMSMkks\Organisasi;
 use App\Services\CmsMkksService;
 use App\Traits\AjaxTrait;
@@ -82,6 +83,12 @@ class PersonalController extends Controller
         return $dTable;
     }
 
+    /**
+     * getPengurus
+     * ! untuk ambil pengurus
+     * @param  mixed $request
+     * @return void
+     */
     public function getPengurus(PersonalRequest $request)
     {
         $id = $request->id;
@@ -92,7 +99,23 @@ class PersonalController extends Controller
         $this->data = $org;
         return $this->json();
     }
-
+    
+    /**
+     * getMgmp
+     *
+     * @param  mixed $request
+     * @return void
+     */
+    public function getMgmp(PersonalRequest $request)
+    {
+        $id = $request->id;
+        $mgmp = Mgmp::withCount('mgmp_anggotas')->where('domain_id', $id)->get();
+        
+        $this->code = \Illuminate\Http\Response::HTTP_OK;
+        $this->success = true;
+        $this->data = $mgmp;
+        return $this->json();
+    }
 
     /**
      * Show the form for creating a new resource.

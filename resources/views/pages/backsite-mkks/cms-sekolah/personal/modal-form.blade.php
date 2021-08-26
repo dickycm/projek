@@ -71,6 +71,19 @@
                 </button>
             </div>
             <div class="modal-body">
+                <table class="table table-bordered" id="mgmp-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Jenjang</th>
+                            <th>Mata Pelajaran</th>
+                            <th>Kode</th>
+                            <th>Anggota</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-mgmp">
+                    </tbody>
+                </table>
             </div>
         </div>
         <!-- /.modal-content -->

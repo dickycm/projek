@@ -111,8 +111,43 @@
         });
 
         $(document).on('click', '.btn-mgmp', function() {
-            $('#modal-mgmp').modal('show')
+            let id = $(this).data('id')
+
+            $.ajax({
+                type: "POST",
+                url: "{{ route('backsite-mkks.cms-sekolah.personal.get-mgmp') }}",
+                data: {id: id},
+                dataType: "json",
+                success: function (data) {
+                    let res = data.data
+                    let html = ``
+                    let n = 1
+                    $.each(res, function(i, v) {
+                        html += `
+                        <tr>
+                            <td>${n}</td>
+                            <td>${v?.jenjang}</td>
+                            <td>${v?.mapel}</td>
+                            <td>${v?.kode_mapel}</td>
+                            <td>${v?.mgmp_anggotas_count}</td>
+                        </tr>
+                        `
+                        n++
+                    });
+                    $('#tbody-mgmp').html(html)
+                    $('#modal-mgmp').modal('show')
+                },
+                error: function(jqXHR, textStatus, errorThrown) {
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
         });
+
+        $(document).on('click', '#tbody-mgmp > tr > td:nth-child(5) > a', function() {
+            let id = $(this).data('id')
+            alert(id)
+        })
 
         $(document).on('click', '.btn-anggota-mkks', function() {
             let id = $(this).data('id')
