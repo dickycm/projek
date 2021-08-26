@@ -46,20 +46,23 @@
 
                         {{-- Table --}}
                         <div class="card-body">
-                            <table class="table table-striped table-bordered display nowrap w-100" id="sekolah-table">
+                            <table class="table table-striped table-bordered display nowrap w-100" id="mkks-table">
                                 <thead class="text-center">
                                     <tr>
-                                        <th class="align-middle">No</th>
-                                        <th class="align-middle">Nama Sekolah</th>
-                                        <th class="align-middle">Website</th>
-                                        <th class="align-middle">Sarana dan Prasana</th>
-                                        <th class="align-middle">Guru</th>
-                                        <th class="align-middle">Siswa</th>
-                                        <th class="align-middle">Lainnya</th>
-                                        <th class="align-middle">Informasi Sekolah</th>
+                                        <th>No</th>
+                                        <th>Negara</th>
+                                        <th>Prov</th>
+                                        <th>Kab/kota</th>
+                                        <th>Kec</th>
+                                        <th>Kel</th>
+                                        <th>Jenjang</th>
+                                        <th>NPSN</th>
+                                        <th>Nama MKKS</th>
+                                        <th>Jumlah Anggota Binaan</th>
                                     </tr>
                                 </thead>
-                            </table>
+                                </table>
+                            </div>
                         </div>
                         {{-- End Table --}}
 
@@ -70,14 +73,15 @@
     </main>
 
 @endsection
+@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-binaan')
 @include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-sarpras')
 @include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-user')
 @include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-informasi')
 
 @push('after-script')
     <script>
-        const el = $('#sekolah-table')
-        const elSarpras = $('#dtable-lahan');
+        const el = $('#mkks-table')
+        var elSarpras = $('#dtable-lahan')
 
         $(document).ready(function(){
             dtable(el)
@@ -91,13 +95,20 @@
             let info = 1
             let cols = [
                 { data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false },
-                { data: 'nama_sekolah', name: 'nama_sekolah' },
-                { data: 'website', name: 'website' },
-                { data: 'sarpras', name: 'sarpras' },
-                { data: 'guru', name: 'guru' },
-                { data: 'siswa', name: 'siswa' },
-                { data: 'lainnya', name: 'lainnya' },
-                { data: 'informasi_sekolah', name: 'informasi_sekolah' },
+                { data: 'negara', name: 'negara' },
+                { data: 'provinsi', name: 'provinsi' },
+                { data: 'kab_kota', name: 'kab_kota' },
+                { data: 'kecamatan', name: 'kecamatan' },
+                { data: 'desa_kel', name: 'desa_kel' },
+                { data: 'jenjang', name: 'jenjang' },
+                { data: 'npsn', name: 'npsn' },
+                { data: 'm_user.nama', render: function(data, type, row) {
+                    let ret = `<a target="_blank" href="http://${row.domain}">${row.m_user.nama}</a>`
+                    if (row.domain == "" || row.domain == null)
+                        ret = `${row.m_user.nama}`
+                    return ret;
+                }},
+                { data: 'anggota_sekolah_count', name: 'anggota_sekolah_count' },
             ]
 
             if (!$.fn.DataTable.isDataTable(el)) {
@@ -109,7 +120,7 @@
                     serverSide: true,
                     "bLengthChange": true,
                     "ajax": {
-                        url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable") }}',
+                        url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable-mkks-sekolah") }}',
                         data: function(data) {
                             return $.extend({}, data, dataFilter)
                         }
@@ -122,9 +133,19 @@
             }
         }
 
+        
+        $(document).on('click', '.btn-binaan', function(e) {
+            e.preventDefault()
+            let id = $(this).data('id')
+            dtableBinaan(null, false)
+            dtableBinaan(id, true)
+            $('#modal-binaan').modal('show')
+        });
+
         $(document).on('click', '.btn-sarpras', function(e) {
             e.preventDefault()
             let npsn = $(this).data('npsn')
+            $('.npsn-sarpras').val(npsn)
             dtableSarpras(elSarpras, npsn, "lahan")
             $('#modal-sarpras').modal('show')
         });

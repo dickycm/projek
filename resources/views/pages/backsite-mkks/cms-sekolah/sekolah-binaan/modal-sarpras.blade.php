@@ -7,18 +7,18 @@
 
                 <!-- Nav -->
                 <ul class="nav nav-segment" id="eventsTab" role="tablist">
-                    <li class="nav-item">
-                        <a class="nav-link active" id="lahan-tab" data-toggle="tab" href="#lahan" role="tab">
+                    <li class="nav-item " >
+                        <a class="nav-link sarpras-item active" id="lahan-tab" data-toggle="tab" href="#lahan" role="tab" data-jenis="lahan">
                             Lahan
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" id="bangunan-tab" data-toggle="tab" href="#bangunan" role="tab">
+                    <li class="nav-item " >
+                        <a class="nav-link sarpras-item" id="bangunan-tab" data-toggle="tab" href="#bangunan" role="tab" data-jenis="bangunan">
                             Bangunan
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" id="ruang-tab" data-toggle="tab" href="#ruang" role="tab">
+                    <li class="nav-item " >
+                        <a class="nav-link sarpras-item" id="ruang-tab" data-toggle="tab" href="#ruang" role="tab" data-jenis="ruang">
                             Ruang
                         </a>
                     </li>
@@ -27,6 +27,7 @@
             </div>
             
             <div class="modal-body">
+                <input type="hidden" class="npsn-sarpras" value="">
                 <div class="tab-content" id="leaderboardTabContent">
                     <div class="tab-pane fade table-responsive show active" id="lahan" role="tabpanel" aria-labelledby="lahan-tab">
                         <table class="table table-stripped table-bordered table-hover" id="dtable-lahan" width="100%">
@@ -99,6 +100,21 @@
 
 @push('after-script')
 <script>
+
+    $('.sarpras-item').click(function () { 
+        let jenis = $(this).data('jenis');
+        let npsn = $('.npsn-sarpras').val();
+
+        if (jenis == "lahan") 
+            elSarpras = $('#dtable-lahan');
+        if (jenis == "bangunan") 
+            elSarpras = $('#dtable-bangunan');
+        if (jenis == "ruang") 
+            elSarpras = $('#dtable-ruang');
+            
+        dtableSarpras(elSarpras, npsn, jenis);
+    });
+    
     function dtableSarpras(elSarpras = null, npsn, type) {
         let cols = null;
         let colsLahan = [
@@ -140,6 +156,7 @@
             cols = colsRuang;
 
         if (!$.fn.DataTable.isDataTable(elSarpras)) {
+            console.log(elSarpras);
             elSarpras.DataTable({
                 processing: true,
                 autoWidth: true,

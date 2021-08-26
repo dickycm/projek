@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\CMSMkks\AnggotaSekolah;
 use App\Traits\AjaxTrait;
 use GuzzleHttp\Client;
+use App\Services\CmsMkksService;
 
 class SekolahBinaanController extends Controller
 {
@@ -38,6 +39,22 @@ class SekolahBinaanController extends Controller
     public function index()
     {
         return view('pages.backsite-mkks.cms-sekolah.sekolah-binaan.index');
+    }
+
+    public function datatableMkks(Request $request)
+    {
+        $data = CmsMkksService::getDomains($request)->withCount('anggota_sekolah');
+
+        $dTable = DataTables()::of($data)
+            ->addIndexColumn()
+            ->addColumn('anggota_sekolah_count', function($data) use ($request) {
+                $btn = '<a href="#" class="btn-binaan" data-id="'.$data->id.'">'.$data->anggota_sekolah_count.'</a>';
+                return $btn;
+            })
+            ->rawColumns(['anggota_sekolah_count'])
+            ->make(true);
+
+            return $dTable;
     }
 
     public function datatable(Request $request)
@@ -186,14 +203,7 @@ class SekolahBinaanController extends Controller
 
         $res = [];
         try {
-            if ($type == 'ruang') 
-                $type = '';
-            if ($type == 'lahan') 
-                $type = 'sarpras-lahan';
-            if ($type == 'bangunan') 
-                $type = 'sarpras-bangunan';
-
-            $response = $this->client->request('GET', $this->api."publik/v1/sarpras/".$type."?npsn=$npsn&".http_build_query($query), [
+            $response = $this->client->request('GET', $this->api."publik/v1/mkks/sarpras/?npsn=$npsn&jenis=$type&".http_build_query($query), [
                 'headers' => [
                     'Authorization' => 'Bearer ' . env('TOKEN_API')
                 ],
