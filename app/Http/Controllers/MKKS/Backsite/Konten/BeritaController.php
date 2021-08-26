@@ -106,8 +106,8 @@ class BeritaController extends Controller
         DB::beginTransaction();
         try {
             if ($request->type_domain == '1') {
-                $domain = MDomain::whereId(2)->get(); //ketika test dev
-                // $domain = MDomain::all();
+                // $domain = MDomain::whereId(2)->get(); //ketika test dev
+                $domain = MDomain::all();
             } else {
                 $domain = MDomain::whereIn('id', $domain)->get();
             }
@@ -211,8 +211,8 @@ class BeritaController extends Controller
             }
 
             if ($request->type_domain == '1') {
-                $domain = MDomain::whereId(2)->get(); //ketika test dev
-                // $domain = MDomain::all();
+                // $domain = MDomain::whereId(2)->get(); //ketika test dev
+                $domain = MDomain::all();
             } else {
                 $domain = MDomain::whereIn('id', $domain)->get();
             }
