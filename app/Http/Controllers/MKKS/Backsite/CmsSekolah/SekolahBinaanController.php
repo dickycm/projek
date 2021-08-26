@@ -264,16 +264,19 @@ class SekolahBinaanController extends Controller
     }
 
     public function showSekolah($npsn) {
-        $data = AnggotaSekolah::where('npsn', $npsn)->first();
-        if (!empty($data)) {
-            $this->code = \Illuminate\Http\Response::HTTP_OK;
-            $this->status = true;
-            $this->data = $data;
-        } else {
-            $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
-            $this->status = false;
-            $this->data = "Terjadi Kesalah !";
-        }
+        $response = $this->client->request('GET', $this->api."publik/v1/mkks/institusi/?npsn=$npsn", [
+            'headers' => [
+                'Authorization' => 'Bearer ' . env('TOKEN_API')
+            ],
+            'exceptions' => false
+        ]);
+        
+        $res = $response->getBody()->getContents();
+        $json = json_decode($res);
+
+        $this->code = \Illuminate\Http\Response::HTTP_OK;
+        $this->status = true;
+        $this->data = $json;
 
         return $this->json();
     }

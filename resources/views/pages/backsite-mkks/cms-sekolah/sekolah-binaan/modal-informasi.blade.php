@@ -15,7 +15,7 @@
                     </div>
                     <!-- End Avatar -->
                     
-                    <h1 class="page-title info_nama_sekolah">-</h1>
+                    <h1 class="page-title info_nama_institusi">-</h1>
                 </div>
 
                 <div class="row">
@@ -30,7 +30,7 @@
                 
                                     <li>
                                         <i class="tio-user-outlined nav-icon"></i>
-                                        <span class="info_nama_sekolah">-</span>
+                                        <span class="info_nama_institusi">-</span>
                                     </li>
                                     <li>
                                         <i class="tio-briefcase-outlined nav-icon"></i>
@@ -38,7 +38,11 @@
                                     </li>
                                     <li>
                                         <i class="tio-city nav-icon"></i>
-                                        <span class="info_jenis">-</span>
+                                        <span class="info_jenjang">-</span>
+                                    </li>
+                                    <li>
+                                        <i class="tio-home nav-icon"></i>
+                                        <span class="info_status">-</span>
                                     </li>
                 
                                     <li class="pt-2 pb-0">
