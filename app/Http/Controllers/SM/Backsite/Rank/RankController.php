@@ -14,22 +14,22 @@ class RankController extends Controller
 {
     public function indexSd()
     {
-        return view('pages.backsite.score.rank.sd.index'); 
+        return view('pages.backsite.score.rank.sd.index');
     }
 
     public function indexSmp()
     {
-        return view('pages.backsite.score.rank.smp.index'); 
+        return view('pages.backsite.score.rank.smp.index');
     }
 
     public function indexSma()
     {
-        return view('pages.backsite.score.rank.sma.index'); 
+        return view('pages.backsite.score.rank.sma.index');
     }
 
     public function indexSmk()
     {
-        return view('pages.backsite.score.rank.smk.index'); 
+        return view('pages.backsite.score.rank.smk.index');
     }
 
     public function indexGlobal()
@@ -66,22 +66,27 @@ class RankController extends Controller
             ->withCount([
                 'log_points as point' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
+                    $q->whereNull('last_check_date');
                     $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
                 'log_point_views as point_view' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
+                    $q->whereNull('last_check_date');
                     $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
                 'log_point_likes as point_like' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
+                    $q->whereNull('last_check_date');
                     $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
                 'log_point_dislikes as point_dislike' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
+                    $q->whereNull('last_check_date');
                     $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
                 'log_point_comments as point_comment' => function ($q) use ($startDate, $endDate) {
                     $q->select(DB::raw('SUM(point)'));
+                    $q->whereNull('last_check_date');
                     $q->whereBetween('created_at', [$startDate, $endDate]);
                 },
             ]);
