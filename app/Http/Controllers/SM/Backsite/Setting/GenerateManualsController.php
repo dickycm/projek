@@ -127,7 +127,7 @@ class GenerateManualsController extends Controller
     public function reset_point_content()
     {
         // clear point
-        $log_points = LogPoints::all();
+        $log_points = LogPoints::whereNotNull('last_check_date')->get();
 
         foreach ($log_points as $key => $value) {
             $log_points = LogPoints::find($value['id']);
@@ -143,7 +143,7 @@ class GenerateManualsController extends Controller
     public function reset_point_comment()
     {
         // clear point
-        $log_points = LogPointComments::all();
+        $log_points = LogPointComments::whereNotNull('last_check_date')->get();
 
         foreach ($log_points as $key => $value) {
             $log_points = LogPointComments::find($value['id']);
@@ -159,7 +159,7 @@ class GenerateManualsController extends Controller
     public function reset_point_view()
     {
         // clear point
-        $log_points = LogPointViews::all();
+        $log_points = LogPointViews::whereNotNull('last_check_date')->get();
 
         foreach ($log_points as $key => $value) {
             $log_points = LogPointViews::find($value['id']);
@@ -175,7 +175,7 @@ class GenerateManualsController extends Controller
     public function reset_point_like()
     {
         // clear point
-        $log_points = LogPointLikes::all();
+        $log_points = LogPointLikes::whereNotNull('last_check_date')->get();
 
         foreach ($log_points as $key => $value) {
             $log_points = LogPointLikes::find($value['id']);
@@ -191,7 +191,7 @@ class GenerateManualsController extends Controller
     public function reset_point_dislikes()
     {
         // clear point
-        $log_points = LogPointDislikes::all();
+        $log_points = LogPointDislikes::whereNotNull('last_check_date')->get();
 
         foreach ($log_points as $key => $value) {
             $log_points = LogPointDislikes::find($value['id']);
@@ -208,7 +208,7 @@ class GenerateManualsController extends Controller
     public function daily_calculate(){
         // pengurangan points
         $log_konten = DB::select("SELECT * FROM log_konten WHERE dibuat_tgl > NOW() - INTERVAL '61 DAYS' ORDER BY dibuat_tgl ASC");
-        
+
         foreach ($log_konten as $key => $value) {
 
             // first day validations
@@ -220,7 +220,7 @@ class GenerateManualsController extends Controller
                 $days = round($datediff / (60 * 60 * 24));
 
                 // get id points
-                $log_points = LogPoints::where('domain_id', $value->domain_id)->first();
+                $log_points = LogPoints::where('domain_id', $value->domain_id)->whereNotNull('last_check_date')->first();
 
                 // validation not to be min value
                 if($log_points['point'] > 0){
@@ -244,7 +244,7 @@ class GenerateManualsController extends Controller
     // calculate point
     public function manual_content(){
         // content - fix
-        $log_points = LogPoints::orderBy('last_check_date', 'asc')->get();
+        $log_points = LogPoints::orderBy('last_check_date', 'asc')->whereNotNull('last_check_date')->get();
 
         foreach ($log_points as $key => $value) {
             // get domain to set calculate points
@@ -274,7 +274,7 @@ class GenerateManualsController extends Controller
     public function manual_comment(){
         // comment - fix
         $activity_point = ActivityPoints::where('id', 4)->first()['point'];
-        $log_point_comments = LogPointComments::orderBy('last_check_date', 'asc')->get();
+        $log_point_comments = LogPointComments::orderBy('last_check_date', 'asc')->whereNotNull('last_check_date')->get();
         foreach ($log_point_comments as $key => $value) {
             // get domain to set calculate points
             // $log_konten = LogKomentar::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
@@ -303,7 +303,7 @@ class GenerateManualsController extends Controller
     public function manual_view(){
         // views - fix
         $activity_point = ActivityPoints::where('id', 2)->first()['point'];
-        $log_point_views = LogPointViews::orderBy('last_check_date', 'asc')->get();
+        $log_point_views = LogPointViews::orderBy('last_check_date', 'asc')->whereNotNull('last_check_date')->get();
         foreach ($log_point_views as $key => $value) {
             // get domain to set calculate points
             // $log_konten = LogViewer::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
@@ -332,7 +332,7 @@ class GenerateManualsController extends Controller
     public function manual_like(){
         // like - fix
         $activity_point = ActivityPoints::where('id', 5)->first()['point'];
-        $log_point_likes = LogPointLikes::orderBy('last_check_date', 'asc')->get();
+        $log_point_likes = LogPointLikes::orderBy('last_check_date', 'asc')->whereNotNull('last_check_date')->get();
         foreach ($log_point_likes as $key => $value) {
             // get domain to set calculate points
             // $log_konten = LogLikeDislike::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
@@ -362,7 +362,7 @@ class GenerateManualsController extends Controller
     public function manual_dislike(){
         // dislike - fix
         $activity_point = ActivityPoints::where('id', 6)->first()['point'];
-        $log_point_dislikes = LogPointDislikes::orderBy('last_check_date', 'asc')->get();
+        $log_point_dislikes = LogPointDislikes::orderBy('last_check_date', 'asc')->whereNotNull('last_check_date')->get();
         foreach ($log_point_dislikes as $key => $value) {
             // get domain to set calculate points
             // $log_konten = LogLikeDislike::where('dibuat_tgl', '>', '2021-01-17 00:00:00')
