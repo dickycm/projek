@@ -62,6 +62,11 @@ class SummaryPointsController extends Controller
             ->leftJoin('log_point_likes', 'm_domain.id', 'log_point_likes.domain_id')
             ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
             ->where('m_user.group_code', '=', 'NI')
+            ->whereNotNull('log_points.last_check_date')
+            ->whereNotNull('log_point_comments.last_check_date')
+            ->whereNotNull('log_point_views.last_check_date')
+            ->whereNotNull('log_point_likes.last_check_date')
+            ->whereNotNull('log_point_dislikes.last_check_date')
             // ->orderBy('log_points.point', 'desc')
             ->get();
 
@@ -206,6 +211,11 @@ class SummaryPointsController extends Controller
                     ->where('m_domain.kab_kota', 'ilike', '%' . $get_kabupaten . '%')
                     ->where('m_domain.kecamatan', 'ilike', '%' . $get_kecamatan . '%')
                     ->where('m_user.group_code', '=', 'NI')
+                    ->whereNotNull('log_points.last_check_date')
+                    ->whereNotNull('log_point_comments.last_check_date')
+                    ->whereNotNull('log_point_views.last_check_date')
+                    ->whereNotNull('log_point_likes.last_check_date')
+                    ->whereNotNull('log_point_dislikes.last_check_date')
                     ->orderBy('log_points.point', 'desc')
                     ->get();
 
@@ -238,6 +248,11 @@ class SummaryPointsController extends Controller
                     ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
                     ->where('m_domain.jenjang', 'ilike', '%' . $get_jenjang . '%')
                     ->where('m_user.group_code', '=', 'NI')
+                    ->whereNotNull('log_points.last_check_date')
+                    ->whereNotNull('log_point_comments.last_check_date')
+                    ->whereNotNull('log_point_views.last_check_date')
+                    ->whereNotNull('log_point_likes.last_check_date')
+                    ->whereNotNull('log_point_dislikes.last_check_date')
                     ->orderBy('log_points.point', 'desc')
                     ->get();
             }
@@ -273,6 +288,11 @@ class SummaryPointsController extends Controller
                 ->leftJoin('log_point_likes', 'm_domain.id', 'log_point_likes.domain_id')
                 ->leftJoin('log_point_dislikes', 'm_domain.id', 'log_point_dislikes.domain_id')
                 ->where('m_user.group_code', '=', 'NI')
+                ->whereNotNull('log_points.last_check_date')
+                ->whereNotNull('log_point_comments.last_check_date')
+                ->whereNotNull('log_point_views.last_check_date')
+                ->whereNotNull('log_point_likes.last_check_date')
+                ->whereNotNull('log_point_dislikes.last_check_date')
                 // ->orderBy('log_points.point', 'desc')
                 ->get();
         }
