@@ -180,7 +180,9 @@
                         text: data.message
                         , title: "Success"
                         , icon: "success"
-                    , });
+                    , }).then(function () {
+                      location.reload()
+                    });
 
                 }
                 , error: function(xhr, exception) {
