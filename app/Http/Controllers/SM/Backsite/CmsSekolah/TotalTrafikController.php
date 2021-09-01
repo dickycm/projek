@@ -57,9 +57,15 @@ class TotalTrafikController extends Controller
 
                 // pengaturan
                 $data->loadCount([
-//                    'menu' => function ($q) {
-//                        $q->where('tayang', 1);
-//                    },
+                    'menu' => function ($q) use ($request) {
+                        $q->where('tayang', 1);
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
                     'slide_detail as slide_count' => function ($q) use ($request) {
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', '>=', $request->mulai);
@@ -68,7 +74,14 @@ class TotalTrafikController extends Controller
                             $q->where('dibuat_tgl', '<=', $request->sampai);
                         }
                     },
-//                    'users as user_count',
+                    'users as user_count' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
                 ]);
                 $jumlah += $data->menu_count;
                 $jumlah += $data->slide_count;
