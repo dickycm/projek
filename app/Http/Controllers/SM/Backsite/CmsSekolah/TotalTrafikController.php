@@ -53,7 +53,14 @@ class TotalTrafikController extends Controller
                     'menu' => function ($q) {
                         $q->where('tayang', 1);
                     },
-                    'slide_detail as slide_count',
+                    'slide_detail as slide_count' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
                     'users as user_count',
                 ]);
                 $jumlah += $data->menu_count;
@@ -62,9 +69,30 @@ class TotalTrafikController extends Controller
 
                 // Beranda
                 $data->loadCount([
-                    'berita',
-                    'galeri_detail as galeri_count',
-                    'video',
+                    'berita' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'galeri_detail as galeri_count' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'video' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
                 ]);
                 $jumlah += $data->berita_count;
                 $jumlah += $data->galeri_count;
@@ -72,11 +100,46 @@ class TotalTrafikController extends Controller
 
                 // Profil
                 $data->loadCount([
-                    'tentang_sekolah',
-                    'visi_misi',
-                    'kepsek',
-                    'prestasi',
-                    'jurusan',
+                    'tentang_sekolah' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'visi_misi' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'kepsek' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'prestasi' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'jurusan' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
                 ]);
                 $jumlah += $data->tentang_sekolah_count;
                 $jumlah += $data->visi_misi_count;
@@ -86,16 +149,51 @@ class TotalTrafikController extends Controller
 
                 // Data
                 $data->loadCount([
-                    'sarpras'
+                    'sarpras' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    }
                 ]);
                 $jumlah += $data->sarpras_count;
 
                 // Informasi
                 $data->loadCount([
-                    'pengumuman',
-                    'agenda',
-                    'ekstrakurikuler',
-                    'unduhan'
+                    'pengumuman' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'agenda' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'ekstrakurikuler' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'unduhan' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    }
                 ]);
                 $jumlah += $data->pengumuman_count;
                 $jumlah += $data->agenda_count;
@@ -104,9 +202,30 @@ class TotalTrafikController extends Controller
 
                 // Osis
                 $data->loadCount([
-                    'osis_tentang',
-                    'osis_pengurus',
-                    'osis_kegiatan'
+                    'osis_tentang' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'osis_pengurus' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'osis_kegiatan' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    }
                 ]);
                 $jumlah += $data->osis_tentang_count;
                 $jumlah += $data->osis_pengurus_count;
@@ -114,8 +233,22 @@ class TotalTrafikController extends Controller
 
                 // Opini
                 $data->loadCount([
-                    'opini_guru',
-                    'opini_siswa'
+                    'opini_guru' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    },
+                    'opini_siswa' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    }
                 ]);
                 $jumlah += $data->opini_guru_count;
                 $jumlah += $data->opini_siswa_count;
@@ -126,7 +259,14 @@ class TotalTrafikController extends Controller
 
                 // Menu
                 $data->loadCount([
-                    'menu'
+                    'menu' => function ($q) use ($request) {
+                        if ($request->has('mulai')) {
+                            $q->where('dibuat_tgl', '>=', $request->mulai);
+                        }
+                        if ($request->has('sampai')) {
+                            $q->where('dibuat_tgl', '<=', $request->sampai);
+                        }
+                    }
                 ]);
                 $jumlah += $data->menu_count;
 
