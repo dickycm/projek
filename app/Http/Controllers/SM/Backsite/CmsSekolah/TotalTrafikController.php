@@ -19,7 +19,14 @@ class TotalTrafikController extends Controller
         $data = CmsSekolahService::getDomains($request)
             ->withCount([
                 'log_komentar as komentar_count',
-                'log_viewer as viewer_count',
+                'log_viewer as viewer_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', '!=', 'Unduhan');
+                        $qq->where('slug', '!=', 'guru');
+                        $qq->where('slug', '!=', 'siswa');
+                        $qq->where('slug', '!=', 'lainnya');
+                    });
+                },
 
                 'log_viewer as download_count' => function ($q) use ($request) {
                     $q->whereHas('menu', function ($qq) {
@@ -50,9 +57,9 @@ class TotalTrafikController extends Controller
 
                 // pengaturan
                 $data->loadCount([
-                    'menu' => function ($q) {
-                        $q->where('tayang', 1);
-                    },
+//                    'menu' => function ($q) {
+//                        $q->where('tayang', 1);
+//                    },
                     'slide_detail as slide_count' => function ($q) use ($request) {
                         if ($request->has('mulai')) {
                             $q->where('dibuat_tgl', '>=', $request->mulai);
@@ -61,7 +68,7 @@ class TotalTrafikController extends Controller
                             $q->where('dibuat_tgl', '<=', $request->sampai);
                         }
                     },
-                    'users as user_count',
+//                    'users as user_count',
                 ]);
                 $jumlah += $data->menu_count;
                 $jumlah += $data->slide_count;

@@ -83,8 +83,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->subDay()->startOfDay();
-            $endDate = Carbon::parse($date)->subDay()->endOfDay();
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -136,8 +136,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->subDay()->startOfDay();
-            $endDate = Carbon::parse($date)->subDay()->endOfDay();
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -188,8 +188,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->subDay()->startOfDay();
-            $endDate = Carbon::parse($date)->subDay()->endOfDay();
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -240,8 +240,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->subDay()->startOfDay();
-            $endDate = Carbon::parse($date)->subDay()->endOfDay();
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
             $today = Carbon::parse($date);
         }
 
@@ -292,8 +292,8 @@ class CmsSekolahService
             $endDate = Carbon::yesterday()->endOfDay();
             $today = Carbon::yesterday();
         } else {
-            $startDate = Carbon::parse($date)->subDay()->startOfDay();
-            $endDate = Carbon::parse($date)->subDay()->endOfDay();
+            $startDate = Carbon::parse($date)->startOfDay();
+            $endDate = Carbon::parse($date)->endOfDay();
             $today = Carbon::parse($date);
         }
 
