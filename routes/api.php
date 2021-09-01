@@ -32,7 +32,12 @@ Route::group(['namespace' => 'Api'], function () {
     // Route::get('summary_point/filter/sd', 'SummaryPointsController@filter_sd')->name('summary.filter.sd');
     // Route::get('summary_point/filter/global', 'SummaryPointsController@filter_global')->name('summary.filter.global');
 
-    Route::get('summary_point/filter/', 'SummaryPointsController@filter')->name('summary.filter');
+    if (env('RANK_BARU', false)) {
+        Route::get('summary_point/filter', 'SummaryPointsController@totalPoint')->name('summary.filter');
+    } else {
+        Route::get('summary_point/filter/', 'SummaryPointsController@filter')->name('summary.filter');
+    }
+
     Route::get('summary_point/detail/', 'SummaryPointsController@detail')->name('summary.detail');
 
     Route::resource('summary_point', 'SummaryPointsController');
