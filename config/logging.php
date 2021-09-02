@@ -104,7 +104,8 @@ return [
             'driver' => 'daily',
             'path' => storage_path('logs/point-cms.log'),
             'level' => 'info',
-            'days' => 7
+            'days' => 7,
+            'permission' => 0777
         ]
     ],
 
