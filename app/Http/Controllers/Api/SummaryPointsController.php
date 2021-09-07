@@ -406,6 +406,8 @@ class SummaryPointsController extends Controller
             $data = $data->where('kecamatan', 'ilike', '%'.$request->kecamatan.'%');
         }
 
+        $data = $data->where('domain', 'not like', '%.schoolmedia.id');
+
         $data = $data->get();
 
         return response()->json($data);

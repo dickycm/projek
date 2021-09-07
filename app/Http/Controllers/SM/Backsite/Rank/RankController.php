@@ -115,6 +115,8 @@ class RankController extends Controller
             $data = $data->where('kecamatan', 'ilike', '%'.$request->kecamatan.'%');
         }
 
+        $data = $data->where('domain', 'not like', '%.schoolmedia.id');
+
         return DataTables::of($data)
             ->addIndexColumn()
             ->addColumn('total_point', function ($data) {
