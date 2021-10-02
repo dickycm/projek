@@ -41,10 +41,10 @@ class RankController extends Controller
     {
         $startDate = Carbon::now()->startOfMonth();
         $endDate = Carbon::now()->endOfMonth();
-        if ($request->has('start_date')) {
+        if ($request->has('start_date') && $request->start_date) {
             $startDate = Carbon::parse($request->start_date);
         }
-        if ($request->has('end_date')) {
+        if ($request->has('end_date') && $request->end_date) {
             $endDate = Carbon::parse($request->end_date);
         }
 
