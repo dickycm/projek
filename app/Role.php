@@ -11,6 +11,8 @@ class Role extends Model
 
     public $table = 'roles';
 
+    public $connection = 'pgsql';
+
     protected $dates = [
         'created_at',
         'updated_at',

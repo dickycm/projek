@@ -23,7 +23,7 @@ Route::group(['namespace' => 'SM'], function () {
         \UniSharp\LaravelFilemanager\Lfm::routes();
     });
 
-    Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backsite', 'middleware' => ['auth']], function () {
+    Route::group(['prefix' => 'backsite', 'as' => 'backsite.', 'namespace' => 'Backsite'], function () {
 
         // ---------------------------------------------------
         # root backsite
@@ -35,6 +35,10 @@ Route::group(['namespace' => 'SM'], function () {
         // Dashboard
         Route::resource('dashboard', 'DashboardController');
 
+        // Route::get('export/cms', 'DashboardController@exportCms');
+
+        Route::post('export/cms', 'DashboardController@exportCms');
+
         // Permissions
         Route::resource('permissions', 'PermissionsController');
 
@@ -43,6 +47,8 @@ Route::group(['namespace' => 'SM'], function () {
 
         // Users
         Route::resource('users', 'UsersController');
+
+
 
         // CKEditor
         Route::post('ckeditor/upload-image', 'DashboardController@upload_image')->name('ckeditor.upload');

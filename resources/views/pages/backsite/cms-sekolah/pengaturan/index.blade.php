@@ -5,6 +5,8 @@
 
 @section('content')
     <main id="content" role="main" class="main">
+
+        
         {{-- content --}}
         <div class="content container">
             <div class="page-header">
@@ -42,7 +44,7 @@
                             </div>
                         </div>
                         {{-- End Header table --}}
-
+                          @include('pages.backsite.cms-sekolah.filter')
                         {{-- Table --}}
                         <div class="card-body">
                             <table class="table table-striped table-bordered display nowrap w-100" id="table">

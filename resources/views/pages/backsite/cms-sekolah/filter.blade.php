@@ -1,17 +1,21 @@
 <div class="card-body">
     <div class="tab-pane fade show" id="view-sumber" role="tabpanel" aria-labelledby="view-list-tab">
-        <div class="row">
+        
+            <form action="{{ url('backsite/export/cms') }}" method="post">
+               <input type="hidden" name="_token" value="{{ csrf_token() }}"> 
+               <input type="text" name="status" value="{{ request()->segment(count(request()->segments())) }}">
+            <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="form-group row">
                     <label for="" class="col-sm-4 col-form-label input-label">Dari</label>
                     <div class="col-sm-8">
-                        <input id="startdate" type="text" class="form-control date" placeholder="Pilih Tanggal">
+                        <input id="startdate" name="mulai" type="text" class="form-control date" placeholder="Pilih Tanggal">
                     </div>
                 </div>
                 <div class="form-group row">
                     <label for="" class="col-sm-4 col-form-label input-label">Sampai</label>
                     <div class="col-sm-8">
-                        <input id="enddate" type="text" class="form-control date" placeholder="Pilih Tanggal">
+                        <input id="enddate" type="text" name="sampai" class="form-control date" placeholder="Pilih Tanggal">
                     </div>
                 </div>
                 <div class="form-group row">
@@ -58,9 +62,16 @@
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-danger" id="btn-filter-reset"><i class="tio-refresh"></i> Reset
                     </button>
+                   
+                        <button type="" class="btn btn-sm btn-outline-success mr-1" id="btn-filter"><i class="tio-search"></i> Export
+                        </button>
+                   
+                   
                 </div>
             </div>
+        
         </div>
+        </form>
     </div>
 </div>
 

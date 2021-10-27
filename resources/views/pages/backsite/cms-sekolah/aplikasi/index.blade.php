@@ -51,6 +51,7 @@
 
                 {{-- Table --}}
                 <div class="card-body">
+                    
                     <div class="table-responsive">
                         <table class="table table-striped table-bordered display nowrap w-100" id="table">
                             <thead class="text-center">

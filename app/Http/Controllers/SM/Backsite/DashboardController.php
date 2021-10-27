@@ -37,6 +37,9 @@ use App\Models\Content\KontenBerita;
 use App\Models\Content\Galery;
 use App\Models\Content\KontenVideo;
 
+use App\Exports\ExportCms;
+
+
 use DataTables;
 
 
@@ -769,5 +772,9 @@ class DashboardController extends Controller
             }
             
         }
+    }
+
+    public function exportCms(Request $request){
+        return Excel::download(new ExportCms($request), 'export.xlsx');
     }
 }

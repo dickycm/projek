@@ -12,6 +12,7 @@ use Ixudra\Curl\Facades\Curl;
 
 use Helper;
 use App\Models\Report\MDomain;
+use App\Events\LogEvent;
 
 
 
@@ -161,7 +162,10 @@ class BeritaController extends Controller
             Helper::blas($request->domain, $data->id, 0);
         }
 
+
+
         if ($data) {
+            event(new LogEvent($data, Request::segment(2), Request::segment(count(Request::segment()))));
             return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
         } else {
             return response()->json(['message' => 'Ups! Terjadi Kesalahan!'], 422);
