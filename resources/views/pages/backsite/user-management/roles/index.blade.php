@@ -5,6 +5,8 @@
 
 @section('content')
 
+    
+
     <main id="content" role="main" class="main">
 
         {{-- Content --}}

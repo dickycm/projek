@@ -11,6 +11,8 @@ class Permission extends Model
 
     public $table = 'permissions';
 
+    public $connection = 'pgsql';
+
     protected $dates = [
         'created_at',
         'updated_at',

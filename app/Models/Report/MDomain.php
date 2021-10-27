@@ -11,6 +11,8 @@ class MDomain extends Model
 
     public $table = 'm_domain';
 
+    public $connection = 'pgsql';
+
     protected $dates = [
         'dibuat_oleh',
         'dibuat_tgl',

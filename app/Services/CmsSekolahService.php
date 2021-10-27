@@ -53,21 +53,23 @@ class CmsSekolahService
             }
         ]);
 
+      
+
         if (!empty($request)) {
             if ($request->has('jenjang'))
                 $model = $model->where('m_domain.jenjang', $request->jenjang);
 
-            if ($request->has('provinsi'))
-                $model = $model->where('m_domain.provinsi', 'ilike', '%' . $request->provinsi . '%');
+            // if ($request->has('provinsi'))
+            //     $model = $model->where('m_domain.provinsi', 'ilike', '%' . '(33) Jawa Tengah' . '%');
 
-            if ($request->has('kab_kota'))
-                $model = $model->where('m_domain.kab_kota', 'ilike', '%' . $request->kab_kota . '%');
+            // if ($request->has('kab_kota'))
+            //     $model = $model->where('m_domain.kab_kota', 'ilike', '%' . '(33.13) Kab. Karanganyar' . '%');
 
-            if ($request->has('kecamatan'))
-                $model = $model->where('m_domain.kecamatan', 'ilike', '%' . $request->kecamatan . '%');
+            // if ($request->has('kecamatan'))
+            //     $model = $model->where('m_domain.kecamatan', 'ilike', '%' . '(33.13.15) Mojogedang' . '%');
 
-            if ($request->has('desa_kel'))
-                $model = $model->where('m_domain.desa_kel', 'ilike', '%' . $request->desa_kel . '%');
+            // if ($request->has('desa_kel'))
+            //     $model = $model->where('m_domain.desa_kel', 'ilike', '%' . '(33.13.15.2003) Desa Mojogedang' . '%');
         }
 
         if (!empty($where)) {

@@ -29,6 +29,13 @@ class EventServiceProvider extends ServiceProvider
     {
         parent::boot();
 
-        //
+       
     }
+
+    public function shouldDiscoverEvents()
+    {
+        return true;
+    }
+
+
 }
