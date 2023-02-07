@@ -68,12 +68,12 @@
                                     <!-- general form elements -->
                                     <div class="card-header">
                                         <ul class="nav nav-tabs">
-                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="pendingc"
-                                                    href="#pending">Pending</a></li>
-                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="terkirim"
-                                                    href="#menu1">Approved</a></li>
-                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary " id="ditolak"
-                                                    href="#menu2">Rejected</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary "
+                                                    id="pendingc" href="#pending">Pending</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary "
+                                                    id="terkirim" href="#menu1">Approved</a></li>
+                                            <li><a data-toggle="tab" class="btn btn-sm btn-outline-secondary "
+                                                    id="ditolak" href="#menu2">Rejected</a></li>
                                         </ul>
                                     </div>
                                     <div class="card card-body">
@@ -208,7 +208,8 @@
                         <div class="modal-content">
                             <div class="modal-header">
                                 <h4 class="modal-title" id="">Upload</h4>
-                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                <button type="button" class="close" data-dismiss="modal"
+                                    aria-hidden="true">&times;</button>
                             </div>
                             <div class="modal-body">
                                 <form id="form-tambah" action="" method="POST" name="videoUpload"
@@ -216,8 +217,8 @@
                                     @csrf
                                     <div class="form-group col-md-12 padding-0">
                                         <label for="judul" style="font-weight: bold; ">Judul Video</label>
-                                        <input type="text" id="judul" name="judul" class="effect-2 form-control"
-                                            placeholder="Masukkan Judul Video" required>
+                                        <input type="text" id="judul" name="judul"
+                                            class="effect-2 form-control" placeholder="Masukkan Judul Video" required>
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
                                         <label for="fileupload" style="font-weight: bold;">Upload Video</label>
@@ -229,7 +230,8 @@
                                             <input type="file"
                                                 class="input-upload file_multi_video custom-file-input btn btn-primary"
                                                 id="fileupload" name="video" accept="video/*, video/x-matroska">
-                                            <label class="custom-file-label text-center" for="fileupload"><i class="fas fa-video"></i> Pilih Video</label>
+                                            <label class="custom-file-label text-center" for="fileupload"><i
+                                                    class="fas fa-video"></i> Pilih Video</label>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12 padding-0">
@@ -288,17 +290,16 @@
 
                                     <div class="form-group col-md-12 padding-0">
                                         <label for="keterangan" style="font-weight: bold; ">Keterangan</label>
-                                        <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4"
-                                            cols="20" class="form-control effect-9 form-text" id="deskripsi"
-                                            required></textarea>
+                                        <textarea placeholder="Masukkan Keterangan Tentang Video" name="deskripsi" rows="4" cols="20"
+                                            class="form-control effect-9 form-text" id="deskripsi" required></textarea>
                                         <span class="focus-border"></span>
                                     </div>
 
                                     <div class="form-group col-md-12 padding-0">
                                         <div class="progress-tambah" style="display:none;">
                                             <div class="progress-bar progress-bar-primary progress-bar-striped active"
-                                                role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
-                                                style="width:0%;">
+                                                role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                                                aria-valuemax="100" style="width:0%;">
                                             </div>
                                         </div>
                                         <div id="result"></div>
@@ -341,20 +342,20 @@
                                             <span class="focus-border"></span>
                                         </div>
                                         <!-- <div class="form-group col-md-12 padding-0">
-                                            <label for="tayang">Tayang</label>
-                                            <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
-                                        </div> -->
+                                                    <label for="tayang">Tayang</label>
+                                                    <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
+                                                </div> -->
                                         <div class="form-group col-md-12 padding-0">
                                             <label for="keterangan">Keterangan</label>
-                                            <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan"
-                                                rows="4" cols="20" class="form-control effect-9 form-text"
-                                                id="edit_keterangan" required></textarea>
+                                            <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan" rows="4" cols="20"
+                                                class="form-control effect-9 form-text" id="edit_keterangan" required></textarea>
                                             <span class="focus-border"></span>
                                         </div>
                                         <div class="modal-footer">
 
-                                            <button type="button" class="btn btn-raised btn-flat btn-danger ripple-effect"
-                                                id="tutup-video" data-dismiss="modal">Tutup</button>
+                                            <button type="button"
+                                                class="btn btn-raised btn-flat btn-danger ripple-effect" id="tutup-video"
+                                                data-dismiss="modal">Tutup</button>
 
                                             <button type="submit"
                                                 class="btn btn-raised btn-flat btn-primary ripple-effect btn-tambah"
@@ -379,8 +380,6 @@
 @endsection
 
 @push('after-script')
-
-
     <script>
         $(document).ready(function() {
 
@@ -549,16 +548,17 @@
         $(document).on('submit', '#form-tambah', function(event) {
             event.preventDefault();
 
-
             $.ajax({
                 xhr: function() {
                     var xhr = new window.XMLHttpRequest();
                     xhr.upload.addEventListener("progress", function(evt) {
                         if (evt.lengthComputable) {
                             var percentComplete = evt.loaded / evt.total;
+                            console.log('skipped')
                             percentComplete = parseInt(percentComplete * 100);
                             $('.progress-bar').css('width', percentComplete + "%");
                             $('.progress-bar').html(percentComplete + "%");
+                            console.log('skipped 2')
                             if (percentComplete === 100) {}
                         }
                     }, false);
@@ -582,8 +582,8 @@
                     swal('Success !', data.message, 'success');
                 },
                 error: function(xhr) {
-                    // console.log(xhr);
-                    swal('Success !', data.responseJSON.message, 'success');
+                    console.log(xhr)
+                    swal('Error !', xhr.responseText, 'error');
                 }
             })
         })
@@ -882,87 +882,85 @@
         });
 
         $(document).on('click', '#pendingc', function(event) {
-        event.preventDefault();
-        var dataccc =   $('#datatablec').DataTable({
-            serverSide: true,
-            processing: true,
-            ajax: {
-                url: "{{ url('backsite/log') }}",
-                data: {
-                    id: $('#idc').val(),
-                    status: 'video',
-                    prov:'prov'
-                }
-            },
-            columns: [{
-                    data: 'domain',
-                    name: 'm_domain.domain'
+            event.preventDefault();
+            var dataccc = $('#datatablec').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'video',
+                        prov: 'prov'
+                    }
                 },
-                {
-                    data: 'terkirim',
-                    name: 'terkirim'
-                }
-            ]
-        });
-        dataccc.destroy();
-        dataccc.draw();
-    
-    });
-        $(document).on('click', '#terkirim', function(event) {
-        event.preventDefault();
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+                ]
+            });
+            dataccc.destroy();
+            dataccc.draw();
 
-        var ccc =  $('#datatablecc').DataTable({
-            serverSide: true,
-            processing: true,
-            ajax: {
-                url: "{{ url('backsite/log') }}",
-                data: {
-                    id: $('#idc').val(),
-                    status: 'video',
-                    prov:'terkirim'
-                }
-            },
-            columns: [{
-                    data: 'domain',
-                    name: 'm_domain.domain'
-                },
-                {
-                    data: 'terkirim',
-                    name: 'terkirim'
-                }
-            ]
         });
-        ccc.destroy();
-        ccc.draw();  
-    });
+        $(document).on('click', '#terkirim', function(event) {
+            event.preventDefault();
+
+            var ccc = $('#datatablecc').DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'video',
+                        prov: 'terkirim'
+                    }
+                },
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+                ]
+            });
+            ccc.destroy();
+            ccc.draw();
+        });
 
         $(document).on('click', '#ditolak', function(event) {
-        event.preventDefault();
+            event.preventDefault();
             var ccc = $('#datatableccc').DataTable({
-            serverSide: true,
-            processing: true,
-            ajax: {
-                url: "{{ url('backsite/log') }}",
-                data: {
-                    id: $('#idc').val(),
-                    status: 'video',
-                    prov:'tolak'
-                }
-            },
-            columns: [{
-                    data: 'domain',
-                    name: 'm_domain.domain'
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ url('backsite/log') }}",
+                    data: {
+                        id: $('#idc').val(),
+                        status: 'video',
+                        prov: 'tolak'
+                    }
                 },
-                {
-                    data: 'terkirim',
-                    name: 'terkirim'
-                }
-            ]
+                columns: [{
+                        data: 'domain',
+                        name: 'm_domain.domain'
+                    },
+                    {
+                        data: 'terkirim',
+                        name: 'terkirim'
+                    }
+                ]
+            });
+            ccc.destroy();
+            ccc.draw();
         });
-        ccc.destroy();
-        ccc.draw();
-    });
-
-        
     </script>
 @endpush

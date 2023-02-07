@@ -14,7 +14,7 @@ use Validator;
 use DB;
 use Auth;
 use File;
-Use Str;
+use Str;
 use Storage;
 use Helper;
 
@@ -29,14 +29,14 @@ class VideoController extends Controller
     public function index(Request $request)
     {
         $data = KontenVideo::orderBy('id', 'desc');
-        $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
+        $admins = DB::table('admins')->where('id', Auth::user()->id)->value('email');
 
         if ($request->ajax()) {
             return datatables()->of($data)
                 ->addColumn('cover', function ($data) {
                     $domain = env('DOMAIN_ID');
                     // {{ $domain }};
-                    $cover ="<img src='$domain/storage/cover/$data->cover' alt='cover_album' width='160' height='120' >";
+                    $cover = "<img src='$domain/storage/cover/$data->cover' alt='cover_album' width='160' height='120' >";
                     return $cover;
                 })
                 ->addColumn('status', function ($data) {
@@ -62,7 +62,7 @@ class VideoController extends Controller
                     $button = '
                     <div class="custom-control custom-switch">
                         <input type="checkbox" class="moderator custom-control-input" id="moderator' . $data->id . '" ' . $moderator . ' value="' . $data->id . '">
-                        <label class="custom-control-label" for="moderator' . $data->id . '">'.$checkModerator.'</label>
+                        <label class="custom-control-label" for="moderator' . $data->id . '">' . $checkModerator . '</label>
                     </div>';
                     return $button;
                 })
@@ -72,7 +72,7 @@ class VideoController extends Controller
                     $button = '
                     <div class="custom-control custom-switch">
                         <input type="checkbox" class="tayang custom-control-input" id="tayang' . $data->id . '" ' . $tayang . ' value="' . $data->id . '">
-                        <label class="custom-control-label" for="tayang' . $data->id . '">'.$checkTayang.'</label>
+                        <label class="custom-control-label" for="tayang' . $data->id . '">' . $checkTayang . '</label>
                     </div>';
                     return $button;
                 })
@@ -82,19 +82,19 @@ class VideoController extends Controller
                     <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
                     <ul class="dropdown-menu dropdown-menu-right">
                       <li>
-                      <button class="edit btn btn-sm mr-1 button_modal-edit" id="' . $data->id . '" name="edit" data-toggle="modal" data-target="#modal_edit" data-id="'. $data->id .'"><i class="fas fa-edit nav-icon"></i> Edit</button>
+                      <button class="edit btn btn-sm mr-1 button_modal-edit" id="' . $data->id . '" name="edit" data-toggle="modal" data-target="#modal_edit" data-id="' . $data->id . '"><i class="fas fa-edit nav-icon"></i> Edit</button>
                       </li>
                       <li>
-                      <button class="hapus btn btn-sm button_delete" id="' . $data->id . '" name="hapus" data-id="'. $data->id .'"><i class="fas fa-trash nav-icon"></i> Delete</button>
+                      <button class="hapus btn btn-sm button_delete" id="' . $data->id . '" name="hapus" data-id="' . $data->id . '"><i class="fas fa-trash nav-icon"></i> Delete</button>
                       </li>
                       <li>
-                      <button class="detail btn btn-sm" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="'. $data->id .'"><i class="fas fa-eye nav-icon"></i>  Preview</button>
+                      <button class="detail btn btn-sm" id="preview" name="preview" data-toggle="modal" data-target="#modal_detail" data-id="' . $data->id . '"><i class="fas fa-eye nav-icon"></i>  Preview</button>
                       </li>
                       <li>
-                        <button class="log btn btn-sm " data-id='.$data->id.' id="' . $data->id . '" name="log"><i class="fas fa-history nav-icon"></i> Log</button>
+                        <button class="log btn btn-sm " data-id=' . $data->id . ' id="' . $data->id . '" name="log"><i class="fas fa-history nav-icon"></i> Log</button>
                       </li>
                       <li>
-                      <button class="kirim btn btn-sm" id="kirim" name="kirim"  data-id="'. $data->id .'" style="display: '. $kirim .'"><i class="fas fa-paper-plane nav-icon"></i> Kirim</button>
+                      <button class="kirim btn btn-sm" id="kirim" name="kirim"  data-id="' . $data->id . '" style="display: ' . $kirim . '"><i class="fas fa-paper-plane nav-icon"></i> Kirim</button>
                       </li>
                     </ul>
                 </div>';
@@ -106,7 +106,6 @@ class VideoController extends Controller
 
 
         return view('pages/backsite/content.video.index', compact('data', 'admins'));
-
     }
 
     /**
@@ -116,7 +115,6 @@ class VideoController extends Controller
      */
     public function create()
     {
-
     }
 
     /**
@@ -174,9 +172,9 @@ class VideoController extends Controller
         //Set Domain
         $domain = $request->pilih_domain;
         // dd($domain); die();
-        if( $domain == 1 ){
+        if ($domain == 1) {
             $video->status = 1;
-        }else{
+        } else {
             $video->status = 0;
         }
 
@@ -204,7 +202,6 @@ class VideoController extends Controller
             'status' => true,
             'message' => 'Berhasil Menambahkan Data'
         ], 200);
-
     }
 
     //Draf
@@ -260,9 +257,9 @@ class VideoController extends Controller
 
         //Set Domain
         $domain = $request->pilih_domain;
-        if( $domain == 1 ){
+        if ($domain == 1) {
             $video->status = 1;
-        }else{
+        } else {
             $video->status = 0;
             Helper::blas($request->domain, $video->id, 2);
         }
@@ -330,9 +327,6 @@ class VideoController extends Controller
             'status' => true,
             'message' => 'Berhasil Mengubah Data'
         ], 200);
-
-
-
     }
 
     /**
@@ -346,22 +340,21 @@ class VideoController extends Controller
         // $video = KontenVideo::where('domain_id', session('domain_id'))->findOrFail($request->id);
         $videos = KontenVideo::find($request->id);
 
-        if($videos){
-            \File::delete('storage/'.session('domain').'/cover/'.$videos->cover);
-            \File::delete('storage/'.session('domain').'/video/'.$videos->video);
+        if ($videos) {
+            \File::delete('storage/' . session('domain') . '/cover/' . $videos->cover);
+            \File::delete('storage/' . session('domain') . '/video/' . $videos->video);
 
             $videos->delete();
             return response()->json([
                 'status' => true,
                 'message' => 'Berhasil Menghapus Data!'
             ], 200);
-        }else{
+        } else {
             return response()->json([
                 'status' => true,
                 'message' => 'Gagal Menghapus Data!'
             ], 200);
         }
-
     }
 
     //Change status moderator
@@ -402,7 +395,7 @@ class VideoController extends Controller
     {
         $videos = KontenVideo::find($request->id);
         // dd($videos); die();
-        $admins = DB::table('admins')->where('id', Auth::user()->id )->value('email');
+        $admins = DB::table('admins')->where('id', Auth::user()->id)->value('email');
         return response()->json(['videos' => $videos, 'admins' => $admins]);
     }
 
@@ -417,7 +410,8 @@ class VideoController extends Controller
         return response()->json(['data' => $domains]);
     }
 
-    public function kirim(Request $req){
+    public function kirim(Request $req)
+    {
         // dd($req->id); die();
         $video = KontenVideo::findOrFail($req->id);
         $video->status_konten = 2;
@@ -431,6 +425,4 @@ class VideoController extends Controller
             'message' => 'Data Berhasil Dikirim'
         ], 200);
     }
-
-
 }

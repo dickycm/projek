@@ -155,13 +155,11 @@ class BeritaController extends Controller
         $data->save();
 
         if ($request->domain) {
-
-
-
             Helper::blas($request->domain, $data->id, 0);
         }
 
         if ($data) {
+            // event(new LogEvent($data, $request->segment(2), $request->segment(3) ));
             return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
         } else {
             return response()->json(['message' => 'Ups! Terjadi Kesalahan!'], 422);
