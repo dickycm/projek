@@ -438,6 +438,16 @@
                     <input class="form-control" type="file" name="foto[${no_foto}][file]" accept="image/*" id="input_foto_${no_foto}" onchange="pilih_foto(${no_foto})">
                     <button style="margin-top: 10px" type="button" class="btn btn-xs btn-warning" onclick="hapus_foto(${no_foto})" data-id="${no_foto}">Hapus</button>
                 </div>
+                <div class="col-md-8">
+                    <div class="form-group">
+                        <label>Judul</label>
+                        <input name="foto[${no_foto}][judul]" type="text" class="effect-3 form-control" placeholder="Input title">
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan</label>
+                        <textarea name="foto[${no_foto}][deskripsi]" class="form-control effect-9" placeholder="Input description"></textarea>
+                    </div>
+                </div>
             </div>
             `
             

@@ -40,7 +40,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-
+        'mkks' => [
+            'driver' => 'session',
+            'provider' => 'mkks',
+        ],
         'api' => [
             'driver' => 'token',
             'provider' => 'users',
@@ -70,6 +73,10 @@ return [
             'driver' => 'eloquent',
             'model' => App\User::class,
         ],
+        'mkks' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\CenterMkks\User::class,
+        ],
 
         // 'users' => [
         //     'driver' => 'database',
@@ -98,6 +105,11 @@ return [
             'table' => 'password_resets',
             'expire' => 60,
             'throttle' => 60,
+        ],
+        'mkks' => [
+            'provider' => 'mkks',
+            'table' => 'password_resets',
+            'expire' => 15,
         ],
     ],
 

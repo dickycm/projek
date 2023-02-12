@@ -55,9 +55,6 @@
                         <div class="col">
                             <img class="img-fluid" src="{{ asset('/back-design/assets/svg/brands/flow-xo-gray.svg') }}" alt="Image Description">
                         </div>
-                        <div class="col">
-                            <img class="img-fluid" src="{{ asset('/back-design/assets/svg/brands/layar-gray.svg') }}" alt="Image Description">
-                        </div>
                     </div>
                     <!-- End Row -->
                 </div>
@@ -66,76 +63,22 @@
 
             <div class="col-lg-6 d-flex justify-content-center align-items-center min-vh-lg-100">
                 <div class="w-100 pt-10 pt-lg-7 pb-7" style="max-width: 25rem;">
-                    <!-- Form -->
-                    <form class="js-validate" method="POST" action="{{ route('login') }}">
-                        
-                        @csrf
-
-                        <div class="text-center mb-5">
-                            <h1 class="display-4">Sign in</h1>
-                            {{-- <p>Don't have an account yet? <a href="authentication-signup-cover.html">Sign up here</a></p> --}}
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="nav-center-sm" data-toggle="tab" href="#center-sm" role="tab" aria-controls="home" aria-selected="true">CMS CENTER SM</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="nav-center-mkks" data-toggle="tab" href="#center-mkks" role="tab" aria-controls="profile" aria-selected="false">CMS CENTER MKKS</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="center-sm" role="tabpanel" aria-labelledby="sm-tab">
+                            @include('auth.form')
                         </div>
-
-                        {{-- <div class="mb-4">
-                            <a class="btn btn-lg btn-white btn-block" href="#">
-                                <span class="d-flex justify-content-center align-items-center">
-                                    <img class="avatar avatar-xss mr-2" src="/back-design/assets/svg/brands/google.svg" alt="Image Description">
-                                    Sign up with Google
-                                </span>
-                            </a>
-                        </div> --}}
-
-                        <div class="text-center mb-4">
-                            <span class="divider text-muted">CMS Center</span>
+                        <div class="tab-pane fade" id="center-mkks" role="tabpanel" aria-labelledby="mkks-tab">
+                            @include('auth.form')
                         </div>
-
-                        <!-- Form Group -->
-                        <div class="js-form-message form-group">
-                            <label class="input-label" for="signupSrEmail">Your email</label>
-
-                            <input type="email" class="form-control form-control-lg" name="email" id="signupSrEmail" placeholder="Markwilliams@example.com" aria-label="Markwilliams@example.com" required data-msg="Please enter a valid email address.">
-                        </div>
-                        <!-- End Form Group -->
-
-                        <!-- Form Group -->
-                        <div class="js-form-message form-group">
-                            <label class="input-label" for="signupSrPassword" tabindex="0">
-                                <span class="d-flex justify-content-between align-items-center">
-                                    Password
-                                    {{-- <a class="input-label-secondary" href="authentication-reset-password-cover.html">Forgot Password?</a> --}}
-                                </span>
-                            </label>
-
-                            <div class="input-group input-group-merge">
-                                <input type="password" class="js-toggle-password form-control form-control-lg" name="password" id="signupSrPassword" placeholder="8+ characters required" aria-label="8+ characters required" required
-                                        data-msg="Your password is invalid. Please try again."
-                                        data-hs-toggle-password-options='{
-                                        "target": "#changePassTarget",
-                                        "defaultClass": "tio-hidden-outlined",
-                                        "showClass": "tio-visible-outlined",
-                                        "classChangeTarget": "#changePassIcon"
-                                        }'>
-                                <div id="changePassTarget" class="input-group-append">
-                                    <a class="input-group-text" href="javascript:;">
-                                        <i id="changePassIcon" class="tio-visible-outlined"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Form Group -->
-
-                        <!-- Checkbox -->
-                        <div class="form-group">
-                            <div class="custom-control custom-checkbox">
-                                <input type="checkbox" class="custom-control-input" id="termsCheckbox" name="termsCheckbox">
-                                <label class="custom-control-label font-size-sm text-muted" for="termsCheckbox"> Remember me</label>
-                            </div>
-                        </div>
-                        <!-- End Checkbox -->
-
-                        <button type="submit" class="btn btn-lg btn-block btn-primary">Sign in</button>
-                    </form>
-                    <!-- End Form -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -158,6 +101,17 @@
             // initialization of form validation
             $('.js-validate').each(function () {
                 var validation = $.HSCore.components.HSValidation.init($(this));
+            });
+
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                var target = $(e.target).attr("href");
+                if (target == '#center-sm') {
+                    $('.canvas-hidden').html(``)
+                    $('.txt-type').text("SM")
+                } else {
+                    $('.canvas-hidden').html(`<input type="hidden" name="mkks" value="true">`)
+                    $('.txt-type').text("MKKS")
+                }
             });
         });
     </script>

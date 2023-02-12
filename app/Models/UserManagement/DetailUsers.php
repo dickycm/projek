@@ -11,6 +11,8 @@ class DetailUsers extends Model
 
     public $table = 'detail_users';
 
+    public $connection = 'pgsql';
+
     protected $dates = [
         'created_at',
         'updated_at',

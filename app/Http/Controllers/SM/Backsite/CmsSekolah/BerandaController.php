@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Http\Controllers\SM\Backsite\CmsSekolah;
+
+use App\Http\Controllers\Controller;
+use App\Services\CmsSekolahService;
+use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+
+class BerandaController extends Controller
+{
+    public function index()
+    {
+        return view('pages.backsite.cms-sekolah.beranda.index');
+    }
+
+    public function datatable(Request $request)
+    {
+        $data = CmsSekolahService::getDomains($request)
+            ->withCount([
+                'berita' => function ($q) use ($request) {
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                'log_viewer as berita_view_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Berita');
+                    });
+                    $q->where('konten_id', '!=', 0);
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                'log_komentar as berita_komentar_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Berita');
+                    });
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+
+                'galeri_detail as galeri_count' => function ($q) use ($request) {
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                'log_viewer as galeri_view_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Galeri');
+                    });
+                    $q->where('konten_id', '!=', 0);
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                'log_komentar as galeri_komentar_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Galeri');
+                    });
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+
+                'video' => function ($q) use ($request) {
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                'log_viewer as video_view_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Video');
+                    });
+                    $q->where('konten_id', '!=', 0);
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+                'log_komentar as video_komentar_count' => function ($q) use ($request) {
+                    $q->whereHas('menu', function ($qq) {
+                        $qq->where('nama_menu', 'Video');
+                    });
+                    if ($request->has('mulai')) {
+                        $q->where('dibuat_tgl', '>=', $request->mulai);
+                    }
+                    if ($request->has('sampai')) {
+                        $q->where('dibuat_tgl', '<=', $request->sampai);
+                    }
+                },
+            ]);
+
+        return DataTables::of($data)->addIndexColumn()->make(true);
+    }
+}

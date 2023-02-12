@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models\CMSMkks;
+
+use Illuminate\Database\Eloquent\Model;
+
+class AnggotaSekolah extends Model
+{
+    protected $connection = 'pgsql_cms';
+    protected $table = 'anggota_sekolah';
+
+    const JABATAN = [
+        0 => 'Ketua',
+        1 => 'Wakil',
+        2 => 'Bendahara',
+    ];
+    
+    const JENIS_KELAMIN = [
+        0 => 'Tidak diketahui',
+        1 => 'Laki - Laki',
+        2 => 'Perempuan',
+    ];
+
+    protected $dates = [
+        'dibuat_tgl',
+        'diubah_tgl',
+    ];
+}

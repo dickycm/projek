@@ -14,7 +14,9 @@
 
 <!-- JS Front -->
 <script src="{{ asset('/back-design/assets/js/theme.min.js') }}"></script>
-<script src="{{ asset('/back-design/assets/vendor/datatables/media/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('/back-design/assets/vendor/datatables.net/js/jquery.dataTables.min.js') }}"></script>
+<script src="{{ asset('/back-design/assets/vendor/datatables.net-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
+{{--<script src="{{ asset('/back-design/assets/vendor/datatables/media/js/jquery.dataTables.min.js') }}"></script>--}}
 
 {{-- third party --}}
 

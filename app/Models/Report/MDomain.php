@@ -11,6 +11,8 @@ class MDomain extends Model
 
     public $table = 'm_domain';
 
+    public $connection = 'pgsql';
+
     protected $dates = [
         'dibuat_oleh',
         'dibuat_tgl',
@@ -104,6 +106,14 @@ class MDomain extends Model
         return $this->hasMany('App\Models\Report\Menu', 'domain_id');
     }
 
+    public function template() {
+        return $this->hasOne('App\Models\Report\Template', 'domain_id');
+    }
+
+    public function users() {
+        return $this->hasMany('App\Models\Report\MUser', 'domain_id');
+    }
+
 
     // jenis content relations
     public function agenda()
@@ -149,6 +159,16 @@ class MDomain extends Model
     public function opini()
     {
         return $this->hasMany('App\Models\Content\Opini', 'domain_id');
+    }
+
+    public function opini_guru()
+    {
+        return $this->hasMany('App\Models\Content\Opini','domain_id')->where('jenis', 0);
+    }
+
+    public function opini_siswa()
+    {
+        return $this->hasMany('App\Models\Content\Opini', 'domain_id')->where('jenis', 1);
     }
 
     public function osis_kegiatan()

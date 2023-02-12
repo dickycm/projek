@@ -99,6 +99,14 @@ return [
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
+
+        'pointcms' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/point-cms.log'),
+            'level' => 'info',
+            'days' => 7,
+            'permission' => 0777
+        ]
     ],
 
 ];

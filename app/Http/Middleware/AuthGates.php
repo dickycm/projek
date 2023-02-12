@@ -23,16 +23,25 @@ class AuthGates
             $roles            = Role::with('permissions')->get();
             $permissionsArray = [];
 
+        
             foreach ($roles as $role) {
                 foreach ($role->permissions as $permissions) {
                     $permissionsArray[$permissions->title][] = $role->id;
                 }
             }
 
-            foreach ($permissionsArray as $title => $roles) {
-                Gate::define($title, function (\App\User $user) use ($roles) {
-                    return count(array_intersect($user->roles->pluck('id')->toArray(), $roles)) > 0;
-                });
+            if ($user->type == 1) {
+                foreach ($permissionsArray as $title => $roles) {
+                    Gate::define($title, function (\App\User $user) use ($roles) {
+                        return count(array_intersect($user->roles->pluck('id')->toArray(), $roles)) > 0;
+                    });
+                }
+            } else {
+                foreach ($permissionsArray as $title => $roles) {
+                    Gate::define($title, function (\App\Models\CenterMkks\User $user) use ($roles) {
+                        return count(array_intersect($user->roles->pluck('id')->toArray(), $roles)) > 0;
+                    });
+                }
             }
         }
 

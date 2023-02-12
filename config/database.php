@@ -78,6 +78,50 @@ return [
             'sslmode' => 'prefer',
         ],
 
+        'pgsql_mkks' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_MKKS', '127.0.0.1'),
+            'port' => env('DB_PORT_MKKS', '5432'),
+            'database' => env('DB_DATABASE_MKKS', 'forge'),
+            'username' => env('DB_USERNAME_MKKS', 'forge'),
+            'password' => env('DB_PASSWORD_MKKS', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'schema' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
+        'pgsql_cms' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_CMS', '127.0.0.1'),
+            'port' => env('DB_PORT_CMS', '5432'),
+            'database' => env('DB_DATABASE_CMS', 'forge'),
+            'username' => env('DB_USERNAME_CMS', 'forge'),
+            'password' => env('DB_PASSWORD_CMS', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'schema' => 'public',
+            'sslmode' => 'prefer',
+        ],
+        'pgsql_news' => [
+            'driver' => 'pgsql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_NEWS', '127.0.0.1'),
+            'port' => env('DB_PORT_NEWS', '5432'),
+            'database' => env('DB_DATABASE_NEWS', 'forge'),
+            'username' => env('DB_USERNAME_NEWS', 'forge'),
+            'password' => env('DB_PASSWORD_NEWS', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'schema' => 'public',
+            'sslmode' => 'prefer',
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),
@@ -123,7 +167,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_').'_database_'),
+            'prefix' => env('REDIS_PREFIX', Str::slug(env('APP_NAME', 'laravel'), '_') . '_database_'),
         ],
 
         'default' => [

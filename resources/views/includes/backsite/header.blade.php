@@ -1,4 +1,8 @@
 <!-- ========== HEADER ========== -->
+
+
+
+
 <header id="header" class="navbar navbar-expand-lg navbar-fixed navbar-bordered flex-lg-column px-0">
     <div class="navbar-dark w-100">
         <div class="container">
@@ -25,6 +29,7 @@
                                     "event": "hover"
                                     }'>
                                     <div class="avatar avatar-sm avatar-circle">
+
                                         <img class="avatar-img" src="
                                             @if (auth()->user()->detail_users()->first()->photo != "" || auth()->user()->detail_users()->first()->photo != null)
                                                 @if(File::exists('storage/'.substr(auth()->user()->detail_users()->first()->photo, strpos(auth()->user()->detail_users()->first()->photo, 'assets/'))))

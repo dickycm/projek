@@ -57,4 +57,9 @@ class Menu extends Model
     {
         return $this->hasMany('App\Models\Report\LogLikeDislike', 'menu_id');
     }
+
+    public function parent()
+    {
+        return $this->belongsTo('\App\Models\Report\Menu', 'sub_id', 'id');
+    }
 }
