@@ -268,7 +268,6 @@ class VideoController extends Controller
             $video->status = 1;
         } elseif( $domain == "custom" ) {
             $video->status = 0;
-            Helper::blas($request->domain, $video->id, 2);
         }else{
             $tag = TagDetail::where('tag_id', $request->pilih_domain)->get();
             $domain = [];
@@ -276,7 +275,6 @@ class VideoController extends Controller
                 $domain[] = $item->m_domain_id;
             }
             $video->status = 0;
-            Helper::blas($domain, $video->id, 2);
         }
 
         $video->slug;
@@ -288,6 +286,10 @@ class VideoController extends Controller
         $video->tayang = 0;
         $video->save();
         // dd($video); die();
+
+        if ($request->domain || !empty($domain)) {
+            Helper::blas($request->domain ?? $domain, $video->id, 2);
+        }
         return response()->json([
             'status' => true,
             'message' => 'Data Disimpan ke Draft'

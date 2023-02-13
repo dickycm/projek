@@ -218,7 +218,6 @@ class BeritaController extends Controller
             $data->status = 1;
         } elseif($cekDomain == "custom") {
             $data->status = 0;
-            Helper::blas($request->domain, $data->id, 0);
         }else{
             $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
             $domain = [];
@@ -226,7 +225,6 @@ class BeritaController extends Controller
                 $domain[] = $item->m_domain_id;
             }
             $data->status = 0;
-            Helper::blas($domain, $data->id, 0);
         }
 
         //cek jadwal
@@ -239,6 +237,10 @@ class BeritaController extends Controller
 
         $data->status_konten = 0;
         $data->save();
+
+        if ($request->domain || !empty($domain)) {
+            Helper::blas($request->domain ?? $domain, $data->id, 0);
+        }
 
         if ($data) {
             return response()->json(['message' => 'Data Disimpan Draf'], 200);
