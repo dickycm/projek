@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use App\Models\Content\TagDetail;
 use Illuminate\Support\Facades\Validator;
 
 class TagsController extends Controller
@@ -28,6 +29,9 @@ class TagsController extends Controller
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li>
                     <button type="button" data-id="' . $data->id . '" data-toggle="modal" data-target="#edit-modal-tags" class="btn btn-sm mr-1 text-primary"><i class="fas fa-edit nav-icon mr-1"></i> Edit</button>
+                    </li>
+                    <li>
+                    <button type="button" data-id="' . $data->id . '" data-toggle="modal" data-target="#modal-preview" class="btn btn-sm mr-1 text-primary"><i class="fas fa-eye nav-icon mr-1"></i> Preview</butt>
                     </li>
                     <li>
                     <button class="btn_destroy btn btn-sm " id="' . $data->id . '"><i class="fas fa-trash nav-icon mr-2 text-danger"></i> Hapus</button>
@@ -74,7 +78,17 @@ class TagsController extends Controller
         DB::beginTransaction();
 
         try {
-            Tag::create($validator->validated());
+            $tag = Tag::create([
+                'name' => $request->name,
+            ]);
+
+            $domains = $request->domain;
+            foreach ($domains as $domain) {
+                TagDetail::create([
+                    'tag_id' => $tag->id,
+                    'm_domain_id' => $domain,
+                ]);
+            }
 
             DB::commit();
 
@@ -85,7 +99,7 @@ class TagsController extends Controller
             ]);
         } catch (\Exception $e) {
             DB::rollback();
-            dd($e->getMessage());
+
             return response()->json([
                 'code' => Response::HTTP_UNPROCESSABLE_ENTITY,
                 'status' => false,
@@ -108,7 +122,14 @@ class TagsController extends Controller
             }
 
             $data = Tag::findOrFail($id);
-
+            $domains = TagDetail::with('domain_id')->where('tag_id', $id)->get();
+            $dataDomain = [];
+            foreach ($domains as $domain) {
+                $dataDomain[] = [
+                    'id' => $domain->m_domain_id,
+                    'text' => $domain->domain_id->domain,
+                ];
+            }
             if (empty($data)) {
                 return response()->json([
                     'code' => Response::HTTP_NOT_FOUND,
@@ -120,6 +141,7 @@ class TagsController extends Controller
             $view = view('pages.backsite.content.tags.edit_body')
                 ->with([
                     'data' => $data,
+                    'domains' => $dataDomain,
                 ])->render();
 
             return response()->json([
@@ -164,9 +186,18 @@ class TagsController extends Controller
         DB::beginTransaction();
 
         try {
-            Tag::query()
-                ->findOrFail($id)
-                ->update($validator->validated());
+
+            $tag = Tag::findOrFail($id)->update([
+                'name' => $request->name,
+            ]);
+
+            $domains = $request->domain;
+            foreach ($domains as $domain) {
+                TagDetail::updateOrCreate([
+                    'tag_id' => $id,
+                    'm_domain_id' => $domain,
+                ]);
+            }
 
             DB::commit();
 
@@ -178,6 +209,7 @@ class TagsController extends Controller
         } catch (\Exception $e) {
             DB::rollback();
 
+            dd($e->getMessage());
             return response()->json([
                 'code' => Response::HTTP_UNPROCESSABLE_ENTITY,
                 'status' => false,
@@ -215,13 +247,30 @@ class TagsController extends Controller
             ]);
         } catch (\Exception $e) {
             DB::rollback();
-            dd($e->getMessage());
 
             return response()->json([
                 'code' => Response::HTTP_UNPROCESSABLE_ENTITY,
                 'status' => false,
                 'message' => 'Data gagal dihapus'
             ]);
+        }
+    }
+
+    public function datatablePreview(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = TagDetail::query()
+                ->where('tag_id', $request->id)
+                ->latest();
+
+            return datatables()->of($data)
+                ->editColumn('tag_id', function ($row) {
+                    return '<a href="#" class="text-link"><span class="d-inline-block text-truncate" style="max-width: 200px;">' . $row->domain_id->domain . '</span></a>';
+                })
+                ->rawColumns([
+                    'tag_id',
+                ])
+                ->make(true);
         }
     }
 }

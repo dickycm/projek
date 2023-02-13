@@ -107,7 +107,6 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('generate/manual/dislike', 'GenerateManualsController@manual_dislike')->name('generate.manual.dislike');
 
             Route::resource('generate_manuals', 'GenerateManualsController');
-
         });
 
         Route::group(['namespace' => 'Report'], function () {
@@ -135,7 +134,6 @@ Route::group(['namespace' => 'SM'], function () {
 
             // school credential
             Route::resource('school_credentials', 'SchoolCredentialsController');
-
         });
 
         Route::group(['namespace' => 'Rank'], function () {
@@ -156,7 +154,7 @@ Route::group(['namespace' => 'SM'], function () {
             Route::resource('rank_globals', 'GlobalController');
 
             // Rank baru
-            Route::group(['prefix' => 'rank'], function() {
+            Route::group(['prefix' => 'rank'], function () {
                 Route::get('sd', 'RankController@indexSd')->name('rank.sd');
                 Route::get('smp', 'RankController@indexSmp')->name('rank.smp');
                 Route::get('sma', 'RankController@indexSma')->name('rank.sma');
@@ -214,7 +212,6 @@ Route::group(['namespace' => 'SM'], function () {
 
             Route::get('video/domain', [VideoController::class, 'domain'])->name('video.domain');
             Route::post('video/kirim', [VideoController::class, 'kirim'])->name('video.kirim');
-
         });
 
         /*
@@ -256,13 +253,15 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('total-trafik/data-table', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
         });
 
-        Route::group(['prefix' => 'tags', 'namespace' => 'tags'], function () {
+        Route::group(['prefix' => 'tag', 'namespace' => 'tags'], function () {
             Route::get('/', 'TagsController@index')->name('tags.index');
             Route::get('/datatable', 'TagsController@datatable')->name('tags.datatable');
+            Route::get('/datatable-preview', 'TagsController@datatablePreview')->name('tags.datatable_preview');
             Route::get('/edit', 'TagsController@edit')->name('tags.edit');
             Route::post('/store', 'TagsController@store')->name('tags.store');
             Route::put('/update/{id}', 'TagsController@update')->name('tags.update');
             Route::delete('/destroy/{id}', 'TagsController@destroy')->name('tags.destroy');
+
         });
     });
 });

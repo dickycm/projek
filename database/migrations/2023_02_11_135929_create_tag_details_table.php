@@ -15,7 +15,7 @@ class CreateTagDetailsTable extends Migration
     {
         Schema::create('tag_details', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('tags_id');
+            $table->bigInteger('tag_id');
             $table->bigInteger('m_domain_id');
             $table->timestamps();
         });

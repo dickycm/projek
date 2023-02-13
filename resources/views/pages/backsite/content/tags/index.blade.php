@@ -36,15 +36,6 @@
                 <div class="container">
                     <div class="col-lg-12 col-md-12">
 
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
                         <div class="row">
                             <div class="col-md-12 col-lg-12">
                                 <div class="card card-success shadow">
@@ -95,6 +86,7 @@
 
     @include('pages.backsite.content.tags.create')
     @include('pages.backsite.content.tags.edit')
+    @include('pages.backsite.content.tags.preview')
 
 @endsection
 @push('after-script')
@@ -155,6 +147,10 @@
                     });
             });
 
+            $('#create-modal-tags').on('show.bs.modal', function(event) {
+                getDataDomain('#create-modal-tags', '.select');
+            });
+
             $('#form-create-tags').submit(function(e) {
                 e.preventDefault();
                 var form = $('#form-create-tags');
@@ -196,6 +192,7 @@
                         modal.find('.modal-body').empty();
                         if (response.status == true) {
                             modal.find('.modal-body').append(response.data);
+                            getDataDomain('#edit-modal-tags', '.select');
                         } else {
                             modal.find('.modal-body').append(response.message);
                         }
@@ -239,6 +236,54 @@
                 form.trigger('reset');
                 $(".select").empty().trigger('change');
             });
+
+            $('#modal-preview').on('show.bs.modal', function(event) {
+                var button = $(event.relatedTarget);
+                var id = button.data('id');
+                var modal = $(this);
+
+                $('.table_preview').DataTable({
+                    serverSide: true,
+                    processing: true,
+                    ajax: {
+                        url: "{{ route('backsite.tags.datatable_preview') }}/?id=" + id
+                    },
+                    columns: [{
+                        data: 'tag_id',
+                        name: 'tag_id'
+                    }, ]
+                })
+            });
+
+            $('#modal-preview').on('hidden.bs.modal', function(e) {
+                var modal = $(this);
+                modal.find('.modal-body').empty();
+            });
+
+
+            function getDataDomain(id_modal, class_select) {
+                $(class_select).select2({
+                    dropdownParent: $(id_modal),
+                    language: 'id',
+                    allowClear: true,
+                    ajax: {
+                        url: "{{ route('backsite.berita.domain') }}",
+                        dataType: 'json',
+                        delay: 250,
+                        processResults: function(data) {
+                            return {
+                                results: $.map(data.data, function(item) {
+                                    return {
+                                        text: item.text,
+                                        id: item.id
+                                    }
+                                })
+                            };
+                        },
+                        cache: true
+                    }
+                });
+            }
         });
     </script>
 @endpush

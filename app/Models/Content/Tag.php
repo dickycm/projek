@@ -10,6 +10,11 @@ class Tag extends Model
 
     protected $guarded = [];
 
+    public function tag_detail()
+    {
+        return $this->hasMany(TagDetail::class, 'tag_id', 'id');
+    }
+
     protected static function boot()
     {
         parent::boot();

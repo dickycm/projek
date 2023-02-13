@@ -22,6 +22,19 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="row mb-3">
+                        <label class="col-form-label col-lg-2">
+                            Pilih Domain <span class="text-danger">*</span>
+                        </label>
+                        <div class="col-lg-10">
+                            <div class="form-control-feedback">
+                                <select id="domain" class="form-control select" name="domain[]" multiple="multiple">
+                                    <option></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="modal-footer">
