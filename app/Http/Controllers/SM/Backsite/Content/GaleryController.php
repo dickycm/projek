@@ -2,18 +2,20 @@
 
 namespace App\Http\Controllers\SM\Backsite\Content;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Content\Galery;
-use App\Models\Content\GaleryDetail;
-use App\Models\Report\Mdomain;
-use Carbon\Carbon;
-use Ixudra\Curl\Facades\Curl;
-
-use DataTables;
-use Validator;
 use Auth;
 use Helper;
+use Validator;
+use DataTables;
+use Carbon\Carbon;
+use App\Models\Content\Tag;
+use Illuminate\Http\Request;
+
+use Ixudra\Curl\Facades\Curl;
+use App\Models\Content\Galery;
+use App\Models\Report\Mdomain;
+use App\Models\Content\TagDetail;
+use App\Http\Controllers\Controller;
+use App\Models\Content\GaleryDetail;
 
 class GaleryController extends Controller
 {
@@ -24,7 +26,8 @@ class GaleryController extends Controller
      */
     public function index()
     {
-        return view('pages.backsite.content.galery.index');
+        $tag = Tag::get();
+        return view('pages.backsite.content.galery.index', ['tag' => $tag]);
     }
 
     /**
@@ -81,9 +84,19 @@ class GaleryController extends Controller
         $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
-        if ($request->domain == "") {
+
+        $cekDomain = $request->custom_domain;
+
+        if ($cekDomain == "all") {
             $album->status = 1;
+        } elseif ($cekDomain == "custom") {
+            $album->status = 0;
         } else {
+            $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
+            $domain = [];
+            foreach ($tag as $item) {
+                $domain[] = $item->m_domain_id;
+            }
             $album->status = 0;
         }
         $album->save();
@@ -122,9 +135,8 @@ class GaleryController extends Controller
         }
 
 
-        if ($request->domain) {
-
-            Helper::blas($request->domain, $album->id, 1);
+        if ($request->domain || !empty($domain)) {
+            Helper::blas($request->domain ?? $domain, $album->id, 1);
         }
         // kirim ke news
         // event(new \App\Events\Galeri\GaleriDetailCreated($simpan_news));

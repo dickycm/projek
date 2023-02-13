@@ -5,8 +5,6 @@
 
 @section('content')
 
-
-
     <!-- ========== MAIN CONTENT ========== -->
     <main id="content" role="main" class="main">
 
@@ -258,9 +256,9 @@
 
             //Event Custom pilih domain
             $('#custom_domain').on('change', function() {
-                if ($(this).val() == 1) {
+                if ($(this).val() == "all") {
                     $('#pilih-domain').hide();
-                } else {
+                } else if($(this).val() == "custom") {
                     $('#pilih-domain').show();
                 }
             })
@@ -387,11 +385,11 @@
             event.preventDefault();
             /* Act on the event */
 
-            
+
             var dataccc = $('#datatablec').DataTable({
                 serverSide: true,
                 processing: true,
-                
+
                 searching: false,
                 ajax: {
                     url: "{{ url('backsite/log') }}",

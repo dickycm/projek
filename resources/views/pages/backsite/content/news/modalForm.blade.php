@@ -22,13 +22,12 @@
                             <div class="card-body">
                                 <div class="form-group">
                                     <label for="title">Title</label>
-                                    <input id="title" class="form-control" type="text" name="title" autocomplete="off"
-                                        placeholder="Enter Title">
+                                    <input id="title" class="form-control" type="text" name="title"
+                                        autocomplete="off" placeholder="Enter Title">
                                 </div>
                                 <div class="form-group">
                                     <label for="deskripsi">Paragraf</label>
-                                    <textarea id="deskripsi" class="form-control ckeditor" name="deskripsi"
-                                        rows="3"></textarea>
+                                    <textarea id="deskripsi" class="form-control ckeditor" name="deskripsi" rows="3"></textarea>
                                 </div>
 
                                 <div class="row">
@@ -36,8 +35,13 @@
                                         <div class="form-group">
                                             <label for="custom_domain">Select Domain</label>
                                             <select id="custom_domain" class="form-control" name="custom_domain">
-                                                <option value="1">All Domain</option>
-                                                <option value="0">Custom Domain</option>
+                                                <option value="all">All Domain</option>
+                                                <option value="custom">Custom Domain</option>
+                                                @if (!$tag->isEmpty())
+                                                    @foreach ($tag as $item)
+                                                        <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                    @endforeach
+                                                @endif
                                             </select>
                                         </div>
                                     </div>
@@ -72,7 +76,8 @@
                                         <div class="form-group" id="event_jadwal">
                                             <label for="jadwal_tayang">Jadwal Tayang</label>
                                             <input id="jadwal_tayang" class="form-control" type="text"
-                                                name="jadwal_tayang" autocomplete="off" placeholder="YY-mm-dd" value="">
+                                                name="jadwal_tayang" autocomplete="off" placeholder="YY-mm-dd"
+                                                value="">
                                         </div>
                                     </div>
                                 </div>

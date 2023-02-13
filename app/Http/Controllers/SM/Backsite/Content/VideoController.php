@@ -2,21 +2,23 @@
 
 namespace App\Http\Controllers\SM\Backsite\Content;
 
-use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Content\KontenVideo;
-use App\Models\Report\MDomain;
-use App\Models\Report\MUser;
-use Ixudra\Curl\Facades\Curl;
+use DB;
+use Str;
+use Auth;
+use File;
+use Helper;
+use Storage;
 
 
 use Validator;
-use DB;
-use Auth;
-use File;
-use Str;
-use Storage;
-use Helper;
+use App\Models\Content\Tag;
+use App\Models\Report\MUser;
+use Illuminate\Http\Request;
+use Ixudra\Curl\Facades\Curl;
+use App\Models\Report\MDomain;
+use App\Models\Content\TagDetail;
+use App\Models\Content\KontenVideo;
+use App\Http\Controllers\Controller;
 
 class VideoController extends Controller
 {
@@ -30,6 +32,7 @@ class VideoController extends Controller
     {
         $data = KontenVideo::orderBy('id', 'desc');
         $admins = DB::table('admins')->where('id', Auth::user()->id)->value('email');
+        $tag = Tag::get();
 
         if ($request->ajax()) {
             return datatables()->of($data)
@@ -105,7 +108,7 @@ class VideoController extends Controller
         }
 
 
-        return view('pages/backsite/content.video.index', compact('data', 'admins'));
+        return view('pages/backsite/content.video.index', compact('data', 'admins', 'tag'));
     }
 
     /**
@@ -170,15 +173,20 @@ class VideoController extends Controller
         }
 
         //Set Domain
-        $domain = $request->pilih_domain;
-        // dd($domain); die();
-        if ($domain == 1) {
+        $cekDomain = $request->pilih_domain;
+
+        if ($cekDomain == "all") {
             $video->status = 1;
+        } elseif ($cekDomain == "custom") {
+            $video->status = 0;
         } else {
+            $tag = TagDetail::where('tag_id', $request->pilih_domain)->get();
+            $domain = [];
+            foreach ($tag as $item) {
+                $domain[] = $item->m_domain_id;
+            }
             $video->status = 0;
         }
-
-        // dd($video->id); die();
 
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
@@ -193,10 +201,9 @@ class VideoController extends Controller
         $video->moderator = 1;
         $video->save();
         // dd($video->id); die();
-        if ($request->domain) {
-            Helper::blas($request->domain, $video->id, 2);
+        if ($request->domain || !empty($domain)) {
+            Helper::blas($request->domain ?? $domain, $video->id, 2);
         }
-        // Helper::blas($request->domain, $video->id, 2);
 
         return response()->json([
             'status' => true,
@@ -257,11 +264,19 @@ class VideoController extends Controller
 
         //Set Domain
         $domain = $request->pilih_domain;
-        if ($domain == 1) {
+        if ($domain == "all") {
             $video->status = 1;
-        } else {
+        } elseif( $domain == "custom" ) {
             $video->status = 0;
             Helper::blas($request->domain, $video->id, 2);
+        }else{
+            $tag = TagDetail::where('tag_id', $request->pilih_domain)->get();
+            $domain = [];
+            foreach ($tag as $item) {
+                $domain[] = $item->m_domain_id;
+            }
+            $video->status = 0;
+            Helper::blas($domain, $video->id, 2);
         }
 
         $video->slug;

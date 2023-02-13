@@ -247,8 +247,14 @@
                                                 <label for="status" style="font-weight: bold; ">Domain</label>
                                                 <select class="form-control" style="width: 100%;" id="pilih_domain"
                                                     name="pilih_domain">
-                                                    <option value="1">All Domain</option>
-                                                    <option value="0">Custom Domain</option>
+                                                    <option value="all">All Domain</option>
+                                                    <option value="custom">Custom Domain</option>
+                                                    @if (!$tag->isEmpty())
+                                                        @foreach ($tag as $item)
+                                                            <option value="{{ $item->id }}">{{ $item->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    @endif
                                                 </select>
                                             </div>
                                         </div>
@@ -342,9 +348,9 @@
                                             <span class="focus-border"></span>
                                         </div>
                                         <!-- <div class="form-group col-md-12 padding-0">
-                                                    <label for="tayang">Tayang</label>
-                                                    <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
-                                                </div> -->
+                                                        <label for="tayang">Tayang</label>
+                                                        <input type="text" name="edit_tayang" class="form-control" id="edit_tayang" required autocomplete="off">
+                                                    </div> -->
                                         <div class="form-group col-md-12 padding-0">
                                             <label for="keterangan">Keterangan</label>
                                             <textarea placeholder="Masukkan Keterangan Tentang Video" name="edit_keterangan" rows="4" cols="20"
@@ -798,7 +804,7 @@
         $(document).on('change', '#pilih_domain', function(event) {
             event.preventDefault();
 
-            if ($('#pilih_domain').val() == 1) {
+            if ($('#pilih_domain').val() == "all") {
                 $('#beberapa_domain').hide();
 
             } else {

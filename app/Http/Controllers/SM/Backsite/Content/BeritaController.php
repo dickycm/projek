@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers\SM\Backsite\Content;
 
+use Helper;
+use App\Events\LogEvent;
+use App\Models\Content\Tag;
+use Illuminate\Support\Str;
+use Illuminate\Http\Request;
+use Ixudra\Curl\Facades\Curl;
+use App\Models\Report\MDomain;
+
 use App\Http\Controllers\Controller;
 use App\Models\Content\KontenBerita;
-use Illuminate\Http\Request;
+use App\Models\Content\TagDetail;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
-use Ixudra\Curl\Facades\Curl;
-
-use Helper;
-use App\Models\Report\MDomain;
-use App\Events\LogEvent;
 
 
 
@@ -24,7 +26,9 @@ class BeritaController extends Controller
         $domains = Curl::to('https://umapi.schoolmedia.id/api/publik/v1/cms/center/domain_center')
             ->get();
 
-        return view('pages/backsite/content.news.index');
+        $tag = Tag::get();
+
+        return view('pages/backsite/content.news.index', ['tag' => $tag]);
     }
 
     //datatable
@@ -139,10 +143,17 @@ class BeritaController extends Controller
 
         $cekDomain = $request->custom_domain;
 
-        if ($cekDomain == 0) {
+        if ($cekDomain == "all") {
+            $data->status = 1;
+        } elseif ($cekDomain == "custom") {
             $data->status = 0;
         } else {
-            $data->status = 1;
+            $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
+            $domain = [];
+            foreach ($tag as $item) {
+                $domain[] = $item->m_domain_id;
+            }
+            $data->status = 0;
         }
 
         $jadwal = $request->custom_schedule;
@@ -155,8 +166,8 @@ class BeritaController extends Controller
         $data->status_konten = 2;
         $data->save();
 
-        if ($request->domain) {
-            Helper::blas($request->domain, $data->id, 0);
+        if ($request->domain || !empty($domain)) {
+            Helper::blas($request->domain ?? $domain, $data->id, 0);
         }
 
 
@@ -203,11 +214,19 @@ class BeritaController extends Controller
 
         //cek domain
         $cekDomain = $data->custom_domain;
-        if ($cekDomain == 0) {
+        if ($cekDomain == "all") {
             $data->status = 1;
-        } else {
+        } elseif($cekDomain == "custom") {
             $data->status = 0;
             Helper::blas($request->domain, $data->id, 0);
+        }else{
+            $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
+            $domain = [];
+            foreach ($tag as $item) {
+                $domain[] = $item->m_domain_id;
+            }
+            $data->status = 0;
+            Helper::blas($domain, $data->id, 0);
         }
 
         //cek jadwal
