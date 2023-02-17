@@ -28,15 +28,10 @@ class SendEventLog
     public function handle(LogEvent $event)
     {
        
-
         $data = new LogEventAction();
-
         $data->nama = $event->nama;
-
         $data->action = $event->action;
-
         $data->admin_id = Auth::user()->id;
-
         $data->save();
 
     }   

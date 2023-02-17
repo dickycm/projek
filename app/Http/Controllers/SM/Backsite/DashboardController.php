@@ -194,11 +194,19 @@ class DashboardController extends Controller
         if ($request->status == 'berita') {
 
             $data =  KontenBerita::where('id', $request->id)->select('id', 'status', 'type')->first();
-
             if ($data->status == 0) {
-                $data_domainc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')->select('id', 'domain', DB::raw("'terkirim' AS terkirim"));
+                $data_domainc = DB::table('konten_blast')
+                    ->where('konten_id', $data->id)
+                    ->where('konten', 0)
+                    ->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')
+                    ->select('id', 'm_domain.domain', DB::raw("'terkirim' AS terkirim"));
 
-                $data_domainccc =    DB::table('konten_blast')->where('konten_id', $data->id)->where('konten', 0)->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')->select('domain_id')->get();
+                $data_domainccc = DB::table('konten_blast')
+                    ->where('konten_id', $data->id)
+                    ->where('konten', 0)
+                    ->leftjoin('m_domain', 'm_domain.id', '=', 'konten_blast.domain_id')
+                    ->select('domain_id')->get();
+
 
                 foreach ($data_domainccc as $key => $value) {
                     $datac[] = $value->domain_id;
@@ -208,7 +216,12 @@ class DashboardController extends Controller
                     $datac[] = 0;
                 }
 
-                $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id', 'domain', DB::raw("'tidakterkirim' AS terkirim"));
+                $data_domain = DB::table('m_domain')
+                    ->whereIn('id', $datac)
+                    ->union($data_domainc)
+                    ->select('id', 'domain', DB::raw("'tidakterkirim' AS terkirim"));
+
+                return DataTables::of($data_domain)->make(true);
             } else {
 
                 if ($data->type == 0) {
@@ -218,29 +231,19 @@ class DashboardController extends Controller
                         ->where('jenis_konten', 0)
                         ->select('domain_id', 'status')->get();
 
-
                     $dataKontenHapus = DB::table('konten_hapus')->where('konten_id', $request->id)->select('domain_id')->get();
-
-
 
                     foreach ($dataProv as $key => $value) {
                         if ($value->status == '1') {
-
                             if (count($dataKontenHapus) != 0) {
-                                
                                 foreach ($dataKontenHapus as $keyc => $valuec) {
-                                    
                                     if ($value->domain_id != $valuec->domain_id) {
                                         $dataIdProv[] = $valuec->domain_id;
                                     }
-                            
-                                    
-
                                 }
-                           }else{
+                            } else {
                                 $dataIdProv[] = $value->domain_id;
-                           }
-                          
+                            }
                         }
                         if ($value->status == '0') {
 
@@ -251,10 +254,6 @@ class DashboardController extends Controller
                     foreach ($dataKontenHapus as $key => $value) {
                         $dataKontenHapusDomain[] = $value->domain_id;
                     }
-
-
-
-                   
 
                     if (empty($dataIdProv)) {
                         $dataIdProv[] = 0;
@@ -268,23 +267,13 @@ class DashboardController extends Controller
                         $dataKontenHapusDomain[] = 0;
                     }
 
-
-
                     $dataProvRej = array_merge($dataIdProv, $dataIdReject);
-
-
-
                     $dataKontenHapusRej = array_merge($dataIdReject, $dataKontenHapusDomain);
-
-
-
                     $domainProv = DB::table('m_domain')
-                        
                         ->whereIn('id', $dataIdProv)
                         ->select('domain');
 
                     if ($request->prov == 'prov') {
-
                         $data_domain = DB::table('m_domain')
                             ->whereNotIn('id', $dataProvRej)
                             ->select('domain', DB::raw("'pending' AS terkirim"));
@@ -293,14 +282,9 @@ class DashboardController extends Controller
                     }
 
                     if ($request->prov == 'terkirim') {
-                       
-                           
-                        
                         $data_domain = DB::table('m_domain')
                             ->whereIn('id', $dataIdProv)
                             ->select('domain', DB::raw("'terkirim' AS terkirim"));
-
-
 
                         return DataTables::of($data_domain)->make(true);
                     }
@@ -318,29 +302,19 @@ class DashboardController extends Controller
                         ->where('jenis_konten', 0)
                         ->select('domain_id', 'status')->get();
 
-
                     $dataKontenHapus = DB::table('konten_hapus')->where('konten_id', $request->id)->select('domain_id')->get();
-
-
 
                     foreach ($dataProv as $key => $value) {
                         if ($value->status == '1') {
-
                             if (count($dataKontenHapus) != 0) {
-                                
                                 foreach ($dataKontenHapus as $keyc => $valuec) {
-                                    
                                     if ($value->domain_id != $valuec->domain_id) {
                                         $dataIdProv[] = $valuec->domain_id;
                                     }
-                            
-                                    
-
                                 }
-                           }else{
+                            } else {
                                 $dataIdProv[] = $value->domain_id;
-                           }
-                          
+                            }
                         }
                         if ($value->status == '0') {
 
@@ -351,10 +325,6 @@ class DashboardController extends Controller
                     foreach ($dataKontenHapus as $key => $value) {
                         $dataKontenHapusDomain[] = $value->domain_id;
                     }
-
-
-
-                   
 
                     if (empty($dataIdProv)) {
                         $dataIdProv[] = 0;
@@ -368,7 +338,7 @@ class DashboardController extends Controller
                         $dataKontenHapusDomain[] = 0;
                     }
                     $dataPending[] = 0;
-                   
+
                     if ($request->prov == 'prov') {
                         $data_domain = DB::table('m_domain')
                             ->where('id', $dataPending)
@@ -384,7 +354,7 @@ class DashboardController extends Controller
 
                     if ($request->prov == 'tolak') {
                         $data_domain = DB::table('m_domain')->whereIn('id', $dataKontenHapusDomain)
-                            
+
                             ->select('domain', DB::raw("'ditolak' AS terkirim"));
                         return DataTables::of($data_domain)->make(true);
                     }
@@ -404,8 +374,8 @@ class DashboardController extends Controller
                 $dataPending[] = 0;
                 $dataReject[] = 0;
                 $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id', 'domain', DB::raw("'tidakterkirim' AS terkirim"));
-                if($data->type == 1){
-                    if($request->prov == 'terkirim'){
+                if ($data->type == 1) {
+                    if ($request->prov == 'terkirim') {
                         $data_domain = DB::table('m_domain')
                             ->whereIn('id', $datac)
                             ->select('domain', DB::raw("'terkirim' AS terkirim"));
@@ -423,8 +393,8 @@ class DashboardController extends Controller
                             ->select('domain', DB::raw("'ditolak' AS terkirim"));
                         return DataTables::of($data_domain)->make(true);
                     }
-                }else{
-                        $dataProv = DB::table('konten_tayang')
+                } else {
+                    $dataProv = DB::table('konten_tayang')
                         ->where('konten_id', $request->id)
                         ->where('jenis_konten', 1)
                         ->select('domain_id', 'status')->get();
@@ -482,16 +452,16 @@ class DashboardController extends Controller
                     foreach ($dataProv as $key => $value) {
                         if ($value->status == '1') {
                             if (count($dataKontenHapus) != 0) {
-                                
+
                                 foreach ($dataKontenHapus as $keyc => $valuec) {
-                                    
+
                                     if ($value->domain_id != $valuec->domain_id) {
                                         $dataIdProv[] = $valuec->domain_id;
                                     }
                                 }
-                           }else{
+                            } else {
                                 $dataIdProv[] = $value->domain_id;
-                           }
+                            }
                         }
                         if ($value->status == '0') {
                             $dataIdReject[] = $value->domain_id;
@@ -516,7 +486,7 @@ class DashboardController extends Controller
                     $dataProvRej = array_merge($dataIdProv, $dataIdReject);
 
                     $dataKontenHapusRej = array_merge($dataIdReject, $dataKontenHapusDomain);
-                    
+
                     $domainProv = DB::table('m_domain')
                         ->whereOr('domain', 'LIKE', '%' . $request->domain . '%')
                         ->whereIn('id', $dataIdProv)
@@ -554,20 +524,16 @@ class DashboardController extends Controller
                         if ($value->status == '1') {
 
                             if (count($dataKontenHapus) != 0) {
-                                
+
                                 foreach ($dataKontenHapus as $keyc => $valuec) {
-                                    
+
                                     if ($value->domain_id != $valuec->domain_id) {
                                         $dataIdProv[] = $valuec->domain_id;
                                     }
-                            
-                                    
-
                                 }
-                           }else{
+                            } else {
                                 $dataIdProv[] = $value->domain_id;
-                           }
-                          
+                            }
                         }
                         if ($value->status == '0') {
 
@@ -581,7 +547,7 @@ class DashboardController extends Controller
 
 
 
-                   
+
 
                     if (empty($dataIdProv)) {
                         $dataIdProv[] = 0;
@@ -633,8 +599,8 @@ class DashboardController extends Controller
                 $dataPending[] = 0;
                 $dataReject[] = 0;
                 $data_domain = DB::table('m_domain')->where('id', $datac)->union($data_domainc)->select('id', 'domain', DB::raw("'tidakterkirim' AS terkirim"));
-                if($data->type == 1){
-                    if($request->prov == 'terkirim'){
+                if ($data->type == 1) {
+                    if ($request->prov == 'terkirim') {
                         $data_domain = DB::table('m_domain')
                             ->whereIn('id', $datac)
                             ->select('domain', DB::raw("'terkirim' AS terkirim"));
@@ -652,8 +618,8 @@ class DashboardController extends Controller
                             ->select('domain', DB::raw("'ditolak' AS terkirim"));
                         return DataTables::of($data_domain)->make(true);
                     }
-                }else{
-                        $dataProv = DB::table('konten_tayang')
+                } else {
+                    $dataProv = DB::table('konten_tayang')
                         ->where('konten_id', $request->id)
                         ->where('jenis_konten', 2)
                         ->select('domain_id', 'status')->get();
@@ -703,7 +669,7 @@ class DashboardController extends Controller
                 if ($data->type == 0) {
                     $dataProv = DB::table('konten_tayang')
                         ->where('konten_id', $request->id)
-                        ->where('jenis_konten',2)
+                        ->where('jenis_konten', 2)
                         ->select('domain_id', 'status')->get();
                     foreach ($dataProv as $key => $value) {
                         if ($value->status == '1') {
@@ -770,11 +736,11 @@ class DashboardController extends Controller
                     }
                 }
             }
-            
         }
     }
 
-    public function exportCms(Request $request){
+    public function exportCms(Request $request)
+    {
         return Excel::download(new ExportCms($request), 'export.xlsx');
     }
 }

@@ -253,7 +253,7 @@ Route::group(['namespace' => 'SM'], function () {
             Route::get('total-trafik/data-table', 'TotalTrafikController@datatable')->name('totalTrafik.datatable');
         });
 
-        Route::group(['prefix' => 'tag', 'namespace' => 'tags'], function () {
+        Route::group(['prefix' => 'tag', 'namespace' => 'Tags'], function () {
             Route::get('/', 'TagsController@index')->name('tags.index');
             Route::get('/datatable', 'TagsController@datatable')->name('tags.datatable');
             Route::get('/datatable-preview', 'TagsController@datatablePreview')->name('tags.datatable_preview');

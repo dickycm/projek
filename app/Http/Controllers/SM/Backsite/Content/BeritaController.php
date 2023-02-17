@@ -144,16 +144,16 @@ class BeritaController extends Controller
         $cekDomain = $request->custom_domain;
 
         if ($cekDomain == "all") {
-            $data->status = 1;
-        } elseif ($cekDomain == "custom") {
             $data->status = 0;
+        } elseif ($cekDomain == "custom") {
+            $data->status = 1;
         } else {
             $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
             $domain = [];
             foreach ($tag as $item) {
                 $domain[] = $item->m_domain_id;
             }
-            $data->status = 0;
+            $data->status = 1;
         }
 
         $jadwal = $request->custom_schedule;
@@ -170,10 +170,8 @@ class BeritaController extends Controller
             Helper::blas($request->domain ?? $domain, $data->id, 0);
         }
 
-
-
         if ($data) {
-            // event(new LogEvent($data, $request->segment(2), $request->segment(3) ));
+            // event(new LogEvent($data, $request->segment(2), $request->segment(3)));
             return response()->json(['message' => 'Data Berhasil Disimpan'], 200);
         } else {
             return response()->json(['message' => 'Ups! Terjadi Kesalahan!'], 422);
@@ -213,12 +211,12 @@ class BeritaController extends Controller
         $data->dibuat_tgl = date('Y-m-d H:i:s');
 
         //cek domain
-        $cekDomain = $data->custom_domain;
+        $cekDomain = $request->custom_domain;
         if ($cekDomain == "all") {
             $data->status = 1;
-        } elseif($cekDomain == "custom") {
+        } elseif ($cekDomain == "custom") {
             $data->status = 0;
-        }else{
+        } else {
             $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
             $domain = [];
             foreach ($tag as $item) {
