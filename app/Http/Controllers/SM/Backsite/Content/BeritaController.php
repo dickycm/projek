@@ -163,7 +163,7 @@ class BeritaController extends Controller
             $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
 
-        $data->status_konten = 0;
+        $data->status_konten = 2;
         $data->save();
 
         if ($request->domain || !empty($domain)) {
