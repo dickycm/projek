@@ -144,16 +144,16 @@ class BeritaController extends Controller
         $cekDomain = $request->custom_domain;
 
         if ($cekDomain == "all") {
-            $data->status = 0;
-        } elseif ($cekDomain == "custom") {
             $data->status = 1;
+        } elseif ($cekDomain == "custom") {
+            $data->status = 0;
         } else {
             $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
             $domain = [];
             foreach ($tag as $item) {
                 $domain[] = $item->m_domain_id;
             }
-            $data->status = 1;
+            $data->status = 0;
         }
 
         $jadwal = $request->custom_schedule;
@@ -163,7 +163,7 @@ class BeritaController extends Controller
             $data->jadwal_tayang = date('Y-m-d H:i:s');
         }
 
-        $data->status_konten = 2;
+        $data->status_konten = 0;
         $data->save();
 
         if ($request->domain || !empty($domain)) {

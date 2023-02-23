@@ -80,7 +80,7 @@ class GaleryController extends Controller
         $album = new Galery;
         $album->judul = $request->judul;
         $album->deskripsi = $request->deskripsi;
-        $album->status_konten = 0;
+        $album->status_konten = 1;
         $album->type = $request->type;
         $album->jadwal_tayang = $request->jadwal_tayang;
         $album->dibuat_oleh = Auth::user()->id;
@@ -332,7 +332,7 @@ class GaleryController extends Controller
         }
 
         if ($request->domain) {
-          
+
             Helper::blas($request->domain,$album->id,1);
 
         }

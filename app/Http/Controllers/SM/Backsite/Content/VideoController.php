@@ -237,7 +237,7 @@ class VideoController extends Controller
         $video = new KontenVideo;
         $video->judul = $request->judul;
         $video->deskripsi = $request->deskripsi;
-        $video->status_konten = 0;
+        $video->status_konten = 2;
 
         //upload thumbnail
         $image_64 = $request->thumbnail;
