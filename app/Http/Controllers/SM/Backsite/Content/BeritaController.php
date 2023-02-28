@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\SM\Backsite\Content;
 
 use Helper;
-use App\Events\LogEvent;
 use App\Models\Content\Tag;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
@@ -319,7 +318,7 @@ class BeritaController extends Controller
         if ($data) {
             $data->delete();
 
-            return response()->json(['message' => 'Data berhasil dihapus!'], 202);
+            return response()->json(['message' => 'Data berhasil dihapus!'], 200);
         } else {
             return response()->json(['message' => 'Data gagal dihapus!'], 422);
         }
