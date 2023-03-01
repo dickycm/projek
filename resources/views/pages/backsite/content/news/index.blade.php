@@ -495,13 +495,12 @@
                     _token: "{{ csrf_token() }}"
                 },
                 success: function(res) {
-                    console.log(res);
                     $('#id').val(res.id)
                     $('#title').val(res.judul)
                     $('#jadwal_tayang').val(res.jadwal_tayang)
                     $("#status_kontent").select2("trigger", "select", {
                         data: {
-                            id: res.status_konten
+                            id: res.status
                         }
                     });
                     CKEDITOR.instances['deskripsi'].setData(res.deskripsi);

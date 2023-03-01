@@ -192,8 +192,10 @@ class TagsController extends Controller
             ]);
 
             $domains = $request->domain;
+            TagDetail::where('tag_id', $id)->delete();
+
             foreach ($domains as $domain) {
-                TagDetail::updateOrCreate([
+                TagDetail::create([
                     'tag_id' => $id,
                     'm_domain_id' => $domain,
                 ]);

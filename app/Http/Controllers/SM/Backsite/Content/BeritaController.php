@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers\SM\Backsite\Content;
 
-use Helper;
-use App\Models\Content\Tag;
-use Illuminate\Support\Str;
-use Illuminate\Http\Request;
-use Ixudra\Curl\Facades\Curl;
-use App\Models\Report\MDomain;
-
+use App\Helper\Helper;
 use App\Http\Controllers\Controller;
 use App\Models\Content\KontenBerita;
+use App\Models\Content\Tag;
 use App\Models\Content\TagDetail;
+use App\Models\Report\MDomain;
+
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+use Ixudra\Curl\Facades\Curl;
 
 
 
@@ -284,13 +284,22 @@ class BeritaController extends Controller
         $data->slug = Str::slug($request->title);
         $data->dibuat_oleh = Auth::user()->id;
         $data->dibuat_tgl = date('Y-m-d H:i:s');
+        $data->type = $request->status_kontent;
 
-        $cekDomain = $data->custom_domain;
-        if ($cekDomain == 0) {
+        $cekDomain = $request->custom_domain;
+        if ($cekDomain == "all") {
             $data->status = 1;
-        } else {
+        } elseif ($cekDomain == "custom") {
             $data->status = 0;
             Helper::blas($request->domain, $data->id, 0);
+        } else {
+            $tag = TagDetail::where('tag_id', $request->custom_domain)->get();
+            $domain = [];
+            foreach ($tag as $item) {
+                $domain[] = $item->m_domain_id;
+            }
+            $data->status = 0;
+            Helper::blas($domain, $data->id, 0);
         }
 
         $jadwal = $request->custom_schedule;
