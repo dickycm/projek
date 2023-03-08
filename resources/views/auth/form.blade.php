@@ -16,7 +16,7 @@
         </a>
     </div> --}}
     <div class="text-center mb-4">
-        <span class="divider text-muted">CMS Center&nbsp;<span class="txt-type">SM</span></span>
+        <span class="divider text-muted">CMS Sub Center&nbsp;<span class="txt-type">SM</span></span>
     </div>
 
     <!-- Form Group -->
