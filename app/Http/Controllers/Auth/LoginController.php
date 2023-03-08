@@ -64,20 +64,10 @@ class LoginController extends Controller
         // $creds = $this->credentials($request);
         // $creds = ['email' => 'admin@admin.com', 'password' => bcrypt('admin')];
         $creds = $request->only(['email', 'password']);
-        
+        auth()->setDefaultDriver('mkks');
         $auth = Auth::attempt($creds);
-        $mkks = false;
-        if ($request->has('mkks')) {
-            auth()->setDefaultDriver('mkks');
-            $auth = Auth::attempt($creds);
-            $mkks = true;
-        }
-
+        $mkks = true;
         if ($auth) {
-            $user = Auth::user();
-            if ($user->type == 1) 
-                return redirect()->route('backsite.dashboard.index');
-
             return redirect()->route('backsite-mkks.index');
         }
 
