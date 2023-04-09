@@ -202,7 +202,7 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'GaleriController@storeDetail',
                 'as' => 'konten.galeri-detail.store'
             ]);
-            
+
             Route::post('galeri-detail/destroy', [
                 'uses' => 'GaleriController@destroyDetail',
                 'as' => 'konten.galeri-detail.destroy'
@@ -309,7 +309,7 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'VideoController@datatableLog',
                 'as' => 'konten.video.datatable-log'
             ]);
-            
+
             Route::resource('video', 'VideoController', [
                 'as' => 'konten',
                 'except' => ['update', 'show', 'destroy']
@@ -419,7 +419,7 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'SekolahBinaanController@datatableMkks',
                 'as' => 'cms-sekolah.sekolah-binaan.datatable-mkks-sekolah'
             ]);
-            
+
             Route::get('dtable-sekolah-binaan', [
                 'uses' => 'SekolahBinaanController@datatable',
                 'as' => 'cms-sekolah.sekolah-binaan.datatable'
@@ -439,7 +439,7 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
                 'uses' => 'SekolahBinaanController@showSekolah',
                 'as' => 'cms-sekolah.sekolah-binaan.show-info-sekolah'
             ]);
-            
+
 
             // pengaturan
             Route::resource('pengaturan', 'PengaturanController', [

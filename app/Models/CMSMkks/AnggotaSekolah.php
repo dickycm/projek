@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class AnggotaSekolah extends Model
 {
-    protected $connection = 'pgsql_cms';
+    protected $connection = 'pgsql_mkks';
     protected $table = 'anggota_sekolah';
 
     const JABATAN = [
@@ -14,7 +14,7 @@ class AnggotaSekolah extends Model
         1 => 'Wakil',
         2 => 'Bendahara',
     ];
-    
+
     const JENIS_KELAMIN = [
         0 => 'Tidak diketahui',
         1 => 'Laki - Laki',

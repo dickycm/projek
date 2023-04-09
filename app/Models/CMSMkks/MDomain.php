@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class MDomain extends Model
 {
-    protected $connection = 'pgsql_cms';
+    protected $connection = 'pgsql_mkks';
     protected $table = 'm_domain';
     protected $dates = [
         'dibuat_tgl',
@@ -46,7 +46,7 @@ class MDomain extends Model
     {
         return $this->hasMany(\App\Models\CMSMkks\Video::class, 'domain_id');
     }
-    
+
     public function berita()
     {
         return $this->hasMany(\App\Models\CMSMkks\Berita::class, 'domain_id');

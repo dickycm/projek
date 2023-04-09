@@ -33,36 +33,6 @@
                         <div class="mb-5">
                             <h2 class="display-4 text-center">CMS Sub Center</h2>
                         </div>
-
-                        <!-- List Checked -->
-                        <ul class="list-checked list-checked-lg list-checked-primary list-unstyled-py-4">
-                            <li class="list-checked-item">
-                                <span class="d-block font-weight-bold mb-1">All-in-one tool</span>
-                                Manage all content for guide applications
-                            </li>
-
-                            <li class="list-checked-item">
-                                <span class="d-block font-weight-bold mb-1">Easily add &amp; manage your services</span>
-                                It brings together report, feedback and more
-                            </li>
-                        </ul>
-                        <!-- End List Checked -->
-
-                        <div class="row justify-content-between mt-5 gx-2">
-                            <div class="col">
-                                <img class="img-fluid" src="{{ asset('/back-design/assets/svg/brands/gitlab-gray.svg') }}"
-                                    alt="Image Description">
-                            </div>
-                            <div class="col">
-                                <img class="img-fluid" src="{{ asset('/back-design/assets/svg/brands/fitbit-gray.svg') }}"
-                                    alt="Image Description">
-                            </div>
-                            <div class="col">
-                                <img class="img-fluid" src="{{ asset('/back-design/assets/svg/brands/flow-xo-gray.svg') }}"
-                                    alt="Image Description">
-                            </div>
-                        </div>
-                        <!-- End Row -->
                     </div>
                 </div>
                 <!-- End Cover -->

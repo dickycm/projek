@@ -10,7 +10,7 @@
         <div class="content container">
             {{-- Page --}}
             <div class="page-header">
-                
+
                 {{-- breadcump --}}
                 <div class="row align-items-end pt-lg-5 pt-xl-10">
                     <div class="col-sm mb-2 mb-sm-0">
@@ -47,21 +47,39 @@
     {{-- JS Implementing Plugins --}}
     <script>
         $(document).ready(function() {
+
+            $('.carousel1').slick({
+                rows: 2,
+                dots: false,
+                arrows: true,
+                infinite: true,
+                speed: 300,
+                slidesToShow: 2,
+                slidesToScroll: 1,
+                lazyLoad: 'progressive',
+                autoplay: true,
+            });
+
+            $('.carousel2').slick({
+                rows: 2,
+                dots: false,
+                arrows: true,
+                infinite: true,
+                speed: 300,
+                slidesToShow: 2,
+                slidesToScroll: 1,
+                lazyLoad: 'progressive',
+                autoplay: true,
+            });
+
+
             $.ajax({
-                url: "{{ route('backsite-mkks.dashboard.get-slide') }}",
-                type: 'GET',
-                dataType: 'json',
-            })
-            .done(function(data) {
-                // get Domain
-                $.ajax({
                     url: "{{ route('backsite-mkks.dashboard.get-domain-slide') }}",
                     type: 'GET',
                     dataType: 'json',
                     data: {
                         per_page: 60,
                         status: 'paginate',
-                        website: data.website
                     },
                 })
                 .done(function(data) {
@@ -69,9 +87,13 @@
                     let data2 = ''
                     for (let index = 0; index < data.data.length; index++) {
                         if (index % 2 === 0) {
-                            data1 += '<iframe  data-website="' + data.data[index].website + '" style="height: 300px" src="https://' + data.data[index].website + '?iframe=true" frameborder="0"></iframe>'
+                            data1 += '<iframe  data-website="' + data.data[index].website +
+                                '" style="height: 300px" src="https://' + data.data[index].website +
+                                '?iframe=true" frameborder="0"></iframe>'
                         } else {
-                            data2 += '<iframe  data-website="' + data.data[index].website + '" style="height: 300px" src="https://' + data.data[index].website + '?iframe=true" frameborder="0"></iframe>'
+                            data2 += '<iframe  data-website="' + data.data[index].website +
+                                '" style="height: 300px" src="https://' + data.data[index].website +
+                                '?iframe=true" frameborder="0"></iframe>'
                         }
                     }
                     $('.carousel1').slick('slickAdd', data1);
@@ -84,46 +106,28 @@
                     // console.log("complete");
                 });
 
-            })
-            .fail(function() {
-                // console.log("error");
-            })
-            .always(function() {
-                // console.log("complete");
-            });
 
-            var slider = $('.carousel1');
-            var slider2 = $('.carousel2');
+            var slider = $('.carouselccc1');
+            var slider2 = $('.carouselccc2');
+
             slider.on('afterChange', function(event, slick, currentSlide, nextSlide) {
+
+                if (!slick.$dots) {
+                    return;
+                }
                 var i = (currentSlide ? currentSlide : 0) + 1;
+
                 window.clear
 
                 if (i == 2) {
                     localStorage.setItem('total', 58);
                 }
+
                 if (i == localStorage.getItem('total')) {
                     localStorage.setItem('total', parseInt(localStorage.getItem('total')) + 58);
-                    data([parseInt(localStorage.getItem('page')) + 1, 'paginate', slick.$slides[i].dataset.website]);
-                }
-                if (slick.$slides[i].dataset.website != null) {
-                    $.ajax({
-                        url: "{{ route('backsite-mkks.dashboard.slide') }}",
-                        type: 'POST',
-                        dataType: 'json',
-                        data: {
-                        website: slick.$slides[i].dataset.website,
-                        _token: '{{ csrf_token() }}'
-                        },
-                    })
-                    .done(function() {
-                        // console.log("success");
-                    })
-                    .fail(function() {
-                        // console.log("error");
-                    })
-                    .always(function() {
-                        // console.log("complete");
-                    });
+                    data([parseInt(localStorage.getItem('page')) + 1, 'paginate', slick.$slides[i].dataset
+                        .website
+                    ]);
                 }
             });
 
@@ -141,8 +145,7 @@
                 customPaging: function(slider, count) {
 
                 },
-                responsive: [
-                    {
+                responsive: [{
                         breakpoint: 1024,
                         settings: {
                             slidesToShow: 3,
@@ -158,16 +161,18 @@
                             slidesToScroll: 2
                         }
                     },
-                    { 
+                    {
                         breakpoint: 480,
                         settings: {
                             slidesToShow: 1,
                             slidesToScroll: 1
                         }
                     }
+                    // You can unslick at a given breakpoint now by adding:
+                    // settings: "unslick"
+                    // instead of a settings object
                 ]
             });
-
             slider2.slick({
                 rows: 2,
                 slidesPerRow: 1,
@@ -178,11 +183,11 @@
                 slidesToScroll: 1,
                 lazyLoad: 'progressive',
                 autoplay: true,
+
                 customPaging: function(slider, count) {
 
                 },
-                responsive: [
-                    {
+                responsive: [{
                         breakpoint: 1024,
                         settings: {
                             slidesToShow: 3,
@@ -205,6 +210,9 @@
                             slidesToScroll: 1
                         }
                     }
+                    // You can unslick at a given breakpoint now by adding:
+                    // settings: "unslick"
+                    // instead of a settings object
                 ]
             });
         })

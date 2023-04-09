@@ -1,6 +1,12 @@
 <ul class="navbar-nav flex-grow-1">
+
+    <li class="navbar-nav-item">
+        <a class="navbar-nav-link nav-link {{ request()->is('backsite-mkks/dashboard/index') ? 'active' : '' }}" href="">
+            <i class="tio-home-vs-1-outlined nav-icon"></i> Dashboard
+        </a>
+    </li>
     {{-- Referensi --}}
-    <li class="hs-has-sub-menu navbar-nav-item">
+    {{-- <li class="hs-has-sub-menu navbar-nav-item">
         <a id="documentationSetting"
             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
             href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
@@ -21,7 +27,7 @@
             </li>
         </ul>
         <!-- End Dropdown -->
-    </li>
+    </li> --}}
     {{-- End Referensi --}}
 
     {{-- Konten --}}
@@ -89,7 +95,7 @@
     {{-- End Program kerja --}}
 
     {{-- cms sekolah --}}
-    <li class="hs-has-sub-menu navbar-nav-item">
+    {{-- <li class="hs-has-sub-menu navbar-nav-item">
         <a id="documentationSetting"
             class="hs-mega-menu-invoker navbar-nav-link nav-link nav-link-toggle {{ request()->is('backsite-mkks/ki-kd') ? 'active' : '' }}"
             href="javascript:;" aria-haspopup="true" aria-expanded="false" aria-labelledby="navLinkSetting">
@@ -121,6 +127,12 @@
             </li>
         </ul>
         <!-- End Dropdown -->
-    </li>
+    </li> --}}
     {{-- End cms sekolah --}}
+
+    <li class="navbar-nav-item">
+        <a class="navbar-nav-link nav-link {{ request()->is('backsite/daftar-sekolah-binaan') || request()->is('backsite/daftar-sekolah-binaan/*') || request()->is('backsite/*/daftar-sekolah-binaan') || request()->is('backsite/*/daftar-sekolah-binaan/*') ? 'active' : '' }}" href="">
+            <i class="fa-regular fa-rectangle-list nav-icon"></i> Daftar Sekolah Binaan
+        </a>
+    </li>
 </ul>

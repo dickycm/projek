@@ -113,17 +113,17 @@ class DashboardController extends Controller
 
             DB::rollback();
         }
-        
+
         return $this->json();
     }
 
     public function getSlide(Request $request)
     {
-        $data = SlideAlbum::select('*')->first();
+        $data = SlideAlbum::first();
         $this->code = \Illuminate\Http\Response::HTTP_OK;
         $this->status = true;
         $this->data = $data;
-        
+
         return $this->json();
     }
 
@@ -131,11 +131,10 @@ class DashboardController extends Controller
     {
         $perPage = $request->per_page;
         $type = 2;
-        if ($type == 1) { // mkks
-            $mDomain = MDomain::select('id', 'domain AS website')->paginate($perPage);
-        } else { // sekolah binaan
-            $mDomain = AnggotaSekolah::select('website')->paginate($perPage);
-        }
+        $domain = request()->getHttpHost();
+        $domainId = MDomain::where('domain', $domain)->first();
+
+        $mDomain = AnggotaSekolah::where('domain_id', $domainId->id)->select('website')->paginate($perPage);
 
         return $mDomain;
     }
