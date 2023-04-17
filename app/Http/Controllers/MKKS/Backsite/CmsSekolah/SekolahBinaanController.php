@@ -43,15 +43,10 @@ class SekolahBinaanController extends Controller
 
     public function datatableMkks(Request $request)
     {
-        $data = CmsMkksService::getDomains($request)->withCount('anggota_sekolah');
+        $data = CmsMkksService::getDomains($request);
 
         $dTable = DataTables()::of($data)
             ->addIndexColumn()
-            ->addColumn('anggota_sekolah_count', function($data) use ($request) {
-                $btn = '<a href="#" class="btn-binaan" data-id="'.$data->id.'">'.$data->anggota_sekolah_count.'</a>';
-                return $btn;
-            })
-            ->rawColumns(['anggota_sekolah_count'])
             ->make(true);
 
             return $dTable;
@@ -136,9 +131,9 @@ class SekolahBinaanController extends Controller
         $start = $request->start;
         $length = $request->length;
         $page = $this->_pagingPage($start, $length);
-            
+
         $query = [
-            'page' => $page, 
+            'page' => $page,
             'length' => 10,
             'paging' => 'true',
             'start' => $start,
@@ -150,9 +145,9 @@ class SekolahBinaanController extends Controller
 
         $res = [];
         try {
-            if ($type == 'guru') 
+            if ($type == 'guru')
                 $type = 'user-guru';
-            if ($type == 'lainnya') 
+            if ($type == 'lainnya')
                 $type = 'user-lainnya';
 
             $response = $this->client->request('GET', $this->api."publik/v1/user/".$type."?npsn=$npsn&".http_build_query($query), [
@@ -161,7 +156,7 @@ class SekolahBinaanController extends Controller
                 ],
                 'exceptions' => false
             ]);
-            
+
             $res = $response->getBody()->getContents();
             $json = json_decode($res);
             // $json->recordsTotal = $json->total;
@@ -173,7 +168,7 @@ class SekolahBinaanController extends Controller
             $error['request'] = $e->getRequest();
             if($e->hasResponse()){
                 if ($e->getResponse()->getStatusCode() == '400'){
-                    $error['response'] = $e->getResponse(); 
+                    $error['response'] = $e->getResponse();
                 }
             }
             $res = $error;
@@ -189,9 +184,9 @@ class SekolahBinaanController extends Controller
         $start = $request->start;
         $length = $request->length;
         $page = $this->_pagingPage($start, $length);
-            
+
         $query = [
-            'page' => $page, 
+            'page' => $page,
             'length' => 10,
             'paging' => 'true',
             'start' => $request->start,
@@ -209,7 +204,7 @@ class SekolahBinaanController extends Controller
                 ],
                 'exceptions' => false
             ]);
-            
+
             $res = $response->getBody()->getContents();
             $json = json_decode($res);
             // $json->recordsTotal = $json->total;
@@ -221,7 +216,7 @@ class SekolahBinaanController extends Controller
             $error['request'] = $e->getRequest();
             if($e->hasResponse()){
                 if ($e->getResponse()->getStatusCode() == '400'){
-                    $error['response'] = $e->getResponse(); 
+                    $error['response'] = $e->getResponse();
                 }
             }
             $res = $error;
@@ -270,7 +265,7 @@ class SekolahBinaanController extends Controller
             ],
             'exceptions' => false
         ]);
-        
+
         $res = $response->getBody()->getContents();
         $json = json_decode($res);
 
@@ -321,7 +316,7 @@ class SekolahBinaanController extends Controller
             $page = 2;
             if ($start >= $length)
                 $page = ($start / $length) + 1;
-        } 
+        }
         return $page;
     }
 }

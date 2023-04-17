@@ -51,12 +51,12 @@
                     Video
                 </a>
             </li>
-            <li>
+            {{-- <li>
                 <a href="{{ route('backsite-mkks.konten.artikel.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/artikel') || request()->is('backsite-mkks/konten/artikel/*') || request()->is('backsite-mkks/konten/*/artikel') || request()->is('backsite-mkks/konten/*/artikel/*') ? 'active' : '' }}">
                     Artikel
                 </a>
-            </li>
+            </li> --}}
             <li>
                 <a href="{{ route('backsite-mkks.konten.galeri-album.index') }}"
                     class="dropdown-item {{ request()->is('backsite-mkks/konten/galeri-album') || request()->is('backsite-mkks/konten/galeri-album/*') || request()->is('backsite-mkks/konten/*/galeri-album') || request()->is('backsite-mkks/konten/*/galeri-album/*') || request()->is('backsite-mkks/konten/galeri-detail') || request()->is('backsite-mkks/konten/galeri-detail/*') || request()->is('backsite-mkks/konten/*/galeri-detail') || request()->is('backsite-mkks/konten/*/galeri-detail/*') ? 'active' : '' }}">Galery</a>
@@ -131,8 +131,7 @@
     {{-- End cms sekolah --}}
 
     <li class="navbar-nav-item">
-        <a class="navbar-nav-link nav-link {{ request()->is('backsite/daftar-sekolah-binaan') || request()->is('backsite/daftar-sekolah-binaan/*') || request()->is('backsite/*/daftar-sekolah-binaan') || request()->is('backsite/*/daftar-sekolah-binaan/*') ? 'active' : '' }}" href="">
-            <i class="fa-regular fa-rectangle-list nav-icon"></i> Daftar Sekolah Binaan
-        </a>
+        <a href="{{ route('backsite-mkks.cms-sekolah.sekolah-binaan.index') }}"
+            class="navbar-nav-link nav-link {{ request()->is('backsite-mkks/cms-sekolah/sekolah-binaan') || request()->is('backsite-mkks/cms-sekolah/sekolah-binaan/*') || request()->is('backsite-mkks/cms-sekolah/*/sekolah-binaan') || request()->is('backsite-mkks/konten/*/sekolah-binaan/*') ? 'active' : '' }}">Daftar Sekolah Binaan</a>
     </li>
 </ul>

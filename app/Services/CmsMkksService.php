@@ -1,7 +1,7 @@
 <?php
 namespace App\Services;
 
-
+use App\Models\CMSMkks\AnggotaSekolah;
 use App\Models\CMSMkks\MDomain;
 use App\Models\CMSMkks\MTanggalUser;
 use Illuminate\Http\Request;
@@ -25,27 +25,22 @@ class CmsMkksService
             'tagline',
             'telepon',
             'alamat',
-            'negara',
             'provinsi',
             'kab_kota',
             'kecamatan',
             'desa_kel'
         ];
 
-        /* if (!empty($select)) {
-            $arrSelect = explode(',', $select);
-            foreach ($arrSelect as $key => $c) {
-                $cols[] = $c;
-            }
-        } */
+        $domain = request()->getHttpHost();
 
-        $model = MDomain::select($cols)
-        ->with([
-            'm_user' => function ($q) {
-                $q->select(['id', 'domain_id', 'nama'])->where('group_code', 'NI');
-            }
-        ]);
-        
+        $getDomainID = MDomain::where('domain', $domain)->first();
+        $model = AnggotaSekolah::where('domain_id', $getDomainID->id);
+        // ->with([
+        //     'm_user' => function ($q) {
+        //         $q->select(['id', 'domain_id', 'nama'])->where('group_code', 'NI');
+        //     }
+        // ]);
+
         if (!empty($subquery))
             $model = $model->addSelect($subquery);
 
@@ -64,7 +59,7 @@ class CmsMkksService
 
             if ($request->has('desa_kel'))
                 $model = $model->where('m_domain.desa_kel', 'ilike', '%'.$request->desa_kel.'%');
-            
+
             if ($request->has('mulai'))
                 $model = $model->where('m_domain.dibuat_tgl', '>=', $request->mulai);
 

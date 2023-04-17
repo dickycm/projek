@@ -25,7 +25,7 @@
                 <hr class="mb-5">
                     {{-- Table --}}
                     <div class="card">
-                        @include('pages.backsite-mkks.cms-sekolah.filter')
+                        {{-- @include('pages.backsite-mkks.cms-sekolah.filter') --}}
                         {{-- Header table --}}
                         <div class="card-header">
                             <div class="row justify-content-between align-items-center flex-grow-1">
@@ -53,12 +53,15 @@
                                         <th>Negara</th>
                                         <th>Prov</th>
                                         <th>Kab/kota</th>
-                                        <th>Kec</th>
-                                        <th>Kel</th>
+                                        {{-- <th>Kec</th>
+                                        <th>Kel</th> --}}
                                         <th>Jenjang</th>
+                                        <th>Jumlah Siswa</th>
+                                        <th>Jumlah Guru</th>
                                         <th>NPSN</th>
-                                        <th>Nama MKKS</th>
-                                        <th>Jumlah Anggota Binaan</th>
+                                        <th>Domain</th>
+                                        {{-- <th>Nama MKKS</th> --}}
+                                        {{-- <th>Jumlah Anggota Binaan</th> --}}
                                     </tr>
                                 </thead>
                                 </table>
@@ -87,28 +90,38 @@
             dtable(el)
         });
 
-        $('#btn-filter').on('click', function() {
-            el.DataTable().draw()
-        });
+        // $('#btn-filter').on('click', function() {
+        //     el.DataTable().draw()
+        // });
 
         function dtable(el = null) {
             let info = 1
             let cols = [
                 { data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false },
-                { data: 'negara', name: 'negara' },
+                { data: 'provinsi_id', name: 'negara', render: function(data, type, row){
+                    return 'Indonesia'
+                }},
                 { data: 'provinsi', name: 'provinsi' },
-                { data: 'kab_kota', name: 'kab_kota' },
-                { data: 'kecamatan', name: 'kecamatan' },
-                { data: 'desa_kel', name: 'desa_kel' },
-                { data: 'jenjang', name: 'jenjang' },
+                { data: 'kabupaten', name: 'kabupaten' },
+                // { data: 'kecamatan', name: 'kecamatan' },
+                // { data: 'desa_kel', name: 'desa_kel' },
+                { data: 'jenjang_id', name: 'jenjang_id' },
+                { data: 'siswa', name: 'siswa' },
+                { data: 'guru', name: 'guru' },
                 { data: 'npsn', name: 'npsn' },
-                { data: 'm_user.nama', render: function(data, type, row) {
-                    let ret = `<a target="_blank" href="http://${row.domain}">${row.m_user.nama}</a>`
-                    if (row.domain == "" || row.domain == null)
-                        ret = `${row.m_user.nama}`
+                { data: 'website', render: function(data, type, row) {
+                    let ret = `<a target="_blank" href="http://${data}">${row.nama_sekolah}</a>`
+                    if (data == "" || data == null)
+                        ret = `${row.nama_sekolah}`
                     return ret;
                 }},
-                { data: 'anggota_sekolah_count', name: 'anggota_sekolah_count' },
+                // { data: 'm_user.nama', render: function(data, type, row) {
+                //     let ret = `<a target="_blank" href="http://${row.domain}">${row.m_user.nama}</a>`
+                //     if (row.domain == "" || row.domain == null)
+                //         ret = `${row.m_user.nama}`
+                //     return ret;
+                // }},
+                // { data: 'anggota_sekolah_count', name: 'anggota_sekolah_count' },
             ]
 
             if (!$.fn.DataTable.isDataTable(el)) {
@@ -122,18 +135,18 @@
                     "ajax": {
                         url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable-mkks-sekolah") }}',
                         data: function(data) {
-                            return $.extend({}, data, dataFilter)
+                            return $.extend({}, data) // dataFilter
                         }
                     },
                     columns: cols,
                     "drawCallback": function( settings ) {
-                        
+
                     }
                 });
             }
         }
 
-        
+
         $(document).on('click', '.btn-binaan', function(e) {
             e.preventDefault()
             let id = $(this).data('id')
@@ -154,7 +167,7 @@
             e.preventDefault()
             let npsn = $(this).data('npsn')
             let type = $(this).data('type')
-            
+
             dtableUser(null, null, false)
             dtableUser(npsn, type, true)
             $('#modal-user').modal('show')
@@ -177,7 +190,7 @@
             .always(function() {
 
             });
-            
+
         });
     </script>
 @endpush
