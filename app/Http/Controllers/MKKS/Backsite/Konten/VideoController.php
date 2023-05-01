@@ -5,15 +5,16 @@ namespace App\Http\Controllers\MKKS\Backsite\Konten;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BacksiteMkks\Konten\VideoRequest;
 use App\Models\CenterMkks\Blast;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\Request;
-use App\Traits\AjaxTrait;
-use Illuminate\Support\Facades\Auth;
-
 use App\Models\CenterMkks\Video;
+use App\Models\CMSMkks\AnggotaSekolah;
 use App\Models\CMSMkks\MDomain;
 use App\Models\CMSMkks\Video as CMSMkksVideo;
+
+use App\Traits\AjaxTrait;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class VideoController extends Controller
 {
@@ -44,7 +45,7 @@ class VideoController extends Controller
                         <button class="btn-publish btn btn-sm mr-1" data-id="$data->id" name="edit" ><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
                         </li>
                     BTNPUBLISH;
-                    
+
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
@@ -115,7 +116,8 @@ class VideoController extends Controller
         $desc = $request->deskripsi;
         $jadwalTayang = $request->jadwal_tayang;
         // dd($statusKonten, CMSMkksVideo::orderBy('id', 'desc')->first());
-        
+        $getHost = request()->getHost();
+
         DB::beginTransaction();
         try {
             $video = new Video;
@@ -150,9 +152,12 @@ class VideoController extends Controller
 
             if ($request->type_domain == '1') {
                 // $domain = MDomain::whereId(2)->get(); //ketika test dev
-                $domain = MDomain::all();
+                // $domain = MDomain::all();
+                $getMainDomain = MDomain::where('domain', $getHost)->first();
+                $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
             } else {
-                $domain = MDomain::whereIn('id', $domain)->get();
+                // $domain = MDomain::whereIn('id', $domain)->get();
+                $domain = AnggotaSekolah::whereIn('id', $domain)->get();
             }
 
             $status = 'approve';
@@ -235,7 +240,7 @@ class VideoController extends Controller
 
         return $this->json();
     }
-    
+
     /**
      * datatableLog
      *
@@ -284,6 +289,7 @@ class VideoController extends Controller
         $title = $request->title;
         $desc = $request->deskripsi;
         $jadwalTayang = $request->jadwal_tayang;
+        $getHost = request()->getHost();
 
         DB::beginTransaction();
         try {
@@ -332,12 +338,15 @@ class VideoController extends Controller
             if (!empty($jadwalTayang)) {
                 $jadwal = $jadwalTayang;
             }
-            
+
             if ($request->type_domain == '1') {
                 // $domain = MDomain::whereId(2)->get(); //ketika test dev
-                $domain = MDomain::all();
+                // $domain = MDomain::all();
+                $getMainDomain = MDomain::where('domain', $getHost)->first();
+                $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
             } else {
-                $domain = MDomain::whereIn('id', $domain)->get();
+                // $domain = MDomain::whereIn('id', $domain)->get();
+                $domain = AnggotaSekolah::whereIn('id', $domain)->get();
             }
 
             $tayang = 1;
@@ -449,7 +458,7 @@ class VideoController extends Controller
             $centerVideo->save();
 
             $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksVideo)->getTable()])->get();
-            
+
             //rubah di masing2 domain di cms mkks
             foreach ($blast as $key => $v) {
                 $cmsVideo = CMSMkksVideo::whereId($v->external_id)
@@ -478,7 +487,7 @@ class VideoController extends Controller
 
         return $this->json();
     }
-    
+
     /**
      * tayang
      *
@@ -597,13 +606,13 @@ class VideoController extends Controller
             // $exp = explode(',', str_replace(['["', '"]'], "", $centerVideo->images));
             if (is_file(storage_path("app/public/cover/$centerVideo->cover")))
                 Storage::disk('public')->delete("cover/$centerVideo->cover");
-            
+
             if (is_file(storage_path("app/public/video/$centerVideo->video")))
                 Storage::disk('public')->delete("video/$centerVideo->video");
-            
+
             $centerVideo->delete();
             $blast = Blast::where(['parent_id' => $id])->get();
-            
+
             foreach ($blast as $key => $v) {
                 CMSMkksVideo::where(['id' => $v->external_id, 'domain_id' => $v->domain_id])->delete();
             }

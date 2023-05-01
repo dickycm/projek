@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 
 use App\Models\CenterMkks\Berita;
 use App\Models\CenterMkks\Blast;
+use App\Models\CMSMkks\AnggotaSekolah;
 use App\Models\CMSMkks\Berita as CMSMkksBerita;
 use App\Models\CMSMkks\MDomain;
 use App\Models\Mkks\Berita as MkksBerita;
@@ -41,7 +42,7 @@ class BeritaController extends Controller
                         <button class="btn-publish btn btn-sm mr-1" data-id="$data->id" name="edit" ><i class="fas fa-paper-plane nav-icon mr-1"></i> Kirim</button>
                         </li>
                     BTNPUBLISH;
-                
+
                 $btn .= <<<BTN
                     <div class="dropdown">
                         <button class="btn btn-raised btn-flat btn-primary ripple-effect btn-sm dropdown-toggle btn-circle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-expanded="true"><i class="fa fa-navicon">Actions</i></button>
@@ -102,14 +103,16 @@ class BeritaController extends Controller
         $title = $request->title;
         $desc = $request->deskripsi;
         $jadwalTayang = $request->jadwal_tayang;
+        $getHost = request()->getHost();
 
         DB::beginTransaction();
         try {
             if ($request->type_domain == '1') {
                 // $domain = MDomain::whereId(2)->get(); //ketika test dev
-                $domain = MDomain::all();
+                $getMainDomain = MDomain::where('domain', $getHost)->first();
+                $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
             } else {
-                $domain = MDomain::whereIn('id', $domain)->get();
+                $domain = AnggotaSekolah::whereIn('id', $domain)->get();
             }
 
             $tayang = 1;
@@ -138,7 +141,7 @@ class BeritaController extends Controller
             $centerBerita->type = CMSMkksBerita::TYPES[$type];
             $centerBerita->jadwal_tayang = $jadwal;
             $centerBerita->save();
-            
+
             foreach ($domain as $key => $d) {
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
@@ -154,7 +157,7 @@ class BeritaController extends Controller
                     $cmsBerita->status = $status;
                     $cmsBerita->save();
                 }
-                
+
                 $blast = new Blast;
                 $blast->domain_id = $d->id;
                 $blast->parent_id = $centerBerita->id;
@@ -178,7 +181,7 @@ class BeritaController extends Controller
 
             DB::rollback();
         }
-        
+
         return $this->json();
     }
 
@@ -191,6 +194,7 @@ class BeritaController extends Controller
         $title = $request->title;
         $desc = $request->deskripsi;
         $jadwalTayang = $request->jadwal_tayang;
+        $getHost = request()->getHost();
 
         DB::beginTransaction();
         try {
@@ -212,9 +216,12 @@ class BeritaController extends Controller
 
             if ($request->type_domain == '1') {
                 // $domain = MDomain::whereId(2)->get(); //ketika test dev
-                $domain = MDomain::all();
+                // $domain = MDomain::all();
+                $getMainDomain = MDomain::where('domain', $getHost)->first();
+                $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
             } else {
-                $domain = MDomain::whereIn('id', $domain)->get();
+                // $domain = MDomain::whereIn('id', $domain)->get();
+                $domain = AnggotaSekolah::whereIn('id', $domain)->get();
             }
 
             $tayang = 1;
@@ -242,7 +249,7 @@ class BeritaController extends Controller
                 // if ($statusKonten != 0) { //jika bukan draf
                     if (!empty($blast)) {
                         $cmsBerita = CMSMkksBerita::find($blast->external_id);
-                        
+
                         if (empty($cmsBerita))
                             $cmsBerita = new CMSMkksBerita;
 
@@ -258,7 +265,7 @@ class BeritaController extends Controller
                 // }
             }
             $blast = Blast::where(['parent_id' => $id])->get();
-            
+
             //insert row baru ke domain yang baru saja dipilih
             $arr = array_values(array_diff($request->domain, $blast->pluck('domain_id')->toArray()));
             foreach ($arr as $key => $v) {
@@ -280,7 +287,7 @@ class BeritaController extends Controller
                 $blast->parent_id = $centerBerita->id;
                 $blast->external_id = $cmsBerita->id;
                 $blast->table_source = Blast::BERITA;
-                $blast->save(); 
+                $blast->save();
             }
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
@@ -301,7 +308,7 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-    
+
     /**
      * publish
      *
@@ -356,7 +363,7 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-        
+
     /**
      * moderator
      *
@@ -377,7 +384,7 @@ class BeritaController extends Controller
             $centerBerita->save();
 
             $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksBerita)->getTable()])->get();
-            
+
             //rubah di masing2 domain di cms mkks
             foreach ($blast as $key => $v) {
                 $cmsBerita = CMSMkksBerita::whereId($v->external_id)
@@ -406,7 +413,7 @@ class BeritaController extends Controller
 
         return $this->json();
     }
-    
+
     /**
      * tayang
      *
@@ -427,7 +434,7 @@ class BeritaController extends Controller
             $centerBerita->save();
 
             $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksBerita)->getTable()])->get();
-            
+
             //rubah di masing2 domain di cms mkks
             foreach ($blast as $key => $v) {
                 $cmsBerita = CMSMkksBerita::whereId($v->external_id)
@@ -481,7 +488,7 @@ class BeritaController extends Controller
             $this->clearImage($exp, $id, (new Berita), true);
             $centerBerita->delete();
             $blast = Blast::where(['parent_id' => $id])->get();
-            
+
             foreach ($blast as $key => $v) {
                 CMSMkksBerita::where(['id' => $v->external_id, 'domain_id' => $v->domain_id])->delete();
             }

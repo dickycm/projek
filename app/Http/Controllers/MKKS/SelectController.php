@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\MKKS;
 
 use App\Http\Controllers\Controller;
+use App\Models\CMSMkks\AnggotaSekolah;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
@@ -14,7 +15,7 @@ class SelectController extends Controller
     private $api;
     private $client;
     private $limit;
-    
+
     public function __construct()
     {
         $this->mauApi = env('MAU_API');
@@ -25,7 +26,7 @@ class SelectController extends Controller
         $this->limit = 10;
         $this->jenjang = range(1,5);
     }
-    
+
     public function selectJenjang(Request $request)
     {
         try {
@@ -225,13 +226,16 @@ class SelectController extends Controller
 
     public function selectDomain(Request $request)
     {
-        $domain = DomainCms::select('id AS id', 'domain AS text');
+        $getHost = request()->getHost();
+        $domain = DomainCms::where('domain', $getHost)->first();
+        $subCenterDomain = AnggotaSekolah::select('id as id', 'website as text')->where('domain_id', $domain->id);
+
         if ($request->term)
-            $domain = $domain->where('domain', 'ilike', "%" . $request->term . "%");
+            $subCenterDomain = $subCenterDomain->where('website', 'ilike', "%" . $request->term . "%");
 
         $this->code = \Illuminate\Http\Response::HTTP_OK;
         $this->success = true;
-        $this->data = $domain->get();
+        $this->data = $subCenterDomain->get();
 
         return $this->json();
     }

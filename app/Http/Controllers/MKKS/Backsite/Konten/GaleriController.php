@@ -3,26 +3,27 @@
 namespace App\Http\Controllers\MKKS\Backsite\Konten;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Content\Galeri;
-use Carbon\Carbon;
-use Ixudra\Curl\Facades\Curl;
-use App\Traits\AjaxTrait;
-use Illuminate\Support\Facades\DB;
-
 use App\Http\Requests\BacksiteMkks\Konten\GaleriRequest;
-use App\Models\Report\Mdomain;
 use App\Models\CenterMkks\Blast;
-use App\Models\CenterMkks\GaleriDetail;
 use App\Models\CenterMkks\GaleriAlbum;
+use App\Models\CenterMkks\GaleriDetail;
+use App\Models\CMSMkks\AnggotaSekolah;
 use App\Models\CMSMkks\GaleriAlbum as CMSMkksGaleriAlbum;
+
 use App\Models\CMSMkks\GaleriDetail as CMSMkksGaleriDetail;
 use App\Models\CMSMkks\MDomain as CMSMkksMDomain;
-
-use DataTables;
-use Validator;
+use App\Models\Content\Galeri;
+use App\Models\Report\Mdomain;
+use App\Traits\AjaxTrait;
 use Auth;
+use Carbon\Carbon;
+use DataTables;
+
 use Helper;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Ixudra\Curl\Facades\Curl;
+use Validator;
 
 class GaleriController extends Controller
 {
@@ -96,14 +97,15 @@ class GaleriController extends Controller
         $statusKonten = $request->status_konten;
         $type = $request->type;
         $jadwalTayang = $request->jadwal_tayang;
+        $getHost = request()->getHost();
 
-        if (empty($jadwalTayang)) 
+        if (empty($jadwalTayang))
             $jadwalTayang = Carbon::now();
-        
+
         $status = 'approve';
         if ($type == 0) //jika approval maka diset pending ke cms mkks
             $status = 'pending';
-            
+
 
         DB::beginTransaction();
         try {
@@ -121,7 +123,7 @@ class GaleriController extends Controller
             foreach ($request->foto as $key => $value) {
                 $gambar = $value['file']->store('/galery-mkks', 'public');
                 $cover = 0;
-                if ($key == $request->cover) 
+                if ($key == $request->cover)
                     $cover = 1;
 
                 $centerFoto = new GaleriDetail;
@@ -140,9 +142,12 @@ class GaleriController extends Controller
                 ->get();
 
             if ($custom_domain == "1") {
-                $domain = CMSMkksMDomain::whereIn('id', $domain)->get();
+                // $domain = CMSMkksMDomain::whereIn('id', $domain)->get();
+                $domain = AnggotaSekolah::whereIn('id', $domain)->get();
             } else {
-                $domain = CMSMkksMDomain::all();
+                // $domain = CMSMkksMDomain::all();
+                $getMainDomain = MDomain::where('domain', $getHost)->first();
+                $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
             }
 
             foreach ($domain as $key => $d) {
@@ -252,7 +257,7 @@ class GaleriController extends Controller
                         array_push($fotoAll, $row->id);
                     }
                     $blastB = Blast::where([
-                            'table_source' => (new CMSMkksGaleriDetail)->getTable(), 
+                            'table_source' => (new CMSMkksGaleriDetail)->getTable(),
                             'domain_id' => $bl->domain_id
                         ])
                         ->whereIn('parent_id', $fotoAll)
@@ -303,7 +308,7 @@ class GaleriController extends Controller
     {
         // cek album
         $id = $request->id_galeri;
-        
+
         DB::beginTransaction();
         try {
             $album = GaleriAlbum::where(['id' => $id])->first();
@@ -377,7 +382,7 @@ class GaleriController extends Controller
         $galeri = GaleriAlbum::where('slug', $slug)->firstOrFail();
         return view('pages.backsite-mkks.konten.galeri.show', compact('galeri'));
     }
-    
+
     public function datatableDetail($slug) {
         $galeri = GaleriAlbum::where('slug', $slug)->first();
         $data = GaleriDetail::where('galeri_album_id', $galeri->id)->orderBy('dibuat_tgl', 'desc')->get();
@@ -520,7 +525,7 @@ class GaleriController extends Controller
         try {
             $album = GaleriAlbum::with('galeriDetail')->findOrFail($request->id);
             $blast = Blast::where(['parent_id' => $request->id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()]);
-            
+
             foreach ($album->galeriDetail as $key => $value) {
                 \File::delete("storage/galery-mkks/" . $value['gambar']);
             }
@@ -537,7 +542,7 @@ class GaleriController extends Controller
                     $cmsAlbum->delete();
                 }
             }
-            
+
             GaleriDetail::where('galeri_album_id', $album->id)->delete();
             $album->delete();
             $blast->delete();
@@ -562,7 +567,7 @@ class GaleriController extends Controller
         try {
             $id = $request->id;
             $gambar = GaleriDetail::findOrFail($id);
-            
+
             //cek cover
             $cover = false;
             if ($gambar->cover == 1)
@@ -574,16 +579,16 @@ class GaleriController extends Controller
 
             if ($countGambar > 1 && $cover == false) {
                 $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()]);
-                    
+
                 \File::delete("storage/galery-mkks/" . $gambar->gambar);
-    
+
                 foreach ($blast->get() as $key => $d) {
                     $cmsGambar = CMSMkksGaleriDetail::find($d->external_id)->delete();
                 }
-    
+
                 $gambar->delete();
                 $blast->delete();
-    
+
                 $this->code = \Illuminate\Http\Response::HTTP_OK;
                 $this->status = true;
                 $this->data = "Gambar berhasil dihapus !";
@@ -623,7 +628,7 @@ class GaleriController extends Controller
 
             $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriAlbum)->getTable()])
                 ->get();
-            
+
             //rubah di masing2 domain di cms mkks
             foreach ($blast as $key => $v) {
                 $cmsGaleriAlbum = CMSMkksGaleriAlbum::whereId($v->external_id)
@@ -669,7 +674,7 @@ class GaleriController extends Controller
                 $foto = GaleriDetail::findOrFail($id);
                 $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->get();
             }
-            
+
             //cek dulu
             if ($type == 'detail' && $foto->cover == 1) {
                 $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
@@ -733,9 +738,9 @@ class GaleriController extends Controller
                     ]);
                 $foto->cover = 1;
                 $foto->save();
-    
+
                 $blast = Blast::where(['parent_id' => $id, 'table_source' => (new CMSMkksGaleriDetail)->getTable()])->get();
-                
+
                 // blast
                 foreach ($blast as $key => $value) {
                     $cmsFoto = CMSMkksGaleriDetail::find($value->external_id);
@@ -746,7 +751,7 @@ class GaleriController extends Controller
                     $cmsFoto->cover = 1;
                     $cmsFoto->save();
                 }
-    
+
                 $this->code = \Illuminate\Http\Response::HTTP_OK;
                 $this->status = true;
                 $this->data = "Galeri berhasil rubah !";
