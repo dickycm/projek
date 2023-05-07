@@ -69,6 +69,20 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
         'as' => 'global.select2.select-domain'
     ]);
 
+    Route::get('select2/select-kab-kota', [
+        'uses' => 'SelectController@selectkabKota',
+        'as' => 'global.select2.select-kab-kota'
+    ]);
+
+    Route::get('select2/select-kecamatan', [
+        'uses' => 'SelectController@selectKecamatan',
+        'as' => 'global.select2.select-kecamatan'
+    ]);
+    Route::get('select2/select-desa', [
+        'uses' => 'SelectController@selectDesa',
+        'as' => 'global.select2.select-desa'
+    ]);
+
     Route::post('ckeditor/store-image', [
         'uses' => 'GlobalController@ckeditorImage',
         'as' => 'global.ckeditor.store-image'
@@ -494,6 +508,40 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
             Route::get('dtable-personal', [
                 'uses' => 'PersonalController@datatable',
                 'as' => 'cms-sekolah.personal.datatable'
+            ]);
+        });
+
+
+        /* Daftar Sekolah Binaan  */
+        Route::group(['namespace' => 'DaftarSekolahBinaan', 'prefix' => 'daftar-sekolah-binaan', 'as' => 'daftar-sekolah-binaan.'], function () {
+            Route::get('/', [
+                'uses' => 'DaftarSekolahBinaanController@index',
+                'as' => 'index'
+            ]);
+
+            Route::get('/datatable', [
+                'uses' => 'DaftarSekolahBinaanController@datatable',
+                'as' => 'datatable'
+            ]);
+            Route::get('/create', [
+                'uses' => 'DaftarSekolahBinaanController@create',
+                'as' => 'create'
+            ]);
+            Route::post('/store', [
+                'uses' => 'DaftarSekolahBinaanController@store',
+                'as' => 'store'
+            ]);
+            Route::get('/edit', [
+                'uses' => 'DaftarSekolahBinaanController@edit',
+                'as' => 'edit'
+            ]);
+            Route::post('/update', [
+                'uses' => 'DaftarSekolahBinaanController@update',
+                'as' => 'update'
+            ]);
+            Route::post('/delete', [
+                'uses' => 'DaftarSekolahBinaanController@delete',
+                'as' => 'delete'
             ]);
         });
     });

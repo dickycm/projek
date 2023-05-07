@@ -131,7 +131,7 @@
     {{-- End cms sekolah --}}
 
     <li class="navbar-nav-item">
-        <a href="{{ route('backsite-mkks.cms-sekolah.sekolah-binaan.index') }}"
-            class="navbar-nav-link nav-link {{ request()->is('backsite-mkks/cms-sekolah/sekolah-binaan') || request()->is('backsite-mkks/cms-sekolah/sekolah-binaan/*') || request()->is('backsite-mkks/cms-sekolah/*/sekolah-binaan') || request()->is('backsite-mkks/konten/*/sekolah-binaan/*') ? 'active' : '' }}">Daftar Sekolah Binaan</a>
+        <a href="{{ route('backsite-mkks.daftar-sekolah-binaan.index') }}"
+            class="navbar-nav-link nav-link {{ request()->is('backsite-mkks/daftar-sekolah-binaan') || request()->is('backsite-mkks/daftar-sekolah-binaan/*') ? 'active' : '' }}">Daftar Sekolah Binaan</a>
     </li>
 </ul>

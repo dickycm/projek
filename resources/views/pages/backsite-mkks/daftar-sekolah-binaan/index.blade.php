@@ -13,7 +13,8 @@
                     <div class="col-sm mb-2 mb-sm-0">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb breadcrumb-no-gutter">
-                                <li class="breadcrumb-item"><a class="breadcrumb-link" href="{{ route('backsite.dashboard.index') }}">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a class="breadcrumb-link"
+                                        href="{{ route('backsite.dashboard.index') }}">Dashboard</a></li>
                                 <li class="breadcrumb-item">CMS</li>
                                 <li class="breadcrumb-item active" aria-current="page">Sekolah Binaan</li>
                             </ol>
@@ -23,150 +24,147 @@
                 </div>
 
                 <hr class="mb-5">
-                    {{-- Table --}}
-                    <div class="card">
-                        @include('pages.backsite-mkks.cms-sekolah.filter')
-                        {{-- Header table --}}
-                        <div class="card-header">
-                            <div class="row justify-content-between align-items-center flex-grow-1">
-                                <div class="col-12 col-md">
-                                    {{-- title table --}}
-                                    <div class="progress" style="margin-bottom: 0px;display: none;">
-                                        <div class="progress-bar progress-bar-primary progress-bar-striped active" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%;">
+                {{-- Table --}}
+                <div class="card">
+                    {{-- @include('pages.backsite-mkks.cms-sekolah.filter') --}}
+                    {{-- Header table --}}
+                    <div class="card-header">
+                        <div class="row justify-content-between align-items-center flex-grow-1">
+                            <div class="col-12 col-md">
+                                {{-- title table --}}
+                                <div class="progress" style="margin-bottom: 0px;display: none;">
+                                    <div class="progress-bar progress-bar-primary progress-bar-striped active"
+                                        role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+                                        style="width:0%;">
 
-                                        </div>
                                     </div>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <h3 class="card-header-title">Sekolah Binaan</h3>
-                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h3 class="card-header-title">Sekolah Binaan</h3>
                                 </div>
                             </div>
                         </div>
-                        {{-- End Header table --}}
+                    </div>
+                    {{-- End Header table --}}
 
-                        {{-- Table --}}
-                        <div class="card-body">
+                    {{-- Table --}}
+                    <div class="card-body">
+                        <a href="{{ route('backsite-mkks.daftar-sekolah-binaan.create') }}">
+                            <button type="button" class="btn btn-sm btn-primary float-right mb-3">
+                                <i class="fas fa-plus-circle"></i>
+                                Tambah Sub CMS
+                            </button>
+                        </a>
+
+                        <div class="table-responsive">
                             <table class="table table-striped table-bordered display nowrap w-100" id="mkks-table">
                                 <thead class="text-center">
                                     <tr>
-                                        <th>No</th>
-                                        <th>Negara</th>
-                                        <th>Prov</th>
-                                        <th>Kab/kota</th>
-                                        <th>Jenjang</th>
-                                        <th>NPSN</th>
+                                        <th class="text-center">Jenjang</th>
+                                        <th class="text-center">Provinsi</th>
+                                        <th class="text-center">Kab / Kota</th>
+                                        <th class="text-center">NPSN</th>
+                                        <th class="text-center">Nama Sekolah</th>
+                                        <th class="text-center">Nama Website Sekolah</th>
+                                        <th class="text-center">Actions</th>
                                     </tr>
                                 </thead>
-                                </table>
-                            </div>
+                            </table>
                         </div>
-                        {{-- End Table --}}
-
                     </div>
+                    {{-- End Table --}}
+
+                </div>
             </div>
         </div>
-        {{--End content --}}
+        {{-- End content --}}
     </main>
 
 @endsection
-@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-binaan')
-@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-sarpras')
-@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-user')
-@include('pages.backsite-mkks.cms-sekolah.sekolah-binaan.modal-informasi')
 
 @push('after-script')
     <script>
         const el = $('#mkks-table')
-        var elSarpras = $('#dtable-lahan')
 
-        $(document).ready(function(){
-            dtable(el)
-        });
+        $(document).ready(function() {
+            CKEDITOR.timestamp = 'something_random';
+            //Hide select2 domain
+            let id = "{{ $data }}";
 
-        $('#btn-filter').on('click', function() {
-            el.DataTable().draw()
-        });
-
-        function dtable(el = null) {
-            let info = 1
-            let cols = [
-                { data: 'DT_RowIndex', name: 'id', orderable: false, searchable: false },
-                { data: 'negara', render: function (data, type, row) {
-                    return 'Indonesia'
-                }},
-                { data: 'provinsi', name: 'provinsi' },
-                { data: 'kab_kota', name: 'kab_kota' },
-                { data: 'jenjang', name: 'jenjang' },
-                { data: 'npsn', name: 'npsn' },
-            ]
-
-            if (!$.fn.DataTable.isDataTable(el)) {
-                el.DataTable({
-                    processing: true,
-                    autoWidth: true,
-                    scrollX: true,
-                    bFilter: true,
-                    serverSide: true,
-                    "bLengthChange": true,
-                    "ajax": {
-                        url: '{{ route("backsite-mkks.cms-sekolah.sekolah-binaan.datatable-mkks-sekolah") }}',
-                        data: function(data) {
-                            return $.extend({}, data, dataFilter)
-                        }
+            //datatable
+            el.DataTable({
+                serverSide: true,
+                processing: true,
+                ajax: {
+                    url: "{{ route('backsite-mkks.daftar-sekolah-binaan.datatable', '') }}?id=" + id
+                },
+                columns: [{
+                        data: 'jenjang_id',
+                        name: 'jenjang_id'
                     },
-                    columns: cols,
-                    "drawCallback": function( settings ) {
+                    {
+                        data: 'provinsi_id',
+                        name: 'provinsi_id'
+                    },
+                    {
+                        data: 'kabupaten_id',
+                        name: 'kabupaten_id',
+                    },
+                    {
+                        data: 'npsn',
+                        name: 'npsn'
+                    },
+                    {
+                        data: 'nama_sekolah',
+                        name: 'nama_sekolah'
+                    },
+                    {
+                        data: 'website',
+                        name: 'website'
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                    },
+                ]
+            })
+        });
 
+        // Hapus
+        $(document).on('click', ".btn_destroy", function(event) {
+            event.preventDefault();
+            var id = $(this).attr('id');
+            swal({
+                    title: "Yakin ?",
+                    text: "Data Akan dihapus !",
+                    icon: "warning",
+                    buttons: true,
+                    dangerMode: true,
+                })
+                .then((willDelete) => {
+                    if (willDelete) {
+                        $.ajax({
+                                url: "{{ route('backsite-mkks.daftar-sekolah-binaan.delete') }}",
+                                type: 'post',
+                                data: {
+                                    id: id,
+                                    _token: "{{ csrf_token() }}"
+                                }
+                            })
+                            .done(function(res) {
+                                $('#mkks-table').DataTable().ajax.reload()
+                                swal("Data berhasil dihapus !", {
+                                    icon: 'success'
+                                });
+                            })
+                            .fail(function() {
+                                swal("Data gagal dihapus !", {
+                                    icon: 'error'
+                                });
+                            })
                     }
                 });
-            }
-        }
-
-
-        $(document).on('click', '.btn-binaan', function(e) {
-            e.preventDefault()
-            let id = $(this).data('id')
-            dtableBinaan(null, false)
-            dtableBinaan(id, true)
-            $('#modal-binaan').modal('show')
-        });
-
-        $(document).on('click', '.btn-sarpras', function(e) {
-            e.preventDefault()
-            let npsn = $(this).data('npsn')
-            $('.npsn-sarpras').val(npsn)
-            dtableSarpras(elSarpras, npsn, "lahan")
-            $('#modal-sarpras').modal('show')
-        });
-
-        $(document).on('click', '.btn-user', function(e) {
-            e.preventDefault()
-            let npsn = $(this).data('npsn')
-            let type = $(this).data('type')
-
-            dtableUser(null, null, false)
-            dtableUser(npsn, type, true)
-            $('#modal-user').modal('show')
-        });
-
-        $(document).on('click', '.btn-informasi', function(e) {
-            e.preventDefault()
-            let npsn = $(this).data('npsn')
-            $.ajax({
-                url     : "{{ URL('backsite-mkks/cms-sekolah/sekolah-binaan') }}/"+npsn+"/show-info-sekolah",
-                type    : 'GET',
-            })
-            .done(function(res) {
-                informationShow(res.data)
-                $('#modal-informasi').modal('show')
-            })
-            .fail(function() {
-
-            })
-            .always(function() {
-
-            });
-
         });
     </script>
 @endpush

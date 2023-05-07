@@ -8,6 +8,7 @@ class AnggotaSekolah extends Model
 {
     protected $connection = 'pgsql_mkks';
     protected $table = 'anggota_sekolah';
+    protected $guarded = [];
 
     const JABATAN = [
         0 => 'Ketua',
