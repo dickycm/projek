@@ -81,10 +81,34 @@ class DaftarSekolahBinaanController extends Controller
         $data_sekolah = Http::get('https://umapi.schoolmedia.id/api/publik/v1/mkks/user/institusi');
         $datasekolah = json_decode($data_sekolah->body(), true);
 
+        $province = substr($data->provinsi, 5);
+        $jenjang = json_decode($data->jenjang);
+
+        if( $jenjang == TRUE ){
+            $jenjang = json_decode($data->jenjang);
+        }else{
+            $jenjang = $data->jenjang;
+        }
+
+        $result = [];
+        foreach($datasekolah as $item){
+            if( !is_array($jenjang) ){
+                if( $item['provinsi'] == $province && $item['jenjang'] == $jenjang ){
+                    $result[] = $item;
+                }
+            }else{
+                if( $item['provinsi'] == $province && in_array($item['jenjang'], $jenjang )){
+                    $result[] = $item;
+                }
+            }
+        }
+
+        $dataNew = MDomain::where('domain', $getHost)->first();
+
         return view('pages.backsite-mkks.daftar-sekolah-binaan.create', [
-            'data' => $data,
+            'data' => $dataNew,
             'provinsi' => $provinsi['results'],
-            'data_sekolah' => $datasekolah,
+            'data_sekolah' => $result,
         ]);
     }
 
@@ -121,19 +145,19 @@ class DaftarSekolahBinaanController extends Controller
             ];
         }else{
             $rules = [
-                'nama_kepala_sekolah' => ['required', 'string'],
-                'jabatan' => ['required', 'string'],
-                'jenis_kelamin' => ['required', 'string'],
-                'guru' => ['required'],
-                'siswa' => ['required'],
+                // 'nama_kepala_sekolah' => ['required', 'string'],
+                // 'jabatan' => ['required', 'string'],
+                // 'jenis_kelamin' => ['required', 'string'],
+                // 'guru' => ['required'],
+                // 'siswa' => ['required'],
             ];
 
             $attributes = [
-                'nama_kepala_sekolah' => 'Nama Kepala Sekolah',
-                'jabatan' => 'Jabatan',
-                'jenis_kelamin' => 'Jenis Kelamin',
-                'guru' => 'Jumlah Guru',
-                'siswa' => 'Jumlah Siswa',
+                // 'nama_kepala_sekolah' => 'Nama Kepala Sekolah',
+                // 'jabatan' => 'Jabatan',
+                // 'jenis_kelamin' => 'Jenis Kelamin',
+                // 'guru' => 'Jumlah Guru',
+                // 'siswa' => 'Jumlah Siswa',
             ];
         }
 
@@ -150,13 +174,8 @@ class DaftarSekolahBinaanController extends Controller
             $datasekolah = json_decode($data_sekolah->body(), true);
 
             foreach($datasekolah as $key => $item){
-                if( $key == $request->nama_sekolah ){
-                    $nama_sekolah = $item['nama_institusi'];
-                    $npsn = $item['npsn'];
-                    $website = $item['website'];
-                    $provinsi = $item['provinsi'];
-                    $kabupaten = $item['kabupaten'];
-                    $alamat = $item['alamat_1'];
+                if( $item['id_institusi'] == $request->nama_sekolah ){
+                    $results[] = $item;
                 }
             }
         }
@@ -168,21 +187,23 @@ class DaftarSekolahBinaanController extends Controller
             $data = MDomain::where('domain', $getHost)->first();
 
             if($request->status_berlangganan == 'berlangganan'){
-                AnggotaSekolah::create([
-                    'domain_id' => $data->id,
-                    'nama_sekolah' => $nama_sekolah,
-                    'nama_kepala_sekolah' => $request->nama_kepala_sekolah,
-                    'jabatan' => $request->jabatan,
-                    'jenis_kelamin' => $request->jenis_kelamin,
-                    'npsn' => $npsn,
-                    'guru' => $request->guru,
-                    'siswa' => $request->siswa,
-                    'website' => $website,
-                    'provinsi' => $provinsi,
-                    'kabupaten' => $kabupaten,
-                    'alamat' => $alamat,
-                    'status_berlangganan' => $request->status_berlangganan,
-                ]);
+                foreach( $results as $item ){
+                    AnggotaSekolah::create([
+                        'domain_id' => $data->id,
+                        'nama_sekolah' => $item['nama_institusi'],
+                        'nama_kepala_sekolah' => "nama",
+                        'jabatan' => "Kepsek",
+                        'jenis_kelamin' => "laki-laki",
+                        'npsn' => $item['npsn'],
+                        'guru' => 0,
+                        'siswa' => 0,
+                        'website' => $item['website'],
+                        'provinsi' => $item['provinsi'],
+                        'kabupaten' => $item['kabupaten'],
+                        'alamat' => $item['alamat_1'],
+                        'status_berlangganan' => $request->status_berlangganan,
+                    ]);
+                }
             }else{
                 AnggotaSekolah::create([
                     'domain_id' => $data->id,
@@ -196,7 +217,7 @@ class DaftarSekolahBinaanController extends Controller
                     'website' => $request->website,
                     'provinsi_id' => $request->provinsi_id,
                     'kabupaten_id' => $request->kabupaten_id,
-                    'alamat' => $request->alamat ?? $alamat,
+                    'alamat' => $request->alamat,
                     'status_berlangganan' => $request->status_berlangganan,
                 ]);
             }
@@ -218,10 +239,34 @@ class DaftarSekolahBinaanController extends Controller
         $provinsi = Http::get('https://umapi.schoolmedia.id/api/publik/v1/wilayah/provinsi?kode_negara=1');
         $data_sekolah = Http::get('https://umapi.schoolmedia.id/api/publik/v1/mkks/user/institusi');
         $datasekolah = json_decode($data_sekolah->body(), true);
+
+        $dataJenjang = MDomain::findOrFail($data->domain_id);
+        $province = substr($dataJenjang->provinsi, 5);
+        $jenjang = json_decode($dataJenjang->jenjang);
+
+        if( $jenjang == TRUE ){
+            $jenjang = json_decode($dataJenjang->jenjang);
+        }else{
+            $jenjang = $dataJenjang->jenjang;
+        }
+
+        $result = [];
+        foreach($datasekolah as $item){
+            if( !is_array($jenjang) ){
+                if( $item['provinsi'] == $province && $item['jenjang'] == $jenjang ){
+                    $result[] = $item;
+                }
+            }else{
+                if( $item['provinsi'] == $province && in_array($item['jenjang'], $jenjang )){
+                    $result[] = $item;
+                }
+            }
+        }
+
         return view('pages.backsite-mkks.daftar-sekolah-binaan.edit', [
             'data' => $data,
             'provinsi' => $provinsi['results'],
-            'data_sekolah' => $datasekolah,
+            'data_sekolah' => $result,
         ]);
     }
 
@@ -257,19 +302,19 @@ class DaftarSekolahBinaanController extends Controller
             ];
         }else{
             $rules = [
-                'nama_kepala_sekolah' => ['required', 'string'],
-                'jabatan' => ['required', 'string'],
-                'jenis_kelamin' => ['required', 'string'],
-                'guru' => ['required'],
-                'siswa' => ['required'],
+                // 'nama_kepala_sekolah' => ['required', 'string'],
+                // 'jabatan' => ['required', 'string'],
+                // 'jenis_kelamin' => ['required', 'string'],
+                // 'guru' => ['required'],
+                // 'siswa' => ['required'],
             ];
 
             $attributes = [
-                'nama_kepala_sekolah' => 'Nama Kepala Sekolah',
-                'jabatan' => 'Jabatan',
-                'jenis_kelamin' => 'Jenis Kelamin',
-                'guru' => 'Jumlah Guru',
-                'siswa' => 'Jumlah Siswa',
+                // 'nama_kepala_sekolah' => 'Nama Kepala Sekolah',
+                // 'jabatan' => 'Jabatan',
+                // 'jenis_kelamin' => 'Jenis Kelamin',
+                // 'guru' => 'Jumlah Guru',
+                // 'siswa' => 'Jumlah Siswa',
             ];
         }
 
@@ -286,13 +331,8 @@ class DaftarSekolahBinaanController extends Controller
             $datasekolah = json_decode($data_sekolah->body(), true);
 
             foreach($datasekolah as $key => $item){
-                if( $key == $request->nama_sekolah ){
-                    $nama_sekolah = $item['nama_institusi'];
-                    $npsn = $item['npsn'];
-                    $website = $item['website'];
-                    $provinsi = $item['provinsi'];
-                    $kabupaten = $item['kabupaten'];
-                    $alamat = $item['alamat_1'];
+                if( $item['id_institusi'] == $request->nama_sekolah ){
+                    $results[] = $item;
                 }
             }
         }
@@ -301,23 +341,25 @@ class DaftarSekolahBinaanController extends Controller
         try{
 
             $anggota = AnggotaSekolah::find($request->id);
-            
+
             if($request->status_berlangganan == 'berlangganan'){
-                $anggota->update([
-                    'domain_id' => $anggota->domain_id,
-                    'nama_sekolah' => $nama_sekolah,
-                    'nama_kepala_sekolah' => $request->nama_kepala_sekolah,
-                    'jabatan' => $request->jabatan,
-                    'jenis_kelamin' => $request->jenis_kelamin,
-                    'npsn' => $npsn,
-                    'guru' => $request->guru,
-                    'siswa' => $request->siswa,
-                    'website' => $website,
-                    'provinsi' => $provinsi,
-                    'kabupaten' => $kabupaten,
-                    'alamat' => $alamat,
-                    'status_berlangganan' => $request->status_berlangganan,
-                ]);
+                foreach( $results as $item ){
+                    $anggota->update([
+                        'domain_id' => $anggota->domain_id,
+                        'nama_sekolah' => $item['nama_institusi'],
+                        'nama_kepala_sekolah' => "nama",
+                        'jabatan' => "Kepsek",
+                        'jenis_kelamin' => "laki-laki",
+                        'npsn' => $item['npsn'],
+                        'guru' => 0,
+                        'siswa' => 0,
+                        'website' => $item['website'],
+                        'provinsi' => $item['provinsi'],
+                        'kabupaten' => $item['kabupaten'],
+                        'alamat' => $item['alamat_1'],
+                        'status_berlangganan' => $request->status_berlangganan,
+                    ]);
+                }
             }else{
                 $anggota->update([
                     'domain_id' => $anggota->domain_id,

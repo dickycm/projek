@@ -208,10 +208,10 @@
                                                         <label for="name">Nama Sekolah <span
                                                                 class="text-danger">*</span></label>
                                                         <select
-                                                            class="form-control @error('nama_sekolah') is-invalid @enderror"
-                                                            id="nama_sekolah" name="nama_sekolah">
+                                                            class="form-control select2 @error('nama_sekolah') is-invalid @enderror"
+                                                            id="nama_sekolah_select" name="nama_sekolah">
                                                             @foreach ($data_sekolah as $key => $item)
-                                                                <option value="{{ $key }}" {{ $data->website == $item['website'] ? 'selected' : '' }}>
+                                                                <option value="{{ $item['id_institusi'] }}" {{ $data->website == $item['website'] ? 'selected' : '' }}>
                                                                     {{ $item['website'] }}
                                                                 </option>
                                                             @endforeach
@@ -221,7 +221,7 @@
                                                         @enderror
                                                     </div>
 
-                                                    <div class="form-group col-md-6">
+                                                    {{-- <div class="form-group col-md-6">
                                                         <label for="nama_kepala_sekolah">Nama Kepala Sekolah <span
                                                                 class="text-danger">*</span></label>
                                                         <input type="text"
@@ -276,7 +276,7 @@
                                                         @error('siswa')
                                                             <div class="invalid-feedback">{{ $message }}</div>
                                                         @enderror
-                                                    </div>
+                                                    </div> --}}
 
                                                 </div>
                                                 <button type="submit" class="btn btn-primary">Submit</button>
@@ -313,6 +313,12 @@
         }
 
         $(document).ready(function() {
+
+            $('#nama_sekolah_select').select2({
+                placeholder: 'Pilih Nama Sekolah',
+                allowClear: true
+            });
+            
             $('.choice_type').change(function(e) {
                 e.preventDefault();
                 let val = $(this).val()
