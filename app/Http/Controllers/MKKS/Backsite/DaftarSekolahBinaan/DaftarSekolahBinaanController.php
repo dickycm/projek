@@ -227,7 +227,7 @@ class DaftarSekolahBinaanController extends Controller
             return redirect()->route('backsite-mkks.daftar-sekolah-binaan.index')->withSuccess('Data berhasil disimpan');
         }catch(Exception $e){
             DB::rollBack();
-            dd($e->getMessage());
+            
             return back()->withErrors('Data gagal disimpan');
         }
 

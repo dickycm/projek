@@ -3,12 +3,15 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\CenterMkks\User;
+use App\Models\CMSMkks\MDomain;
 use App\Providers\RouteServiceProvider;
+
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-
-use App\Models\CenterMkks\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
 class LoginController extends Controller
 {
     /*
@@ -65,10 +68,17 @@ class LoginController extends Controller
         // $creds = ['email' => 'admin@admin.com', 'password' => bcrypt('admin')];
         $creds = $request->only(['email', 'password']);
         auth()->setDefaultDriver('mkks');
-        $auth = Auth::attempt($creds);
-        $mkks = true;
-        if ($auth) {
-            return redirect()->route('backsite-mkks.index');
+
+        $getDomain = request()->getHost();
+        $domain = DB::connection('pgsql_mkks')->table('admins')->where('email', $request->email)->first();
+        $checkDomain = MDomain::where('domain', $getDomain)->where('id', $domain->domain_id)->first();
+
+        if( $checkDomain != null  ){
+            $auth = Auth::attempt($creds);
+            $mkks = true;
+            if ($auth) {
+                return redirect()->route('backsite-mkks.index');
+            }
         }
 
         // If the login attempt was unsuccessful we will increment the number of attempts
