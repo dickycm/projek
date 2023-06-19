@@ -70,16 +70,16 @@ class LoginController extends Controller
         auth()->setDefaultDriver('mkks');
 
         $getDomain = request()->getHost();
-        // $domain = DB::connection('pgsql_mkks')->table('admins')->where('email', $request->email)->first();
-        // $checkDomain = MDomain::where('domain', $getDomain)->where('id', $domain->domain_id)->first();
+        $domain = DB::connection('pgsql_mkks')->table('admins')->where('email', $request->email)->first();
+        $checkDomain = MDomain::where('domain', $getDomain)->where('id', $domain->domain_id)->first();
 
-        // if( $checkDomain != null  ){
+        if( $checkDomain != null  ){
             $auth = Auth::attempt($creds);
             $mkks = true;
             if ($auth) {
                 return redirect()->route('backsite-mkks.index');
             }
-        // }
+        }
 
         // If the login attempt was unsuccessful we will increment the number of attempts
         // to login and redirect the user back to the login form. Of course, when this
