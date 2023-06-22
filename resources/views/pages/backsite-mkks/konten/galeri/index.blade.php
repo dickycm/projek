@@ -23,7 +23,7 @@
                 </div>
 
                 <hr class="mb-5">
-                @can('galery_access')
+                {{-- @can('galery_access') --}}
                     {{-- Table --}}
                     <div class="card">
                         {{-- Header table --}}
@@ -54,25 +54,25 @@
                             <table class="table table-striped bordered " id="tb_galeri" width="100%">
                                 <thead>
                                     <tr class="text-center">
-                                        <th>No</th>
-                                        <th>Cover Album</th>
+                                        {{-- <th>No</th> --}}
+                                        {{-- <th>Cover Album</th> --}}
                                         <th>Album Name</th>
                                         <th>User Created</th>
                                         <th>Created Date</th>
                                         <th>Showtimes</th>
-                                        <th>Order Status</th>
+                                        {{-- <th>Order Status</th> --}}
                                         <th>Type Blast</th>
                                         <th>Tayang</th>
                                         <th>Moderator</th>
                                         <th>Action</th>
                                     </tr>
-                                </thead>    
+                                </thead>
                             </table>
                         </div>
                         {{-- End Table --}}
 
                     </div>
-                @endcan
+                {{-- @endcan --}}
                 {{-- Modal --}}
                 <section class="col-lg-5 connectedSortable">
                     <!-- modal add galeri -->
@@ -221,18 +221,18 @@
 @include('pages.backsite-mkks.konten.berita.modal-log')
 @push('after-script')
     <script>
-       
+
         $(document).on('ready', function (){
-            
+
             //init datepicker
             $('#date').datetimepicker({
                 minDateTime:true,
             });
             //select 2
             $('#domain-select').select2({
-                placeholder: 'Select an domain',
+                placeholder: 'Pilih Domain',
                 ajax: {
-                    url: "{{ route('backsite.berita.domain') }}",
+                    url: "{{ route('global.select2.select-domain') }}",
                     dataType: 'json',
                     delay: 250,
                     processResults: function(data) {
@@ -282,29 +282,29 @@
                 url: "{{ route('backsite-mkks.konten.galeri-album.datatable') }}"
             },
             columns: [
-                {data: 'DT_RowIndex'},
-                {data: 'galeri_detail.0.gambar', render: function(data) {
-                    var html = `
-                    <center><img style="width: 100px !important;height: auto;" src="{{ asset('storage/galery-mkks') }}/${data}"><center>`
-                    return html
-                }},
+                // {data: 'DT_RowIndex'},
+                // {data: 'galeri_detail.0.gambar', render: function(data) {
+                //     var html = `
+                //     <center><img style="width: 100px !important;height: auto;" src="{{ asset('storage/galery-mkks') }}/${data}"><center>`
+                //     return html
+                // }},
                 {data: 'judul'},
                 {data: 'dibuat_oleh'},
                 {data: 'dibuat_tgl'},
                 {data: 'jadwal_tayang'},
-                {data: 'status_konten', render: function(data, type, row){
-                    var badge = '';
-                    if (data == 'Draft') {
-                            badge = 'badge-secondary';
-                        }
-                    if (data == 'Sending') {
-                            badge = 'badge-warning';
-                        } 
-                    if (data == 'Sent') {
-                            badge = 'badge-success';
-                        }
-                    return `<span class="badge ${badge}">${data}</span>`;
-                }},
+                // {data: 'status_konten', render: function(data, type, row){
+                //     var badge = '';
+                //     if (data == 'Draft') {
+                //             badge = 'badge-secondary';
+                //         }
+                //     if (data == 'Sending') {
+                //             badge = 'badge-warning';
+                //         }
+                //     if (data == 'Sent') {
+                //             badge = 'badge-success';
+                //         }
+                //     return `<span class="badge ${badge}">${data}</span>`;
+                // }},
                 {data: 'type', render: function(data, type, row) {
                     var type ='';
                     if (data == 0){
@@ -353,7 +353,7 @@
                 }
             ],
         });
-        var no_foto = 0;     
+        var no_foto = 0;
         // tambah foto
         $('#tambah-foto').on('click', function(e) {
             e.preventDefault()
@@ -381,7 +381,7 @@
                 </div>
             </div>
             `
-            
+
             $('#temp_gambar').append(form)
             no_foto++
         });
@@ -393,7 +393,7 @@
             reader.onload = function(e) {
             var dataURL = e.target.result;
             // $('#foto_'+id).css('background-image', 'url(' + dataURL + ')')
-            
+
             var output = document.getElementById('foto_'+id);
             output.src = dataURL
             }
@@ -469,13 +469,13 @@
         }
         // simpan galeri ke draft
         $("#btn-draft").on('click', function(e){
-            e.preventDefault();  
+            e.preventDefault();
             storeCreate(0);
         });
 
         // langsung kirim galery
         $("#btn-kirim").on('click', function(e){
-            e.preventDefault();  
+            e.preventDefault();
             storeCreate(1);
         });
         //Hapus
@@ -568,7 +568,7 @@
                     '</div>'+
                     '<input type="hidden" name="id" value="'+res.data.id+'">';
             $(".body-edit").append(hasil);
-            
+
             })
             .fail(function() {
 
@@ -630,7 +630,7 @@
             });
         });
 
-        
+
         $(document).on('change', ".toggle-tayang", function(event){
             var id = $(this).data('id');
             $('.progress').show();
@@ -788,13 +788,13 @@
                     },
                     columns: cols,
                     "drawCallback": function( settings ) {
-                        
+
                     }
                 });
             }
             elLog.DataTable().ajax.reload()
         }
-        
+
 
     </script>
 @endpush

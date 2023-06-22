@@ -2,6 +2,7 @@
 
 namespace App\Models\CenterMkks;
 
+use App\Models\CMSMkks\AnggotaSekolah;
 use App\Models\CMSMkks\MDomain;
 use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Model;
@@ -35,7 +36,7 @@ class Blast extends Model
                 abort(500, $e->getMessage());
             }
         });
-        
+
         static::updating(function ($model) {
             try {
                 $model->diubah_oleh = auth()->id();
@@ -53,6 +54,11 @@ class Blast extends Model
     public function domain()
     {
         return $this->hasOne(MDomain::class, 'id', 'domain_id');
+    }
+
+    public function anggota_sekolah()
+    {
+        return $this->hasOne(AnggotaSekolah::class, 'id', 'anggota_sekolah_id');
     }
 
     public function videoCms()

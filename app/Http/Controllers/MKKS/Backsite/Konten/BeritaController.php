@@ -15,6 +15,7 @@ use App\Models\CenterMkks\Blast;
 use App\Models\CMSMkks\AnggotaSekolah;
 use App\Models\CMSMkks\Berita as CMSMkksBerita;
 use App\Models\CMSMkks\MDomain;
+use App\Models\Content\KontenBerita;
 use App\Models\Mkks\Berita as MkksBerita;
 
 class BeritaController extends Controller
@@ -131,8 +132,14 @@ class BeritaController extends Controller
             if ($type == 0)//jika approval maka diset pending ke cms mkks
                 $status = 'pending';
 
-            $centerBerita = new Berita;
+            $dataDomain = [];
+            foreach($domain as $new){
+                $dataDomain[] = $new->id;
+            }
+            // dd($dataDomain);
+            $centerBerita = new Berita();
             $centerBerita->judul = $title;
+            $centerBerita->anggota_sekolah_id = $request->domain[0];
             $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
             $centerBerita->deskripsi = $desc;
             $centerBerita->tayang = $tayang;
@@ -141,8 +148,8 @@ class BeritaController extends Controller
             $centerBerita->type = CMSMkksBerita::TYPES[$type];
             $centerBerita->jadwal_tayang = $jadwal;
             $centerBerita->save();
-
             foreach ($domain as $key => $d) {
+
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsBerita = new CMSMkksBerita;
                     $cmsBerita->domain_id = $d->id;
@@ -233,6 +240,7 @@ class BeritaController extends Controller
             $arrImages = \Session::get('images_ckeditor');
 
             $centerBerita = Berita::find($id);
+            $centerBerita->anggota_sekolah_id = $request->domain[0];
             $centerBerita->judul = $title;
             $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
             $centerBerita->deskripsi = $desc;

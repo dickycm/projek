@@ -8,10 +8,35 @@ class MDomain extends Model
 {
     protected $connection = 'pgsql_mkks';
     protected $table = 'm_domain';
+    protected $guarded = [];
     protected $dates = [
         'dibuat_tgl',
         'diubah_tgl',
     ];
+
+    const CREATED_AT = 'dibuat_tgl';
+    const UPDATED_AT = 'diubah_tgl';
+
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($model) {
+            try {
+                $model->dibuat_oleh = auth()->id();
+                $model->diubah_tgl = null;
+            } catch (\Exception $e) {
+                abort(500, $e->getMessage());
+            }
+        });
+
+        static::updating(function ($model) {
+            try {
+                $model->diubah_oleh = auth()->id();
+            } catch (\Exception $e) {
+                abort(500, $e->getMessage());
+            }
+        });
+    }
 
     public function menu()
     {
