@@ -11,13 +11,27 @@ class Berita extends Model
 
     public $table = 'berita';
 
-    protected $dates = [
+     protected $dates = [
         'dibuat_tgl',
         'diubah_tgl',
     ];
 
-    CONST CREATED_AT = 'dibuat_tgl';
-    CONST UPDATED_AT = 'diubah_tgl';
+    const TRUE = 1;
+    const FALSE = 0;
+    const TYPES = [
+        'approval',
+        'urgent',
+        'draf'
+    ];
+
+    const STATUS = [
+        'pending' => 'pending',
+        'diterima' => 'approve',
+        'ditolak' => 'reject'
+    ];
+
+    const CREATED_AT = 'dibuat_tgl';
+    const UPDATED_AT = 'diubah_tgl';
 
     protected $fillable = [
         'domain_id',

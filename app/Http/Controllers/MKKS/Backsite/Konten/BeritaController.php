@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\MKKS\Backsite\Konten;
 
+use App\Helper\Helper;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\File;
 use App\Http\Requests\BacksiteMkks\Konten\BeritaRequest;
@@ -12,11 +13,18 @@ use Illuminate\Http\Request;
 
 use App\Models\CenterMkks\Berita;
 use App\Models\CenterMkks\Blast;
-use App\Models\CMSMkks\AnggotaSekolah;
-use App\Models\CMSMkks\Berita as CMSMkksBerita;
-use App\Models\CMSMkks\MDomain;
+use App\Models\CenterMkks\AnggotaSekolah;
+use App\Models\CenterMkks\MDomain;
+use App\Models\Content\Berita as CMSMkksBerita;
 use App\Models\Content\KontenBerita;
-use App\Models\Mkks\Berita as MkksBerita;
+use App\Models\Content\MDomain as DomainSekolah;;
+use App\Models\Content\TagDetail;
+use Carbon\Carbon;
+use Exception;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 class BeritaController extends Controller
 {
@@ -24,7 +32,7 @@ class BeritaController extends Controller
 
     public function index()
     {
-        \Session::forget('images_ckeditor');
+        Session::forget('images_ckeditor');
         return view('pages.backsite-mkks.konten.berita.index');
     }
 
@@ -98,99 +106,207 @@ class BeritaController extends Controller
 
     public function store(BeritaRequest $request)
     {
-        $domain = $request->domain;
-        $type = $request->type;
-        $statusKonten = $request->status_konten ?? 1; //0 = draf, 1 = terkirim
-        $title = $request->title;
-        $desc = $request->deskripsi;
-        $jadwalTayang = $request->jadwal_tayang;
         $getHost = request()->getHost();
+        $jadwal = Carbon::now()->toDateTimeString();
+        $statusKonten = $request->status_konten ?? 1; //0 = draf, 1 = terkirim
 
         DB::beginTransaction();
         try {
-            if ($request->type_domain == '1') {
-                // $domain = MDomain::whereId(2)->get(); //ketika test dev
-                $getMainDomain = MDomain::where('domain', $getHost)->first();
-                $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
-            } else {
-                $domain = AnggotaSekolah::whereIn('id', $domain)->get();
-            }
+            // dd($request->all());
+            // if ($request->type_domain == '1') {
+            //     $getSubDomain = MDomain::where('domain', $getHost)->first();
+            //     $domainSub = AnggotaSekolah::where('domain_id', $getSubDomain->id)->get();
+            // } else {
+            //     $domain = AnggotaSekolah::whereIn('id', $request->domain)->get();
+            // }
 
+            // Set tayang
             $tayang = 1;
             $moderator = CMSMkksBerita::FALSE;
-            if ($type == 0) {
+            if ($request->type == 0) {
                 $tayang = 0;
                 $moderator = CMSMkksBerita::TRUE;
             }
-            $arrImages = \Session::get('images_ckeditor');
-            $jadwal = \Carbon\Carbon::now()->toDateTimeString();
-            if (!empty($jadwalTayang)) {
-                $jadwal = $jadwalTayang;
-            }
+
+            // Set images ckeditor
+            $arrImages = Session::get('images_ckeditor');
 
             $status = 'approve';
-            if ($type == 0)//jika approval maka diset pending ke cms mkks
+            if ($request->type == 0)//jika approval maka diset pending ke cms mkks
                 $status = 'pending';
 
-            $dataDomain = [];
-            foreach($domain as $new){
-                $dataDomain[] = $new->id;
-            }
-            // dd($dataDomain);
-            $centerBerita = new Berita();
-            $centerBerita->judul = $title;
-            $centerBerita->anggota_sekolah_id = $request->domain[0];
-            $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
-            $centerBerita->deskripsi = $desc;
-            $centerBerita->tayang = $tayang;
-            $centerBerita->moderator = $moderator;
-            $centerBerita->status_konten = $statusKonten;
-            $centerBerita->type = CMSMkksBerita::TYPES[$type];
-            $centerBerita->jadwal_tayang = $jadwal;
-            $centerBerita->save();
-            foreach ($domain as $key => $d) {
+            // $dataDomain = [];
+            // foreach($domain as $new){
+            //     $dataDomain[] = $new->id;
+            // }
 
-                if ($statusKonten != 0) { //jika bukan draf
-                    $cmsBerita = new CMSMkksBerita;
-                    $cmsBerita->domain_id = $d->id;
-                    $cmsBerita->external_id = $centerBerita->id;
-                    $cmsBerita->judul = $title;
-                    $cmsBerita->deskripsi = $desc;
+            if ($request->type_domain == 0) {
+                $domainSub = AnggotaSekolah::whereIn('id', $request->domain)->get();
+
+                foreach ($domainSub as $key => $d) {
+                    $centerBerita = new Berita();
+                    $centerBerita->domain_id = $d->domain_id;
+                    $centerBerita->judul = $request->title;
+                    $centerBerita->deskripsi = $request->deskripsi;
+                    $centerBerita->tayang = $tayang;
+                    $centerBerita->moderator = $moderator;
+                    $centerBerita->slug;
+                    $centerBerita->anggota_sekolah_id = $request->domain[0];
+                    $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
+                    $centerBerita->status_konten = $statusKonten;
+                    $centerBerita->type = CMSMkksBerita::TYPES[$request->type];
+                    $centerBerita->jadwal_tayang = $jadwal;
+                    $centerBerita->save();
+
+                    $domainSekolah = DomainSekolah::where('domain', $d->website)->first();
+
+                    if (empty($domainSekolah)) {
+                        return response()->json([
+                            'success' => false,
+                            'data' => 'Domain tidak ditemukan di CMS Sekolah.'
+                        ], 404);
+                    }
+
+                    $cmsBerita = new CMSMkksBerita();
+                    $cmsBerita->domain_id = $domainSekolah->id;
+                    $cmsBerita->judul = $request->title;
+                    $cmsBerita->deskripsi = $request->deskripsi;
                     $cmsBerita->tayang = $tayang;
                     $cmsBerita->moderator = $moderator;
-                    $cmsBerita->by_cms_center = CMSMkksBerita::TRUE;
-                    $cmsBerita->type = CMSMkksBerita::TYPES[$type];
-                    $cmsBerita->jadwal_tayang = $jadwal;
-                    $cmsBerita->status = $status;
+                    $cmsBerita->slug = $centerBerita->slug;
+                    $cmsBerita->dibuat_oleh = Auth::user()->id;
+                    $cmsBerita->dibuat_tgl = date('Y-m-d H:i:s');
+                    $cmsBerita->anggota_sekolah_id = $d->id;
                     $cmsBerita->save();
+    
+                    $blast = new Blast;
+                    $blast->domain_id = $d->domain_id;
+                    $blast->parent_id = $centerBerita->id;
+                    $blast->external_id = $cmsBerita->id ?? null;
+                    $blast->table_source = Blast::BERITA;
+                    $blast->save();
                 }
-
-                $blast = new Blast;
-                $blast->domain_id = $d->id;
-                $blast->parent_id = $centerBerita->id;
-                $blast->external_id = $cmsBerita->id ?? null;
-                $blast->table_source = Blast::BERITA;
-                $blast->save();
             }
+
+            // $centerBerita->anggota_sekolah_id = $d->id;
+            
+
+            DB::commit();
+            Session::forget('images_ckeditor');
+            
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
+            $this->success = true;
             $this->data = "Berita berhasil disimpan !";
-            \Session::forget('images_ckeditor');
-            DB::commit();
-        } catch (\Exception $e) {
+        } catch(Exception $e) {
+            DB::rollback();
+            Log::error('Terjadi kesalahan saat menyimpan berita:', $e->getMessage());
+
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
+            $this->success = false;
             $this->data = "Berita gagal disimpan !";
-
-            if (env('CATCH_DEBUG'))
-                dd($e->getMessage());
-            \Log::error($e->getMessage());
-
-            DB::rollback();
         }
 
         return $this->json();
     }
+
+    // public function store(BeritaRequest $request)
+    // {
+    //     $domain = $request->domain;
+    //     $type = $request->type;
+    //     $statusKonten = $request->status_konten ?? 1; //0 = draf, 1 = terkirim
+    //     $title = $request->title;
+    //     $desc = $request->deskripsi;
+    //     $jadwalTayang = $request->jadwal_tayang;
+    //     $getHost = request()->getHost();
+
+    //     DB::beginTransaction();
+    //     try {
+    //         $getMainDomain = MDomain::where('domain', $getHost)->first();
+    //         if ($request->type_domain == '1') {
+    //             $domain = AnggotaSekolah::where('domain_id', $getMainDomain->id)->get();
+    //         } else {
+    //             $domain = AnggotaSekolah::whereIn('id', $domain)->get();
+    //         }
+
+    //         $tayang = 1;
+    //         $moderator = CMSMkksBerita::FALSE;
+    //         if ($type == 0) {
+    //             $tayang = 0;
+    //             $moderator = CMSMkksBerita::TRUE;
+    //         }
+    //         $arrImages = Session::get('images_ckeditor');
+    //         $jadwal = \Carbon\Carbon::now()->toDateTimeString();
+    //         if (!empty($jadwalTayang)) {
+    //             $jadwal = $jadwalTayang;
+    //         }
+
+    //         $status = 'approve';
+    //         if ($type == 0)//jika approval maka diset pending ke cms mkks
+    //             $status = 'pending';
+
+    //         $dataDomain = [];
+    //         foreach($domain as $new){
+    //             $dataDomain[] = $new->id;
+    //         }
+
+    //         $centerBerita = new Berita();
+    //         $centerBerita->judul = $title;
+    //         $centerBerita->domain_id = $getMainDomain->id;
+    //         $centerBerita->anggota_sekolah_id = $request->domain[0];
+    //         $centerBerita->images = !empty($arrImages) ? implode(',', $arrImages) : null;
+    //         $centerBerita->deskripsi = $desc;
+    //         $centerBerita->tayang = $tayang;
+    //         $centerBerita->moderator = $moderator;
+    //         $centerBerita->status_konten = $statusKonten;
+    //         $centerBerita->type = CMSMkksBerita::TYPES[$type];
+    //         $centerBerita->jadwal_tayang = $jadwal;
+    //         $centerBerita->save();
+
+    //         foreach ($domain as $key => $d) {
+
+    //             if ($statusKonten != 0) { //jika bukan draf
+    //                 $cmsBerita = new CMSMkksBerita;
+    //                 $cmsBerita->domain_id = $d->id;
+    //                 $cmsBerita->external_id = $centerBerita->id;
+    //                 $cmsBerita->judul = $title;
+    //                 $cmsBerita->deskripsi = $desc;
+    //                 $cmsBerita->tayang = $tayang;
+    //                 $cmsBerita->moderator = $moderator;
+    //                 $cmsBerita->by_cms_center = CMSMkksBerita::TRUE;
+    //                 $cmsBerita->type = CMSMkksBerita::TYPES[$type];
+    //                 $cmsBerita->jadwal_tayang = $jadwal;
+    //                 $cmsBerita->status = $status;
+    //                 $cmsBerita->save();
+    //             }
+
+    //             $blast = new Blast;
+    //             $blast->domain_id = $d->id;
+    //             $blast->parent_id = $centerBerita->id;
+    //             $blast->external_id = $cmsBerita->id ?? null;
+    //             $blast->table_source = Blast::BERITA;
+    //             $blast->save();
+    //         }
+    //         $this->code = \Illuminate\Http\Response::HTTP_OK;
+    //         $this->status = true;
+    //         $this->data = "Berita berhasil disimpan !";
+    //         Session::forget('images_ckeditor');
+    //         DB::commit();
+    //     } catch (\Exception $e) {
+    //         $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
+    //         $this->status = false;
+    //         $this->data = "Berita gagal disimpan !";
+
+    //         if (env('CATCH_DEBUG'))
+    //             dd($e->getMessage());
+    //         Log::error($e->getMessage());
+
+    //         DB::rollback();
+    //     }
+
+    //     return $this->json();
+    // }
 
     public function update(BeritaRequest $request)
     {
@@ -237,7 +353,7 @@ class BeritaController extends Controller
                 $tayang = 0;
                 $moderator = CMSMkksBerita::TRUE;
             }
-            $arrImages = \Session::get('images_ckeditor');
+            $arrImages = Session::get('images_ckeditor');
 
             $centerBerita = Berita::find($id);
             $centerBerita->anggota_sekolah_id = $request->domain[0];
@@ -300,7 +416,7 @@ class BeritaController extends Controller
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Berita berhasil dirubah !";
-            \Session::forget('images_ckeditor');
+            Session::forget('images_ckeditor');
             DB::commit();
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
@@ -309,7 +425,7 @@ class BeritaController extends Controller
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
 
             DB::rollback();
         }
@@ -365,7 +481,7 @@ class BeritaController extends Controller
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
             DB::rollBack();
         }
 
@@ -416,7 +532,7 @@ class BeritaController extends Controller
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
 
         return $this->json();
@@ -459,14 +575,14 @@ class BeritaController extends Controller
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Berita berhasil dirubah !";
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
             $this->data = "Berita gagal dirubah !";
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
 
         return $this->json();
@@ -490,29 +606,34 @@ class BeritaController extends Controller
     public function destroy(BeritaRequest $request)
     {
         $id = $request->id;
+        DB::beginTransaction();
         try {
+            // Hapus di table berita CMS Sub Center
             $centerBerita = Berita::find($id);
             $exp = explode(',', str_replace(['["', '"]'], "", $centerBerita->images));
             $this->clearImage($exp, $id, (new Berita), true);
             $centerBerita->delete();
+
+
             $blast = Blast::where(['parent_id' => $id])->get();
-
             foreach ($blast as $key => $v) {
-                CMSMkksBerita::where(['id' => $v->external_id, 'domain_id' => $v->domain_id])->delete();
+                CMSMkksBerita::where('id', $v->external_id)->delete();
             }
+            Blast::where(['parent_id' => $id])->delete();
 
-            $modelBlast = Blast::where(['parent_id' => $id])->delete();
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Berita berhasil dihapus !";
+            DB::commit();
         } catch (\Exception $e) {
             $this->code = \Illuminate\Http\Response::HTTP_INTERNAL_SERVER_ERROR;
             $this->status = false;
             $this->data = "Berita gagal dihapus !";
+            DB::rollback();
 
             if (env('CATCH_DEBUG'))
                 dd($e->getMessage());
-            \Log::error($e->getMessage());
+            Log::error($e->getMessage());
         }
         return $this->json();
     }
