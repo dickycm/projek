@@ -201,9 +201,11 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
                 },
                 success: function(response) {
-                    console.log('Success:', response);
                     swal(response.message, {
                         icon: 'success'
+                    }).then(() => {
+                        $('#modal-lg').modal('hide');
+                        $('#berita-table').DataTable().ajax.reload(null, false);
                     });
                 },
                 error: function(xhr) {

@@ -24,6 +24,18 @@ class Berita extends Model
     const TRUE = 1;
     const FALSE = 0;
 
+    const TYPES = [
+        'approval',
+        'urgent',
+        'draf'
+    ];
+
+    const STATUS = [
+        'pending' => 'pending',
+        'diterima' => 'approve',
+        'ditolak' => 'reject'
+    ];
+
     public function sluggable(): array
     {
         return [
