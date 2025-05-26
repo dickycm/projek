@@ -2,12 +2,14 @@
 
 namespace App\Models\Content;
 
+use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Model;
 // use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Berita extends Model
 {
     // use SoftDeletes;
+    use Sluggable;
 
     public $table = 'berita';
 
@@ -32,6 +34,15 @@ class Berita extends Model
 
     const CREATED_AT = 'dibuat_tgl';
     const UPDATED_AT = 'diubah_tgl';
+
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'judul'
+            ]
+        ];
+    }
 
     protected $fillable = [
         'domain_id',
