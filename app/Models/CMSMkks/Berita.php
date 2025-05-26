@@ -23,7 +23,7 @@ class Berita extends Model
         'urgent',
         'draf'
     ];
-    
+
     const STATUS = [
         'pending' => 'pending',
         'diterima' => 'approve',
@@ -44,7 +44,7 @@ class Berita extends Model
                 abort(500, $e->getMessage());
             }
         });
-        
+
         static::updating(function ($model) {
             try {
                 $model->diubah_oleh = auth()->id();
@@ -58,7 +58,7 @@ class Berita extends Model
     {
         return $this->hasOne(MDomain::class, 'id', 'domain_id');
     }
-    
+
     public function log_viewer()
     {
         return $this->hasMany(\App\Models\CMSMkks\LogViewer::class, 'konten_id');

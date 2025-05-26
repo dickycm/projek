@@ -16,8 +16,7 @@
                         <div class="card-body">
                             <div class="form-group">
                                 <label for="title">Judul</label>
-                                <input id="txt-title" class="form-control" type="text" name="title" autocomplete="off"
-                                    placeholder="Masukkan Judul">
+                                <input id="txt-title" class="form-control" type="text" name="title" autocomplete="off" placeholder="Masukkan Judul">
                             </div>
                             <div class="form-group">
                                 <label for="deskripsi">Konten</label>

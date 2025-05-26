@@ -24,6 +24,15 @@ class Berita extends Model
     const TRUE = 1;
     const FALSE = 0;
 
+    public function sluggable(): array
+    {
+        return [
+            'slug' => [
+                'source' => 'judul'
+            ]
+        ];
+    }
+
     protected static function boot()
     {
         parent::boot();
@@ -35,7 +44,7 @@ class Berita extends Model
                 abort(500, $e->getMessage());
             }
         });
-        
+
         static::updating(function ($model) {
             try {
                 $model->diubah_oleh = auth()->id();
@@ -55,12 +64,5 @@ class Berita extends Model
         return $this->hasMany(Blast::class, 'parent_id', 'id');
     }
 
-    public function sluggable(): array
-    {
-        return [
-            'slug' => [
-                'source' => 'judul'
-            ]
-        ];
-    }
+
 }

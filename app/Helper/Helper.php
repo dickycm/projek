@@ -4,7 +4,7 @@ namespace App\Helper;
 
 use Illuminate\Support\Facades\DB;
 use App\Models\Content\KontenBlas;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 
 class  Helper
 {

@@ -29,17 +29,25 @@
                                     "event": "hover"
                                     }'>
                                     <div class="avatar avatar-sm avatar-circle">
+                                        @php
+                                            $detailUser = auth()->user()->detail_users()->first();
+                                            $defaultPhoto = asset('/back-design/assets/img/client/user-profile.svg');
+                                            $photoPath = $defaultPhoto;
 
-                                        <img class="avatar-img" src="
-                                            @if (auth()->user()->detail_users()->first()->photo != "" || auth()->user()->detail_users()->first()->photo != null)
-                                                @if(File::exists('storage/'.substr(auth()->user()->detail_users()->first()->photo, strpos(auth()->user()->detail_users()->first()->photo, 'assets/'))))
-                                                    {{ auth()->user()->detail_users()->first()->photo }}
-                                                @else
-                                                    {{ asset('/back-design/assets/img/client/user-profile.svg') }}
-                                                @endif
-                                            @else
-                                                {{ asset('/back-design/assets/img/client/user-profile.svg') }}
-                                            @endif " alt="Avatar">
+                                            if ($detailUser && !empty($detailUser->photo)) {
+                                                $photo = $detailUser->photo;
+
+                                                // Ambil path relatif dari 'assets/' jika ditemukan
+                                                $relativePath = substr($photo, strpos($photo, 'assets/'));
+
+                                                if (File::exists(public_path('storage/' . $relativePath))) {
+                                                    $photoPath = $photo;
+                                                }
+                                            }
+                                        @endphp
+
+                                        <img class="avatar-img" src="{{ $photoPath }}" alt="Avatar">
+
                                         <span class="avatar-status avatar-sm-status avatar-status-success"></span>
                                     </div>
                                 </a>
@@ -48,16 +56,7 @@
                                     <div class="dropdown-item">
                                         <div class="media align-items-center">
                                             <div class="avatar avatar-sm avatar-circle mr-2">
-                                                <img class="avatar-img" src="
-                                                    @if (auth()->user()->detail_users()->first()->photo != "" || auth()->user()->detail_users()->first()->photo != null)
-                                                        @if(File::exists('storage/'.substr(auth()->user()->detail_users()->first()->photo, strpos(auth()->user()->detail_users()->first()->photo, 'assets/'))))
-                                                            {{ auth()->user()->detail_users()->first()->photo }}
-                                                        @else
-                                                            {{ asset('/back-design/assets/img/client/user-profile.svg') }}
-                                                        @endif
-                                                    @else
-                                                        {{ asset('/back-design/assets/img/client/user-profile.svg') }}
-                                                    @endif " alt="Avatar">
+                                                <img class="avatar-img" src="{{ $photoPath }}" alt="Avatar">
                                             </div>
                                             <div class="media-body">
                                                 <span class="card-title h5">{{ Auth::user()->name }}</span>

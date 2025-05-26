@@ -61,7 +61,7 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        return view('pages.backsite.dashboard.index');
+        return view('pages.backsite-mkks.dashboard.index');
     }
 
     /**

@@ -164,16 +164,17 @@ class VideoController extends Controller
             if ($type == 0)//jika approval maka diset pending ke cms mkks
                 $status = 'pending';
 
-            $video->judul = $request->title;
-            $video->deskripsi = $request->deskripsi;
-            $video->status_konten = $statusKonten;
-            $video->type =  Video::TYPES[$type];
-            $video->tayang = $tayang;
-            $video->moderator = $moderator;
-            $video->jadwal_tayang = $jadwal;
-            $video->save();
-
             foreach ($domain as $key => $d) {
+
+                $video->anggota_sekolah_id = $d->id;
+                $video->judul = $request->title;
+                $video->deskripsi = $request->deskripsi;
+                $video->status = $statusKonten;
+                $video->type =  Video::TYPES[$type];
+                $video->tayang = $tayang;
+                $video->moderator = $moderator;
+                $video->jadwal_tayang = $jadwal;
+                $video->save();
 
                 if ($statusKonten != 0) { //jika bukan draf
                     $cmsVideo = new CMSMkksVideo;
@@ -210,7 +211,7 @@ class VideoController extends Controller
             $this->data = "Video gagal disimpan !";
 
             if (env('CATCH_DEBUG'))
-                dd($e->getMessage());
+                // dd($e->getMessage());
             \Log::error($e->getMessage());
 
             DB::rollback();

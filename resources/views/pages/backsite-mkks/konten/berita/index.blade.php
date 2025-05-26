@@ -160,20 +160,59 @@
             postData(url, data)
         })
 
+        // $('#form-berita').submit(function(e) {
+        //     e.preventDefault()
+        //     let idBerita = $('#id-berita').val()
+        //     let url = '{{ route("backsite-mkks.konten.berita.store") }}'
+
+        //     if (idBerita != "") {
+        //         //update   
+        //         url = '{{ route("backsite-mkks.konten.berita.update") }}'
+        //     }
+        //     let data = new FormData(this);
+        //     data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
+        //     data.append('status_konten', 1);
+        //     postData(url, data)
+        // })
+
+        // Simpan dan Update berita
         $('#form-berita').submit(function(e) {
-            e.preventDefault()
-            let idBerita = $('#id-berita').val()
-            let url = '{{ route("backsite-mkks.konten.berita.store") }}'
+            e.preventDefault();
+
+            let idBerita = $('#id-berita').val();
+            let url = '{{ route("backsite-mkks.konten.berita.store") }}';
 
             if (idBerita != "") {
-                //update   
-                url = '{{ route("backsite-mkks.konten.berita.update") }}'
+                // update
+                url = '{{ route("backsite-mkks.konten.berita.update") }}';
             }
+
             let data = new FormData(this);
             data.append('deskripsi', CKEDITOR.instances['deskripsi'].getData());
             data.append('status_konten', 1);
-            postData(url, data)
-        })
+
+            $.ajax({
+                url: url,
+                method: 'POST', 
+                data: data,
+                contentType: false,
+                processData: false,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') 
+                },
+                success: function(response) {
+                    console.log('Success:', response);
+                    swal(response.message, {
+                        icon: 'success'
+                    });
+                },
+                error: function(xhr) {
+                    console.log('Error:', xhr.responseJSON);
+                    alert('Terjadi kesalahan saat menyimpan berita.');
+                }
+            });
+        });
+
 
         $(document).ready(function(e) {
             var instance = CKEDITOR.instances['deskripsi'];

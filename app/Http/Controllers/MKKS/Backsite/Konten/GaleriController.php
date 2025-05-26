@@ -17,13 +17,13 @@ use App\Models\Report\Mdomain;
 use App\Traits\AjaxTrait;
 use Auth;
 use Carbon\Carbon;
-use DataTables;
-
 use Helper;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Ixudra\Curl\Facades\Curl;
 use Validator;
+use Yajra\DataTables\Facades\DataTables;
 
 class GaleriController extends Controller
 {
@@ -46,13 +46,12 @@ class GaleriController extends Controller
                         'cover' => 1
                     ]);
             }])
-            ->orderBy('dibuat_tgl', 'desc')
-            ->get();
+            ->orderBy('dibuat_tgl', 'desc');
 
-        return DataTables::of($galeri)->addIndexColumn()
-            ->editColumn('status_konten', function ($data) {
-                return GaleriAlbum::STATUS_KONTEN[$data->status_konten];
-            })
+        return DataTables::of($galeri)
+            // ->editColumn('status_konten', function ($data) {
+            //     return GaleriAlbum::STATUS_KONTEN[$data->status];
+            // })
             ->make(true);
     }
 
@@ -110,12 +109,13 @@ class GaleriController extends Controller
         DB::beginTransaction();
         try {
             $centerAlbum = new GaleriAlbum;
+            $centerAlbum->anggota_sekolah_id = $request->domain[0];
             $centerAlbum->judul = $judul;
             $centerAlbum->deskripsi = $deskripsi;
             $centerAlbum->dibuat_oleh = Auth::user()->id;
             $centerAlbum->tayang = 1;
             $centerAlbum->moderator = 1;
-            $centerAlbum->status_konten = $statusKonten;
+            $centerAlbum->status = $statusKonten;
             $centerAlbum->type = $type;
             $centerAlbum->jadwal_tayang = $jadwalTayang;
             $centerAlbum->save();
