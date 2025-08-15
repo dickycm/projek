@@ -60,7 +60,7 @@ class CmsSekolahService
                 $model = $model->where('m_domain.jenjang', $request->jenjang);
 
             // if ($request->has('provinsi'))
-            //     $model = $model->where('m_domain.provinsi', 'ilike', '%' . '(33) Jawa Tengah' . '%');
+            //     $model = $model->where('m_domain.z', 'ilike', '%' . '(33) Jawa Tengah' . '%');
 
             // if ($request->has('kab_kota'))
             //     $model = $model->where('m_domain.kab_kota', 'ilike', '%' . '(33.13) Kab. Karanganyar' . '%');

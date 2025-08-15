@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\WilayahController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Backsite\Content\HomeController;
 use App\Http\Controllers\SM\Backsite\Tags\TagsController;
 use App\Http\Controllers\SM\Backsite\Content\VideoController;
 use App\Http\Controllers\SM\Backsite\Content\BeritaController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -33,10 +35,13 @@ Route::group(['namespace' => 'SM'], function () {
         // redirect / to /admin/dashboard
         Route::redirect('/', '/backsite/dashboard');
 
-        // Dashboard
-        Route::resource('dashboard', 'DashboardController');
+        // Route kabupaten berdasarkan kode provinsi
+    Route::get('/wilayah/kota', [WilayahController::class, 'kota']);
 
-        // Route::get('export/cms', 'DashboardController@exportCms');
+    // Dashboard route
+    Route::resource('dashboard', 'DashboardController');
+
+        // Route::get('exp  ort/cms', 'DashboardController@exportCms');
 
         Route::post('export/cms', 'DashboardController@exportCms');
 

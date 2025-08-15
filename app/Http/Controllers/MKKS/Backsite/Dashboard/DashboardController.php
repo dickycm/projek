@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\MKKS\Backsite\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\CenterMkks\Admin;
 use Illuminate\Http\Request;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\RequestException;
@@ -11,10 +12,13 @@ use App\Models\CMSMkks\MDomain;
 use App\Models\CMSMkks\AnggotaSekolah;
 use App\Traits\AjaxTrait;
 use DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 
 class DashboardController extends Controller
 {
     use AjaxTrait;
+
     /**
      * Display a listing of the resource.
      *
@@ -22,7 +26,22 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        return view('pages.backsite-mkks.dashboard.index');
+        $domain = MDomain::where('id', Auth::user()->domain_id)->first();
+        $nama_provinsi = preg_replace('/^\(\d+\)\s*/', '', $domain->provinsi);
+        
+        $provinsi = Http::get('https://umapi.schoolmedia.id/api/publik/v1/wilayah/provinsi?kode_negara=1');
+        
+        foreach ($provinsi['results'] as $key => $value) {
+            if ($value['text'] == $nama_provinsi) {
+                $id_provinsi = $value['id'];
+                break;
+            }
+        }
+
+        $kabupaten = Http::get('https://umapi.schoolmedia.id/api/publik/v1/wilayah/kota?kode_provinsi='.$id_provinsi);
+        $data = $kabupaten['results'];
+
+        return view('pages.backsite-mkks.dashboard.index', compact('id_provinsi', 'data'));
     }
 
     /**
@@ -95,9 +114,6 @@ class DashboardController extends Controller
     {
         DB::beginTransaction();
         try {
-            // SlideAlbum::truncate();
-            // SlideAlbum::insert(['website' =>  $request->website]);
-
             $this->code = \Illuminate\Http\Response::HTTP_OK;
             $this->status = true;
             $this->data = "Slide berhasil disimpan !";
@@ -107,8 +123,9 @@ class DashboardController extends Controller
             $this->status = false;
             $this->data = "Slide gagal disimpan !";
 
-            if (env('CATCH_DEBUG'))
+            if (env('CATCH_DEBUG')) {
                 dd($e->getMessage());
+            }
             \Log::error($e->getMessage());
 
             DB::rollback();
@@ -129,14 +146,22 @@ class DashboardController extends Controller
 
     public function getDomainSlide(Request $request)
     {
-        $perPage = $request->per_page;
-        $type = 2;
+        $perPage = $request->per_page ?? 60; // Default value jika tidak ada
+        $kabupatenName = $request->kabupaten_name; // Parameter yang konsisten
         $domain = request()->getHttpHost();
+        
         $domainId = MDomain::where('domain', $domain)->first();
+        if (!$domainId) {
+            return response()->json(['error' => 'Domain not found'], 404);
+        }
 
-        $mDomain = AnggotaSekolah::where('domain_id', $domainId->id)->select('website')->paginate($perPage);
-
-        return $mDomain;
+        $query = AnggotaSekolah::where('domain_id', $domainId->id);
+        
+        // Filter berdasarkan nama kabupaten jika ada
+        if (!empty($kabupatenName)) {
+            $query->where('kabupaten', 'LIKE', '%'.$kabupatenName.'%');
+        }
+        
+        return $query->select('website', 'kabupaten')->paginate($perPage);
     }
-
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\WilayahController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
+
+    Route::get('/wilayah/kota', [WilayahController::class, 'kota']);
+
 
     Route::get('select2/select-jenjang', [
         'uses' => 'SelectController@selectJenjang',
@@ -71,7 +75,7 @@ Route::group(['namespace' => 'MKKS', 'middleware' => 'auth:mkks'], function () {
 
     Route::get('select2/select-kab-kota', [
         'uses' => 'SelectController@selectkabKota',
-        'as' => 'global.select2.select-kab-kota'
+        'as' => 'global.select2.select-kab-kota' 
     ]);
 
     Route::get('select2/select-kecamatan', [

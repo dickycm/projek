@@ -57,5 +57,6 @@ Route::group(['namespace' => 'Api'], function () {
 
     // Total poin cms sekolah
     Route::get('total-point', 'SummaryPointsController@totalPoint');
+    
 
 });

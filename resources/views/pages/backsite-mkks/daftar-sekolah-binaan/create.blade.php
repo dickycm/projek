@@ -319,7 +319,7 @@
                     type: 'GET',
                     dataType: 'json',
                     data: {
-                        id: id
+                        id: id 
                     },
                     success: function(data) {
                         //console.log(data)

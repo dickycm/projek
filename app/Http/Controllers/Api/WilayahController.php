@@ -32,6 +32,7 @@ class WilayahController extends Controller
     public function kota()
     {
         $query = $this->request->all();
+        dd($query);
         $endpoint = $this->url . '/api/publik/v1/wilayah/kota';
 
         return $this->responseWilayah($endpoint, $query);
@@ -59,6 +60,7 @@ class WilayahController extends Controller
             'query' => $query
         ]);
         $results = $response->getBody()->getContents();
+        dd($results);
         $results = json_decode($results, true);
 
         return response()->json($results);

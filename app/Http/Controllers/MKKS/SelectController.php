@@ -242,7 +242,8 @@ class SelectController extends Controller
         return $this->json();
     }
 
-    public function kabKota(Request $request){
+    public function selectkabKota(Request $request){
+        dd($request->id);
 
         $data = Http::get('https://umapi.schoolmedia.id/api/publik/v1/wilayah/kota?kode_provinsi=' . $request->id);
         return $data;

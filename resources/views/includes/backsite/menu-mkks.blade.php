@@ -1,7 +1,7 @@
 <ul class="navbar-nav flex-grow-1">
 
     <li class="navbar-nav-item">
-        <a class="navbar-nav-link nav-link {{ request()->is('backsite-mkks/dashboard/index') ? 'active' : '' }}" href="">
+        <a class="navbar-nav-link nav-link {{ request()->is('backsite-mkks/dashboard/index') ? 'active' : '' }}" href="dashboard">
             <i class="tio-home-vs-1-outlined nav-icon"></i> Dashboard
         </a>
     </li>
