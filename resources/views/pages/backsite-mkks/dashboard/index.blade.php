@@ -1,6 +1,6 @@
 @extends('layouts.default')
 
-{{-- Set the page title --}}
+{{-- Atur judul halaman --}}
 @section('title', 'Dashboard')
 
 @section('content')
@@ -19,14 +19,15 @@
                 </div>
             </div>
             
-            {{-- Combined Filter Controls --}}
+            
+            {{-- Kontrol Filter Gabungan --}}
             <div class="d-flex flex-wrap align-items-center mb-4 mt-3">
-                {{-- Filter by City/Regency --}}
+                {{-- Filter berdasarkan Kabupaten/Kota --}}
                 <div class="form-group mr-3 mb-2 mb-md-0">
                     <label for="cityFilter" class="mr-2">Kabupaten / Kota:</label>
                     <select id="cityFilter" name="kabupaten_name" class="form-select" style="width: auto; display: inline-block;">
                         <option value="">Semua Kabupaten/Kota</option>
-                        {{-- Assuming $data is passed from the controller with city/regency list --}}
+                        {{-- Asumsi $data dikirim dari controller berisi daftar kota/kabupaten --}}
                         @isset($data)
                             @foreach($data as $item)
                                 <option value="{{ $item['text'] }}">{{ $item['text'] }}</option>
@@ -35,7 +36,13 @@
                     </select>
                 </div>
 
-                {{-- Select Number of iFrames --}}
+                {{-- BARU: Filter Pencarian Berdasarkan Nama Sekolah --}}
+                <div class="form-group mr-3 mb-2 mb-md-0">
+                    <label for="searchFilter" class="mr-2">Cari Sekolah:</label>
+                    <input type="text" id="searchFilter" class="form-control" placeholder="Ketik nama sekolah..." style="width: auto; display: inline-block;">
+                </div>
+
+                {{-- Pilih Jumlah iFrame --}}
                 <div class="form-group mb-2 mb-md-0">
                     <label for="iframeCount" class="mr-2">Tampilan iframe sekaligus:</label>
                     <select id="iframeCount" class="form-select" style="width: auto; display: inline-block;">
@@ -47,27 +54,24 @@
                 </div>
             </div>
 
-            {{-- Card for Carousel Content --}}
+            {{-- Card untuk Konten Carousel --}}
             <div class="card">
                 <div class="card-body p-0">
-                    {{-- Loading Indicator --}}
+                    {{-- Indikator Loading --}}
                     <div id="loadingIndicator" class="text-center py-5">
                         <div class="spinner-border text-primary" role="status"></div>
                         <p class="mt-2">Memuat data sekolah binaan...</p>
                     </div>
 
-                    {{-- Carousel Container --}}
+                    {{-- Kontainer Carousel --}}
                     <div class="carousel-container" style="display: none;">
                         <div class="carousel1"></div>
                         <div class="carousel2"></div>
                     </div>
                     
-                    {{-- No Data Message --}}
-                    <div id="noDataMessage" class="text-center py-5" style="display: none;">
-                        <p>Tidak ada data sekolah binaan yang tersedia untuk filter yang dipilih.</p>
-                    </div>
                     
-                    {{-- Error Message --}}
+                    
+                    {{-- Pesan Error --}}
                     <div id="errorMessage" class="text-center py-5 text-danger" style="display: none;">
                         <p>Gagal memuat data sekolah binaan. Silakan coba lagi nanti.</p>
                     </div>
@@ -78,28 +82,28 @@
 </main>
 @endsection
 
-{{-- Custom CSS for Carousels --}}
+{{-- CSS Kustom untuk Carousel --}}
 <style>
-    /* Remove default margins and paddings for carousels */
+    /* Hapus margin dan padding default dari carousel */
     .carousel1, .carousel2 {
         width: 100%;
         margin: 0;
         padding: 0;
     }
 
-    /* Remove padding and margins from individual slides */
+    /* Hapus padding dan margin dari setiap slide */
     .carousel1 .slick-slide, 
     .carousel2 .slick-slide {
         padding: 0 !important;
         margin: 0 !important;
     }
 
-    /* Make iframes fill the entire slide space */
+    /* Buat iframe mengisi seluruh area slide */
     .carousel1 .slick-slide iframe,
     .carousel2 .slick-slide iframe,
     .error-placeholder {
         width: 100%;
-        height: 250px; /* Increased height for better visibility */
+        height: 250px; /* Tinggi ditambah untuk visibilitas yang lebih baik */
         border: none;
         display: block;
     }
@@ -113,7 +117,7 @@
         font-size: 0.9rem;
     }
 
-    /* Remove gaps between slides */
+    /* Hapus jarak antar slide */
     .slick-list {
         overflow: hidden;
         margin: 0;
@@ -125,7 +129,7 @@
         padding: 0;
     }
     
-    /* Custom Slick arrow styles for better visibility */
+    /* Kustomisasi style panah Slick agar lebih terlihat */
     .slick-prev, .slick-next {
         z-index: 1;
         width: 40px;
@@ -133,7 +137,7 @@
     }
     .slick-prev:before, .slick-next:before {
         font-size: 40px;
-        color: #333; /* Darker color for arrows */
+        color: #333; /* Warna panah lebih gelap */
         opacity: 0.5;
     }
     .slick-prev { left: 15px; }
@@ -149,25 +153,24 @@
 
 <script>
 $(document).ready(function() {
-    
+    let allSchoolData = []; // Untuk menyimpan semua data sekolah
+    let searchTimeout; // Untuk debounce pencarian
+
     /**
-     * Initializes a Slick Carousel on a given jQuery element.
-     * It handles destruction of existing carousels before re-initialization.
+     * Inisialisasi Slick Carousel
      */
     function initCarousel($element, slidesToShow) {
-        // If no slides, hide the carousel and do nothing
         if ($element.children().length === 0) {
             $element.hide();
             return;
         }
+        
         $element.show();
-
-        // Destroy any existing instance to avoid conflicts
+        
         if ($element.hasClass('slick-initialized')) {
             $element.slick('unslick');
         }
 
-        // Initialize the carousel with settings
         $element.slick({
             slidesToShow: slidesToShow,
             slidesToScroll: 1,
@@ -176,41 +179,27 @@ $(document).ready(function() {
             dots: false,
             arrows: true,
             infinite: true,
-            speed: 800,
-            pauseOnHover: true,
-            pauseOnFocus: true,
-            lazyLoad: 'progressive',
             responsive: [
                 {
-                    breakpoint: 1200, // For large desktops
-                    settings: {
-                        slidesToShow: Math.min(3, slidesToShow),
-                    }
+                    breakpoint: 1200,
+                    settings: { slidesToShow: Math.min(3, slidesToShow) }
                 },
                 {
-                    breakpoint: 992, // For tablets
-                    settings: {
-                        slidesToShow: Math.min(2, slidesToShow),
-                    }
+                    breakpoint: 992,
+                    settings: { slidesToShow: Math.min(2, slidesToShow) }
                 },
                 {
-                    breakpoint: 768, // For mobile
-                    settings: {
-                        slidesToShow: 1,
-                    }
+                    breakpoint: 768,
+                    settings: { slidesToShow: 1 }
                 }
             ]
         });
     }
 
     /**
-     * Main function to fetch school data based on filters and update the carousels.
+     * Memuat data sekolah dari server
      */
-    function fetchAndUpdateView() {
-        const selectedCity = $('#cityFilter').val();
-        const slidesToShow = parseInt($('#iframeCount').val());
-
-        // Show loading state and hide other elements
+    function loadSchoolData(callback) {
         $('#loadingIndicator').show();
         $('.carousel-container, #noDataMessage, #errorMessage').hide();
 
@@ -219,71 +208,118 @@ $(document).ready(function() {
             type: 'GET',
             dataType: 'json',
             data: {
-                kabupaten_name: selectedCity,
-                per_page: 100, // Fetch a sufficient number of items
+                per_page: 1000, // Ambil lebih banyak data untuk client-side filtering
                 status: 'paginate'
             },
             success: function(response) {
-                $('#loadingIndicator').hide();
-                const schoolData = response.data;
-
-                // Check if data is valid and not empty
-                if (schoolData && schoolData.length > 0) {
-                    $('.carousel1, .carousel2').empty();
-                    
-                    // Filter out items without a valid website URL
-                    const validData = schoolData.filter(item => item.website && item.website.trim() !== '');
-                    
-                    if (validData.length === 0) {
-                        $('#noDataMessage').show();
-                        return;
-                    }
-
-                    // Populate carousels by splitting data (even/odd)
-                    validData.forEach((item, idx) => {
-                        let url = item.website.trim();
-                        if (!url.startsWith('http')) url = 'https://' + url;
-
-                        // Create the slide with an iframe
-                        let iframeSlide = `<div>
-                            <iframe src="${url}" 
-                                loading="lazy" 
-                                title="${item.name || 'School Website'}"
-                                onerror="this.outerHTML = '<div class=\\'error-placeholder\\'>Website tidak dapat dimuat.</div>';">
-                            </iframe>
-                        </div>`;
-                        
-                        if (idx % 2 === 0) {
-                            $('.carousel1').append(iframeSlide);
-                        } else {
-                            $('.carousel2').append(iframeSlide);
-                        }
-                    });
-
-                    // Show container and initialize carousels
-                    $('.carousel-container').show();
-                    initCarousel($('.carousel1'), slidesToShow);
-                    initCarousel($('.carousel2'), slidesToShow);
-
-                } else {
-                    $('#noDataMessage').show();
-                }
+                allSchoolData = response.data || [];
+                callback();
             },
             error: function(xhr, status, error) {
+                console.error('Error:', error);
                 $('#loadingIndicator').hide();
-                console.error('Error loading school data:', error);
                 $('#errorMessage').show();
             }
         });
     }
 
-    // Event handlers for both filters
-    $('#cityFilter, #iframeCount').change(function() {
-        fetchAndUpdateView();
-    });
+    /**
+     * Mapping manual domain → nama sekolah
+     */
+    const schoolNameMapping = {
+        "www.sdsiapkerja.com": "SD Siap Kerja",
+        "sdnbesuk2bantaran.sch.id": "SDN Besuk 2 Bantaran",
+        "smanurulislamkunir.sch.id": "SMA Nurul Islam Kunir",
+        "sd.smaalmursyidiyah.sch.id": "SD Al-Mursyidiyah",
+        "sdnkejayan1.sch.id": "SDN Kejayan 1",
+        "sdnklenangkidul2.sch.id": "SDN Klenang Kidul 2",
+        // tambahkan sesuai kebutuhan
+    };
 
-    // Initial data load on page ready
-    fetchAndUpdateView();
+    /**
+     * Memfilter dan menampilkan data berdasarkan kriteria
+     */
+    function filterAndDisplayData() {
+        const city = $('#cityFilter').val();
+        const search = $('#searchFilter').val().trim().toLowerCase();
+        const slidesToShow = parseInt($('#iframeCount').val());
+
+        // Filter data
+const filteredData = allSchoolData.filter(item => {
+    const schoolName = schoolNameMapping[item.website] || item.website;
+    const matchCity = !city || (item.kabupaten && item.kabupaten === city);
+
+    const matchSearch = !search || 
+        (schoolName && schoolName.toLowerCase().includes(search)) ||
+        (item.kabupaten && item.kabupaten.toLowerCase().includes(search));
+
+    return matchCity && matchSearch && item.website && item.website.trim() !== '';
+});
+
+
+        // Kosongkan carousel
+        $('.carousel1, .carousel2').empty();
+
+        if (filteredData.length === 0) {
+            $('#noDataMessage').show();
+            $('#loadingIndicator').hide();
+            return;
+        }
+
+        // Isi carousel dengan data yang difilter
+        filteredData.forEach((item, idx) => {
+            let url = item.website.trim();
+            if (!url.startsWith('http')) url = 'https://' + url;
+
+            const schoolName = schoolNameMapping[item.website] || item.website;
+
+            const slide = `
+                <div>
+                    <iframe src="${url}" 
+                        loading="lazy" 
+                        title="${schoolName}"
+                        onerror="this.outerHTML = '<div class=\\'error-placeholder\\'>Gagal memuat website</div>'">
+                    </iframe>
+                    <div class="text-center p-2 bg-light">
+                        <small>${schoolName}</small>
+                        ${item.kabupaten ? '<br><small class="text-muted">' + item.kabupaten + '</small>' : ''}
+                    </div>
+                </div>
+            `;
+
+            if (idx % 2 === 0) {
+                $('.carousel1').append(slide);
+            } else {
+                $('.carousel2').append(slide);
+            }
+        });
+
+        // Inisialisasi carousel
+        $('.carousel-container').show();
+        initCarousel($('.carousel1'), slidesToShow);
+        initCarousel($('.carousel2'), slidesToShow);
+        $('#loadingIndicator').hide();
+    }
+
+    // Event handler untuk semua filter
+    $('#cityFilter, #iframeCount').change(filterAndDisplayData);
+    
+    // Event handler untuk pencarian dengan debounce
+    // Event handler untuk pencarian dengan debounce
+
+
+$('#searchFilter').on('input', function() {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        filterAndDisplayData();
+    }, 200); // 120ms, cukup cepat biar terasa "langsung"
+});
+
+
+
+
+    // Muat data awal saat halaman dimuat
+    loadSchoolData(filterAndDisplayData);
 });
 </script>
 @endpush
