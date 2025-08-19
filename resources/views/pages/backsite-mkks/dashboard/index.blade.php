@@ -316,8 +316,6 @@ $('#searchFilter').on('input', function() {
 });
 
 
-
-
     // Muat data awal saat halaman dimuat
     loadSchoolData(filterAndDisplayData);
 });
